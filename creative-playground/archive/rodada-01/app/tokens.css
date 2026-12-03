@@ -1,0 +1,128 @@
+@font-face {
+  font-family: Geist;
+  src: url('../fonts/Geist-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/JetBrainsMono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Panchang;
+  src: url('../../public/fonts/Panchang-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('../../public/fonts/Satoshi-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url('../../public/fonts/Satoshi-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #101010;
+  --surface: #191919;
+  --border: #303030;
+  --control-border: #77746f;
+  --text: #f5f2ed;
+  --muted: #c8c4be;
+  --accent: #fb3640;
+  --accent-hover: #ff6068;
+  --on-accent: #101010;
+  --focus: #f5f2ed;
+  --brand-dark: #000f08;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --font-display: Geist, Arial, sans-serif;
+  --font-body: Geist, Arial, sans-serif;
+  --font-meta: 'JetBrains Mono', monospace;
+  --display-weight: 550;
+  --display-tracking: -0.05em;
+  --body-size: 1rem;
+  --radius: 0;
+  --hit: 2.75rem;
+  --wrap: 100rem;
+  --gutter: clamp(1.25rem, 5.65vw, 1.5rem);
+  --gap: var(--space-4);
+  --columns: 4;
+}
+
+@media (min-width: 700px) {
+  :root { --columns: 8; --gutter: clamp(2rem, 5.5vw, 3.5rem); --gap: var(--space-5); }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --columns: 12;
+    --gutter: clamp(3rem, 5.55vw, 6rem);
+    --gap: clamp(1.5rem, 2vw, 2rem);
+  }
+}
+
+[data-type='brand'] {
+  --font-display: Panchang, Satoshi, Arial, sans-serif;
+  --font-body: Satoshi, Arial, sans-serif;
+  --font-meta: Satoshi, Arial, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.055em;
+}
+
+[data-bg='brand'] { --bg: var(--brand-dark); }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--body-size)/1.55 var(--font-body); }
+a { color: inherit; text-underline-offset: 0.23em; }
+a, button, input { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+button, input { font: inherit; }
+figure, h1, h2, p { margin: 0; }
+.wrap { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+
+.button {
+  display: inline-flex;
+  min-height: var(--hit);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.button--primary { background: var(--accent); color: var(--on-accent); }
+.button--primary:hover { background: var(--accent-hover); }
+.button--secondary { border-color: var(--control-border); text-decoration: none; }
+.button--secondary:hover { background: var(--surface); }
+.button:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }

@@ -1,0 +1,640 @@
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; }
+.brand img { width: 1.35rem; height: auto; flex: none; }
+.brand__word {
+  font: 700 0.8125rem/1 var(--font-logo);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand__word span { color: var(--accent); }
+
+/* ── Hero: base mobile (4 colunas) ───────────────────────────── */
+.hero { min-height: 100svh; background: var(--bg); font-family: var(--font-body); container-type: inline-size; }
+.hero__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header);
+}
+
+.hero__header-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration-color: var(--control-border);
+  text-decoration-thickness: 1px;
+}
+
+.hero__header-action:hover { text-decoration-color: var(--accent); }
+.skip { position: absolute; top: 0; left: var(--gutter); z-index: 2; padding: var(--space-3); background: var(--bg); transform: translateY(-150%); }
+.skip:focus { top: var(--space-3); transform: none; }
+main:focus { outline: none; }
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.hero__heading, .hero__offer, .exhibit, .registration { grid-column: 1 / -1; min-width: 0; }
+.hero__eyebrow {
+  margin-bottom: var(--space-4);
+  color: var(--muted);
+  font: 400 0.75rem/1.4 var(--font-meta);
+  letter-spacing: 0.08em;
+}
+
+.hero h1 {
+  font: var(--display-weight) clamp(2.375rem, 10.6vw, 2.75rem)/1.02 var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+
+.hero__line { display: block; }
+.hero__offer { margin-top: var(--space-5); }
+.hero__description { max-width: 40ch; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
+.hero__action { width: 100%; min-height: 3.25rem; margin-top: var(--space-5); font-size: 1rem; }
+.hero__note { margin-top: var(--space-3); color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.nowrap { white-space: nowrap; }
+.hero[data-type='brand'] h1 { font-size: clamp(1.75rem, 7.9vw, 2.25rem); line-height: 1.12; }
+
+/* Legenda do projeto: nome, segmento e tipo (V1.2). */
+.caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-size: 0.8125rem; line-height: 1.45; }
+.caption__name { font-weight: 600; }
+.caption__kind { color: var(--muted); }
+.caption__legend { flex-basis: 100%; color: var(--muted); }
+
+.exhibit, .registration { margin-top: var(--space-7); }
+.exhibit .caption, .registration .caption { margin-bottom: var(--space-3); }
+.exhibit__frame, .exhibit__frame img { display: block; width: 100%; height: auto; }
+
+.registration__plate { position: relative; width: 100%; aspect-ratio: 1440 / 900; background: var(--surface); }
+/* A grade do site coincide com as margens da página: placa ampliada pela razão viewport/container. */
+.registration[data-registered] .registration__plate {
+  width: calc(100% * var(--plate-scale));
+  margin-left: calc(-100% * var(--plate-offset));
+}
+.registration__layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.registration__layer--wireframe { clip-path: var(--clip-panel); }
+.registration__layer--grid { clip-path: var(--clip-rail); }
+
+/* ── Tablet (8 colunas) ──────────────────────────────────────── */
+@media (min-width: 700px) {
+  .hero__header-action { font-size: 0.9375rem; }
+  .brand__word { font-size: 0.875rem; }
+  .hero h1 { font-size: clamp(3rem, 6.6vw, 4.5rem); }
+  .hero[data-type='brand'] h1 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); }
+  .hero__grid { padding-block: var(--space-7) var(--space-9); }
+  .hero__offer { grid-column: 1 / span 6; margin-top: var(--space-6); }
+  .hero__description { font-size: 1.0625rem; }
+  .hero__action { width: auto; padding-inline: var(--space-6); }
+}
+
+/* ── Desktop (12 colunas) ────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .hero__grid { padding-block: clamp(2rem, 3.4vw, 3.5rem) var(--space-9); }
+  .hero h1 { font-size: clamp(3.25rem, 5vw, 5rem); line-height: 1; }
+  .hero[data-type='brand'] h1 { font-size: clamp(2.4rem, 3.5vw, 3.6rem); line-height: 1.1; }
+  .hero__description { font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); }
+
+  /* A · manchete em 9 colunas; oferta (1–4) ao lado da primeira dobra inteira do site (5–12). */
+  .hero--a .hero__heading { grid-column: 1 / span 9; grid-row: 1; }
+  .hero--a .hero__offer { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(2rem, 3.3vw, 3.25rem); }
+  .hero--a .exhibit {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-top: clamp(2rem, 3.3vw, 3.25rem);
+  }
+  .hero--a .exhibit__frame { grid-column: 5 / -1; grid-row: 1; }
+  .hero--a .exhibit .caption { grid-column: 1 / span 3; grid-row: 1; align-self: end; display: grid; gap: var(--space-1); margin: 0; }
+
+  /* B · manchete (1–8) e oferta (9–12); a placa registrada ocupa a grade inteira. */
+  .hero--b .registration__layer--wireframe { clip-path: var(--clip-rail); }
+  .hero--b .registration__layer--grid { clip-path: var(--clip-panel); }
+  .hero--b .hero__grid { column-gap: calc(min(var(--wrap), 100cqw - 2 * var(--gutter)) * 24 / 1312); }
+  .hero--b .hero__heading { grid-column: 1 / span 7; grid-row: 1; }
+  .hero--b .hero__offer { grid-column: 8 / -1; grid-row: 1; align-self: end; margin-top: 0; }
+  .hero--b .hero__description { max-width: none; }
+  .hero--b .registration { display: grid; grid-template-columns: subgrid; margin-top: clamp(1.5rem, 2.2vw, 2rem); }
+  .hero--b .registration__plate { grid-column: 1 / -1; }
+  .hero--b .registration .caption {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-bottom: var(--space-4);
+  }
+  .hero--b .caption__name { grid-column: 1 / span 2; }
+  .hero--b .caption__kind { grid-column: 3 / span 5; }
+  .hero--b .caption__legend { grid-column: 8 / -1; }
+}
+
+/* ── Capa Machado (C e D) ─────────────────────────────────────── */
+/* Etiqueta: bloco claro com nome e ano; linha de dados abaixo. Sem link, para não competir com o CTA. */
+.label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: min(100%, 26rem);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.label__name, .label__year { padding: var(--space-3) var(--space-4); background: var(--text); color: var(--bg); }
+.label__name { font-size: 1.0625rem; font-weight: 550; letter-spacing: -0.02em; }
+.label__year { font-size: 1.0625rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.label__type, .label__sector { padding: var(--space-2) var(--space-4); }
+.label__type { background: var(--border); }
+.label__sector { background: var(--surface); color: var(--muted); text-align: right; }
+
+.cover { grid-column: 1 / -1; min-width: 0; margin-top: var(--space-7); }
+.cover .label { position: relative; z-index: 2; }
+
+/* C · plano inclinado. A placa sangra para fora da grade; a hero recorta. */
+.hero--c, .hero--d { overflow: hidden; }
+.cover--perspective .cover__stage {
+  position: relative;
+  height: 25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  margin-top: var(--space-4);
+}
+.cover__plane {
+  position: absolute;
+  top: var(--plane-top, 2rem);
+  left: var(--plane-left, 18%);
+  width: var(--plane-width, 78%);
+  transform-origin: 0 0;
+  transform: perspective(var(--plane-depth, 1600px)) rotateX(var(--plane-x, 44deg)) rotateZ(var(--plane-z, -24deg));
+  outline: 1px solid var(--border);
+}
+.cover__plane img { display: block; width: 100%; height: auto; }
+
+/* D · peça central de frente, segunda seção ao fundo. */
+.cover--exposed { display: grid; }
+.cover__stage { min-width: 0; }
+.cover--exposed .cover__stage { display: grid; }
+.cover__front, .cover__back { display: block; width: 100%; height: auto; }
+.cover__back { display: none; outline: 1px solid var(--border); outline-offset: -1px; }
+.cover--exposed .label { margin-top: calc(-1 * var(--space-6)); margin-left: auto; width: min(calc(100% - var(--space-6)), 24rem); }
+
+@media (min-width: 700px) {
+  .cover--perspective .cover__stage { height: 34rem; }
+  .cover__back { display: block; grid-row: 1; grid-column: 1; width: 55%; justify-self: end; }
+  .cover__front { grid-row: 1; grid-column: 1; width: 80%; margin-top: var(--space-8); position: relative; z-index: 1; }
+}
+
+@media (min-width: 1024px) {
+  /* C · manchete e oferta à esquerda, como abertura; plano nasce à direita e desce para a esquerda. */
+  .hero--c .hero__heading { grid-column: 1 / span 9; grid-row: 1; }
+  .hero--c .hero__offer { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(1.5rem, 2.5vw, 2.5rem); position: relative; z-index: 2; }
+  .hero--c .cover { grid-row: 2 / span 2; margin-top: 0; display: grid; grid-template-columns: subgrid; position: relative; }
+  .hero--c .cover .label { grid-column: 1 / span 4; grid-row: 2; align-self: end; margin-bottom: var(--space-8); }
+  .hero--c .cover__stage {
+    grid-column: 1 / -1;
+    grid-row: 1 / span 2;
+    height: clamp(32rem, 42vw, 44rem);
+    margin: 0 calc(-1 * var(--gutter)) 0 0;
+  }
+  .hero--c .cover__plane { --plane-top: 7.5rem; --plane-left: 41%; --plane-width: 66%; --plane-depth: 2600px; --plane-x: 46deg; --plane-z: -18deg; }
+
+  /* D · manchete (1–7), oferta (8–12); dobra do Machado (1–7) sobre a seção (7–12), etiqueta cruzando as duas. */
+  .hero--d .hero__heading { grid-column: 1 / span 7; grid-row: 1; }
+  .hero--d .hero__offer { grid-column: 8 / -1; grid-row: 1; align-self: end; margin-top: 0; }
+  .hero--d .hero__description { max-width: none; }
+  .hero--d .cover { grid-template-columns: subgrid; margin-top: clamp(2rem, 3vw, 3rem); }
+  .hero--d .cover__stage { grid-column: 1 / -1; grid-template-columns: subgrid; grid-row: 1; }
+  .hero--d .cover__back { grid-column: 7 / -1; grid-row: 1; width: 100%; align-self: start; }
+  .hero--d .cover__front { grid-column: 1 / span 7; grid-row: 1; width: 100%; margin-top: var(--space-7); }
+  .hero--d .cover .label { grid-column: 6 / span 4; grid-row: 1; align-self: end; width: 100%; margin: 0 0 calc(-1 * var(--space-5)); }
+}
+
+/* ── C refinada ─────────────────────────────────────────────── */
+/* Fundo com matéria: grão fino (SVG, ~3%), queda vertical leve e luz rebatida da folha. Sem forma reconhecível. */
+.hero--c2 {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e0e0e;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .075 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 58% 48% at 76% 64%, rgba(245, 242, 237, 0.05), rgba(245, 242, 237, 0) 72%),
+    linear-gradient(180deg, #141414 0%, #0e0e0e 55%, #0b0b0b 100%);
+}
+/* A folha some no chão ao rolar, em vez de um corte seco no fim da hero. */
+.hero--c2::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0), #0b0b0b);
+  pointer-events: none;
+}
+
+.cover--refined .cover__stage {
+  position: relative;
+  height: 25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  margin-top: var(--space-5);
+}
+.cover__sheet {
+  position: absolute;
+  top: var(--sheet-top, 2.5rem);
+  left: var(--sheet-left, 16%);
+  width: var(--sheet-width, 80%);
+  transform-origin: 0 0;
+  transform: perspective(var(--sheet-depth, 2000px)) rotateX(var(--sheet-x, 50deg)) rotateZ(var(--sheet-z, -18deg));
+  box-shadow: 0 0 0 1px rgba(245, 242, 237, 0.08), 0 4rem 8rem -2rem rgba(0, 0, 0, 0.85);
+}
+.cover__page, .cover__page img { display: block; width: 100%; height: auto; }
+/* Queda atmosférica: o canto mais distante (superior direito) escurece; o logotipo, no canto superior esquerdo, permanece. */
+.cover__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom left, rgba(14, 14, 14, 0.6) 0%, rgba(14, 14, 14, 0.14) 20%, rgba(14, 14, 14, 0) 32%);
+  box-shadow: inset 0 1px 0 rgba(245, 242, 237, 0.4), inset 1px 0 0 rgba(245, 242, 237, 0.16);
+}
+/* Linhas de construção: prolongamentos das arestas da folha, no mesmo plano. */
+/* Só no desktop, onde a aresta tem destino (o CTA). No celular a folha está abaixo do texto e as linhas viram risco solto. */
+.cover__rule { position: absolute; pointer-events: none; display: none; }
+@media (min-width: 1024px) { .cover__rule { display: block; } }
+.cover__rule--x {
+  top: 0;
+  right: 100%;
+  width: var(--rule-x, 70%);
+  height: 1px;
+  background: linear-gradient(to left, rgba(245, 242, 237, 0.26), rgba(245, 242, 237, 0));
+}
+.cover__rule--y {
+  bottom: 100%;
+  left: 0;
+  width: 1px;
+  height: var(--rule-y, 45%);
+  background: linear-gradient(to top, rgba(245, 242, 237, 0.22), rgba(245, 242, 237, 0));
+}
+
+/* Etiqueta editorial: fio, nome, ano em mono e linha de dados. */
+.credit {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  width: min(100%, 21rem);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(245, 242, 237, 0.22);
+}
+.credit__name { font-size: 0.9375rem; font-weight: 550; letter-spacing: -0.015em; }
+.credit__year { color: var(--muted); font: 400 0.6875rem/1 var(--font-meta); letter-spacing: 0.08em; }
+.credit__meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.8125rem; }
+
+/* CTA: o mesmo vermelho e texto escuro (5,17:1), seta fina e luz de borda superior. */
+.hero--c2 .hero__action {
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 3.5rem;
+  padding-inline: var(--space-5) 1.125rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-color 180ms ease;
+}
+.button__arrow { flex: none; transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hero__action:hover .button__arrow { transform: translateX(3px); }
+.hero--c2 .hero__note { margin-top: var(--space-4); }
+.hero--c2 .hero__action { position: relative; z-index: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--c2 .hero__action, .button__arrow { transition: none; }
+  .hero__action:hover .button__arrow { transform: none; }
+}
+
+@media (min-width: 700px) {
+  .cover--refined .cover__stage { height: 34rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero--c2 .hero__heading { grid-column: 1 / span 9; grid-row: 1; position: relative; z-index: 2; }
+  .hero--c2 .hero__offer { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(1.5rem, 2.5vw, 2.5rem); position: relative; z-index: 2; }
+  .hero--c2 .cover { grid-row: 2 / span 2; margin-top: 0; display: grid; grid-template-columns: subgrid; position: relative; }
+  .hero--c2 .credit { grid-column: 1 / span 3; grid-row: 2; align-self: end; margin-bottom: var(--space-9); }
+  .hero--c2 .cover__stage { grid-column: 1 / -1; grid-row: 1 / span 2; height: clamp(34rem, 44vw, 46rem); margin: 0 calc(-1 * var(--gutter)) 0 0; }
+  .hero--c2 .cover__sheet { --sheet-top: 8rem; --sheet-left: 41%; --sheet-width: 68%; --sheet-depth: 3200px; --sheet-x: 52deg; --sheet-z: -15deg; --rule-x: 48%; --rule-y: 6%; }
+}
+/* Telas baixas (1366×768): a etiqueta sobe para não ficar cortada pela dobra. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero--c2 .credit { margin-bottom: calc(var(--space-9) + 3rem); }
+}
+/* 1024 × 768: a nota quebra em duas linhas; a etiqueta desce um pouco para manter o respiro. */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) {
+  .hero--c2 .credit { margin-bottom: calc(var(--space-9) + 1rem); }
+}
+/* Entre 1024 e 1279 a descrição quebra em 5 linhas: a folha desce para que a aresta passe sob ela e chegue ao CTA. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--c2 .cover__sheet { --sheet-top: 10.5rem; }
+}
+
+/* ── C2 · variações de motion (rodada 05) ───────────────────────────────────────────────────── */
+/* A perspectiva-base continua nas variáveis --sheet-* da C2; o GSAP só move os offsets --m-*. */
+.cover--motion .cover__sheet {
+  --m-x: 0px; --m-y: 0px; --m-z: 0px; --m-rx: 0deg; --m-rz: 0deg;
+  transform:
+    perspective(var(--sheet-depth, 2000px))
+    translate3d(var(--m-x), var(--m-y), var(--m-z))
+    rotateX(calc(var(--sheet-x, 50deg) + var(--m-rx)))
+    rotateZ(calc(var(--sheet-z, -18deg) + var(--m-rz)));
+  will-change: transform;
+}
+.cover--motion .cover__rule--x { transform-origin: 100% 50%; }
+.cover--motion .cover__rule--y { transform-origin: 50% 100%; }
+
+/* Estado inicial só quando há motion (classe posta no <head> antes da pintura; removida se a hidratação falhar). */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .cover--motion .cover__sheet { opacity: 0; }
+  .motion .cover--motion .cover__rule,
+  .motion .reveal__mask { visibility: hidden; }
+}
+
+/* Etiqueta: linhas extras das variações. */
+.credit__steps {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font: 400 0.6875rem/1.4 var(--font-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 237, 0.42);
+}
+.credit__steps li { white-space: nowrap; transition: color 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.credit__steps li span { color: rgba(245, 242, 237, 0.3); }
+.credit__steps li[data-done] { color: var(--muted); }
+.credit__steps li[data-active] { color: var(--text); }
+.credit__steps li[data-active] span { color: var(--accent); }
+
+.credit__progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(245, 242, 237, 0.7);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.credit__chapter {
+  grid-column: 1 / -1;
+  display: block;
+  overflow: hidden;
+  min-height: 1.4em;
+  margin-top: var(--space-2);
+  font: 400 0.6875rem/1.4 var(--font-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--text);
+}
+.credit__chapter-text { display: block; }
+.credit__control {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 2.75rem;
+  margin: var(--space-1) 0 calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 400 0.6875rem/1 var(--font-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 242, 237, 0.3);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.credit__control:hover { color: var(--text); text-decoration-color: currentColor; }
+.credit__control[hidden] { display: none; }
+
+/* C1 · Engineered Reveal: as três camadas reais, em registro, dentro da folha. */
+.reveal__board { position: relative; aspect-ratio: 390 / 844; background: #0b0b0b; }
+.reveal__mask { position: absolute; inset: 0; overflow: hidden; }
+.reveal__img { position: absolute; inset: 0; display: block; }
+.reveal__img img { display: block; width: 100%; height: 100%; }
+.reveal__edge { position: absolute; opacity: 0; pointer-events: none; background: rgba(245, 242, 237, 0.8); }
+.reveal__mask--grid .reveal__edge,
+.reveal__mask--final .reveal__edge { left: 0; right: 0; bottom: 0; height: 1px; }
+.reveal__mask--wireframe .reveal__edge { top: 0; bottom: 0; right: 0; width: 1px; }
+.reveal__mask--final .reveal__edge { background: var(--accent); }
+@media (min-width: 700px) {
+  .reveal__board { aspect-ratio: 1440 / 900; }
+}
+
+/* C2 · Living Website: a home inteira atrás de uma janela com a proporção da folha. */
+.living__window { position: relative; overflow: hidden; aspect-ratio: 560 / 1400; }
+.living__page { display: block; will-change: transform; }
+.living__page img { display: block; width: 100%; height: auto; }
+@media (min-width: 700px) {
+  .living__window { aspect-ratio: 1440 / 2380; }
+}
+
+/* C3 · Layered Experience: o cabeçalho fixo do site como camada própria, em registro. */
+.cover--layers .cover__sheet {
+  --lift: 22px; --lift-scroll: 0px; --lift-x: 0px; --lift-shadow: 1;
+  /* Cabeçalho na captura de celular (560 × 2600): x 17–543, y 17–109. */
+  --lift-top: calc(17 / 2600 * 100%);
+  --lift-left: calc(17 / 560 * 100%);
+  --lift-width: calc(526 / 560 * 100%);
+  --lift-ratio: 526 / 92;
+  --lift-crop-x: calc(-17 / 526 * 100%);
+  --lift-crop-y: calc(-17 / 526 * 100%);
+  --lift-scale: calc(560 / 526 * 100%);
+  transform-style: preserve-3d;
+}
+.layers__rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.layers__lift {
+  position: absolute;
+  top: var(--lift-top);
+  left: var(--lift-left);
+  width: var(--lift-width);
+  aspect-ratio: var(--lift-ratio);
+  overflow: hidden;
+  transform: translate3d(var(--lift-x), 0, calc(var(--lift) + var(--lift-scroll)));
+  box-shadow: inset 0 1px 0 rgba(245, 242, 237, 0.14);
+}
+.layers__lift picture, .layers__lift img { display: block; }
+.layers__lift img { width: var(--lift-scale); max-width: none; height: auto; margin: var(--lift-crop-y) 0 0 var(--lift-crop-x); }
+/* O lugar que o cabeçalho deixa: no site ele flutua sobre o fundo branco do hero, então o vão é esse branco. */
+.layers__slot {
+  position: absolute;
+  top: var(--lift-top);
+  left: var(--lift-left);
+  width: var(--lift-width);
+  aspect-ratio: var(--lift-ratio);
+  background: #fdfdfd;
+  opacity: var(--lift-shadow);
+}
+/* Sombra que o cabeçalho projeta na página: cresce com a separação. */
+.layers__cast {
+  position: absolute;
+  top: calc(var(--lift-top) + 2px);
+  left: var(--lift-left);
+  width: var(--lift-width);
+  aspect-ratio: 526 / 150;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.38), rgba(8, 8, 8, 0) 100%);
+  opacity: var(--lift-shadow);
+  transform: translateY(calc(var(--lift) * 0.9 + var(--lift-scroll) * 0.9));
+}
+/* A folha flutua sobre a própria sombra, na mesa. */
+.layers__floor {
+  position: absolute;
+  top: 34%;
+  left: 30%;
+  width: 90%;
+  height: 52%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(48px);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+@media (min-width: 700px) {
+  .cover--layers .cover__sheet {
+    /* Cabeçalho na captura desktop (1440 × 3240): largura total, y 19–99. */
+    --lift-top: calc(19 / 3240 * 100%);
+    --lift-left: 0%;
+    --lift-width: 100%;
+    --lift-ratio: 1440 / 80;
+    --lift-crop-x: 0%;
+    --lift-crop-y: calc(-19 / 1440 * 100%);
+    --lift-scale: 100%;
+  }
+  .layers__cast { aspect-ratio: 1440 / 120; }
+}
+/* C1: o quadro 1440 × 900 é mais baixo que a home inteira; cresce para sangrar como a folha da C2. */
+@media (min-width: 1024px) {
+  .hero--c2 .cover--reveal .cover__sheet { --sheet-left: 40%; --sheet-width: 84%; --rule-x: 39%; --rule-y: 5%; }
+}
+@media (min-width: 1024px) {
+  .layers__floor { top: 40%; left: 44%; width: 70%; height: 60%; }
+}
+
+/* ── Exhibition Sequence (rodada 06) ───────────────────────────────────────────────────────── */
+/* O palco é o container: posições e larguras em cqw acompanham a largura da composição.
+   O servidor escreve a pose final dos dois breakpoints (--*-d, --*-m); o GSAP sobrescreve --x --y --z --s --o. */
+.seq__stage { position: relative; container-type: inline-size; margin-inline: calc(-1 * var(--gutter)); margin-top: var(--space-5); height: 82vw; }
+.seq__piece {
+  --x: var(--x-m); --y: var(--y-m); --z: var(--z-m); --s: var(--s-m); --o: var(--o-m); --wb: var(--wb-m);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--wb);
+  transform: translate3d(var(--x), var(--y), var(--z));
+  opacity: var(--o);
+  will-change: transform, opacity;
+}
+.seq__frame { width: var(--wb); transform: scale(var(--s)); transform-origin: 0 0; }
+.seq__wipe, .seq__media { position: relative; }
+.seq__wipe { overflow: hidden; }
+.seq__media picture { display: block; }
+.seq__media img { display: block; width: 100%; height: auto; }
+/* Fio de 1 px dentro da própria peça: entra junto com a imagem na máscara. */
+.seq__media::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.1); pointer-events: none; }
+.seq__piece--device .seq__media::after { box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.16); }
+
+/* Legendas da coleção: só no ato 2 da editorial, sob cada peça, sem escalar com ela. */
+.seq__piece--main { --ar: 0.625; }
+.seq__piece--second { --ar: 0.625; }
+.seq__piece--device { --ar: 2.1643; }
+.seq__caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+  transform: translateY(calc(var(--wb) * var(--s) * var(--ar) + 0.625rem));
+  font: 400 0.6875rem/1.4 var(--font-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.seq__caption-line { display: block; transform: translateY(var(--cap, 110%)); }
+.seq__caption-number { color: var(--accent); }
+.seq__caption-detail { display: none; }
+
+/* Estado inicial só para a primeira visita da sessão (o gate no <head> marca seq-seen-* nas seguintes). */
+@media (prefers-reduced-motion: no-preference) {
+  .motion:not(.seq-seen-editorial) .seq--editorial .seq__piece,
+  .motion:not(.seq-seen-cinema) .seq--cinema .seq__piece,
+  .motion:not(.seq-seen-cinema) .seq--cinema .cover__rule { visibility: hidden; }
+}
+
+/* Cinematográfica: a mesa é a folha da C2 (mesma geometria e variáveis), vazia; as peças deitam nela. */
+.seq__table {
+  --m-x: 0px; --m-y: 0px; --m-z: 0px; --m-rx: 0deg; --m-rz: 0deg;
+  aspect-ratio: 560 / 2600;
+  box-shadow: none;
+  transform-style: preserve-3d;
+  transform:
+    perspective(var(--sheet-depth, 2000px))
+    translate3d(var(--m-x), var(--m-y), var(--m-z))
+    rotateX(calc(var(--sheet-x, 50deg) + var(--m-rx)))
+    rotateZ(calc(var(--sheet-z, -18deg) + var(--m-rz)));
+  will-change: transform;
+}
+.seq--cinema .seq__stage { height: 25rem; }
+.seq--cinema .seq__frame { box-shadow: 0 0 0 1px rgba(245, 242, 237, 0.08), 0 4rem 8rem -2rem rgba(0, 0, 0, 0.85); }
+.seq--cinema .seq__piece--device .seq__frame { box-shadow: 0 0 0 1px rgba(245, 242, 237, 0.12), 0 2.5rem 4rem -1rem rgba(0, 0, 0, 0.8); }
+.seq--cinema .cover__rule--x { transform-origin: 100% 50%; }
+.seq--cinema .cover__rule--y { transform-origin: 50% 100%; }
+
+@media (min-width: 700px) {
+  .seq__stage { height: 74vw; }
+  .seq--cinema .seq__stage { height: 34rem; }
+  .seq__table { aspect-ratio: 1440 / 3240; }
+  .seq__caption-detail { display: inline; }
+}
+
+@media (min-width: 1024px) {
+  .seq__piece { --x: var(--x-d); --y: var(--y-d); --z: var(--z-d); --s: var(--s-d); --o: var(--o-d); --wb: var(--wb-d); }
+  .hero--c2 .seq__stage { grid-column: 1 / -1; grid-row: 1 / span 2; height: clamp(34rem, 44vw, 46rem); margin: 0 calc(-1 * var(--gutter)) 0 0; }
+  .hero--c2 .seq--cinema .seq__stage { margin-top: 0; }
+}
+
+.lab { padding-bottom: var(--space-8); }
+.lab__header, .lab__header nav, .lab__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.lab__header { justify-content: space-between; min-height: 5.5rem; border-bottom: 1px solid var(--border); padding-block: var(--space-3); }
+.lab__header a, .lab__actions a { min-height: var(--hit); display: inline-flex; align-items: center; }
+.lab__header a[aria-current] { color: var(--accent); }
+.lab__brand { text-decoration: none; }
+.lab__main { padding-top: var(--space-7); }
+.lab__main > h1 { font: 550 clamp(2.25rem, 6vw, 4.75rem)/1.08 var(--font-display); letter-spacing: -0.055em; }
+.lab h2 { font-size: 1.25rem; line-height: 1.2; font-weight: 600; }
+.lab p { color: var(--muted); margin-block: var(--space-4); max-width: 68ch; }
+.lab__split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
+.lab__split > section, .lab__comparison, .lab__controls { border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.lab__comparison, .lab__controls { margin-top: var(--space-6); }
+.lab__capture { display: block; margin-top: var(--space-3); }
+.lab__capture img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
+.lab__swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-4); padding: 0; margin-top: var(--space-6); list-style: none; }
+.lab__swatch { display: block; height: var(--space-8); margin-bottom: var(--space-2); border: 1px solid var(--control-border); background: var(--sample); }
+.lab__swatches strong, .lab__swatches code { display: block; }
+.lab__swatches code { color: var(--muted); }
+.lab .lab__type-sample { color: var(--text); font: var(--display-weight) clamp(1.35rem, 3vw, 2.6rem)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+.lab__controls .lab__actions { margin-block: var(--space-4); }
+.lab__field { display: grid; gap: var(--space-2); max-width: 25rem; margin-top: var(--space-4); }
+.lab__field input { min-height: var(--hit); padding: var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.lab__field input::placeholder { color: var(--muted); }
+.lab__field input[aria-invalid] { border-color: var(--accent); }
+.lab__field input[aria-invalid] + span { color: var(--accent); }
+.lab__swatches small { display: block; color: var(--muted); font-size: 0.75rem; }
+.lab__brand-sample { display: inline-flex; padding: var(--space-6); border: 1px solid var(--border); }
+.lab__brand-sample .brand img { width: 2rem; }
+.lab__brand-sample .brand__word { font-size: 1.25rem; }
+.lab__table { width: 100%; max-width: 64rem; margin-top: var(--space-4); border-collapse: collapse; font-size: 0.875rem; }
+.lab__table th, .lab__table td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.lab__table th { font-weight: 600; }
+.lab__table td { color: var(--muted); }
+.lab__mono { font: 400 0.75rem/1.4 var(--font-meta); letter-spacing: 0.08em; color: var(--muted); }
