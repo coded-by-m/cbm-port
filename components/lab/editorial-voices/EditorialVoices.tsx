@@ -1,0 +1,192 @@
+"use client";
+
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FEATURED, SECONDARY, type Voice } from "./voices";
+import s from "./editorial-voices.module.css";
+
+/**
+ * Seção 02 da landing: depoimentos em composição editorial (V4: V3 com
+ * claros em três níveis, branco, off-white quente e cinza suave).
+ *
+ * Grade de 12 colunas. Título e linha-fina nas colunas 1 a 5; voz principal
+ * nas colunas 7 a 12, aberta por uma aspa vermelha grande. Abaixo de uma
+ * régua, as duas vozes secundárias dividem a grade ao meio, separadas por um
+ * fio vertical no vão; a segunda começa na mesma vertical da principal.
+ *
+ * O vermelho tem três usos, sempre o mesmo #FB3640: o losango do sobretítulo,
+ * a aspa da voz principal e as estrelas. Nada mais leva cor.
+ *
+ * O HTML já nasce legível: o GSAP só aplica o estado inicial depois de montar
+ * e só quando o sistema não pede movimento reduzido. Sem JS, tudo está lá.
+ * V1 e V2 estão ao lado, para comparação.
+ */
+export function EditorialVoices({
+  motion = true,
+  lightHead = false,
+}: {
+  /** `false` desliga as entradas. */
+  motion?: boolean;
+  /** Variante V5: coluna do título numa lâmina off-white (superfície INK do DS). */
+  lightHead?: boolean;
+}) {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el || !motion) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      el.querySelectorAll<HTMLElement>("[data-ev-group]").forEach((group) => {
+        const rules = group.querySelectorAll("[data-ev-rule]");
+        const marks = group.querySelectorAll("[data-ev-mark]");
+        const blocks = group.querySelectorAll("[data-ev-block]");
+        const stars = group.querySelectorAll("[data-ev-star]");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: group, start: "top 86%", once: true },
+          defaults: { clearProps: "transform,opacity" },
+        });
+        // Régua desenha da esquerda, a aspa sobe, o texto chega atrás, e as
+        // estrelas acendem uma a uma por último: a nota é o fecho.
+        if (rules.length) {
+          tl.from(rules, { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, 0);
+        }
+        if (marks.length) {
+          tl.from(marks, { yPercent: 35, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.05);
+        }
+        tl.from(blocks, { y: 14, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.15);
+        if (stars.length) {
+          tl.from(
+            stars,
+            { scale: 0.3, opacity: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)", stagger: 0.05 },
+            0.55,
+          );
+        }
+      });
+    });
+    return () => mm.revert();
+  }, [motion]);
+
+  return (
+    <section
+      ref={root}
+      className={lightHead ? `${s.section} ${s.lightHead}` : s.section}
+      aria-labelledby="depoimentos-titulo" data-cm-section="testimonials">
+      <div className={s.inner}>
+        <div className={s.top} data-ev-group>
+          <header className={s.head}>
+            <div>
+              <p className={s.eyebrow} data-ev-block>
+                <span className={s.diamond} aria-hidden />
+                Depoimentos
+              </p>
+              <h2 id="depoimentos-titulo" className={s.headline} data-ev-block>
+                A experiência de quem já construiu com a gente.
+              </h2>
+            </div>
+            <p className={s.standfirst} data-ev-block>
+              Avaliações publicadas no Google, reproduzidas como foram escritas.
+            </p>
+          </header>
+
+          <figure className={s.featured}>
+            <div>
+              <span className={s.markLarge} data-ev-mark aria-hidden>
+                “
+              </span>
+              <blockquote className={s.quoteLarge} data-ev-block>
+                <p>
+                  <Emphasized voice={FEATURED} />
+                </p>
+              </blockquote>
+            </div>
+            <figcaption className={s.creditRow} data-ev-block>
+              <Credit voice={FEATURED} />
+              <Rating value={FEATURED.rating} />
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className={s.columns} data-ev-group>
+          <span className={s.rule} data-ev-rule aria-hidden />
+          {SECONDARY.map((v) => (
+            <figure key={v.client} className={s.secondary}>
+              <Rating value={v.rating} />
+              <blockquote className={s.quote} data-ev-block>
+                <p>“{v.quote}”</p>
+              </blockquote>
+              <figcaption className={s.creditFoot} data-ev-block>
+                <Credit voice={v} />
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** O texto original, com o trecho de `emphasis` em tom pleno. */
+function Emphasized({ voice }: { voice: Voice }) {
+  const { quote, emphasis } = voice;
+  const at = emphasis ? quote.indexOf(emphasis) : -1;
+  if (!emphasis || at < 0) return <>{quote}</>;
+  return (
+    <>
+      <span className={s.lead}>{quote.slice(0, at)}</span>
+      <span className={s.payoff}>{emphasis}</span>
+      {quote.slice(at + emphasis.length)}
+    </>
+  );
+}
+
+/** Logotipo, quem assina e onde a avaliação foi publicada. */
+function Credit({ voice }: { voice: Voice }) {
+  const { logo } = voice;
+  return (
+    <span className={s.credit}>
+      {logo && (
+        <span
+          className={s.logo}
+          role="img"
+          aria-label={`Logotipo ${voice.client}`}
+          style={
+            {
+              "--logo": `url(${logo.src})`,
+              width: Math.round(logo.height * logo.ratio),
+              height: logo.height,
+            } as CSSProperties
+          }
+        />
+      )}
+      <span className={s.who}>
+        <span className={s.name}>
+          {voice.person ?? voice.client}
+          {voice.person && <span className={s.org}> · {voice.client}</span>}
+        </span>
+        <span className={s.source}>{voice.source}</span>
+      </span>
+    </span>
+  );
+}
+
+/** Estrelas no vermelho da marca e a nota escrita ao lado. */
+function Rating({ value }: { value: number }) {
+  return (
+    <span className={s.rating} role="img" aria-label={`Nota ${value} de 5`}>
+      <span className={s.stars}>
+        {Array.from({ length: 5 }, (_, i) => (
+          <svg key={i} viewBox="0 0 12 12" aria-hidden data-ev-star data-on={i < value || undefined}>
+            <path d="M6 .6l1.62 3.5 3.83.42-2.85 2.6.8 3.78L6 8.98 2.6 10.9l.8-3.78L.55 4.52l3.83-.42z" />
+          </svg>
+        ))}
+      </span>
+      <span className={s.score} aria-hidden>
+        {value.toFixed(1).replace(".", ",")}
+      </span>
+    </span>
+  );
+}

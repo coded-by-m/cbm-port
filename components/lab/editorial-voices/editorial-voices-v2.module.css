@@ -1,0 +1,249 @@
+/*
+ * Editorial Voices V2. Grade de 12 colunas, réguas de 1px, nenhum canto.
+ * Título nas colunas 1 a 5, voz principal nas colunas 7 a 12; a segunda
+ * voz secundária começa na coluna 7, a mesma vertical da principal.
+ * Superfície `raised`: um degrau acima do grafite da hero.
+ */
+
+.section {
+  --ev-ink: #f5f2ed;
+  --ev-rule: rgb(245 242 237 / 0.12);
+  --ev-gutter: clamp(16px, 2.2vw, 32px);
+  --ev-eyebrow-lh: 16px;
+  --ev-head-gap: 22px;
+  background: rgb(var(--cbm-raised));
+  color: var(--ev-ink);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(56px, 6.2vw, 88px) clamp(24px, 5vw, 80px);
+}
+
+.rule {
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--ev-rule);
+}
+
+/* ---------------- Faixa de cima ---------------- */
+
+.top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ev-gutter);
+  align-items: start;
+}
+
+.head {
+  grid-column: 1 / span 5;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: var(--ev-eyebrow-lh);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: rgb(var(--cbm-red));
+  transform: rotate(45deg);
+}
+
+.headline {
+  margin: var(--ev-head-gap) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 2.75vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* A primeira linha da voz principal nasce na altura da primeira linha do título. */
+.featured {
+  grid-column: 7 / span 6;
+  margin: 0;
+  padding-top: calc(var(--ev-eyebrow-lh) + var(--ev-head-gap));
+}
+
+.quoteLarge {
+  margin: 0;
+}
+.quoteLarge p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(21px, 2.2vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+
+/* Aspa pendurada no vão da coluna 6: o texto alinha na coluna 7. */
+.markSignal {
+  display: inline-block;
+  width: 0.48em;
+  margin-left: -0.48em;
+  color: rgb(var(--cbm-red));
+}
+
+/* ---------------- Crédito ---------------- */
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ev-rule);
+}
+
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  background: var(--ev-ink);
+  opacity: 0.9;
+  -webkit-mask: var(--logo) left center / contain no-repeat;
+  mask: var(--logo) left center / contain no-repeat;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: "Satoshi", sans-serif;
+  line-height: 1.35;
+}
+.logo + .who {
+  padding-left: 16px;
+  border-left: 1px solid var(--ev-rule);
+}
+.name {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ev-ink);
+}
+.source {
+  font-weight: 400;
+  font-size: 13px;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.stars {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  color: var(--ev-ink);
+}
+.stars svg {
+  display: block;
+  fill: rgb(245 242 237 / 0.2);
+}
+.stars svg[data-on] {
+  fill: currentColor;
+}
+
+/* ---------------- Duas colunas ---------------- */
+
+/* Mesmo vão da grade de 12: a segunda coluna começa na coluna 7. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ev-gutter);
+  margin-top: clamp(44px, 4.6vw, 64px);
+}
+
+/* Créditos ancorados embaixo: as duas colunas fecham na mesma linha. */
+.secondary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding-top: 28px;
+}
+.secondary .byline {
+  margin-top: auto;
+}
+
+.quote {
+  max-width: 36em;
+  margin: 0 0 24px;
+}
+.quote p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.6;
+  color: rgb(var(--cbm-gray-100));
+  text-wrap: pretty;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .head,
+  .featured {
+    grid-column: 1 / -1;
+  }
+  .featured {
+    padding-top: 36px;
+  }
+  .headline {
+    max-width: 16em;
+  }
+  /* Coluna estreita: estrelas embaixo, para as duas colunas fecharem iguais. */
+  .secondary .byline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+/* ---------------- Celular ---------------- */
+
+@media (max-width: 719px) {
+  .featured {
+    padding-top: 28px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+  .secondary {
+    padding-top: 24px;
+  }
+  .secondary + .secondary {
+    margin-top: 32px;
+    border-top: 1px solid var(--ev-rule);
+  }
+  /* Estrelas sempre na linha de baixo: o crédito não muda de forma por marca. */
+  .byline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}

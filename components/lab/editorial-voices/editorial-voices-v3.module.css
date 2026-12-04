@@ -1,0 +1,342 @@
+/*
+ * Editorial Voices V3. Grade de 12 colunas, réguas de 1px, nenhum canto.
+ *
+ * Faixa de cima em duas linhas de subgrade: título | voz principal, e embaixo
+ * linha-fina | crédito. As duas réguas da segunda linha caem na mesma altura
+ * e leem como um fio só, interrompido pelo vão da coluna 6.
+ *
+ * Vermelho (#FB3640) em três lugares: losango, aspa grande, estrelas.
+ */
+
+.section {
+  --ev-ink: #f5f2ed;
+  --ev-rule: rgb(245 242 237 / 0.12);
+  --ev-signal: rgb(var(--cbm-red));
+  --ev-gutter: clamp(16px, 2.2vw, 32px);
+  --ev-eyebrow-lh: 16px;
+  --ev-head-gap: 22px;
+  background: rgb(var(--cbm-raised));
+  color: var(--ev-ink);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(56px, 5.6vw, 80px) clamp(24px, 5vw, 80px);
+}
+
+.rule {
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--ev-rule);
+}
+
+/* ---------------- Faixa de cima ---------------- */
+
+.top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  column-gap: var(--ev-gutter);
+  row-gap: clamp(24px, 2.4vw, 32px);
+}
+
+.head,
+.featured {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+  min-width: 0;
+}
+.head {
+  grid-column: 1 / span 5;
+}
+.featured {
+  grid-column: 7 / span 6;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: var(--ev-eyebrow-lh);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--ev-signal);
+  transform: rotate(45deg);
+}
+
+.headline {
+  margin: var(--ev-head-gap) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 2.75vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Linha-fina: diz de onde vêm os textos e por que estão sem edição. */
+.standfirst {
+  align-self: start;
+  max-width: 30em;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--ev-rule);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgb(var(--cbm-gray-300));
+}
+
+/* ---------------- Voz principal ---------------- */
+
+.featured > div {
+  padding-top: calc(var(--ev-eyebrow-lh) + var(--ev-head-gap) - 6px);
+}
+
+/* A aspa é o gesto da seção: grande, vermelha, recortada pela própria altura. */
+.markLarge {
+  display: block;
+  height: 0.36em;
+  margin: 0 0 clamp(10px, 1vw, 14px) -0.04em;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: clamp(88px, 9vw, 136px);
+  line-height: 0.82;
+  color: var(--ev-signal);
+}
+
+.quoteLarge {
+  margin: 0;
+}
+.quoteLarge p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.35vw, 34px);
+  line-height: 1.27;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+/* O mesmo texto em dois tons: a virada da frase em tom pleno. */
+.lead {
+  color: rgb(var(--cbm-gray-300));
+}
+.payoff {
+  font-weight: 500;
+  color: var(--ev-ink);
+}
+
+.creditRow {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ev-rule);
+}
+
+/* ---------------- Crédito ---------------- */
+
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  background: var(--ev-ink);
+  -webkit-mask: var(--logo) left center / contain no-repeat;
+  mask: var(--logo) left center / contain no-repeat;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-family: "Satoshi", sans-serif;
+}
+.logo + .who {
+  padding-left: 16px;
+  border-left: 1px solid var(--ev-rule);
+}
+.name {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ev-ink);
+}
+.org {
+  font-weight: 400;
+  color: rgb(var(--cbm-gray-300));
+}
+.source {
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+/* ---------------- Nota ---------------- */
+
+.rating {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+.stars {
+  display: inline-flex;
+  gap: 3px;
+}
+.stars svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: rgb(251 54 64 / 0.22);
+}
+.stars svg[data-on] {
+  fill: var(--ev-signal);
+}
+.score {
+  padding-left: 10px;
+  border-left: 1px solid var(--ev-rule);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ev-ink);
+}
+.featured .stars svg {
+  width: 14px;
+  height: 14px;
+}
+.featured .score {
+  font-size: 14px;
+}
+
+/* ---------------- Duas colunas ---------------- */
+
+/* Mesmo vão da grade de 12: a segunda coluna começa na coluna 7. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ev-gutter);
+  margin-top: clamp(44px, 4vw, 56px);
+}
+
+.secondary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding-top: 24px;
+}
+/* Fio vertical no meio do vão: separa sem deslocar o alinhamento. */
+.secondary + .secondary::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: calc(var(--ev-gutter) / -2);
+  width: 1px;
+  background: var(--ev-rule);
+}
+
+.quote {
+  max-width: 36em;
+  margin: 16px 0 24px;
+}
+.quote p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.62;
+  color: rgb(var(--cbm-gray-100));
+  text-wrap: pretty;
+}
+
+/* Créditos ancorados embaixo: as duas colunas fecham na mesma linha. */
+.creditFoot {
+  margin-top: auto;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .top {
+    display: block;
+  }
+  .head,
+  .featured {
+    display: block;
+  }
+  .headline {
+    max-width: 16em;
+  }
+  .standfirst {
+    margin-top: 24px;
+  }
+  .featured {
+    margin-top: 44px;
+  }
+  .featured > div {
+    padding-top: 0;
+  }
+  .creditRow {
+    margin-top: 28px;
+  }
+}
+
+/* ---------------- Celular ---------------- */
+
+@media (max-width: 719px) {
+  .featured {
+    margin-top: 36px;
+  }
+  .creditRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 44px;
+  }
+  .secondary {
+    padding-top: 24px;
+  }
+  .secondary + .secondary {
+    margin-top: 32px;
+    border-top: 1px solid var(--ev-rule);
+  }
+  .secondary + .secondary::before {
+    display: none;
+  }
+}

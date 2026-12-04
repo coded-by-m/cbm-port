@@ -1,0 +1,198 @@
+/*
+ * Editorial Voices. Grade de 12 colunas, réguas de 1px, nenhum canto.
+ * A voz principal pendura a aspa vermelha na margem para o texto alinhar à
+ * régua; a segunda coluna de baixo começa na coluna 7 da mesma grade.
+ */
+
+.section {
+  --ev-ink: #f5f2ed;
+  --ev-rule: rgb(245 242 237 / 0.14);
+  --ev-gutter: clamp(16px, 2vw, 32px);
+  background: rgb(var(--cbm-base));
+  color: var(--ev-ink);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(96px, 13vh, 168px) clamp(24px, 5vw, 80px);
+}
+
+.rule {
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--ev-rule);
+}
+
+/* ---------------- Cabeça ---------------- */
+
+.head {
+  margin: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: rgb(var(--cbm-red));
+  transform: rotate(45deg);
+}
+
+.headline {
+  max-width: 15.5em;
+  margin: clamp(24px, 3.5vh, 36px) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(27px, 3.7vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* ---------------- Voz principal ---------------- */
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ev-gutter);
+  margin: clamp(56px, 8vh, 96px) 0 0;
+}
+
+.quoteLarge {
+  grid-column: 1 / span 11;
+  margin: clamp(48px, 7vh, 88px) 0 0;
+}
+.quoteLarge p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 56px);
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+  text-wrap: pretty;
+}
+
+/* Aspa de abertura pendurada: o texto fica alinhado à régua e ao título. */
+.markSignal {
+  display: inline-block;
+  width: 0.5em;
+  margin-left: -0.5em;
+  color: rgb(var(--cbm-red));
+}
+
+.bylineLarge {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(32px, 5vh, 56px);
+}
+
+/* ---------------- Assinatura e estrelas ---------------- */
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: "Satoshi", sans-serif;
+  line-height: 1.4;
+}
+.name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ev-ink);
+}
+.source {
+  font-weight: 400;
+  font-size: 13px;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.stars {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  color: var(--ev-ink);
+}
+.stars svg {
+  display: block;
+  fill: rgb(245 242 237 / 0.2);
+}
+.stars svg[data-on] {
+  fill: currentColor;
+}
+
+/* ---------------- Duas colunas ---------------- */
+
+/* Mesmo vão da grade de 12: a segunda coluna começa na coluna 7. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ev-gutter);
+  margin-top: clamp(56px, 8vh, 96px);
+}
+
+.secondary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: clamp(40px, 6vh, 64px) 0 0;
+  padding-right: clamp(0px, 3vw, 48px);
+}
+
+.quote {
+  max-width: 34em;
+  margin: 24px 0 0;
+}
+.quote p {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+  color: rgb(var(--cbm-gray-100));
+  text-wrap: pretty;
+}
+
+.secondary figcaption {
+  margin-top: 28px;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .quoteLarge {
+    grid-column: 1 / -1;
+  }
+  .secondary {
+    padding-right: 0;
+  }
+}
+
+/* ---------------- Celular ---------------- */
+
+@media (max-width: 719px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .secondary + .secondary {
+    padding-top: 40px;
+    border-top: 1px solid var(--ev-rule);
+  }
+}
