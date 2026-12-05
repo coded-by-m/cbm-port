@@ -218,20 +218,26 @@
   outline: 6px solid var(--ex-mineral);
 }
 
-/* 03 — computador e celular na mesma linha de base. */
+/* 03 — o espelho vertical da peça 02, que é a mesma lógica que ela já usa no
+   celular: computador embaixo à esquerda, aparelho em cima à direita. Mesmas
+   medidas e mesmas folgas da Nord (66% / 20%, 14% e 10% de margem), só
+   invertidas no eixo vertical — as duas são irmãs na mesma linha da grade, e
+   lado a lado a diferença de geometria lia como erro, não como variedade.
+   Antes: computador 60% alinhado pela base com o celular, o que deixava 149px
+   de vazio no topo contra 60px da vizinha, e a peça parecia afundada. */
 .stageZion {
   aspect-ratio: 16 / 11;
   background: var(--ex-graphite);
 }
 .zionDesk {
-  left: 6%;
-  bottom: 11%;
-  width: 60%;
+  left: 5%;
+  bottom: 14%;
+  width: 66%;
 }
 .zionMob {
-  right: 6%;
-  bottom: 11%;
-  width: 24%;
+  right: 5%;
+  top: 10%;
+  width: 20%;
 }
 
 /* ---------------- Legendas ---------------- */
