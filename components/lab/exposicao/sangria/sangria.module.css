@@ -1,0 +1,592 @@
+/**
+ * Alternativa A — "Sangria".
+ *
+ * Três decisões carregam a peça:
+ *
+ * 1. A mídia encosta na borda. Não existe padding entre a captura e o limite
+ *    do ato; o que separa uma peça da outra é um fio de 1px, não um vão.
+ * 2. Cada ato troca a superfície da página. O preto da fábrica, o mineral da
+ *    arquitetura e o grafite do contraluz são cores lidas nos próprios sites,
+ *    declaradas na régua do ato.
+ * 3. A régua segura tudo. Fios de 1px com cruzes nos encontros, rótulos em
+ *    caixa-alta estreita e a ficha técnica em pares. É a camada que impede
+ *    que a sangria vire bagunça.
+ *
+ * Sem cantos arredondados, sem sombra, sem brilho: a única profundidade é a
+ * da própria fotografia dos clientes.
+ */
+
+.secao {
+  --pad: clamp(16px, 3.2vw, 56px);
+  --fio: 1px;
+  --mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+
+  position: relative;
+  width: 100%;
+  background: #080808;
+  color: #f2f2f2;
+  overflow-x: clip;
+}
+
+/* ---------------- Vocabulário técnico ---------------- */
+
+.rotulo {
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.72vw, 11px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.58;
+  white-space: nowrap;
+}
+
+/* A cruz mora no encontro de dois fios, metade para cada lado. */
+.cruz {
+  position: absolute;
+  top: calc(-0.5em - 1px);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.cruzEsq {
+  left: calc(var(--pad) - 0.3em);
+}
+.cruzDir {
+  right: calc(var(--pad) - 0.3em);
+}
+
+/* ---------------- Abertura ---------------- */
+
+.abertura {
+  padding: clamp(56px, 7vw, 120px) var(--pad) clamp(32px, 4vw, 64px);
+}
+
+.reguaTopo {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: var(--fio) solid #262626;
+  margin: 0 calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+}
+
+.titulo {
+  margin: clamp(28px, 4vw, 56px) 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(38px, 7.4vw, 116px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+/* Cada linha é uma janela; o texto sobe por trás dela. */
+.h2Linha {
+  display: block;
+  overflow: hidden;
+}
+.h2Linha > span {
+  display: block;
+}
+
+.indice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(32px, 4.4vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--fio) solid #262626;
+}
+.indice li + li {
+  border-left: var(--fio) solid #262626;
+}
+.indice a {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px 0;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.indice li + li a {
+  padding-left: 18px;
+}
+.indice a:hover,
+.indice a:focus-visible {
+  opacity: 0.6;
+}
+.indiceNum {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.5;
+}
+.indiceNome {
+  font-size: clamp(15px, 1.4vw, 20px);
+  letter-spacing: -0.01em;
+}
+.indiceCat {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.42;
+}
+
+/* ---------------- O ato ---------------- */
+
+.ato {
+  position: relative;
+  padding: clamp(48px, 6vw, 104px) 0 clamp(40px, 5vw, 80px);
+  background: var(--fundo);
+  color: var(--tinta);
+}
+.atoMachado {
+  --fundo: #050505;
+  --tinta: #f4f4f4;
+  --fioAto: #242424;
+}
+.atoNord {
+  --fundo: #e8e5dd;
+  --tinta: #16160f;
+  --fioAto: #cdc8ba;
+}
+.atoZion {
+  --fundo: #101010;
+  --tinta: #f6f4f0;
+  --fioAto: #2e2a26;
+}
+
+.reguaAto {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 32px);
+  margin: 0 var(--pad) clamp(24px, 3vw, 40px);
+  padding-bottom: 12px;
+  border-bottom: var(--fio) solid var(--fioAto);
+}
+.atoIndex {
+  font-family: var(--mono);
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+.atoNome {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.atoSuperficie {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.72vw, 11px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.atoSuperficie b {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.amostra {
+  width: 11px;
+  height: 11px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+/* ---------------- Peças ---------------- */
+
+/* A máscara que sobe. O overflow é o que torna o scale interno invisível. */
+.peca {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.triptico .peca,
+.duasFaixas .peca,
+.colunas .peca {
+  outline: var(--fio) solid var(--fioAto);
+  outline-offset: -1px;
+}
+.pecaInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Faixa de abertura do ato: largura inteira e o aspecto da própria captura.
+   Recortar aqui comeria o logotipo do cliente — o "LINHA LEVE" da Machado e o
+   "N O R D / A R C H", que ocupam a largura toda da tela capturada. A altura
+   que sobra (em 1440 dá ~900px) é o impacto, não um efeito. */
+.faixaAlta {
+  aspect-ratio: 16 / 10;
+}
+.atoZion .faixaAlta {
+  aspect-ratio: 1240 / 1008;
+}
+.faixaAlta .shot {
+  object-position: center;
+}
+
+/* O nome encostado na faixa: parte da composição, não legenda dela. */
+.assinatura {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.6vw, 24px);
+  padding: 14px var(--pad) clamp(28px, 3.4vw, 52px);
+  border-bottom: var(--fio) solid var(--fioAto);
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.assinaturaNum {
+  font-family: var(--mono);
+  font-size: clamp(10px, 0.8vw, 12px);
+  letter-spacing: 0.18em;
+  opacity: 0.5;
+  padding-bottom: 0.9em;
+}
+.assinaturaNome {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(44px, 10vw, 148px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+/* `align-items: start` não é cosmético: com o padrão `stretch`, um item que
+   tem `aspect-ratio` estica até a altura da linha e daí deriva a LARGURA —
+   que estoura a própria coluna e cobre o vizinho. Era o que fazia a foto da
+   Zion passar por cima do botão "Ligar agora". */
+/* Tríptico: três painéis encostados, sem vão nenhum. Os originais têm
+   alturas diferentes (1046, 998, 1046), então a imagem é `contain` sobre o
+   preto da própria captura — recortar comeria o texto da linha. */
+.triptico {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--fio);
+  /* O fundo é o do ato, não o do fio: com as alturas livres (align-items:
+     start), um fundo cinza vira um bloco vazio embaixo da coluna mais curta.
+     O fio agora é contorno de cada peça. */
+  background: var(--fundo);
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.triptico .peca {
+  aspect-ratio: 780 / 1046;
+  background: #080808;
+}
+.triptico .shot {
+  object-fit: contain;
+}
+
+/* Duas faixas de larguras diferentes: 7 e 5 de 12. */
+.duasFaixas {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  /* Centrado, não alinhado pelo topo: as duas larguras dão alturas
+     diferentes, e com `start` a diferença virava uma sobra pendurada
+     embaixo da coluna curta. Centrada, ela lê como folga dos dois lados. */
+  align-items: center;
+  gap: var(--fio);
+  /* O fundo é o do ato, não o do fio: com as alturas livres (align-items:
+     start), um fundo cinza vira um bloco vazio embaixo da coluna mais curta.
+     O fio agora é contorno de cada peça. */
+  background: var(--fundo);
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.faixa7,
+.faixa5 {
+  aspect-ratio: 16 / 10;
+}
+.faixa5 .shot {
+  object-position: 20% center;
+}
+
+/* Friso: a tira de fotografia, baixa e larguíssima.
+   É o único recorte forte da peça — mostra ~34% da captura — e é de
+   propósito: a banda que interessa é a fileira de fotografias de arquitetura,
+   que na página do cliente vive numa faixa horizontal. Enquadrar essa faixa é
+   o que transforma a seção num friso; mostrar a captura inteira devolveria
+   mais uma tela de site. */
+.friso {
+  height: clamp(160px, 24vw, 300px);
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.friso .shot {
+  object-position: center 42%;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: var(--colunas, 8fr 4fr);
+  align-items: center;
+  gap: var(--fio);
+  /* O fundo é o do ato, não o do fio: com as alturas livres (align-items:
+     start), um fundo cinza vira um bloco vazio embaixo da coluna mais curta.
+     O fio agora é contorno de cada peça. */
+  background: var(--fundo);
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.coluna8 {
+  aspect-ratio: 16 / 10;
+}
+.coluna4,
+.coluna5 {
+  /* O aspecto é o do próprio aparelho: em 4/5 o celular nadava na coluna. */
+  aspect-ratio: 520 / 1000;
+  background: var(--fundo);
+}
+.coluna4 .shot,
+.coluna5 .shot {
+  object-fit: contain;
+  object-position: center;
+}
+.coluna7 {
+  aspect-ratio: 720 / 963;
+  background: #f6f4f0;
+}
+.coluna7 .shot {
+  object-fit: contain;
+}
+/* A dupla da Zion é 7 e 5, não 8 e 4. */
+.atoZion .colunas {
+  --colunas: 7fr 5fr;
+}
+
+/* A régua de atendimento capturada do próprio site. */
+.reguaDoSite {
+  /* O aspecto é o do recorte: com altura fixa a régua saía fatiada. */
+  aspect-ratio: 1760 / 56;
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+  background: var(--fundo);
+}
+.reguaDoSite .shot {
+  object-fit: contain;
+  object-position: center;
+}
+
+.clipe {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.clipe .shot {
+  object-fit: contain;
+}
+
+/* ---------------- Ficha do ato ---------------- */
+
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: start;
+  margin: 0 var(--pad);
+  padding-top: clamp(18px, 2.2vw, 28px);
+  border-top: var(--fio) solid var(--fioAto);
+}
+.descricao {
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  max-width: 46ch;
+}
+.fichaLista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.fichaLista > div {
+  display: grid;
+  grid-template-columns: 7ch 1fr;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: var(--fio) solid var(--fioAto);
+}
+.fichaLista dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.fichaLista dd {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  opacity: 0.88;
+}
+.endereco {
+  justify-self: end;
+  text-align: right;
+}
+.link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.95vw, 13px);
+  letter-spacing: 0.08em;
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.25s ease;
+}
+.link:hover,
+.link:focus-visible {
+  opacity: 0.6;
+}
+.semLink {
+  font-family: var(--mono);
+  font-size: clamp(10px, 0.82vw, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.42;
+}
+
+/* ---------------- Saída ---------------- */
+
+.saida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 40px);
+  flex-wrap: wrap;
+  margin: 0 var(--pad);
+  padding: clamp(32px, 4vw, 64px) 0 clamp(48px, 6vw, 96px);
+  border-top: var(--fio) solid #262626;
+}
+.ctaPrimario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 clamp(24px, 3vw, 48px);
+  background: #ff3b30;
+  color: #0a0a0a;
+  font-family: var(--mono);
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+.ctaPrimario:hover,
+.ctaPrimario:focus-visible {
+  background: #ff5a51;
+}
+.ctaSecundario {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.95vw, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+.ctaSecundario:hover,
+.ctaSecundario:focus-visible {
+  opacity: 1;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .indice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .indice li + li {
+    border-left: 0;
+    border-top: var(--fio) solid #262626;
+  }
+  .indice li + li a {
+    padding-left: 0;
+  }
+  .indice a {
+    grid-template-columns: 3ch 1fr auto;
+    align-items: baseline;
+    padding: 13px 0;
+  }
+  .ficha {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .endereco {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* ---------------- Celular ----------------
+ * A sangria continua, mas o que era lado a lado vira sequência: num palmo de
+ * tela, duas colunas deixariam cada captura pequena demais para ser lida.
+ */
+
+@media (max-width: 719px) {
+  .reguaAto {
+    grid-template-columns: auto 1fr;
+    row-gap: 6px;
+  }
+  .atoSuperficie {
+    grid-column: 1 / -1;
+  }
+  .faixaAlta {
+    height: clamp(280px, 74vw, 420px);
+  }
+  .triptico,
+  .duasFaixas,
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 16/10 é o aspecto das capturas: em 16/11 elas perdiam 9% nas laterais. */
+  .faixa7,
+  .faixa5,
+  .coluna8 {
+    aspect-ratio: 16 / 10;
+  }
+  /* Alvo de toque: no dedo, um fio de texto não é um botão. */
+  .link,
+  .ctaSecundario {
+    min-height: 44px;
+    align-items: center;
+  }
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .indiceCat {
+    display: none;
+  }
+}
+
+/* ---------------- Sem movimento ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .peca,
+  .pecaInner {
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

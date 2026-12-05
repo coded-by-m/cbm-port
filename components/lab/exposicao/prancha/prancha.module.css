@@ -1,0 +1,581 @@
+/**
+ * Alternativa B — "Prancha".
+ *
+ * O avesso da alternativa A. Lá a mídia encosta na borda e a página muda de
+ * cor a cada ato; aqui a seção inteira é um papel mineral só, a mídia vive
+ * dentro de uma coluna e o vazio em volta é que dá escala.
+ *
+ * A grade é de 12 colunas e quase nada usa as 12. O que organiza a leitura:
+ *
+ * - margem esquerda larga, onde mora o índice fantasma (fica fixo enquanto a
+ *   prancha passa, como o sumário de um catálogo);
+ * - coluna de mídia variando de 5 a 11 colunas conforme o projeto, nunca
+ *   igual duas vezes seguidas;
+ * - metadados nas bordas, nunca embaixo da imagem.
+ *
+ * O número da prancha é grande e fica em segundo plano, na cor do papel um
+ * pouco mais escura: é marca-d'água de catálogo, não decoração.
+ */
+
+.secao {
+  --papel: #f0eee9;
+  --tinta: #14140f;
+  --fio: #d6d2c7;
+  --fraco: #a8a296;
+  --fantasma: #cfcabd;
+  --pad: clamp(16px, 4vw, 72px);
+  --mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+
+  position: relative;
+  width: 100%;
+  padding: 0 var(--pad);
+  background: var(--papel);
+  color: var(--tinta);
+  overflow-x: clip;
+}
+
+/* ---------------- Abertura ---------------- */
+
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: clamp(64px, 9vw, 148px) 0 clamp(40px, 5vw, 80px);
+  border-bottom: 1px solid var(--fio);
+}
+.eyebrow {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.74vw, 11px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.titulo {
+  margin: clamp(20px, 2.6vw, 40px) 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(34px, 5.6vw, 84px);
+  line-height: 1.0;
+  letter-spacing: -0.032em;
+  font-weight: 400;
+}
+.linha {
+  display: block;
+  overflow: hidden;
+}
+.linha > span {
+  display: block;
+}
+.contagem {
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.74vw, 11px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fraco);
+  padding-bottom: 0.5em;
+}
+
+/* ---------------- A prancha ---------------- */
+
+.prancha {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(130px, 2fr) minmax(0, 10fr);
+  column-gap: clamp(20px, 3.4vw, 64px);
+  padding: clamp(56px, 7.5vw, 132px) 0 clamp(48px, 6vw, 104px);
+  border-bottom: 1px solid var(--fio);
+}
+
+/* O índice acompanha a prancha enquanto ela passa. */
+.fantasma {
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: clamp(24px, 6vh, 88px);
+}
+.fantasma ol {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fantasma a {
+  display: grid;
+  grid-template-columns: 2.6ch 1fr;
+  gap: 8px;
+  font-size: clamp(12px, 1.02vw, 14px);
+  letter-spacing: -0.005em;
+  color: var(--fantasma);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.fantasma li[data-atual] a {
+  color: var(--tinta);
+}
+.fantasma a:hover,
+.fantasma a:focus-visible {
+  color: var(--tinta);
+}
+.fantasmaNum {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding-top: 0.25em;
+}
+
+/* ---------------- Cabeça ---------------- */
+
+.cabeca {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 32px;
+  padding-bottom: clamp(24px, 3vw, 44px);
+}
+/* Número de catálogo: mora na margem, embaixo do índice, na cor do papel
+   escurecida. Antes era marca-d'água atrás da cabeça e colidia com os dados
+   da ficha — dois textos no mesmo lugar, nenhum dos dois legível. */
+.numeroGrande {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: clamp(18px, 2.4vw, 36px);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(64px, 9vw, 150px);
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  color: #e0dbd0;
+  user-select: none;
+  pointer-events: none;
+}
+.nome {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(26px, 3.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.categoria {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.74vw, 11px);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.dados {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  justify-self: end;
+  text-align: right;
+}
+.dados > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 12px;
+  justify-content: end;
+  align-items: baseline;
+}
+.dados dt {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.dados dd {
+  margin: 0;
+  font-size: clamp(11px, 0.92vw, 13px);
+  max-width: 28ch;
+}
+
+/* ---------------- Corpo ---------------- */
+
+.corpo {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+/* O quadro é a cortina. Nada de borda nem sombra: só o fio do papel. */
+.quadro {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #e4e0d6;
+  outline: 1px solid var(--fio);
+  outline-offset: -1px;
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Larguras de coluna — nenhuma se repete duas vezes seguidas na mesma prancha. */
+.largo {
+  aspect-ratio: 16 / 10;
+}
+/* 16/10 é o aspecto da captura: em 16/9 o logotipo "N O R D / A R C H",
+   que ocupa a largura inteira da tela, saía cortado em cima e embaixo. */
+.escala {
+  aspect-ratio: 16 / 10;
+}
+.recuado {
+  aspect-ratio: 16 / 10;
+  width: min(100%, 74%);
+  justify-self: end;
+}
+.medio {
+  aspect-ratio: 16 / 10;
+}
+.estreito {
+  aspect-ratio: 4 / 5;
+  background: #141414;
+}
+.estreito .shot {
+  object-fit: contain;
+}
+
+/* `align-items: start` não é cosmético: com o padrão `stretch`, um item que
+   tem `aspect-ratio` estica até a altura da linha e daí deriva a LARGURA —
+   que estoura a própria coluna e cobre o vizinho. Era o que fazia a foto da
+   Zion passar por cima do botão "Ligar agora". */
+/* Catálogo da Machado: as três linhas em sequência, como fichas de produto.
+   Os três painéis não têm a mesma altura na origem (1046, 998, 1046), então
+   a imagem é `contain` sobre o preto da própria captura: o fundo some. */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.2vw, 20px);
+  width: min(100%, 86%);
+}
+.vertical {
+  aspect-ratio: 780 / 1046;
+  background: #080808;
+}
+.vertical .shot {
+  object-fit: contain;
+}
+
+/* Par editorial: um estreito e um médio, com um degrau entre eles. */
+.parEditorial {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: start;
+}
+.parEditorial .medio {
+  margin-top: clamp(24px, 3.4vw, 56px);
+}
+
+/* Prova de impressão da Zion: tipografia e fotografia separadas. */
+.prova {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: start;
+}
+.provaTipo {
+  aspect-ratio: 720 / 963;
+  background: #f6f4f0;
+}
+.provaTipo .shot {
+  object-fit: contain;
+}
+.provaFoto {
+  aspect-ratio: 1240 / 1008;
+}
+.reguaSite {
+  aspect-ratio: 1760 / 56;
+  background: #f6f4f0;
+}
+.reguaSite .shot {
+  object-fit: contain;
+}
+
+.clipe {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.clipe .shot {
+  object-fit: contain;
+}
+
+/* ---------------- Paleta declarada ---------------- */
+
+.paleta {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px clamp(16px, 2.2vw, 36px);
+  margin-top: clamp(24px, 3vw, 44px);
+  padding-top: 14px;
+  border-top: 1px solid var(--fio);
+}
+.paletaTitulo {
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.74vw, 11px);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+.paleta ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 1.8vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paleta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.paleta i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--fio);
+  display: inline-block;
+}
+.paletaNome {
+  font-size: clamp(10px, 0.84vw, 12px);
+}
+.paletaHex {
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.74vw, 11px);
+  letter-spacing: 0.08em;
+  color: var(--fraco);
+  text-transform: uppercase;
+}
+
+/* ---------------- Pé ---------------- */
+
+.pe {
+  grid-column: 2;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(16px, 2.2vw, 40px);
+  align-items: end;
+  margin-top: clamp(20px, 2.4vw, 36px);
+}
+.descricao {
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 20px);
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+  max-width: 44ch;
+}
+.enderecoBox {
+  justify-self: end;
+}
+.link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.92vw, 13px);
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.25s ease;
+}
+.link:hover,
+.link:focus-visible {
+  opacity: 0.55;
+}
+.semLink {
+  font-family: var(--mono);
+  font-size: clamp(9px, 0.78vw, 11px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+
+/* ---------------- Saída ---------------- */
+
+.saida {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 40px);
+  padding: clamp(40px, 5vw, 80px) 0 clamp(56px, 7vw, 112px);
+}
+.ctaPrimario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 clamp(24px, 3vw, 48px);
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--mono);
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.ctaPrimario:hover,
+.ctaPrimario:focus-visible {
+  opacity: 0.84;
+}
+.ctaSecundario {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.92vw, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.25s ease;
+}
+.ctaSecundario:hover,
+.ctaSecundario:focus-visible {
+  opacity: 1;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .prancha {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(20px, 3vw, 36px);
+  }
+  /* Sem coluna lateral, o índice vira uma régua horizontal no alto. */
+  .fantasma {
+    position: static;
+    grid-row: auto;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--fio);
+  }
+  .fantasma ol {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: clamp(16px, 3vw, 36px);
+  }
+  .cabeca,
+  .corpo,
+  .paleta,
+  .pe {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .fantasma {
+    grid-row: auto;
+  }
+  /* Sem coluna de margem, o número entra na linha da cabeça. */
+  .numeroGrande {
+    grid-row: auto;
+    margin-top: 0;
+    font-size: clamp(56px, 11vw, 96px);
+  }
+  .recuado,
+  .catalogo {
+    width: 100%;
+  }
+}
+
+/* ---------------- Celular ---------------- */
+
+@media (max-width: 719px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contagem {
+    padding-bottom: 0;
+  }
+  .cabeca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dados {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    text-align: left;
+    margin-top: 12px;
+  }
+  .dados > div {
+    grid-template-columns: 8ch 1fr;
+    justify-content: start;
+  }
+  .numeroGrande {
+    font-size: clamp(72px, 24vw, 120px);
+    top: -0.12em;
+  }
+  /* Duas colunas de captura num palmo de tela não se leem: viram sequência. */
+  .catalogo,
+  .parEditorial,
+  .prova {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .parEditorial .medio {
+    margin-top: 0;
+  }
+  /* Empilhadas, as duas cabem inteiras: recortar aqui comia a chamada, que é
+     justamente o ponto da peça ("Precisou de guincho? A Zion vai até você."). */
+  .provaTipo {
+    aspect-ratio: 720 / 963;
+  }
+  .provaFoto {
+    aspect-ratio: 1240 / 1008;
+  }
+  .estreito {
+    aspect-ratio: 3 / 4;
+  }
+  .pe {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .enderecoBox {
+    justify-self: start;
+  }
+  /* Alvo de toque: no dedo, um fio de texto não é um botão. */
+  .link,
+  .ctaSecundario {
+    min-height: 44px;
+    align-items: center;
+  }
+  .fantasma ol {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------------- Sem movimento ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .quadro {
+    clip-path: none !important;
+  }
+}
