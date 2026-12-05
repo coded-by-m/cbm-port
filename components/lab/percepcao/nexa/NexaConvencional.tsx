@@ -14,11 +14,19 @@ import s from "./convencional.module.css";
  *
  * Para ele ser crível e não caricato, as escolhas aqui são as escolhas
  * médias de verdade, cada uma defensável sozinha:
- *   - tipografia do sistema (Arial), um único peso de destaque;
+ *   - tipografia do sistema, título e corpo em famílias sem parentesco;
  *   - título do hero centralizado sobre a foto escurecida por um véu chapado;
- *   - cartões iguais, com borda, raio de 8px e sombra discreta;
+ *   - cartões iguais, com borda, raio próprio e sombra;
  *   - cada seção com título centralizado e um tracinho embaixo;
- *   - faixa de números em azul, rodapé em três colunas.
+ *   - faixa de números em azul com gradiente, rodapé em três colunas.
+ *
+ * A degradação mora toda na folha de estilo, e de propósito: a marcação
+ * desta página é a mesma de antes, com os mesmos elementos na mesma ordem.
+ * O que separa as duas apresentações não é conteúdo nem estrutura — é
+ * direção. `convencional.module.css` documenta defeito por defeito, cada um
+ * amarrado a um dos três eixos que o carimbo da seção nomeia (hierarquia,
+ * enquadramento, respiro). Mexer aqui para piorar seria trapaça: viraria
+ * um site pior, não a mesma empresa mal apresentada.
  *
  * Todo texto, foto e dado vem de `../dados.ts` — os mesmos da versão 02.
  */

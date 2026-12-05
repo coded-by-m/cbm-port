@@ -9,7 +9,43 @@
  *
  * As decisões são as medianas do mercado, cada uma defensável sozinha — é a
  * soma delas que produz "poderia ser de qualquer empresa". Nada aqui é feio
- * de propósito.
+ * de propósito: não há cor berrante, texto quebrado nem elemento inventado
+ * para perder. Cada defeito abaixo é um defeito que existe, aos montes, em
+ * site de empresa de engenharia que está no ar agora.
+ *
+ * A degradação é dirigida pelos TRÊS EIXOS que o carimbo da seção nomeia —
+ * se a seção promete comparar hierarquia, enquadramento e respiro, é nesses
+ * três que a diferença tem de estar, e não em qualquer outro lugar:
+ *
+ *   HIERARQUIA    tudo encolhe para perto do mesmo tamanho. O título do hero
+ *                 cai de 40px para 29px e o h2 de 30px para 22px, enquanto o
+ *                 corpo fica em 15px: a distância entre o que manda e o que
+ *                 obedece quase some. Os dois botões do hero ficam
+ *                 igualmente preenchidos, então nenhum é o primário, e o
+ *                 botão do topo ganha gradiente e vira pílula para disputar
+ *                 com eles. Título em Trebuchet e corpo em Arial: duas
+ *                 famílias sem relação, que é o que acontece quando ninguém
+ *                 escolheu uma.
+ *   ENQUADRAMENTO as fotos param de ser compostas. O hero usa `object-fit:
+ *                 fill` — a foto quadrada esticada num retângulo de 1280×360,
+ *                 que é o erro mais comum que existe nesse mercado. A foto da
+ *                 equipe cai para 190px com foco no rodapé do quadro e corta
+ *                 as cabeças. O detalhe da obra vira uma tira de 150px onde
+ *                 não se lê mais o que é. O véu do hero afrouxa de 0,62 para
+ *                 0,45: o texto passa a brigar com a imagem.
+ *   RESPIRO       o espaço vai embora E perde o ritmo. Os cartões caem de
+ *                 26px para 16px e o vão entre eles de 20px para 12px; o
+ *                 parágrafo do hero perde a medida de 680px e passa a correr
+ *                 os 900px inteiros, centralizado. E as quatro seções, que
+ *                 respiravam 72/68/68/60, passam a respirar 44/31/47/29 —
+ *                 quatro valores sem múltiplo comum, que é o que sobra
+ *                 quando cada seção foi empurrada até "ficar boa" sozinha e
+ *                 ninguém olhou a página inteira de uma vez.
+ *
+ * E a decoração sem sistema, que é o acabamento típico: raio de 20px nos
+ * botões, 6px nos cartões, 10px numa foto e 3px na outra; gradiente no azul;
+ * sombras em duas profundidades diferentes. Nenhuma dessas escolhas é
+ * errada sozinha. Juntas, são um site que ninguém dirigiu.
  */
 
 .site {
@@ -19,6 +55,8 @@
   --fraco: #6b7480;
   --fio: #e3e6ea;
   --claro: #f5f7f9;
+  /* Título numa família, corpo em outra, sem parentesco: o tell nº 1. */
+  --titulo: "Trebuchet MS", Tahoma, sans-serif;
 
   width: 1280px;
   background: #ffffff;
@@ -34,9 +72,9 @@
 .topo {
   display: flex;
   align-items: center;
-  gap: 32px;
-  height: 72px;
-  padding: 0 40px;
+  gap: 20px;
+  height: 64px;
+  padding: 0 28px;
   border-bottom: 1px solid var(--fio);
 }
 .marca {
@@ -46,6 +84,7 @@
   color: var(--azul);
 }
 .marcaTexto {
+  font-family: var(--titulo);
   font-size: 17px;
   letter-spacing: 0.01em;
   color: var(--tinta);
@@ -63,10 +102,13 @@
   font-size: 14px;
   color: var(--tinta);
 }
+/* Pílula com gradiente e sombra colorida: dispara na frente do hero inteiro
+   e ninguém percebeu que era para ser o contrário. */
 .botaoTopo {
   padding: 10px 18px;
-  border-radius: 4px;
-  background: var(--azul);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #2f72c6, #1f4e8c);
+  box-shadow: 0 2px 6px rgb(31 78 140 / 0.38);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -76,7 +118,7 @@
 
 .hero {
   position: relative;
-  height: 420px;
+  height: 360px;
   overflow: hidden;
 }
 .heroFoto {
@@ -84,20 +126,23 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  /* `fill`, não `cover`: a foto quadrada de 1024×1024 entra espremida num
+     retângulo de 1280×360. O aço fica achatado. É o erro mais comum que
+     existe em site de PME — e é exatamente "enquadramento". */
+  object-fit: fill;
 }
-/* Véu chapado: resolve a legibilidade e apaga a fotografia junto. */
+/* Véu fraco demais: o texto branco briga com a estrutura clara da foto em
+   vez de pousar sobre ela. Legibilidade resolvida por cima, no osso. */
 .heroVeu {
   position: absolute;
   inset: 0;
-  background: rgb(18 26 36 / 0.62);
+  background: rgb(18 26 36 / 0.45);
 }
 .heroConteudo {
   position: relative;
-  max-width: 820px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 74px 40px 0;
+  padding: 46px 40px 0;
   text-align: center;
   color: #fff;
 }
@@ -109,36 +154,41 @@
   color: #c6d4e4;
 }
 .heroTitulo {
-  margin: 0 0 16px;
-  font-size: 40px;
-  line-height: 1.22;
+  margin: 0 0 12px;
+  font-family: var(--titulo);
+  font-size: 29px;
+  line-height: 1.3;
   font-weight: 700;
 }
+/* Sem medida: 900px de linha, centralizados. O olho perde o começo da
+   próxima linha toda vez. */
 .heroTexto {
-  margin: 0 auto 26px;
-  max-width: 680px;
-  font-size: 16px;
+  margin: 0 0 18px;
+  font-size: 15px;
   color: #e4e9ef;
 }
 .heroBotoes {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   justify-content: center;
 }
 .botaoPrimario,
 .botaoSecundario {
   display: inline-block;
-  padding: 13px 26px;
-  border-radius: 4px;
+  padding: 11px 20px;
+  border-radius: 20px;
   font-size: 14px;
   font-weight: 700;
 }
 .botaoPrimario {
-  background: var(--azul);
+  background: linear-gradient(180deg, #2f72c6, #1f4e8c);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
   color: #fff;
 }
+/* Os dois igualmente preenchidos: não existe mais ação principal. */
 .botaoSecundario {
-  border: 1px solid rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.18);
+  border: 1px solid rgb(255 255 255 / 0.55);
   color: #fff;
 }
 
@@ -147,11 +197,11 @@
 .numeros {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: var(--azul);
+  background: linear-gradient(90deg, #1f4e8c, #2f72c6);
   color: #fff;
 }
 .numero {
-  padding: 28px 24px;
+  padding: 18px 16px;
   text-align: center;
 }
 .numero + .numero {
@@ -159,7 +209,7 @@
 }
 .numero strong {
   display: block;
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 700;
 }
 .numero span {
@@ -172,9 +222,9 @@
 .sobre {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 26px;
   align-items: center;
-  padding: 72px 40px;
+  padding: 44px 28px;
 }
 .selo {
   margin: 0 0 10px;
@@ -184,14 +234,16 @@
   text-transform: uppercase;
   color: var(--azul);
 }
+/* 22px contra os 15px do corpo: o título mal se destaca do que ele manda. */
 .h2 {
-  margin: 0 0 16px;
-  font-size: 30px;
+  margin: 0 0 10px;
+  font-family: var(--titulo);
+  font-size: 22px;
   line-height: 1.3;
   font-weight: 700;
 }
 .paragrafo {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   color: var(--fraco);
 }
 .link {
@@ -199,61 +251,67 @@
   font-weight: 700;
   color: var(--azul);
 }
+/* 190px de altura com o foco no rodapé do quadro: corta as cabeças dos dois
+   engenheiros. A foto está encaixada no buraco que sobrou, não composta. */
 .sobreFoto {
   width: 100%;
-  height: 300px;
-  border-radius: 8px;
+  height: 190px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgb(20 30 44 / 0.18);
   object-fit: cover;
-  object-position: center;
+  object-position: center 100%;
 }
 
 .cabecaCentral {
-  margin-bottom: 36px;
+  margin-bottom: 20px;
   text-align: center;
 }
 .tracinho {
   display: block;
-  width: 56px;
-  height: 3px;
+  width: 40px;
+  height: 2px;
   margin: 0 auto;
   background: var(--azul);
 }
 
 .servicos {
-  padding: 68px 40px;
+  padding: 31px 28px;
   background: var(--claro);
 }
 .cartoes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 12px;
 }
+/* Raio de 6px aqui, 20px nos botões, 10px numa foto, 3px na outra: quatro
+   valores que ninguém conciliou. E a sombra sobe de 0,06 para 0,12. */
 .cartao {
-  padding: 26px 22px;
+  padding: 16px 14px;
   border: 1px solid var(--fio);
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
-  box-shadow: 0 1px 3px rgb(20 30 44 / 0.06);
+  box-shadow: 0 2px 8px rgb(20 30 44 / 0.12);
 }
 .icone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 16px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  border-radius: 6px;
   background: #e8eef6;
   color: var(--azul);
 }
 .cartaoTitulo {
-  margin: 0 0 8px;
-  font-size: 17px;
+  margin: 0 0 6px;
+  font-family: var(--titulo);
+  font-size: 15px;
   font-weight: 700;
 }
 .cartaoTexto {
-  margin: 0 0 14px;
-  font-size: 14px;
+  margin: 0 0 8px;
+  font-size: 13px;
   color: var(--fraco);
 }
 .cartaoLink {
@@ -263,42 +321,44 @@
 }
 
 .obra {
-  padding: 68px 40px;
+  padding: 47px 28px;
 }
 .obraGrade {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
-  gap: 32px;
+  gap: 20px;
   align-items: center;
 }
+/* Uma tira de 150px: o close da solda vira textura, não se lê mais o que é. */
 .obraFoto {
   width: 100%;
-  height: 260px;
-  border-radius: 8px;
+  height: 150px;
+  border-radius: 3px;
   object-fit: cover;
-  object-position: center;
+  object-position: center 100%;
 }
 
 .contato {
-  padding: 60px 40px;
+  padding: 29px 28px;
   background: var(--claro);
   text-align: center;
 }
 .contatoTitulo {
-  margin: 0 0 10px;
-  font-size: 26px;
+  margin: 0 0 8px;
+  font-family: var(--titulo);
+  font-size: 21px;
   font-weight: 700;
 }
 .contatoTexto {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   color: var(--fraco);
 }
 
 .rodape {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 32px;
-  padding: 44px 40px;
+  gap: 20px;
+  padding: 26px 28px;
   background: var(--azul-escuro);
   color: #dce5ef;
 }
