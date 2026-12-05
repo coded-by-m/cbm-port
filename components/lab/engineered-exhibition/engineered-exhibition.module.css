@@ -1,0 +1,451 @@
+/*
+ * Engineered Exhibition. Mesmo sistema da seção de depoimentos: grade de 12
+ * colunas, superfície `raised`, réguas de 1px, claros em três níveis, nenhum
+ * canto e nenhuma sombra. Cada projeto expõe em uma superfície própria:
+ *   01 Machado  preto, o fundo do próprio site
+ *   02 Nord     off-white mineral, a intervenção clara da seção
+ *   03 Zion     grafite um degrau acima da seção
+ * A segunda coluna da linha 2 e os CTAs começam na coluna 7, a mesma vertical
+ * da descrição do projeto 01.
+ */
+
+.section {
+  --ex-white: #ffffff;
+  --ex-warm: #ebe6de;
+  --ex-soft: #aaa6a0;
+  --ex-rule: rgb(245 242 237 / 0.12);
+  --ex-signal: rgb(var(--cbm-red));
+  --ex-gutter: clamp(16px, 2.2vw, 32px);
+  --ex-pad-x: clamp(24px, 5vw, 80px);
+  --ex-pad-y: clamp(56px, 5.6vw, 80px);
+  --ex-mineral: #e6e3dd;
+  --ex-graphite: #1d1d1d;
+  background: rgb(var(--cbm-raised));
+  color: var(--ex-warm);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--ex-pad-y) var(--ex-pad-x);
+}
+
+.rule {
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--ex-rule);
+}
+
+/* ---------------- Cabeça ---------------- */
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ex-gutter);
+  align-items: end;
+}
+.headMain {
+  grid-column: 1 / span 8;
+}
+.head .rule {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ex-soft);
+}
+.diamond {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--ex-signal);
+  transform: rotate(45deg);
+}
+
+.headline {
+  max-width: 19em;
+  margin: 22px 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 2.9vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  color: var(--ex-warm);
+}
+
+/* Índice: a numeração editorial da seção, e um atalho para cada projeto. */
+.index {
+  grid-column: 10 / span 3;
+}
+.index ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index li + li {
+  border-top: 1px solid var(--ex-rule);
+}
+.index a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 9px 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ex-warm);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.index a:hover {
+  color: var(--ex-white);
+}
+.index a:focus-visible {
+  outline: 2px solid var(--ex-signal);
+  outline-offset: 2px;
+}
+.indexNum {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ex-soft);
+}
+
+/* ---------------- Palcos ---------------- */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+}
+/* Imagem → vídeo: o poster é o primeiro quadro, então a troca é um dissolve. */
+.poster {
+  transition: opacity 0.7s ease;
+}
+.clip[data-playing] .poster {
+  opacity: 0;
+}
+
+/* 01 — a tela inteira do site na largura toda da grade, sem margem: o preto
+   do palco é o preto do próprio site. */
+.feature {
+  margin: clamp(32px, 3.4vw, 48px) 0 0;
+}
+.stageMachado {
+  aspect-ratio: 16 / 10;
+  background: #000;
+}
+.machadoFrame {
+  position: absolute;
+  inset: 0;
+}
+.cycle {
+  display: none;
+}
+
+/* Impressões: sem moldura de aparelho, sem sombra. */
+.print {
+  position: absolute;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #000;
+}
+.printMobile {
+  aspect-ratio: 390 / 844;
+}
+
+/* 02 — prancha mineral: a tela do celular corta a do computador, com um
+   passe-partout da própria superfície em volta. */
+.stageNord {
+  aspect-ratio: 16 / 11;
+  background: var(--ex-mineral);
+}
+.nordDesk {
+  left: 5%;
+  top: 8%;
+  width: 80%;
+}
+.nordMob {
+  right: 5%;
+  bottom: 8%;
+  width: 22%;
+  outline: 6px solid var(--ex-mineral);
+}
+
+/* 03 — computador e celular na mesma linha de base. */
+.stageZion {
+  aspect-ratio: 16 / 11;
+  background: var(--ex-graphite);
+}
+.zionDesk {
+  left: 6%;
+  bottom: 11%;
+  width: 60%;
+}
+.zionMob {
+  right: 6%;
+  bottom: 11%;
+  width: 24%;
+}
+
+/* ---------------- Legendas ---------------- */
+
+.captionWide {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ex-gutter);
+  align-items: start;
+  padding-top: 24px;
+}
+.captionWide .title {
+  grid-column: 1 / span 5;
+}
+.captionWide .desc {
+  grid-column: 7 / span 5;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 22px;
+}
+
+.title {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 8px;
+}
+.num {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ex-soft);
+}
+.nameLarge,
+.name {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ex-white);
+}
+.nameLarge {
+  font-size: clamp(21px, 2vw, 29px);
+}
+.name {
+  font-size: clamp(18px, 1.55vw, 22px);
+}
+.category {
+  grid-column: 2;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ex-soft);
+}
+
+.desc {
+  max-width: 34em;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: var(--ex-warm);
+  text-wrap: pretty;
+}
+.caption .desc {
+  padding-left: calc(2ch + 14px);
+}
+
+/* ---------------- Linha 2 ---------------- */
+
+/* Mesmo vão da grade de 12: a segunda coluna começa na coluna 7. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ex-gutter);
+  margin-top: clamp(56px, 5.6vw, 80px);
+}
+.half {
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---------------- CTAs ---------------- */
+
+.ctaRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ex-gutter);
+  margin-top: clamp(56px, 5.6vw, 80px);
+}
+.ctas {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-top: 32px;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ex-warm);
+  text-decoration: none;
+}
+.more:focus-visible {
+  outline: 2px solid var(--ex-signal);
+  outline-offset: 4px;
+}
+.moreArrow {
+  color: var(--ex-signal);
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .headMain {
+    grid-column: 1 / -1;
+  }
+  .index {
+    display: none;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
+  .ctas {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------- Celular ----------------
+ * Composição própria, não a do desktop reduzida: o 01 vira um palco vertical
+ * de ponta a ponta com os painéis das linhas no celular; os palcos da linha 2
+ * ficam 4:5 e as telas do celular crescem para ser lidas.
+ */
+
+@media (max-width: 719px) {
+  .feature {
+    margin-top: 28px;
+  }
+  .stageMachado {
+    aspect-ratio: 780 / 1046;
+    margin-inline: calc(-1 * var(--ex-pad-x));
+  }
+  .machadoFrame {
+    display: none;
+  }
+  .cycle {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .cycleItem {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .cycleItem[data-on] {
+    opacity: 1;
+  }
+  .cycleItem img {
+    object-fit: contain;
+    object-position: top center;
+  }
+
+  .captionWide {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+  }
+  .captionWide .desc,
+  .caption .desc {
+    padding-left: calc(2ch + 14px);
+  }
+
+  .stageNord,
+  .stageZion {
+    aspect-ratio: 4 / 5;
+  }
+  .nordDesk {
+    left: 6%;
+    top: 6%;
+    width: 88%;
+  }
+  .nordMob {
+    right: 7%;
+    bottom: 6%;
+    width: 40%;
+    outline-width: 5px;
+  }
+  /* Diagonal inversa à do Nord: computador embaixo, celular em cima à
+     direita, cobrindo só a foto, nunca o título da tela de trás. */
+  .zionDesk {
+    left: 6%;
+    bottom: 6%;
+    width: 88%;
+  }
+  .zionMob {
+    right: 7%;
+    top: 6%;
+    bottom: auto;
+    width: 40%;
+    outline: 5px solid var(--ex-graphite);
+  }
+
+  .pair {
+    margin-top: 56px;
+  }
+  .ctaRow {
+    margin-top: 56px;
+  }
+  .ctas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 28px;
+  }
+}
