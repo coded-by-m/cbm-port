@@ -1,0 +1,536 @@
+/*
+ * Seção 05 — C2, "Editorial Technology".
+ *
+ * Mesma informação da C1, outra voz. Aqui a mídia manda: as evidências são
+ * grandes, escalonadas sobre uma grade técnica visível, e o Coded Insights
+ * entra em plano cinematográfico — chapas que sangram pelas duas bordas e
+ * são cortadas embaixo pela própria seção, como a Linear faz.
+ *
+ * Canto reto, sem sombra, sem brilho, sem vidro. A profundidade do palco é
+ * SÓ sobreposição e valor: as chapas de trás são mais escuras e ficam
+ * atrás. É isso.
+ */
+
+.secao {
+  --c-pad: clamp(24px, 5vw, 80px);
+  --c-medida: 1760px;
+  --c-gutter: clamp(16px, 2.2vw, 32px);
+
+  --c-white: #ffffff;
+  --c-warm: #ebe6de;
+  --c-soft: #aaa6a0;
+  --c-fio: rgb(245 242 237 / 0.14);
+  --c-sinal: rgb(var(--cbm-red));
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  /* O vermelho oficial sobre a superfície off-white dá 3,15:1 — reprova em
+     texto de 10px. Esta é a mesma matiz rebaixada só em luminância, para o
+     sinal sobreviver no claro: 4,7:1. No escuro continua o #FB3640. */
+  --c-sinal-papel: #c9242e;
+  --papel-fraco: #5a5751;
+
+  --ev-tinta: var(--c-warm);
+  --ev-fraco: var(--c-soft);
+  --ev-fio: var(--c-fio);
+  --ev-superficie: rgb(245 242 237 / 0.035);
+  --ev-sinal: var(--c-sinal);
+
+  position: relative;
+  isolation: isolate;
+  background: rgb(var(--cbm-raised));
+  color: var(--c-warm);
+  overflow-x: clip;
+}
+
+/* ---------------- A grade técnica ---------------- */
+
+.grade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding: 0 var(--c-pad);
+  pointer-events: none;
+}
+.gradeFio {
+  justify-self: end;
+  width: 1px;
+  height: 100%;
+  background: rgb(245 242 237 / 0.05);
+}
+/* Um eixo legível e dez de construção. Onze fios iguais seriam fundo
+   decorado; a hierarquia é o que faz a grade significar alguma coisa. */
+.gradeFio[data-eixo] {
+  background: rgb(245 242 237 / 0.14);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding-inline: var(--c-pad);
+}
+
+/* ---------------- Cabeças ---------------- */
+
+.cabeca {
+  padding: clamp(64px, 6.5vw, 108px) 0 clamp(32px, 3.4vw, 52px);
+}
+.cabeca2 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--c-gutter);
+  row-gap: clamp(18px, 2vw, 28px);
+  padding: clamp(72px, 7.5vw, 124px) 0 clamp(40px, 4.4vw, 68px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+.cabeca2 .eyebrow {
+  margin-bottom: 0;
+}
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--c-sinal);
+  transform: rotate(45deg);
+}
+.h2 {
+  margin: 0;
+  max-width: 20ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3.1vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: var(--c-warm);
+}
+/* Oito colunas, não sete: a 1440px a primeira linha ("A diferença está na
+   forma") não cabia em sete e quebrava o verso no meio. */
+.h2Grande {
+  grid-column: 1 / span 8;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3.1vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: var(--c-warm);
+}
+.linha {
+  display: block;
+  overflow: hidden;
+}
+.linha > span {
+  display: block;
+}
+.subheadline {
+  grid-column: 9 / -1;
+  align-self: end;
+  margin: 0;
+  padding-left: clamp(18px, 1.8vw, 28px);
+  border-left: 1px solid var(--c-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+
+/* ---------------- Bloco 1 — serviços escalonados ---------------- */
+
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
+  align-items: start;
+}
+/* Cada um do seu recuo: os blocos cruzam a grade em alturas diferentes, em
+   vez de pousarem todos na mesma linha. É o Wondermake. */
+.servico[data-recuo="1"] {
+  margin-top: clamp(20px, 2.6vw, 44px);
+}
+.servico[data-recuo="2"] {
+  margin-top: clamp(40px, 5.2vw, 88px);
+}
+/* Sem contorno. Três retângulos contornados com número, título e frase SÃO
+   a coleção de cards que o briefing veda — e o contorno não acrescentava
+   nada: o que separa as colunas já é o espaço entre elas. O que resta é a
+   régua do topo saindo do número, que é como Studio Freight e VYNN penduram
+   um item. A única caixa da fileira é a superfície off-white, e é por isso
+   que ela pesa. */
+.servico {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+}
+/* O institucional é a superfície clara. Nenhum selo escrito "principal". */
+.servico[data-destaque] {
+  padding: clamp(18px, 1.8vw, 28px) clamp(18px, 1.8vw, 28px) clamp(22px, 2.2vw, 34px);
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+.servicoTopo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 1.8vw, 26px);
+}
+.servicoIndex {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--c-soft);
+}
+.servico[data-destaque] .servicoIndex {
+  color: var(--c-sinal-papel);
+}
+.servicoFio {
+  flex: 1;
+  height: 1px;
+  background: var(--c-fio);
+}
+.servico[data-destaque] .servicoFio {
+  background: rgb(20 20 20 / 0.2);
+}
+.servicoNome {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+.servicoTexto {
+  margin: 0;
+  max-width: 32ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 0.98vw, 15px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+.servico[data-destaque] .servicoTexto {
+  color: var(--papel-fraco);
+}
+
+/* ---------------- Nível 01 — competências, mídia na frente ---------- */
+
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 40px);
+  align-items: start;
+}
+.competencia[data-recuo="1"] {
+  margin-top: clamp(26px, 3.4vw, 60px);
+}
+.competencia[data-recuo="2"] {
+  margin-top: clamp(13px, 1.7vw, 30px);
+}
+/* A mídia vem primeiro e ocupa o topo da coluna: é o protagonismo que
+   separa esta direção da C1, onde o texto abre todas as três. */
+.compMidia {
+  margin-bottom: clamp(18px, 2vw, 30px);
+}
+.docsC2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.provaC2 {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.compCabeca {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 14px);
+  margin-bottom: clamp(12px, 1.3vw, 18px);
+}
+.compIndex {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-warm);
+}
+.compFio {
+  flex: 1;
+  height: 1px;
+  background: var(--c-fio);
+}
+.compRotulo {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+.compTitulo {
+  margin: 0 0 clamp(10px, 1vw, 14px);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--c-warm);
+}
+.compTexto {
+  margin: 0;
+  max-width: 38ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+
+/* ---------------- Nível 02 — o palco do Insights ---------------- */
+
+.insights {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(56px, 6vw, 100px);
+  padding-top: clamp(48px, 5vw, 84px);
+  border-top: 1px solid var(--c-fio);
+  /* Mais escuro que o resto da seção: o palco é outro ambiente. */
+  background: #0a0a0a;
+}
+.insightsCabeca {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--c-gutter);
+  row-gap: clamp(18px, 2vw, 28px);
+  align-items: end;
+  padding-bottom: clamp(36px, 4vw, 64px);
+}
+.insightsEsq {
+  grid-column: 1 / span 6;
+}
+.insightsDir {
+  grid-column: 8 / -1;
+}
+.insightsTitulo {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.7vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+  color: var(--c-white);
+}
+.insightsDesc {
+  margin: 0 0 clamp(14px, 1.4vw, 20px);
+  max-width: 46ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+.microcopy {
+  margin: 0;
+  padding-top: clamp(12px, 1.2vw, 18px);
+  border-top: 1px solid var(--c-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--c-soft);
+}
+
+/* O palco sangra pelas duas bordas e é CORTADO embaixo: a interface nunca
+   aparece inteira e flutuando. É o que diz "produto", e não "screenshot". */
+/* A geometria aqui tem uma condição a cumprir: as chapas têm de ser mais
+   ALTAS que o palco e mais LARGAS que a tela, senão não há corte nenhum e
+   o que aparece é um screenshot flutuando com folga em volta — exatamente
+   o oposto do que a Linear faz. Na primeira montagem as três cabiam
+   inteiras dentro do palco. Agora não cabem: a de trás recebe recuo de
+   topo suficiente para também ser cortada embaixo. */
+.palco {
+  position: relative;
+  overflow: hidden;
+  height: clamp(290px, 26vw, 700px);
+  /* As chapas sobem um grau de contraste em relação ao resto da seção: o
+     fundo do palco é mais escuro (#0a0a0a) e, nos valores do corpo, as três
+     reservas sumiam dentro dele — o leitor via um buraco preto, não três
+     planos. Com a captura real no lugar isto deixa de pesar, mas a
+     composição precisa ser julgável agora. */
+  --ev-fio: rgb(245 242 237 / 0.22);
+  --ev-superficie: rgb(245 242 237 / 0.055);
+}
+.chapas {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 28px);
+  /* Sempre mais larga que a janela, em qualquer largura: é o sangramento. */
+  width: calc(100vw + clamp(280px, 32vw, 760px));
+  /* `--explora` desliza o conjunto um pouco para a esquerda conforme a
+     seção passa: exploração controlada, não carrossel. */
+  transform: translateX(calc(-50% - var(--explora, 0) * clamp(20px, 3vw, 60px)));
+}
+.chapa {
+  flex: 1;
+  min-width: 0;
+}
+/* Profundidade por valor: a do meio na frente e clara, as laterais atrás e
+   escurecidas. Nenhuma sombra envolvida. */
+.chapa[data-plano="0"],
+.chapa[data-plano="2"] {
+  filter: brightness(0.6);
+  margin-top: clamp(26px, 9vw, 230px);
+}
+/* A tela do meio é o assunto; as laterais são vislumbres. */
+.chapa[data-plano="1"] {
+  flex: 1.9;
+}
+.reservaNotaC2 {
+  margin: clamp(20px, 2.2vw, 34px) 0 0;
+  max-width: 70ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(11px, 0.82vw, 12px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+.capacidadesFaixa {
+  margin-top: clamp(26px, 2.8vw, 44px);
+  padding-bottom: clamp(56px, 6vw, 92px);
+}
+
+/* ---------------- Nível 03 — atendimento ---------------- */
+
+.atendimento {
+  position: relative;
+  z-index: 1;
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+/* Etiqueta pendurada na coluna estreita, texto na coluna larga: o VYNN. */
+.atendimentoInner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  column-gap: var(--c-gutter);
+  row-gap: clamp(20px, 2.2vw, 32px);
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding: clamp(56px, 6vw, 96px) var(--c-pad) clamp(64px, 7vw, 112px);
+}
+.atendimentoEtiqueta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+.atendimento .compIndex,
+.atendimento .atendimentoTitulo {
+  color: var(--papel-tinta);
+}
+.atendimento .compRotulo {
+  color: var(--papel-fraco);
+}
+.atendimentoTitulo {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  max-width: 20ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3.6vw, 62px);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+}
+.atendimentoTexto {
+  margin: 0;
+  max-width: 50ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--papel-fraco);
+}
+
+/* ---------------- Telas estreitas ---------------- */
+
+@media (max-width: 1100px) {
+  .insightsEsq,
+  .insightsDir {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .grade {
+    display: none;
+  }
+  .h2Grande,
+  .subheadline {
+    grid-column: 1 / -1;
+  }
+  .subheadline {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--c-fio);
+  }
+  /* O escalonamento é desktop: em coluna única ele só empurraria tudo para
+     baixo sem significar nada. */
+  .servicos,
+  .competencias {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 4vw, 28px);
+  }
+  .servico[data-recuo="1"],
+  .servico[data-recuo="2"],
+  .competencia[data-recuo="1"],
+  .competencia[data-recuo="2"] {
+    margin-top: 0;
+  }
+  .docsC2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* No celular o palco deixa de ser corte cinematográfico: a tela do meio
+     aparece inteira e legível, que é o que o briefing pede. Três chapas
+     espremidas em 390px não mostrariam interface nenhuma. */
+  .palco {
+    height: auto;
+    overflow: visible;
+    padding: 0 var(--c-pad);
+  }
+  .chapas {
+    position: static;
+    width: auto;
+    transform: none;
+    gap: 0;
+  }
+  .chapa[data-plano="0"],
+  .chapa[data-plano="2"] {
+    display: none;
+  }
+  .chapa[data-plano="1"] {
+    filter: none;
+    margin-top: 0;
+  }
+  .atendimentoInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atendimentoEtiqueta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,444 @@
+/*
+ * Seção 05 — C1, "Architectural Capability".
+ *
+ * A prancha: fios horizontais sangrando de ponta a ponta, conteúdo recuado
+ * para a medida, divisórias verticais só onde há divisão de verdade. O
+ * grafite é o chão; o off-white aparece duas vezes e as duas com função —
+ * na célula do institucional (destaque comercial) e no bloco de
+ * atendimento (contraponto humano). Em nenhuma das duas é decoração.
+ *
+ * Canto reto em tudo. Sem sombra, sem brilho, sem gradiente. Onde a
+ * referência usaria elevação, aqui a diferença é de valor.
+ */
+
+.secao {
+  --c-pad: clamp(24px, 5vw, 80px);
+  --c-medida: 1760px;
+  --c-gutter: clamp(16px, 2.2vw, 32px);
+
+  --c-white: #ffffff;
+  --c-warm: #ebe6de;
+  --c-soft: #aaa6a0;
+  --c-fio: rgb(245 242 237 / 0.14);
+  --c-sinal: rgb(var(--cbm-red));
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  /* O vermelho oficial sobre a superfície off-white dá 3,15:1 — reprova em
+     texto de 10px. Esta é a mesma matiz rebaixada só em luminância, para o
+     sinal sobreviver no claro: 4,7:1. No escuro continua o #FB3640. */
+  --c-sinal-papel: #c9242e;
+  --papel-fraco: #5a5751;
+
+  /* Contrato das peças de evidência (ver pecas.module.css). */
+  --ev-tinta: var(--c-warm);
+  --ev-fraco: var(--c-soft);
+  --ev-fio: var(--c-fio);
+  --ev-superficie: rgb(245 242 237 / 0.035);
+  --ev-sinal: var(--c-sinal);
+
+  position: relative;
+  background: rgb(var(--cbm-raised));
+  color: var(--c-warm);
+  overflow-x: clip;
+}
+
+.inner {
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding-inline: var(--c-pad);
+}
+
+/* ---------------- Cabeças ---------------- */
+
+.cabeca {
+  padding: clamp(64px, 6.5vw, 108px) 0 clamp(28px, 3vw, 44px);
+}
+.cabeca2 {
+  padding: clamp(72px, 7.5vw, 124px) 0 clamp(36px, 4vw, 60px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--c-gutter);
+  row-gap: clamp(18px, 2vw, 28px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+.cabeca2 .eyebrow {
+  margin-bottom: 0;
+}
+/* O losango da marca, o mesmo do SiteHeader e do processo. */
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--c-sinal);
+  transform: rotate(45deg);
+}
+.h2 {
+  margin: 0;
+  max-width: 22ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.9vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--c-warm);
+}
+/* Oito colunas, não sete: a 1440px a primeira linha ("A diferença está na
+   forma") não cabia em sete e quebrava o verso no meio. */
+.h2Grande {
+  grid-column: 1 / span 8;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3.1vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: var(--c-warm);
+}
+.linha {
+  display: block;
+  overflow: hidden;
+}
+.linha > span {
+  display: block;
+}
+.subheadline {
+  grid-column: 9 / -1;
+  align-self: end;
+  margin: 0;
+  padding-left: clamp(18px, 1.8vw, 28px);
+  border-left: 1px solid var(--c-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+
+/* ---------------- Bloco 1 — os três serviços ---------------- */
+
+.servicosFaixa {
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding-inline: var(--c-pad);
+}
+/* Vão ZERO. Com vão viram três cartões; sem vão, uma chapa repartida. */
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--c-fio);
+}
+.servico {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(220px, 20vw, 300px);
+  padding: clamp(20px, 2vw, 32px);
+  clip-path: inset(0% 0% 0% 0%);
+}
+.servico + .servico {
+  border-left: 1px solid var(--c-fio);
+}
+/* O destaque do institucional é a superfície inteira. Nenhum selo escrito
+   "principal": a chapa clara já ordenou a leitura. */
+.servico[data-destaque] {
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+.servicoIndex {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--c-soft);
+}
+.servico[data-destaque] .servicoIndex {
+  color: var(--c-sinal-papel);
+}
+.servicoNome {
+  margin: clamp(14px, 1.4vw, 20px) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+/* `margin-top: auto` empurra a descrição para o rodapé da célula: título em
+   cima, texto embaixo, vazio no meio. É a tensão vertical do QU'ARTE —
+   e é o que impede a célula de parecer um card preenchido. */
+.servicoTexto {
+  margin: auto 0 0;
+  padding-top: clamp(22px, 2.4vw, 36px);
+  max-width: 34ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 0.98vw, 15px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+.servico[data-destaque] .servicoTexto {
+  color: var(--papel-fraco);
+}
+
+/* ---------------- Nível 01 — competências ---------------- */
+
+/* Os fios verticais são do CONTÊINER, não das colunas.
+   Antes eram `border-left` em cada coluna, o que obrigava as três a terem a
+   mesma altura para os fios ficarem inteiros — e aí sobrava um vazio de
+   250px no pé das mais curtas. Desenhados no fundo em 1/3 e 2/3, os fios
+   vão do topo ao pé da fileira e cada coluna tem a altura do que ela tem
+   dentro. É assim que um corte técnico se comporta: a linha de construção
+   não depende do que está desenhado ao lado dela. */
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+  border-top: 1px solid var(--c-fio);
+  background-image: linear-gradient(var(--c-fio), var(--c-fio)),
+    linear-gradient(var(--c-fio), var(--c-fio));
+  background-size: 1px 100%, 1px 100%;
+  background-position: 33.3333% 0, 66.6667% 0;
+  background-repeat: no-repeat;
+}
+.competencia {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 2.6vw, 42px) clamp(18px, 2vw, 32px) clamp(40px, 4vw, 64px) 0;
+}
+.competencia + .competencia {
+  padding-left: clamp(18px, 2vw, 32px);
+}
+.compCabeca {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 14px);
+  margin-bottom: clamp(16px, 1.8vw, 26px);
+}
+.compIndex {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-warm);
+}
+.compFio {
+  flex: 1;
+  height: 1px;
+  background: var(--c-fio);
+}
+.compRotulo {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+.compTitulo {
+  margin: 0 0 clamp(10px, 1vw, 14px);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--c-warm);
+}
+.compTexto {
+  margin: 0;
+  max-width: 38ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+/* Cada coluna tem a altura do que tem dentro, então a evidência vem logo
+   depois do texto. A ordem interna é que continua diferente nas três — no
+   Design a mídia abre a coluna, nas outras duas ela fecha. */
+.compEvidencia {
+  margin-top: clamp(22px, 2.4vw, 36px);
+}
+.competencia[data-competencia="design"] .compEvidencia {
+  margin-top: 0;
+  margin-bottom: clamp(20px, 2.2vw, 32px);
+}
+.medidoC1 {
+  margin-top: clamp(14px, 1.5vw, 22px);
+}
+/* Quatro chapas numa coluna de 290px dariam 55px cada: ilegíveis. Duas por
+   linha, e o título do documento cabe. */
+.competencia[data-competencia="estrategia"] .compEvidencia > div:first-child {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------------- Nível 02 — Coded Insights ---------------- */
+
+.insightsFaixa {
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding: clamp(40px, 4.5vw, 72px) var(--c-pad) clamp(56px, 6vw, 92px);
+  border-top: 1px solid var(--c-fio);
+}
+.insights {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  align-items: stretch;
+}
+.insightsTexto {
+  display: flex;
+  flex-direction: column;
+}
+.insightsTitulo {
+  margin: 0 0 clamp(12px, 1.2vw, 18px);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: var(--c-warm);
+}
+.insightsDesc {
+  margin: 0 0 clamp(16px, 1.6vw, 24px);
+  max-width: 42ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+/* Microcopy obrigatória do briefing. Discreta, mas não escondida. Encostada
+   no rodapé da coluna, ela fecha a coluna na mesma linha em que a reserva
+   fecha a dela. */
+.microcopy {
+  margin: clamp(14px, 1.5vw, 22px) 0 0;
+  padding-top: clamp(12px, 1.2vw, 18px);
+  border-top: 1px solid var(--c-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--c-soft);
+}
+.reservaC1 {
+  min-width: 0;
+  /* A reserva sobe um grau de contraste: nos valores do corpo ela some
+     dentro do fundo e o leitor vê um buraco, não um espaço reservado com
+     medida. Some quando a captura real entrar. */
+  --ev-fio: rgb(245 242 237 / 0.22);
+  --ev-superficie: rgb(245 242 237 / 0.05);
+}
+/* A lista das capacidades dentro da coluna da proposta: empilhada, não em
+   três colunas. `margin-top: auto` a empurra para o pé da coluna, junto
+   com a microcopy — as duas fecham na mesma linha em que a reserva fecha a
+   dela, e o vazio fica onde deve ficar: entre a afirmação e a prova. */
+.capacidadesC1 {
+  margin-top: auto;
+  padding-top: clamp(24px, 2.6vw, 40px);
+}
+.capacidadesPilha.capacidadesPilha {
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 0;
+}
+.capacidadesPilha.capacidadesPilha > li {
+  padding: clamp(10px, 1vw, 14px) 0 clamp(11px, 1.1vw, 15px);
+  border-top: 1px solid var(--c-fio);
+}
+.capacidadesPilha.capacidadesPilha > li + li {
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* ---------------- Nível 03 — atendimento ---------------- */
+
+/* Off-white de ponta a ponta. Depois da reserva técnica e dos números, a
+   página muda de material: é o contraponto humano, e ele é tipográfico. */
+.atendimento {
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+.atendimentoInner {
+  max-width: var(--c-medida);
+  margin: 0 auto;
+  padding: clamp(56px, 6vw, 96px) var(--c-pad) clamp(64px, 7vw, 112px);
+}
+.atendimento .compIndex,
+.atendimento .atendimentoTitulo {
+  color: var(--papel-tinta);
+}
+.atendimento .compRotulo {
+  color: var(--papel-fraco);
+}
+.atendimento .compFio {
+  background: rgb(20 20 20 / 0.2);
+}
+.atendimentoTitulo {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  max-width: 18ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+.atendimentoTexto {
+  margin: 0;
+  max-width: 48ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.55;
+  color: var(--papel-fraco);
+}
+
+/* ---------------- Telas estreitas ---------------- */
+
+@media (max-width: 1100px) {
+  .insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .h2Grande,
+  .subheadline {
+    grid-column: 1 / -1;
+  }
+  .subheadline {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--c-fio);
+  }
+  /* Em coluna única a divisória vira horizontal: a chapa continua
+     repartida, só que na outra direção. */
+  .servicos,
+  .competencias {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .servico + .servico,
+  .competencia + .competencia {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--c-fio);
+  }
+  .competencia + .competencia {
+    padding-top: clamp(26px, 5vw, 42px);
+  }
+  .servico {
+    min-height: 0;
+    padding: clamp(20px, 5vw, 32px);
+  }
+  .servicoTexto {
+    margin-top: clamp(28px, 7vw, 44px);
+    padding-top: 0;
+  }
+}
