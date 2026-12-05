@@ -5,6 +5,7 @@ import { EngineeredExhibition } from "@/components/lab/engineered-exhibition/Eng
 import { Sangria } from "./sangria/Sangria";
 import { Prancha } from "./prancha/Prancha";
 import { Mosaico } from "./mosaico/Mosaico";
+import { Ficha } from "./ficha/Ficha";
 import { FALTA_CAPTURAR } from "./data";
 import s from "./exposicao-lab.module.css";
 
@@ -18,18 +19,22 @@ import s from "./exposicao-lab.module.css";
  *   a       "Sangria" — escala e superfície por projeto
  *   b       "Prancha" — rigor editorial e vazio medido
  *   c       "Mosaico" — a grade de cinco colunas da Aino, peça = fragmento
+ *   d       "Ficha" — a página de case da Aino: bloco por cliente, ficha
+ *           técnica em mono e imagens coladas. A unidade é o bloco, não a
+ *           fileira, e toda imagem de um bloco sai da MESMA captura.
  *
- * Parâmetros: `?v=atual|a|b|c`, `?static=1` (sem motion, para screenshot),
+ * Parâmetros: `?v=atual|a|b|c|d`, `?static=1` (sem motion, para screenshot),
  * `?clean=1` (sem esta barra).
  */
 
-export type Versao = "atual" | "a" | "b" | "c";
+export type Versao = "atual" | "a" | "b" | "c" | "d";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
   { id: "atual", rotulo: "Atual", nota: "o que está no ar hoje" },
   { id: "a", rotulo: "A · Sangria", nota: "escala, superfície por projeto" },
   { id: "b", rotulo: "B · Prancha", nota: "rigor editorial, vazio medido" },
   { id: "c", rotulo: "C · Mosaico", nota: "grade de 5 colunas, peça = fragmento" },
+  { id: "d", rotulo: "D · Ficha", nota: "bloco por cliente, imagens coladas" },
 ];
 
 export function ExposicaoLab({
@@ -106,6 +111,7 @@ export function ExposicaoLab({
         {v === "a" && <Sangria estatico={estatico} />}
         {v === "b" && <Prancha estatico={estatico} />}
         {v === "c" && <Mosaico estatico={estatico} />}
+        {v === "d" && <Ficha estatico={estatico} />}
       </div>
     </main>
   );
