@@ -1,0 +1,196 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { NexaQuadro } from "../nexa/NexaQuadro";
+import { NexaConvencional } from "../nexa/NexaConvencional";
+import { NexaEstrategico } from "../nexa/NexaEstrategico";
+import { CONCLUSAO_LINHAS, COPY, DIFERENCAS, HEADLINE_LINHAS, NOTA_CONCEITUAL, VERSOES } from "../dados";
+import s from "./a2.module.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Seção 04, alternativa A2 — "Architectural Contrast".
+ *
+ * A seção é lida como um corte de projeto: a grade de doze colunas aparece
+ * em fios de 1px, e uma lâmina off-white mineral entra pela direita e
+ * sangra na borda. A comparação fica a cavaleiro da fronteira entre as duas
+ * superfícies — e é a superfície que faz o argumento antes do texto.
+ *
+ * POR QUE A LÂMINA FICA SOB A TELA 02 E NÃO SOB A 01. A tela convencional é
+ * branca: sobre off-white ela sumiria, e a comparação viraria injusta. Sobre
+ * o grafite ela salta como um retângulo colado, que é exatamente como ela se
+ * comporta no mundo. A tela estratégica é escura: sobre o off-white ela vira
+ * uma peça em exposição, com plinto. Cada tela ganha o fundo que a mostra
+ * melhor, e mesmo assim a diferença de percepção fica evidente — é esse o
+ * teste honesto.
+ *
+ * A legenda de três linhas embaixo é o que esta direção tem e a A1 não: um
+ * carimbo de prancha, nomeando as três diferenças que importam. Três, não
+ * dez: a seção vende percepção, não dá aula.
+ */
+export function ArchitecturalContrast({ estatico = false }: { estatico?: boolean }) {
+  const raiz = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(el.querySelectorAll("[data-coluna-fio]"), {
+        scaleY: 0,
+        transformOrigin: "top center",
+        duration: 1.2,
+        ease: "power3.inOut",
+        stagger: 0.035,
+        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+      });
+
+      gsap.from(el.querySelectorAll("[data-linha] > span"), {
+        yPercent: 110,
+        duration: 1.05,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: el, start: "top 78%", once: true },
+      });
+
+      gsap.from(el.querySelectorAll("[data-sobe]"), {
+        opacity: 0,
+        y: 18,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.07,
+        scrollTrigger: { trigger: el, start: "top 72%", once: true },
+      });
+
+      /* A lâmina NÃO entra animada, de propósito. Ela é a superfície de onde
+         o painel 02 tira a própria legibilidade; anime-a e o numeral, o
+         rótulo e o resumo passam um segundo invisíveis, escuro sobre
+         escuro. A entrada fica por conta das máscaras dos painéis. */
+
+      el.querySelectorAll<HTMLElement>("[data-painel]").forEach((p, i) => {
+        gsap.from(p, {
+          clipPath: "inset(0% 0% 100% 0%)",
+          duration: 1.15,
+          delay: 0.18 + i * 0.12,
+          ease: "power3.inOut",
+          scrollTrigger: { trigger: el.querySelector("[data-comparacao]"), start: "top 84%", once: true },
+        });
+      });
+
+      /* Um só ScrollTrigger escreve `--pan`; as duas molduras leem a mesma
+         variável e nunca dessincronizam. */
+      const comparacao = el.querySelector<HTMLElement>("[data-comparacao]");
+      if (comparacao) {
+        gsap.fromTo(
+          comparacao,
+          { "--pan": 0 },
+          {
+            "--pan": 1,
+            ease: "none",
+            scrollTrigger: { trigger: comparacao, start: "top 72%", end: "bottom 28%", scrub: 0.6 },
+          },
+        );
+      }
+
+      gsap.from(el.querySelectorAll("[data-carimbo] > li"), {
+        opacity: 0,
+        y: 12,
+        duration: 0.7,
+        ease: "power2.out",
+        stagger: 0.09,
+        scrollTrigger: { trigger: el.querySelector("[data-carimbo]"), start: "top 92%", once: true },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [estatico]);
+
+  return (
+    <section className={s.secao} ref={raiz} data-cm-section="percepcao-a2">
+      {/* A grade do projeto, à vista. Doze fios, o do meio um pouco mais
+          forte: é nele que a lâmina encosta. */}
+      <div className={s.grade} aria-hidden>
+        {Array.from({ length: 11 }, (_, i) => (
+          <span key={i} className={s.gradeFio} data-coluna-fio data-eixo={i === 5 || undefined} />
+        ))}
+      </div>
+
+      <div className={s.inner}>
+        <header className={s.cabeca}>
+          <p className={s.eyebrow} data-sobe>
+            <span className={s.losango} aria-hidden />
+            {COPY.eyebrow}
+          </p>
+          <h2 className={s.headline}>
+            {HEADLINE_LINHAS.map((l) => (
+              <span className={s.linha} key={l} data-linha>
+                <span>{l}</span>
+              </span>
+            ))}
+          </h2>
+          <p className={s.subheadline} data-sobe>
+            {COPY.subheadline}
+          </p>
+        </header>
+      </div>
+
+      <div className={s.comparacao} data-comparacao>
+        {/* Sangra na borda direita: é intervenção na página, não um cartão. */}
+        <div className={s.lamina} data-lamina aria-hidden />
+
+        <div className={s.comparacaoInner}>
+          {VERSOES.map((v) => (
+            <article className={s.painel} key={v.id} data-versao={v.id} data-painel>
+              <header className={s.painelCabeca}>
+                <span className={s.numeral}>{v.index}</span>
+                <span className={s.painelFio} aria-hidden />
+                <h3 className={s.painelRotulo}>{v.rotulo}</h3>
+              </header>
+              <NexaQuadro
+                rotulo={`Tela da Nexa Engenharia — ${v.rotulo.toLowerCase()}`}
+                className={s.quadro}
+              >
+                {v.id === "convencional" ? <NexaConvencional /> : <NexaEstrategico />}
+              </NexaQuadro>
+              <p className={s.painelResumo}>{v.resumo}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className={s.inner}>
+        {/* O carimbo da prancha: nomeia as três diferenças e para por aí. */}
+        <ul className={s.carimbo} data-carimbo>
+          {DIFERENCAS.map((d) => (
+            <li key={d.id}>
+              <span className={s.carimboRotulo}>{d.rotulo}</span>
+              <span className={s.carimboNota}>{d.nota}</span>
+            </li>
+          ))}
+        </ul>
+
+        <footer className={s.pe}>
+          {/* A primeira frase em cinza, a virada em branco: a frase inteira
+              no mesmo tom não teria clímax. */}
+          <p className={s.conclusao} data-sobe>
+            {CONCLUSAO_LINHAS.map((l, i) => (
+              <span key={l} data-virada={i > 0 || undefined}>
+                {l}
+              </span>
+            ))}
+          </p>
+          <div className={s.acao} data-sobe>
+            <a className={s.cta} href="#orcamento" data-cm-cta="percepcao-a2-orcamento">
+              {COPY.cta}
+            </a>
+            <p className={s.nota}>{NOTA_CONCEITUAL}</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  );
+}

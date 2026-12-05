@@ -46,3 +46,6 @@ ds-bundle/
 
 # landing-media — capturas cruas dos sites (input do crop-lp-media.py)
 landing-media/
+
+# .nexa-raw — PNGs crus da fotografia conceitual da Nexa (input do prepara-nexa.py)
+.nexa-raw/

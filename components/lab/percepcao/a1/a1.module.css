@@ -1,0 +1,254 @@
+/*
+ * Seção 04 — A1, "Editorial Contrast".
+ *
+ * Herda a língua da seção 02 (Editorial Voices): grade de 12 colunas, réguas
+ * de 1px, nenhum canto arredondado, claros em três níveis, losango vermelho
+ * no sobretítulo. Quem chega aqui depois da 02 não sente troca de autor.
+ *
+ * Os dois plintos. `--plinto-01` é mais claro que o fundo e `--plinto-02` é
+ * mais escuro — quatro níveis de distância, o suficiente para o olho ler
+ * "uma tela está por cima, a outra está dentro" e pouco o bastante para
+ * nenhum dos dois competir com as interfaces. Essa é a restrição do
+ * briefing e é ela que define esses dois valores.
+ */
+
+.secao {
+  --pc-white: #ffffff;
+  --pc-warm: #ebe6de;
+  --pc-soft: #aaa6a0;
+  --pc-fio: rgb(245 242 237 / 0.12);
+  --pc-sinal: rgb(var(--cbm-red));
+  --pc-gutter: clamp(16px, 2.2vw, 32px);
+  --pc-pad: clamp(24px, 5vw, 80px);
+  --pc-medida: 1760px;
+  --plinto-01: #1c1c1c;
+  --plinto-02: #080808;
+
+  background: rgb(var(--cbm-raised));
+  color: var(--pc-warm);
+  overflow-x: clip;
+}
+
+/* Texto e comparação na MESMA régua: a 2560 duas medidas diferentes punham
+   o título e o índice "01" em margens distintas, e isso se vê. */
+.inner {
+  max-width: var(--pc-medida);
+  margin: 0 auto;
+  padding-inline: var(--pc-pad);
+}
+
+.regua {
+  display: block;
+  height: 1px;
+  margin: clamp(40px, 4vw, 64px) 0;
+  background: var(--pc-fio);
+}
+
+/* ---------------- Bloco superior ---------------- */
+
+.cabeca {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pc-gutter);
+  row-gap: clamp(20px, 2vw, 28px);
+  padding-top: clamp(64px, 6.5vw, 104px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pc-soft);
+}
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--pc-sinal);
+  transform: rotate(45deg);
+}
+
+.headline {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.9vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--pc-warm);
+}
+.linha {
+  display: block;
+  overflow: hidden;
+}
+.linha > span {
+  display: block;
+}
+
+/* A subheadline não é um parágrafo centralizado embaixo do título: ela ocupa
+   a coluna da direita e começa na mesma linha de base do título, sobre um
+   fio. É o que impede o bloco superior de virar um bloco de texto alto. */
+.subheadline {
+  grid-column: 9 / -1;
+  align-self: end;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--pc-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: var(--pc-soft);
+}
+
+/* ---------------- Bloco central ---------------- */
+
+.comparacao {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 40px);
+  /* Os dois plintos têm de fechar na mesma altura, ou o rodapé da seção
+     ganha um degrau. `stretch` + coluna flex resolve sem altura fixa. */
+  align-items: stretch;
+  max-width: var(--pc-medida);
+  margin-inline: auto;
+  padding-inline: var(--pc-pad);
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 1.3vw, 22px) clamp(16px, 1.3vw, 22px) clamp(18px, 1.5vw, 24px);
+  clip-path: inset(0% 0% 0% 0%);
+}
+.painel[data-versao="convencional"] {
+  background: var(--plinto-01);
+}
+.painel[data-versao="estrategico"] {
+  background: var(--plinto-02);
+}
+
+.painelCabeca {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: clamp(14px, 1.3vw, 20px);
+}
+.painelIndex {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--pc-soft);
+}
+/* O fio vermelho sob o 02 é a única marca de preferência da seção. Discreto
+   de propósito: a demonstração tem de convencer sozinha. */
+.painel[data-versao="estrategico"] .painelIndex {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pc-sinal);
+  color: var(--pc-warm);
+}
+.painelRotulo {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 0.95vw, 14px);
+  letter-spacing: 0.02em;
+  color: var(--pc-warm);
+}
+.painelResumo {
+  margin: clamp(14px, 1.3vw, 20px) 0 0;
+  max-width: 42ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  line-height: 1.6;
+  color: var(--pc-soft);
+}
+
+/* ---------------- Bloco inferior ---------------- */
+
+.pe {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pc-gutter);
+  row-gap: clamp(24px, 3vw, 40px);
+  align-items: end;
+  padding-bottom: clamp(72px, 7vw, 112px);
+}
+.conclusao {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--pc-white);
+}
+.acao {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 1.6vw, 22px);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 28px;
+  background: var(--pc-warm);
+  color: rgb(var(--cbm-raised));
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.cta:hover {
+  background: var(--pc-white);
+}
+.cta:focus-visible {
+  outline: 2px solid var(--pc-sinal);
+  outline-offset: 3px;
+}
+.nota {
+  margin: 0;
+  max-width: 46ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgb(170 166 160 / 0.88);
+}
+
+/* ---------------- Telas estreitas ---------------- */
+
+@media (max-width: 900px) {
+  .headline {
+    grid-column: 1 / -1;
+  }
+  .subheadline {
+    grid-column: 1 / -1;
+  }
+  /* Vertical, e as duas mantêm a mesma proporção 4:5 — é o que o briefing
+     pede, e é o que permite comparar um enquadramento com o outro. */
+  .comparacao {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 6vw, 44px);
+  }
+  .conclusao,
+  .acao {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,418 @@
+/*
+ * Nexa Engenharia — apresentação ESTRATÉGICA.
+ *
+ * Mesma largura de projeto fixa (1280px) da versão 01, pelo mesmo motivo: as
+ * duas aparecem lado a lado na mesma redução, então nenhuma das duas pode ser
+ * fluida. Sem `clamp()`, sem `vw`, sem media query.
+ *
+ * O azul da Nexa (#1F4E8C) aparece em três lugares: logotipo, fio do índice,
+ * seta do contato. Na versão 01 ele está em onze. Não é economia por estilo —
+ * é o que deixa a fotografia e a tipografia trabalharem.
+ *
+ * Nenhum raio, nenhuma sombra, nenhum gradiente. O que separa superfícies é
+ * a própria superfície, em faixas de sangria a sangria.
+ */
+
+.site {
+  --grafite: #141414;
+  --grafite-2: #1b1b1b;
+  --papel: #f1efeb;
+  --tinta: #121212;
+  --tinta-clara: #ecebe7;
+  --fraco: #8d8a84;
+  --fraco-claro: #6e6b65;
+  --azul: #1f4e8c;
+  --fio: rgb(241 239 235 / 0.14);
+  --fio-escuro: rgb(18 18 18 / 0.16);
+  --pad: 72px;
+
+  width: 1280px;
+  background: var(--grafite);
+  color: var(--tinta-clara);
+  font-family: "Satoshi", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* O rótulo de apoio: 10px, caixa alta, tracking largo. Aparece seis vezes e
+   é ele que dá o compasso da página. */
+.selo,
+.indice,
+.navItem,
+.topoAcao,
+.heroLegenda,
+.heroLateral,
+.numeros dt,
+.dados dt,
+.rodape {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------------- Topo ---------------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--fio);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--azul);
+}
+.marcaTexto {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tinta-clara);
+}
+.marcaTexto em {
+  margin-left: 5px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--fraco);
+}
+.nav {
+  display: flex;
+  gap: 30px;
+  margin: 0 auto;
+}
+.navItem {
+  color: var(--fraco);
+}
+.topoAcao {
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------------- Hero ---------------- */
+
+.hero {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+}
+.heroFoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Enquadramento: a diagonal de luz fica à esquerda, o pórtico à direita.
+     Deslocar o foco abre o lado esquerdo para a lâmina pousar. */
+  object-position: 68% 50%;
+  filter: grayscale(0.45) contrast(1.06) brightness(0.82);
+}
+/* A lâmina é sólida e de borda reta, sangrando pela esquerda: resolve o
+   contraste sem véu por cima da foto inteira e vira massa na composição. */
+.heroLamina {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 620px;
+  padding: 0 var(--pad);
+  background: var(--grafite);
+}
+.indice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px;
+  color: var(--fraco);
+}
+.indiceFio {
+  width: 34px;
+  height: 1px;
+  background: var(--azul);
+}
+.heroTitulo {
+  margin: 0 0 22px;
+  max-width: 11ch;
+  font-size: 54px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: #fff;
+}
+.heroTexto {
+  margin: 0 0 32px;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fraco);
+}
+.heroAcoes {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.acaoForte {
+  padding: 13px 24px;
+  background: var(--tinta-clara);
+  color: var(--tinta);
+}
+.acaoFraca {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--fio);
+  color: var(--fraco);
+}
+.heroLegenda {
+  position: absolute;
+  right: var(--pad);
+  bottom: 28px;
+  margin: 0;
+  color: rgb(255 255 255 / 0.62);
+}
+/* Etiqueta vertical na borda: marca o limite direito do quadro e dá ao hero
+   um eixo a mais sem ocupar área. */
+.heroLateral {
+  position: absolute;
+  top: 56px;
+  right: 22px;
+  margin: 0;
+  transform-origin: 100% 0;
+  transform: rotate(90deg) translateX(100%);
+  color: rgb(255 255 255 / 0.5);
+}
+
+/* ---------------- Manifesto (off-white) ---------------- */
+
+.manifesto {
+  display: grid;
+  grid-template-columns: 1fr 424px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+.manifestoTexto {
+  padding: 88px 64px 72px var(--pad);
+}
+.selo {
+  margin: 0 0 24px;
+  color: var(--fraco-claro);
+}
+.h2 {
+  margin: 0 0 24px;
+  max-width: 15ch;
+  font-size: 38px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.paragrafo {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fraco-claro);
+}
+/* Sangra pela direita e é alta: a fotografia tem proporção, não altura fixa. */
+.manifestoFoto {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  object-position: 42% 38%;
+  filter: grayscale(0.35) contrast(1.04);
+}
+.numeros {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--fio-escuro);
+}
+.numeros > div {
+  padding: 26px var(--pad) 34px;
+}
+.numeros > div + div {
+  border-left: 1px solid var(--fio-escuro);
+  padding-left: 32px;
+}
+.numeros dt {
+  margin-bottom: 10px;
+  color: var(--fraco-claro);
+}
+.numeros dd {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* ---------------- Serviços ---------------- */
+
+.servicos {
+  padding: 84px 0 8px;
+}
+.servicosTitulo {
+  margin: 0 var(--pad) 44px;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #fff;
+}
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Lista editorial numerada, não cartão: o fio é o que separa, e o nome do
+   serviço é a maior coisa da linha. */
+.linha {
+  display: grid;
+  grid-template-columns: 56px 300px minmax(0, 1fr);
+  gap: 40px;
+  align-items: baseline;
+  padding: 26px var(--pad) 28px;
+  border-top: 1px solid var(--fio);
+}
+.linha:last-child {
+  border-bottom: 1px solid var(--fio);
+}
+.linhaIndex {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--fraco);
+}
+.linhaNome {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  color: #fff;
+}
+.linhaTexto {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fraco);
+}
+
+/* ---------------- Obra ---------------- */
+
+.obra {
+  position: relative;
+  height: 460px;
+  margin-top: 76px;
+  overflow: hidden;
+}
+.obraFoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  filter: grayscale(0.5) contrast(1.1) brightness(0.88);
+}
+.obraLamina {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 480px;
+  padding: 36px var(--pad) 40px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+.obraTitulo {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.obraTexto {
+  margin: 0;
+  font-size: 14px;
+  color: var(--fraco-claro);
+}
+
+/* ---------------- Contato ---------------- */
+
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: start;
+  gap: 64px;
+  padding: 88px var(--pad) 76px;
+  background: var(--grafite-2);
+}
+.contatoTitulo {
+  grid-row: 1;
+  margin: 0;
+  max-width: 13ch;
+  font-size: 40px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: #fff;
+}
+.dados {
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 32px;
+  margin: 0;
+  padding-top: 8px;
+}
+.dados dt {
+  margin-bottom: 7px;
+  color: var(--fraco);
+}
+.dados dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--tinta-clara);
+}
+.contatoAcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 15px 26px;
+  background: var(--tinta-clara);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 700;
+}
+.contatoAcao i {
+  font-style: normal;
+  color: var(--azul);
+}
+
+/* ---------------- Rodapé ---------------- */
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px var(--pad);
+  border-top: 1px solid var(--fio);
+  color: var(--fraco);
+}
+.rodape .marcaTexto {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}

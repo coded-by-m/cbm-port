@@ -1,0 +1,371 @@
+/*
+ * Seção 04 — A2, "Architectural Contrast".
+ *
+ * A página lida como um corte de projeto: a grade de doze colunas à vista em
+ * fios de 1px, e uma lâmina off-white mineral que entra pela direita e
+ * sangra na borda. A comparação fica a cavaleiro da fronteira.
+ *
+ * Três decisões que carregam a direção:
+ *
+ * 1. A LÂMINA SANGRA. Se ela parasse na margem, viraria um cartão grande, e
+ *    o briefing pede intervenção delimitada pelo grid — não caixa.
+ * 2. A LÂMINA FICA SOB A TELA 02. A tela convencional é branca e sumiria no
+ *    off-white; sobre grafite ela salta como retângulo colado, que é como
+ *    ela se comporta de verdade. A estratégica é escura e sobre o off-white
+ *    vira peça com plinto. Cada uma ganha o fundo que a mostra melhor — e a
+ *    diferença continua evidente, que é o que prova o ponto.
+ * 3. A GRADE PASSA POR TRÁS DE TUDO E PARA NA LÂMINA. É o que dá a leitura
+ *    de prancha em vez de fundo decorado.
+ */
+
+.secao {
+  --pc-white: #ffffff;
+  --pc-warm: #ebe6de;
+  --pc-soft: #aaa6a0;
+  --pc-fio: rgb(245 242 237 / 0.12);
+  --pc-sinal: rgb(var(--cbm-red));
+  --pc-gutter: clamp(16px, 2.2vw, 32px);
+  --pc-pad: clamp(24px, 5vw, 80px);
+  --pc-medida: 1760px;
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  --papel-fraco: #5a5751;
+
+  position: relative;
+  background: rgb(var(--cbm-raised));
+  color: var(--pc-warm);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* ---------------- A grade à vista ---------------- */
+
+.grade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  max-width: var(--pc-medida);
+  margin: 0 auto;
+  padding: 0 var(--pc-pad);
+  pointer-events: none;
+}
+.gradeFio {
+  justify-self: end;
+  width: 1px;
+  height: 100%;
+  background: rgb(245 242 237 / 0.07);
+}
+/* O eixo central: é nele que a lâmina encosta, então ele é um pouco mais
+   presente que os outros dez. */
+.gradeFio[data-eixo] {
+  background: rgb(245 242 237 / 0.1);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--pc-medida);
+  margin: 0 auto;
+  padding: 0 var(--pc-pad);
+}
+
+/* ---------------- Bloco superior ---------------- */
+
+.cabeca {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pc-gutter);
+  row-gap: clamp(20px, 2vw, 30px);
+  padding: clamp(64px, 6.5vw, 108px) 0 clamp(44px, 5vw, 76px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pc-soft);
+}
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--pc-sinal);
+  transform: rotate(45deg);
+}
+.headline {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.7vw, 42px);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  color: var(--pc-warm);
+}
+.linha {
+  display: block;
+  overflow: hidden;
+}
+.linha > span {
+  display: block;
+}
+/* Fio à esquerda em vez de em cima: a subheadline lê como nota de margem
+   da prancha, não como legenda do título. */
+.subheadline {
+  grid-column: 9 / -1;
+  align-self: end;
+  margin: 0;
+  padding-left: clamp(18px, 1.8vw, 28px);
+  border-left: 1px solid var(--pc-fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: var(--pc-soft);
+}
+
+/* ---------------- Bloco central ---------------- */
+
+.comparacao {
+  position: relative;
+  z-index: 1;
+}
+/* Metade direita, sangrando até a borda da janela. O `left: 50%` é o eixo
+   central da grade: a lâmina encosta no fio do meio. */
+.lamina {
+  position: absolute;
+  left: 50%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--papel);
+}
+.comparacaoInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+  max-width: var(--pc-medida);
+  margin: 0 auto;
+  padding: clamp(36px, 4vw, 64px) var(--pc-pad) clamp(40px, 4.5vw, 72px);
+}
+
+.painel {
+  min-width: 0;
+  clip-path: inset(0% 0% 0% 0%);
+}
+.painel[data-versao="estrategico"] {
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+
+.painelCabeca {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.2vw, 18px);
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+}
+/* O numeral é arquitetônico: grande, no topo da peça, como numeração de
+   prancha. É o que substitui o rótulo pequeno da A1. */
+.numeral {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 2.7vw, 44px);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  color: var(--pc-warm);
+}
+.painel[data-versao="estrategico"] .numeral {
+  color: var(--papel-tinta);
+}
+.painelFio {
+  flex: 1;
+  height: 1px;
+  background: var(--pc-fio);
+  transform: translateY(-0.3em);
+}
+.painel[data-versao="estrategico"] .painelFio {
+  background: rgb(20 20 20 / 0.2);
+}
+.painelRotulo {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(11px, 0.85vw, 13px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pc-soft);
+}
+.painel[data-versao="estrategico"] .painelRotulo {
+  color: var(--papel-fraco);
+}
+/* Dentro da lâmina o fio da moldura tem de ser escuro, ou some no off-white. */
+.painel[data-versao="estrategico"] .quadro {
+  --pc-fio: rgb(20 20 20 / 0.22);
+}
+.painelResumo {
+  margin: clamp(16px, 1.5vw, 22px) 0 0;
+  max-width: 40ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  line-height: 1.6;
+  color: var(--pc-soft);
+}
+.painel[data-versao="estrategico"] .painelResumo {
+  color: var(--papel-fraco);
+}
+
+/* ---------------- Carimbo da prancha ---------------- */
+
+.carimbo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(40px, 4.5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pc-fio);
+}
+.carimbo > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 1.8vw, 26px) clamp(18px, 2vw, 32px) clamp(20px, 2vw, 28px) 0;
+}
+.carimbo > li + li {
+  padding-left: clamp(18px, 2vw, 32px);
+  border-left: 1px solid var(--pc-fio);
+}
+.carimboRotulo {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pc-soft);
+}
+.carimboNota {
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.5;
+  color: var(--pc-warm);
+}
+
+/* ---------------- Bloco inferior ---------------- */
+
+.pe {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pc-gutter);
+  row-gap: clamp(24px, 3vw, 40px);
+  align-items: end;
+  padding: clamp(52px, 5.5vw, 92px) 0 clamp(72px, 7vw, 112px);
+}
+/* A conclusão vira duas vozes: a primeira frase em cinza, a virada em
+   branco. A frase inteira em branco não teria clímax. */
+.conclusao {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--pc-soft);
+}
+.conclusao > span {
+  display: block;
+}
+.conclusao > span[data-virada] {
+  color: var(--pc-white);
+}
+.acao {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 1.6vw, 22px);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 28px;
+  background: var(--pc-warm);
+  color: rgb(var(--cbm-raised));
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.cta:hover {
+  background: var(--pc-white);
+}
+.cta:focus-visible {
+  outline: 2px solid var(--pc-sinal);
+  outline-offset: 3px;
+}
+.nota {
+  margin: 0;
+  max-width: 46ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgb(170 166 160 / 0.88);
+}
+
+/* ---------------- Telas estreitas ---------------- */
+
+@media (max-width: 900px) {
+  .grade {
+    display: none;
+  }
+  .headline,
+  .subheadline,
+  .conclusao,
+  .acao {
+    grid-column: 1 / -1;
+  }
+  .subheadline {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--pc-fio);
+  }
+  .comparacaoInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* Em coluna única a lâmina deixa de ser metade vertical e passa a ser a
+     metade de baixo: a fronteira continua existindo, virada 90°. */
+  .lamina {
+    left: 0;
+    top: 50%;
+  }
+  .painel[data-versao="convencional"] {
+    padding-bottom: clamp(36px, 8vw, 56px);
+  }
+  .painel[data-versao="estrategico"] {
+    padding-top: clamp(36px, 8vw, 56px);
+  }
+  .carimbo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carimbo > li + li {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--pc-fio);
+  }
+}

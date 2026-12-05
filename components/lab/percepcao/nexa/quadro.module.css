@@ -1,0 +1,43 @@
+/*
+ * A moldura das interfaces da Nexa.
+ *
+ * Sem cromo de navegador: barra de endereço, bolinhas de semáforo e sombra
+ * de "cartão flutuante" apareceriam idênticas nas duas e só roubariam área
+ * da coisa comparada. O que delimita a tela é um fio de 1px e o contraste da
+ * própria superfície.
+ *
+ * A proporção é 4:5, de retrato. Uma janela 16:9 mostraria só o hero, e o
+ * argumento da seção está no conjunto da página.
+ */
+
+.quadro {
+  min-width: 0;
+}
+
+.janela {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0d0d0d;
+  outline: 1px solid var(--pc-fio, rgb(241 239 235 / 0.16));
+  outline-offset: -1px;
+}
+
+/* `translateY` antes de `scale`: assim o curso já está em px renderizados e
+   a conta sai do JS. A ordem inversa multiplicaria o deslocamento pela
+   escala e o pan pararia no meio do caminho. */
+.pagina {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  transform-origin: top left;
+  transform: translateY(calc(var(--pan, 0) * var(--curso, 0px))) scale(var(--escala, 1));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina {
+    transform: scale(var(--escala, 1));
+  }
+}

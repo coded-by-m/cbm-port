@@ -1,0 +1,91 @@
+/** Bancada do playground da seção 04: só o chrome de comparação, nunca a peça. */
+
+.main {
+  min-height: 100svh;
+  background: #080808;
+}
+
+/* Espaço de rolagem antes e depois da seção.
+ *
+ * Não é decoração: o pan sincronizado das duas telas é dirigido pela
+ * posição da seção na janela, e numa página que mal passa de uma tela o
+ * curso nunca é percorrido — medido, o `--pan` ia de 0,20 a 0,76 e o topo
+ * das duas interfaces nunca aparecia. Na landing a seção terá vizinhas; no
+ * laboratório, quem faz esse papel é este vazio. Fica mesmo com `?clean=1`,
+ * porque sem ele não dá para avaliar o movimento. */
+.respiro {
+  height: 70svh;
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgb(8 8 8 / 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #262626;
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+}
+
+.grupo {
+  display: flex;
+  gap: 1px;
+  background: #2a2a2a;
+  border: 1px solid #2a2a2a;
+}
+.botao {
+  padding: 8px 14px;
+  min-height: 36px;
+  background: #0e0e0e;
+  color: #9a9a9a;
+  border: 0;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.botao:hover {
+  color: #e6e6e6;
+}
+.botao[data-ativo] {
+  background: #f2f2f2;
+  color: #0a0a0a;
+}
+
+.atalhos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.atalhoRotulo {
+  color: #5c5c5c;
+}
+.atalho {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #2a2a2a;
+  color: #9a9a9a;
+  text-decoration: none;
+}
+.atalho:hover {
+  border-color: #4a4a4a;
+  color: #e6e6e6;
+}
+.atalho:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 2px;
+}
