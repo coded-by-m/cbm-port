@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FillButton } from "@/components/ui/FillButton";
@@ -17,10 +17,13 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
  * Exhibition"). Mesma grade de 12 colunas, superfície e réguas da seção de
  * depoimentos.
  *
+ * Toda peça abre na home do cliente — é a porta de entrada que está sendo
+ * julgada aqui, não uma página interna.
+ *
  * - 01 Machado: palco preto (a superfície do próprio site) na largura toda,
- *   com a vitrine das linhas em vídeo. No celular, os painéis de cada linha.
+ *   com a home no computador e no celular. No celular, só o aparelho.
  * - 02 Nord Arch: superfície mineral off-white, impressões sobrepostas como
- *   numa prancha de arquitetura; a tela do computador ganha vida em vídeo.
+ *   numa prancha de arquitetura.
  * - 03 Zion: computador e celular na mesma linha de base; o celular rola.
  *
  * Só um vídeo toca por vez (o mais visível, com pelo menos metade na tela),
@@ -62,13 +65,19 @@ export function EngineeredExhibition({ motion = true }: { /** `false` desliga en
           <span className={s.rule} data-ex-rule aria-hidden />
         </header>
 
-        {/* 01 — Machado */}
+        {/* 01 — Machado, na largura toda: a home no computador e no celular. */}
         <article id={MACHADO.id} className={s.feature} data-ex-group>
           <StageLink project={MACHADO} className={`${s.stage} ${s.stageMachado}`}>
-            <div className={s.machadoFrame}>
-              <ClipFrame clip={MACHADO.clip} className={s.fill} eager />
+            <div className={`${s.print} ${s.machadoDesk}`}>
+              <Img media={MACHADO.desktop} className={s.fill} eager />
             </div>
-            <LineCycle lines={MACHADO.lines} enabled={motion} />
+            <div className={`${s.print} ${s.printMobile} ${s.machadoPhone}`}>
+              <Img media={MACHADO.phone} className={s.fill} eager />
+            </div>
+            {/* No celular o palco é só o aparelho, inteiro e em pé. */}
+            <div className={s.machadoMobileOnly}>
+              <Img media={MACHADO.mobile} className={s.fill} eager />
+            </div>
           </StageLink>
           <Caption project={MACHADO} wide />
         </article>
@@ -78,7 +87,7 @@ export function EngineeredExhibition({ motion = true }: { /** `false` desliga en
           <article id={NORD.id} className={s.half} data-ex-group>
             <StageLink project={NORD} className={`${s.stage} ${s.stageNord}`}>
               <div className={`${s.print} ${s.nordDesk}`}>
-                <ClipFrame clip={NORD.clip} className={s.fill} />
+                <Img media={NORD.desktop} className={s.fill} />
               </div>
               <div className={`${s.print} ${s.printMobile} ${s.nordMob}`}>
                 <Img media={NORD.mobile} className={s.fill} />
@@ -210,40 +219,6 @@ function ClipFrame({ clip, className, eager = false }: { clip: Clip; className?:
         data-ex-video
       />
       <Img media={clip.poster} className={`${className ?? ""} ${s.poster}`} eager={eager} />
-    </div>
-  );
-}
-
-/** Celular: as três linhas da Machado se revezam enquanto o palco está na tela. */
-function LineCycle({ lines, enabled }: { lines: Media[]; enabled: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !enabled || window.matchMedia(REDUCED).matches) return;
-    let timer: number | undefined;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        window.clearInterval(timer);
-        if (e.isIntersecting) timer = window.setInterval(() => setActive((i) => (i + 1) % lines.length), 2600);
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.clearInterval(timer);
-    };
-  }, [enabled, lines.length]);
-
-  return (
-    <div ref={ref} className={s.cycle}>
-      {lines.map((m, i) => (
-        <span key={m.src} className={s.cycleItem} data-on={i === active || undefined} aria-hidden={i !== active}>
-          <Img media={m} className={s.fill} />
-        </span>
-      ))}
     </div>
   );
 }

@@ -5,10 +5,19 @@
  * public/lab/projetos. Poster de cada vídeo = primeiro quadro dele, para a
  * troca imagem → vídeo não ter salto.
  *
- * As capturas da Machado passam por `scripts/crop-lp-media.py`, que corta o
- * cabeçalho e os botões do site do cliente: dentro de uma seção que existe
- * para gerar um clique no WhatsApp da Coded by M, um botão verde de WhatsApp
- * de outra marca é affordance falsa.
+ * **Toda peça abre na home do cliente.** A primeira versão mostrava páginas
+ * internas — a vitrine de linhas da Machado e o "Destaques" da Nord, este
+ * capturado meio-rolagem, com a legenda fatiada ao meio. Quem chega aqui está
+ * julgando se o site é bom: tem que ver a porta de entrada, bem enquadrada.
+ * As capturas das homes já existiam (foram feitas para o protótipo da hero).
+ *
+ * O que saiu de cena está em `landing-media/projetos/fora-de-uso/` (fora do
+ * git, no disco): a vitrine de linhas da Machado em vídeo e o acordeão de
+ * destaques da Nord. São material bom no lugar errado — podem voltar como um
+ * segundo tempo da peça, depois da home. O script que recortava os botões do
+ * cliente dessas capturas está em `scripts/crop-lp-media.py` no commit
+ * `2e1aaf8`; nas capturas das homes os botões aparecem em escala pequena,
+ * dentro de uma tela desenhada, e leem como parte do que está sendo mostrado.
  *
  * Ressalvas registradas na biblioteca:
  * - Machado: as capturas são da versão `feat/integracao-nov`, ainda não
@@ -67,22 +76,27 @@ export const MACHADO = {
     "Uma presença digital construída para transmitir a robustez de uma empresa industrial e facilitar novas conexões comerciais.",
   /** Sem link: o domínio no ar ainda serve a versão anterior (ver topo). */
   site: undefined,
-  /** Desktop: a vitrine fixada trocando Linha Leve → Média → Pesada. */
-  clip: {
-    video: `${P}/machado-vitrine.mp4`,
-    poster: {
-      src: `${P}/machado-vitrine-poster.webp`,
-      width: 1920,
-      height: 740,
-      alt: "Vitrine do site da Machado Plataformas mostrando a Linha Leve de plataformas para guincho",
-    },
-  } satisfies Clip,
-  /** Celular: o painel de cada linha, na versão mobile do site. */
-  lines: [
-    { src: `${P}/machado-linha-leve.webp`, width: 780, height: 860, alt: "Linha Leve no site mobile da Machado Plataformas" },
-    { src: `${P}/machado-linha-media.webp`, width: 780, height: 860, alt: "Linha Média no site mobile da Machado Plataformas" },
-    { src: `${P}/machado-linha-pesada.webp`, width: 780, height: 860, alt: "Linha Pesada no site mobile da Machado Plataformas" },
-  ] satisfies Media[],
+  /** A primeira tela da home, no computador. */
+  desktop: {
+    src: `${P}/machado-home-desktop.webp`,
+    width: 1920,
+    height: 1200,
+    alt: "Primeira tela da home da Machado Plataformas no computador",
+  } satisfies Media,
+  /** A mesma home no celular, sobreposta à tela do computador. */
+  phone: {
+    src: `${P}/machado-home-phone.webp`,
+    width: 520,
+    height: 1125,
+    alt: "Home da Machado Plataformas no celular",
+  } satisfies Media,
+  /** No celular a composição é só o aparelho, em pé e inteiro. */
+  mobile: {
+    src: `${P}/machado-home-mobile.webp`,
+    width: 780,
+    height: 1420,
+    alt: "Home da Machado Plataformas no celular",
+  } satisfies Media,
 };
 
 export const NORD = {
@@ -94,16 +108,17 @@ export const NORD = {
   site: "nord-arch.vercel.app",
   description:
     "Uma exploração autoral que traduz a sofisticação da arquitetura em uma experiência digital de alto padrão.",
-  /** Desktop: o acordeão de projetos em destaque abrindo uma foto por vez. */
-  clip: {
-    video: `${P}/nord-destaques.mp4`,
-    poster: {
-      src: `${P}/nord-destaques-poster.webp`,
-      width: 1280,
-      height: 800,
-      alt: "Seção de projetos em destaque do site Nord Arch, com fotografias de casas em acordeão",
-    },
-  } satisfies Clip,
+  /**
+   * A primeira tela da home. Substituiu o vídeo do acordeão de "Destaques":
+   * aquela captura pegava a seção meio-rolagem, com a legenda das casas
+   * cortada ao meio pela borda do quadro.
+   */
+  desktop: {
+    src: `${P}/nord-home-desktop.webp`,
+    width: 1120,
+    height: 700,
+    alt: "Primeira tela da home do site Nord Arch no computador",
+  } satisfies Media,
   mobile: {
     src: `${P}/nord-pleat-mobile.webp`,
     width: 520,

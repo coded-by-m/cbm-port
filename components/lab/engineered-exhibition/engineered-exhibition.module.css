@@ -161,21 +161,30 @@
   opacity: 0;
 }
 
-/* 01 — faixa na largura toda da grade: o preto do palco é o preto do próprio
-   site. A proporção é a do recorte (scripts/crop-lp-media.py), que tirou o
-   cabeçalho e os botões do cliente e deixou caminhão, título e descrição. */
+/* 01 — na largura toda da grade: o preto do palco é o preto do próprio site.
+   A home no computador e, sobreposta, a mesma home no celular. */
 .feature {
   margin: clamp(32px, 3.4vw, 48px) 0 0;
 }
 .stageMachado {
-  aspect-ratio: 1920 / 740;
+  aspect-ratio: 16 / 8;
   background: #000;
 }
-.machadoFrame {
-  position: absolute;
-  inset: 0;
+/* Margens iguais dos dois lados (8%) e o celular alto o bastante para passar
+   acima e abaixo da linha do computador: os dois aparelhos formam um bloco,
+   em vez de um retângulo grande e um selinho perdido no canto. */
+.machadoDesk {
+  left: 8%;
+  top: 8%;
+  width: 60%;
 }
-.cycle {
+.machadoPhone {
+  right: 8%;
+  bottom: 8%;
+  width: 19%;
+}
+/* O aparelho inteiro, só no celular (ver o bloco de ≤719px). */
+.machadoMobileOnly {
   display: none;
 }
 
@@ -190,21 +199,22 @@
   aspect-ratio: 390 / 844;
 }
 
-/* 02 — prancha mineral: a tela do celular corta a do computador, com um
-   passe-partout da própria superfície em volta. */
+/* 02 — prancha mineral. Os dois aparelhos lado a lado, sem se tocar: o
+   logotipo da home da Nord ("N O R D" em cima, "A R C H" embaixo) ocupa a
+   largura inteira da tela, então qualquer sobreposição come uma letra. */
 .stageNord {
   aspect-ratio: 16 / 11;
   background: var(--ex-mineral);
 }
 .nordDesk {
   left: 5%;
-  top: 8%;
-  width: 80%;
+  top: 14%;
+  width: 66%;
 }
 .nordMob {
   right: 5%;
-  bottom: 8%;
-  width: 22%;
+  bottom: 10%;
+  width: 20%;
   outline: 6px solid var(--ex-mineral);
 }
 
@@ -438,33 +448,25 @@
   .feature {
     margin-top: 28px;
   }
-  /* No celular a faixa de 2,6:1 teria 150px de altura: ilegível. Entra a
-     composição vertical, com os painéis de cada linha (já sem os botões do
-     cliente) se revezando. */
+  /* No celular a composição de dois aparelhos não cabe: fica o celular
+     sozinho, inteiro e em pé, de ponta a ponta da tela. */
+  /* A proporção é a da própria captura: cortar em qualquer outra altura
+     fatiava a frase da home no meio. */
   .stageMachado {
-    aspect-ratio: 780 / 860;
+    aspect-ratio: 780 / 1420;
     margin-inline: calc(-1 * var(--ex-pad-x));
     outline: 0;
   }
-  .machadoFrame {
+  .machadoDesk,
+  .machadoPhone {
     display: none;
   }
-  .cycle {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .cycleItem {
+  .machadoMobileOnly {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transition: opacity 0.9s ease;
+    display: block;
   }
-  .cycleItem[data-on] {
-    opacity: 1;
-  }
-  .cycleItem img {
+  .machadoMobileOnly img {
     object-fit: contain;
     object-position: top center;
   }
@@ -484,15 +486,17 @@
   .stageZion {
     aspect-ratio: 4 / 5;
   }
+  /* Mesma regra do desktop, empilhada: o aparelho desce para baixo da tela
+     do computador em vez de cair em cima do logotipo. */
   .nordDesk {
-    left: 6%;
-    top: 6%;
-    width: 88%;
+    left: 5%;
+    top: 5%;
+    width: 80%;
   }
   .nordMob {
-    right: 7%;
-    bottom: 6%;
-    width: 40%;
+    right: 5%;
+    bottom: 4%;
+    width: 26%;
     outline-width: 5px;
   }
   /* Diagonal inversa à do Nord: computador embaixo, celular em cima à
