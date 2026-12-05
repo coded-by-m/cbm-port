@@ -4,6 +4,7 @@ import { useState } from "react";
 import { EngineeredExhibition } from "@/components/lab/engineered-exhibition/EngineeredExhibition";
 import { Sangria } from "./sangria/Sangria";
 import { Prancha } from "./prancha/Prancha";
+import { Mosaico } from "./mosaico/Mosaico";
 import { FALTA_CAPTURAR } from "./data";
 import s from "./exposicao-lab.module.css";
 
@@ -16,17 +17,19 @@ import s from "./exposicao-lab.module.css";
  *           se ela mudar, a comparação acompanha)
  *   a       "Sangria" — escala e superfície por projeto
  *   b       "Prancha" — rigor editorial e vazio medido
+ *   c       "Mosaico" — a grade de cinco colunas da Aino, peça = fragmento
  *
- * Parâmetros: `?v=atual|a|b`, `?static=1` (sem motion, para screenshot),
+ * Parâmetros: `?v=atual|a|b|c`, `?static=1` (sem motion, para screenshot),
  * `?clean=1` (sem esta barra).
  */
 
-export type Versao = "atual" | "a" | "b";
+export type Versao = "atual" | "a" | "b" | "c";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
   { id: "atual", rotulo: "Atual", nota: "o que está no ar hoje" },
   { id: "a", rotulo: "A · Sangria", nota: "escala, superfície por projeto" },
   { id: "b", rotulo: "B · Prancha", nota: "rigor editorial, vazio medido" },
+  { id: "c", rotulo: "C · Mosaico", nota: "grade de 5 colunas, peça = fragmento" },
 ];
 
 export function ExposicaoLab({
@@ -70,7 +73,7 @@ export function ExposicaoLab({
         <aside className={s.painelFalta}>
           <h2>O que precisa ser produzido</h2>
           <p className={s.painelIntro}>
-            As duas alternativas usam só captura real. Onde a matéria-prima não dá conta, está
+            As alternativas usam só captura real. Onde a matéria-prima não dá conta, está
             listado aqui — com a proporção e a rotina que produz cada peça.
           </p>
           <ol>
@@ -102,6 +105,7 @@ export function ExposicaoLab({
         {v === "atual" && <EngineeredExhibition motion={!estatico} />}
         {v === "a" && <Sangria estatico={estatico} />}
         {v === "b" && <Prancha estatico={estatico} />}
+        {v === "c" && <Mosaico estatico={estatico} />}
       </div>
     </main>
   );
