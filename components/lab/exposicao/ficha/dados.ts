@@ -9,16 +9,24 @@ import { MACHADO, NORD, ZION, type Projeto } from "../data";
  * próprio cliente — o da Eton se funde com o preto da página, o da All Blues
  * vive sobre um off-white.
  *
- * A REGRA QUE ORIGINOU ESTA DIREÇÃO: todas as imagens de um bloco saem da
- * MESMA captura do MESMO dia. A alternativa C misturou, na mesma fileira, o
- * desktop da Machado de 11/11 (hero claro, caminhão de estúdio) com o celular
- * de 04/12 (hero escuro, fotografia real) — dois sites visualmente distintos
- * lado a lado. É o que o Matheus leu como desconexo, e com razão.
+ * DUAS REGRAS, cada uma vinda de um defeito real:
  *
- * Procedência, uma linha por projeto, sem exceção:
+ * 1. Todas as imagens de um bloco saem da MESMA captura do MESMO dia. A
+ *    alternativa C misturou, na mesma fileira, o desktop da Machado de 11/11
+ *    (hero claro, caminhão de estúdio) com o celular de 04/12 (hero escuro,
+ *    fotografia real) — dois sites visualmente distintos lado a lado.
+ *
+ * 2. Cada chapa é uma SEÇÃO INTEIRA do site, de fronteira a fronteira. A
+ *    primeira versão desta direção empilhava fatias tiradas do meio das
+ *    páginas: uma delas era 89% preta, outra terminava em cima de um botão,
+ *    a da Nord cortava a tira de fotos no meio. Agora todo corte cai numa
+ *    fronteira de seção medida no pixel, e `scripts/recorta-ficha.py`
+ *    recusa chapa sem conteúdo e avisa junta com salto violento.
+ *
+ * Procedência, uma captura por projeto, sem exceção:
  *
  *   Machado  public/lab/hero-exhibition/machado-tall.webp   04/12  (versão nova)
- *   Nord     public/cases/nord-arch/hero-*.webp             11/11
+ *   Nord     public/cases/nord-arch/desktop-tall.webp       11/11
  *   Zion     public/lab/hero-exhibition/zion-desktop.webp   03/12
  *
  * A Zion tem UM bloco com UMA imagem porque existe uma única captura do site.
@@ -61,20 +69,20 @@ export const BLOCOS: Bloco[] = [
       {
         src: `${P}/machado-1.webp`,
         width: 1400,
-        height: 864,
+        height: 875,
         alt: "Primeira tela do site da Machado Plataformas, com a fotografia do guincho carregando um veículo",
-      },
-      {
-        src: `${P}/machado-3.webp`,
-        width: 1400,
-        height: 812,
-        alt: "Página da linha leve da Machado Plataformas, com o guincho vermelho",
       },
       {
         src: `${P}/machado-2.webp`,
         width: 1400,
-        height: 984,
-        alt: "Seção de avaliações do site da Machado Plataformas, com a nota 5,0 no Google Maps",
+        height: 869,
+        alt: "Seção “Feito aqui” do site da Machado Plataformas, com os números da fábrica e o vídeo da produção",
+      },
+      {
+        src: `${P}/machado-3.webp`,
+        width: 1400,
+        height: 1616,
+        alt: "Seção de avaliações do site da Machado Plataformas, com a nota 5,0 no Google Maps e seis depoimentos",
       },
     ],
     coluna: 1,
@@ -98,8 +106,8 @@ export const BLOCOS: Bloco[] = [
       {
         src: `${P}/nord-2.webp`,
         width: 1400,
-        height: 656,
-        alt: "Tira de fotografias de arquitetura em preto e branco no site Nord Arch",
+        height: 942,
+        alt: "Seção “Primeiro o lugar. Depois o projeto.” do site Nord Arch, com a fotografia da Steppe House",
       },
     ],
     coluna: 2,
