@@ -1,0 +1,532 @@
+/*
+ * Hero "Aparelho". Engineered Minimalism, Dark Edition: fundo grafite,
+ * estrutura off-white, um sinal vermelho raro (CTA e chave da legenda).
+ *
+ * Um único ambiente de estúdio: luz-chave de cima à esquerda, um pouco à
+ * frente; superfície grafite fosca que se dissolve no fundo. Todo material
+ * (alumínio escuro, vidro preto, telas) responde a essa mesma luz.
+ */
+
+.hero {
+  --hd-structure: #f5f2ed;
+  --hd-signal: rgb(var(--cbm-red));
+  --hd-rule: rgb(245 242 237 / 0.1);
+  --hd-pad-x: clamp(24px, 5vw, 80px);
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgb(var(--cbm-base));
+  color: var(--hd-structure);
+}
+
+/* ================= Palco 3D ================= */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Estado final sem JS (o GSAP assume o valor exato). */
+  perspective: 2400px;
+  perspective-origin: 72% 37.5%;
+  pointer-events: none;
+}
+
+/*
+ * Fundo infinito de estúdio: a luz-chave rebate de leve na parede atrás da
+ * composição e cai no grafite da página. Neutro, sem cor.
+ */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(52% 62% at 70% 38%, rgb(30 30 33) 0%, rgb(20 20 22) 46%, transparent 78%),
+    linear-gradient(to bottom, rgb(14 14 16), rgb(var(--cbm-base)) 82%);
+}
+
+.rig,
+.tilt,
+.cam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.rig {
+  --k: 0.585;
+  transform: translate3d(22vw, -12.5svh, 0) scale(var(--k));
+}
+.tilt,
+.cam {
+  left: 0;
+  top: 0;
+}
+
+/* ---------- Corpo dos aparelhos: alumínio grafite anodizado ---------- */
+
+.face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backface-visibility: hidden;
+}
+.faceFront,
+.faceBack {
+  border-radius: 16px;
+}
+.faceBack {
+  background: linear-gradient(150deg, #2a2a2e, #161618 55%, #0d0d0f);
+}
+.faceSideL {
+  background: linear-gradient(to bottom, #3c3c42, #222226 55%, #111113);
+}
+/* A borda que a câmera enxerga fica de costas para a luz: meio-tom, com o fio
+   de luz só no alto, onde o chanfro pega a chave. */
+.faceSideR {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent 14%),
+    linear-gradient(to bottom, #4a4a51, #2a2a2f 40%, #17171a 100%);
+}
+/* O topo encara a luz: o tom mais claro da peça. */
+.faceTop {
+  background: linear-gradient(to right, #7c7c84, #a6a6ae 35%, #6a6a71 75%, #4d4d53);
+}
+.faceBottom {
+  background: #0a0a0b;
+}
+
+.monitor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/*
+ * Frente: vidro preto de ponta a ponta. A aresta pega luz em cima e à
+ * esquerda (de onde vem a chave) e apaga embaixo e à direita.
+ */
+.bezel,
+.deviceBody {
+  background: linear-gradient(135deg, #0e0e10, #050506 60%, #030304);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.2),
+    inset -1px -1px 0 rgb(255 255 255 / 0.035),
+    inset 0 0 0 2px #1c1c20;
+}
+.bezel {
+  display: grid;
+  place-items: center;
+}
+
+.screen,
+.deviceScreen {
+  overflow: hidden;
+  background: #000;
+}
+.screen {
+  position: relative;
+  border-radius: 3px;
+}
+.deviceScreen {
+  position: absolute;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  user-select: none;
+}
+
+/* Exposição de fotografia: a tela nunca é mais clara que a cena pede, e o
+   painel escurece um pouco nas bordas, como um painel de verdade. */
+.exposure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 120% at 40% 30%, transparent 55%, rgb(0 0 0 / 0.22)),
+    rgb(0 0 0 / 0.06);
+}
+
+/* Tela desligada: preto. Acende na entrada. */
+.power {
+  position: absolute;
+  inset: 0;
+  background: #020203;
+  opacity: 0;
+}
+
+/* Reflexo da luz-chave no vidro: uma faixa larga e muito tênue, em cima à esquerda. */
+.glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 0.085) 0%, rgb(255 255 255 / 0.025) 26%, transparent 40%),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03), transparent 22%);
+}
+
+/* Pé do monitor: placa inclinada e base fina, no mesmo alumínio. */
+.stand {
+  position: absolute;
+  left: 50%;
+  width: 150px;
+  height: 290px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #2a2a2f, #4a4a51 30%, #2b2b30 64%, #151517);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.foot {
+  position: absolute;
+  left: 50%;
+  width: 300px;
+  height: 210px;
+  border-radius: 10px;
+  background: linear-gradient(150deg, #55555c, #303035 50%, #1c1c1f);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Superfície e sombras ---------- */
+
+.floor,
+.shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+/* Tampo fosco: mais claro onde a chave cai, some no fundo antes da borda. */
+.floor {
+  width: 6400px;
+  height: 5200px;
+  background: radial-gradient(
+    closest-side at 50% 47%,
+    rgb(46 46 50) 0%,
+    rgb(34 34 38) 16%,
+    rgb(22 22 25 / 0.92) 34%,
+    rgb(16 16 18 / 0.6) 52%,
+    transparent 74%
+  );
+}
+.shadow_contact {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.55) 55%, transparent);
+}
+.shadow_cast {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.28) 55%, transparent);
+}
+/* Aparelho deitado: oclusão densa nas bordas, penumbra larga em volta. */
+.shadow_rect {
+  border-radius: 40px;
+  background: rgb(0 0 0 / 0.8);
+  box-shadow:
+    0 0 18px 6px rgb(0 0 0 / 0.7),
+    0 0 90px 40px rgb(0 0 0 / 0.38);
+}
+
+/* ---------- Celular e tablets ---------- */
+
+.device {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* Apoio atrás dos aparelhos em pé. */
+.kick {
+  position: absolute;
+  left: 50%;
+  transform-origin: 50% 0;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #36363c, #1a1a1d);
+}
+
+/* ================= Moldura e texto ================= */
+
+.frame {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(88px, 11vh, 124px) var(--hd-pad-x) clamp(24px, 4vh, 40px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  pointer-events: none;
+}
+.frame a,
+.frame button {
+  pointer-events: auto;
+}
+
+.rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.ruleTop {
+  padding-bottom: clamp(14px, 2vh, 20px);
+  border-bottom: 1px solid var(--hd-rule);
+}
+.ruleBottom {
+  padding-top: clamp(14px, 2vh, 20px);
+  border-top: 1px solid var(--hd-rule);
+}
+.meta {
+  font-family: "Satoshi", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+  white-space: nowrap;
+}
+
+/*
+ * Coluna de texto: alinhada à régua, largura de leitura, e a mídia começa
+ * depois dela — o texto nunca fica por cima de um aparelho no desktop.
+ */
+.copy {
+  align-self: center;
+  max-width: 38rem;
+  padding: clamp(24px, 4vh, 48px) 0;
+}
+.eyebrow {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+.h1 {
+  margin: clamp(18px, 2.6vh, 26px) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.15vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--hd-structure);
+  /* Quebra em três tempos: "Um site à altura / do que você / construiu." */
+  max-width: 12.6em;
+}
+.sub {
+  margin: clamp(18px, 2.6vh, 26px) 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.62;
+  color: rgb(var(--cbm-gray-200));
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+.cta {
+  margin-top: clamp(28px, 4vh, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.micro {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: rgb(var(--cbm-gray-400));
+}
+
+/* ---------- Legenda e pular ---------- */
+
+.caps {
+  display: grid;
+}
+.cap {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  gap: 14px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.capIdx {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgb(var(--cbm-gray-500));
+  font-variant-numeric: tabular-nums;
+}
+.capKey {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hd-signal);
+}
+.capVal {
+  font-family: "Satoshi", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgb(var(--cbm-gray-200));
+}
+
+.skip {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease,
+    visibility 0s 300ms,
+    color 150ms ease;
+}
+.hero[data-playing] .skip {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 300ms ease 600ms,
+    color 150ms ease;
+}
+.skip:hover {
+  color: var(--hd-structure);
+}
+.skip:focus-visible {
+  outline: 2px solid var(--hd-signal);
+  outline-offset: 4px;
+}
+
+/* ---------- Antes da hidratação ---------- */
+
+/* visibility (não opacity): opacity num pai com preserve-3d achata a cena. */
+.hero[data-armed] .cam {
+  visibility: hidden;
+  animation: hdFailsafe 0s linear 3s forwards;
+}
+@keyframes hdFailsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---------- Enquadramento final sem JS, por faixa de tela ---------- */
+
+@media (max-width: 1299px) {
+  .rig {
+    --k: 0.54;
+  }
+}
+@media (max-width: 1099px) {
+  .rig {
+    --k: 0.46;
+  }
+}
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .rig {
+    --k: 0.78;
+  }
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width: 899px) {
+  .stage {
+    perspective-origin: 53.5% 22%;
+  }
+  .backdrop {
+    background:
+      radial-gradient(80% 36% at 50% 26%, rgb(30 30 33) 0%, rgb(20 20 22) 50%, transparent 82%),
+      linear-gradient(to bottom, rgb(14 14 16), rgb(var(--cbm-base)) 60%);
+  }
+  .rig {
+    --k: 0.24;
+    transform: translate3d(3.5vw, -28svh, 0) scale(var(--k));
+  }
+  .frame {
+    padding-top: clamp(80px, 10vh, 96px);
+  }
+  .ruleTop .meta:last-child {
+    display: none;
+  }
+  /* No celular a cena fica em cima e o texto embaixo, sobre o grafite. */
+  .copy {
+    position: relative;
+    align-self: end;
+    padding: 0 0 clamp(16px, 3vh, 28px);
+  }
+  .copy::before {
+    content: "";
+    position: absolute;
+    inset: -3vh -24px 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(var(--cbm-base)) 80%, transparent);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+  .h1 {
+    font-size: clamp(25px, 7.2vw, 32px);
+    margin-top: 12px;
+  }
+  .sub {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-top: 12px;
+  }
+  .cta {
+    margin-top: 22px;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .cta > :first-child {
+    justify-content: center;
+    padding: 18px 20px;
+    font-size: 12px;
+  }
+  .micro {
+    font-size: 12px;
+    text-align: center;
+  }
+  .capVal {
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+@media (max-width: 899px) and (min-width: 480px) {
+  .rig {
+    --k: 0.33;
+  }
+}
+@media (max-width: 899px) and (min-width: 700px) {
+  .rig {
+    --k: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-armed] .cam {
+    visibility: visible;
+    animation: none;
+  }
+}

@@ -150,6 +150,15 @@ export default function LabPage() {
                 →
               </span>
             </Link>
+            <Link
+              href="/lab/hero-exhibition"
+              className="pointer-events-auto inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.3em] text-neutral-400 transition-colors hover:text-neutral-100"
+            >
+              Hero digital exhibition
+              <span className="text-[#FB3640]" aria-hidden>
+                →
+              </span>
+            </Link>
           </div>
         </header>
 
