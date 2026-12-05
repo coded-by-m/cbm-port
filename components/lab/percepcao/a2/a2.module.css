@@ -57,10 +57,15 @@
   height: 100%;
   background: rgb(245 242 237 / 0.07);
 }
-/* O eixo central: é nele que a lâmina encosta, então ele é um pouco mais
-   presente que os outros dez. */
+/* O eixo central faz trabalho de verdade: é nele que a lâmina encosta, e
+   acima e abaixo da comparação ele é a continuação visível da aresta dela —
+   uma linha só, feita de dois materiais. Então ele se lê, e os outros dez
+   continuam sussurro de construção.
+   Estava em 0,1 contra 0,07: três pontos de diferença não se enxergam, e a
+   grade virava onze fios iguais sem motivo. Nenhuma das referências desenha
+   onze linhas de altura inteira — elas desenham poucas, onde algo acontece. */
 .gradeFio[data-eixo] {
-  background: rgb(245 242 237 / 0.1);
+  background: rgb(245 242 237 / 0.2);
 }
 
 .inner {
@@ -230,33 +235,33 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  margin: clamp(40px, 4.5vw, 72px) 0 0;
+  margin: clamp(26px, 2.8vw, 44px) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--pc-fio);
 }
+/* O padding era de um bloco de duas partes (rótulo + nota de duas linhas).
+   Com a nota fora, sobravam 54px de ar em volta de uma linha de 21px e os
+   três termos boiavam no meio de uma faixa de 76px. A faixa agora é justa:
+   o termo pendura embaixo do fio de cima, como linha de índice. */
 .carimbo > li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: clamp(18px, 1.8vw, 26px) clamp(18px, 2vw, 32px) clamp(20px, 2vw, 28px) 0;
+  padding: clamp(13px, 1.2vw, 17px) clamp(18px, 2vw, 32px) clamp(14px, 1.3vw, 18px) 0;
 }
 .carimbo > li + li {
   padding-left: clamp(18px, 2vw, 32px);
   border-left: 1px solid var(--pc-fio);
 }
+/* Sem a nota embaixo, o termo é o carimbo inteiro: ele sobe do corpo de
+   legenda (10px cinza) para o corpo que era da nota, em off-white. A 10px
+   cinza, três palavras soltas numa faixa de 1760px leriam como rodapé
+   esquecido em vez de legenda de prancha. */
 .carimboRotulo {
   font-family: "Satoshi", sans-serif;
   font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.4;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--pc-soft);
-}
-.carimboNota {
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(13px, 1vw, 15px);
-  line-height: 1.5;
   color: var(--pc-warm);
 }
 

@@ -82,10 +82,14 @@ export type VersaoId = (typeof VERSOES)[number]["id"];
  * correspondente DENTRO das duas interfaces — a marcação existe nos dois
  * lados para a anotação poder apontar para o par.
  */
+/* As três diferenças que o carimbo da A2 nomeia. Só os termos: as notas
+ * explicativas que existiam aqui eram copy não aprovada, e o briefing veda
+ * texto comercial que o cliente não assinou. O termo sozinho basta — quem
+ * olha as duas telas já viu a diferença; a palavra só a nomeia. */
 export const DIFERENCAS = [
-  { id: "hierarquia", rotulo: "Hierarquia", nota: "O que importa vem primeiro, e maior." },
-  { id: "enquadramento", rotulo: "Enquadramento", nota: "A fotografia é composta, não encaixada." },
-  { id: "respiro", rotulo: "Respiro", nota: "O vazio é medido. Ele é que dá valor ao que fica." },
+  { id: "hierarquia", rotulo: "Hierarquia" },
+  { id: "enquadramento", rotulo: "Enquadramento" },
+  { id: "respiro", rotulo: "Respiro" },
 ] as const;
 
 /* ------------------------------------------------------------------ *

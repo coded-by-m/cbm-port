@@ -27,9 +27,9 @@ gsap.registerPlugin(ScrollTrigger);
  * melhor, e mesmo assim a diferença de percepção fica evidente — é esse o
  * teste honesto.
  *
- * A legenda de três linhas embaixo é o que esta direção tem e a A1 não: um
- * carimbo de prancha, nomeando as três diferenças que importam. Três, não
- * dez: a seção vende percepção, não dá aula.
+ * A faixa embaixo é o que esta direção tem e a A1 não: um carimbo de
+ * prancha com três termos — Hierarquia, Enquadramento, Respiro. Só os
+ * termos. Três, não dez, e sem glosa: a seção vende percepção, não dá aula.
  */
 export function ArchitecturalContrast({ estatico = false }: { estatico?: boolean }) {
   const raiz = useRef<HTMLElement>(null);
@@ -163,12 +163,12 @@ export function ArchitecturalContrast({ estatico = false }: { estatico?: boolean
       </div>
 
       <div className={s.inner}>
-        {/* O carimbo da prancha: nomeia as três diferenças e para por aí. */}
+        {/* O carimbo da prancha: nomeia as três diferenças e para aí mesmo.
+            Sem nota explicativa — a comparação acima já fez o argumento. */}
         <ul className={s.carimbo} data-carimbo>
           {DIFERENCAS.map((d) => (
             <li key={d.id}>
               <span className={s.carimboRotulo}>{d.rotulo}</span>
-              <span className={s.carimboNota}>{d.nota}</span>
             </li>
           ))}
         </ul>
