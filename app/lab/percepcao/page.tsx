@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Laboratório · percepção de valor
  * Creative Playground da seção 04 (Perception Shift). Herda o noindex de
  * `app/lab/layout.tsx`.
  *
- *   ?v=a1|a2    direção aberta (padrão: a1)
+ *   ?v=a1|a2    direção aberta (padrão: a2, a direção definida)
  *   ?static=1   sem motion (screenshot)
  *   ?clean=1    sem a barra do laboratório
  */
@@ -20,7 +20,7 @@ export default function PercepcaoLabPage({
     const v = searchParams[k];
     return Array.isArray(v) ? v[0] : v;
   };
-  const inicial: Versao = um("v") === "a2" ? "a2" : "a1";
+  const inicial: Versao = um("v") === "a1" ? "a1" : "a2";
 
   return <PercepcaoLab inicial={inicial} estatico={um("static") === "1"} limpo={um("clean") === "1"} />;
 }

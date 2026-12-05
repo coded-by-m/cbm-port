@@ -14,6 +14,11 @@ import s from "./percepcao-lab.module.css";
  *   a1  "Editorial Contrast"      grafite do começo ao fim, dois plintos
  *   a2  "Architectural Contrast"  intervenção off-white, grade aparente
  *
+ * A A2 é a direção DEFINIDA (aprovada em 05/12/2026) e por isso é a que
+ * abre. A A1 fica porque o usuário gostou dela também e porque uma segunda
+ * leitura da mesma copy é útil de ter à mão — não porque a escolha esteja
+ * em aberto.
+ *
  * As duas usam a mesma copy aprovada e as MESMAS duas interfaces da Nexa —
  * o que está em teste é a direção de arte da seção, não a demonstração.
  *
@@ -24,12 +29,12 @@ import s from "./percepcao-lab.module.css";
 export type Versao = "a1" | "a2";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
-  { id: "a1", rotulo: "A1 · Editorial Contrast", nota: "grafite contínuo, plintos cromáticos" },
-  { id: "a2", rotulo: "A2 · Architectural Contrast", nota: "intervenção off-white, grade aparente" },
+  { id: "a2", rotulo: "A2 · Architectural Contrast", nota: "direção definida — intervenção off-white, grade aparente" },
+  { id: "a1", rotulo: "A1 · Editorial Contrast", nota: "alternativa — grafite contínuo, plintos cromáticos" },
 ];
 
 export function PercepcaoLab({
-  inicial = "a1",
+  inicial = "a2",
   estatico = false,
   limpo = false,
 }: {

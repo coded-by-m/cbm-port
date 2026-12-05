@@ -15,16 +15,40 @@ import s from "./quadro.module.css";
  *
  * O PAN. A janela é mais curta que a página, e a página sobe conforme a
  * seção rola. O deslocamento vem de `--pan` (0 a 1), que o componente pai
- * anima uma vez e as duas molduras leem — então as duas andam juntas, do
- * topo ao rodapé, e a comparação nunca mostra uma versão numa parte da
- * página e a outra em outra. Cada uma percorre o próprio curso porque as
- * duas páginas têm alturas diferentes; o que está sincronizado é o
- * progresso, não o pixel.
+ * anima uma vez e as duas molduras leem.
  *
- * `--curso` é medido aqui, em px já escalados, e recalculado quando a
- * moldura muda de tamanho. Sem isso, o pan ou sobra (mostra fundo embaixo da
- * página) ou falta (nunca chega ao rodapé).
+ * O CURSO É COMUM ÀS DUAS. Cada moldura mede o próprio curso possível — em
+ * px já escalados — mas quem manda é o MENOR dos dois, escrito em `--curso`
+ * no elemento da comparação e herdado pelas duas. Antes cada uma percorria
+ * o seu, e o progresso ficava sincronizado sem o pixel estar: depois que a
+ * tela 01 encolheu, ela percorria 76px contra 623px da 02, uma ficava
+ * praticamente parada e a outra rolava o site inteiro. Parecia defeito, e
+ * quebrava o "enquadramento consistente" que a seção promete — se as duas
+ * telas andam distâncias diferentes, não é mais a mesma régua. Pelo menor,
+ * as duas andam o mesmo tanto e nenhuma passa do próprio rodapé.
+ *
+ * Fora de uma comparação (`[data-comparacao]`), a moldura volta a percorrer
+ * o curso que ela mesma mediu.
  */
+
+/**
+ * Lê o curso que cada moldura do grupo mediu e publica o menor deles no
+ * grupo. Roda a cada medição de qualquer uma das molduras, então o valor se
+ * corrige sozinho quando a segunda termina de medir ou quando uma foto
+ * entra e muda a altura de uma das páginas.
+ */
+function sincronizaCurso(janela: HTMLElement) {
+  const grupo = janela.closest<HTMLElement>("[data-comparacao]");
+  if (!grupo) {
+    janela.style.setProperty("--curso", `${-Number(janela.dataset.curso ?? 0)}px`);
+    return;
+  }
+  const medidos = Array.from(grupo.querySelectorAll<HTMLElement>("[data-curso]")).map(
+    (m) => Number(m.dataset.curso) || 0,
+  );
+  if (!medidos.length) return;
+  grupo.style.setProperty("--curso", `${-Math.min(...medidos)}px`);
+}
 export function NexaQuadro({
   rotulo,
   children,
@@ -46,9 +70,12 @@ export function NexaQuadro({
     const medir = () => {
       const escala = j.clientWidth / 1280;
       const alturaEscalada = p.scrollHeight * escala;
-      const curso = Math.max(0, alturaEscalada - j.clientHeight);
+      const proprio = Math.max(0, alturaEscalada - j.clientHeight);
       j.style.setProperty("--escala", String(escala));
-      j.style.setProperty("--curso", `${-curso}px`);
+      /* O curso próprio fica no DOM, não em estado: é dele que a outra
+         moldura precisa, e as duas são irmãs, não pai e filho. */
+      j.dataset.curso = String(Math.round(proprio));
+      sincronizaCurso(j);
     };
 
     medir();
