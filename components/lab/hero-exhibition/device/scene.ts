@@ -53,6 +53,13 @@ export const COPY = {
 
 /* ---------------- Medidas (unidades do mundo) ---------------- */
 
+/*
+ * Regra: a tela de todo aparelho tem o aspecto do arquivo que entra nela. O
+ * `.shot` usa `object-fit: cover`, então qualquer diferença entre os dois é
+ * recorte — o site aparece com as laterais comidas. A tela útil é
+ * (w - 2*bezel) x (h - 2*bezel); as capturas no computador e no tablet são
+ * 16:10 (1,6) e a do celular 520x1125 (0,4622).
+ */
 export const SCREEN_W = 820;
 export const SCREEN_H = 512.5; // 16:10
 export const BEZEL = 12;
@@ -93,7 +100,9 @@ export interface Device {
 export const DEVICES: Device[] = [
   {
     id: "phone",
-    w: 196,
+    /* 205x425 -> tela 189x409 = 0,4621, o aspecto da captura. Era 196 de
+       largura, e aí o cover comia ~5% do site pelas laterais. */
+    w: 205,
     h: 425,
     d: 10,
     r: 30,
@@ -106,8 +115,10 @@ export const DEVICES: Device[] = [
   },
   {
     id: "tabletUp",
+    /* 560x362 -> tela 528x330 = 1,6 exato. Era 400 de altura (tela 1,435):
+       o site da Nord entrava cortado dos dois lados. */
     w: 560,
-    h: 400,
+    h: 362,
     d: 10,
     r: 26,
     bezel: 16,
@@ -115,13 +126,15 @@ export const DEVICES: Device[] = [
     alt: "Site da Nord Arch num tablet",
     stand: true,
     /* rx positivo: o topo recua, o aparelho se apoia para trás. */
-    pose: { x: -600, y: FLOOR_Y - 192, z: 110, rx: 15, ry: -4 },
-    off: { x: -780, y: FLOOR_Y - 192, z: 40, rx: 15, ry: -4 },
+    /* y = FLOOR_Y - (h/2 - 8): o aparelho encosta no tampo, 8 de afundamento. */
+    pose: { x: -600, y: FLOOR_Y - 173, z: 110, rx: 15, ry: -4 },
+    off: { x: -780, y: FLOOR_Y - 173, z: 40, rx: 15, ry: -4 },
   },
   {
     id: "tabletFlat",
+    /* 620x399,5 -> tela 588x367,5 = 1,6 exato. Era 440 de altura (tela 1,441). */
     w: 620,
-    h: 440,
+    h: 399.5,
     d: 10,
     r: 28,
     bezel: 16,

@@ -100,7 +100,7 @@ const SHADOWS: { owner: Owner; kind: "contact" | "cast" | "rect"; x: number; z: 
   { owner: "phone", kind: "contact", x: 570, z: 262, w: 236, h: 46 },
   { owner: "tabletUp", kind: "cast", x: -590, z: 40, w: 700, h: 300, o: 0.7 },
   { owner: "tabletUp", kind: "contact", x: -600, z: 160, w: 620, h: 54 },
-  { owner: "tabletFlat", kind: "rect", x: 96, z: 462, w: 612, h: 432, rot: 6 },
+  { owner: "tabletFlat", kind: "rect", x: 96, z: 462, w: 612, h: 391.5, rot: 6 },
 ];
 
 /**
