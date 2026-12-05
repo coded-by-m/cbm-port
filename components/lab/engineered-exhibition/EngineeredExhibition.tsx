@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FillButton } from "@/components/ui/FillButton";
 import { TriArrow } from "@/components/ui/TriArrow";
 import { waLink } from "@/lib/contact";
-import { COPY, INDEX, MACHADO, NORD, ZION, type Clip, type Media } from "./projects";
+import { COPY, INDEX, MACHADO, NORD, ZION, type Clip, type Media, type Project } from "./projects";
 import s from "./engineered-exhibition.module.css";
 
 const WA = waLink("Olá! Quero solicitar um orçamento de site com a Coded by M.");
@@ -45,13 +45,15 @@ export function EngineeredExhibition({ motion = true }: { /** `false` desliga en
               {COPY.headline}
             </h2>
           </div>
+          {/* No desktop é uma coluna à direita; abaixo de 1024px vira uma
+              fileira sob o título. Some nunca: é o que dá o ar de catálogo. */}
           <nav className={s.index} aria-label="Projetos desta seção" data-ex-text>
             <ol>
               {INDEX.map((p) => (
                 <li key={p.id}>
                   <a href={`#${p.id}`}>
                     <span className={s.indexNum}>{p.index}</span>
-                    {p.name}
+                    <span className={s.indexName}>{p.name}</span>
                   </a>
                 </li>
               ))}
@@ -62,39 +64,39 @@ export function EngineeredExhibition({ motion = true }: { /** `false` desliga en
 
         {/* 01 — Machado */}
         <article id={MACHADO.id} className={s.feature} data-ex-group>
-          <div className={`${s.stage} ${s.stageMachado}`} data-ex-media>
+          <StageLink project={MACHADO} className={`${s.stage} ${s.stageMachado}`}>
             <div className={s.machadoFrame}>
-              <ClipFrame clip={MACHADO.clip} className={s.fill} />
+              <ClipFrame clip={MACHADO.clip} className={s.fill} eager />
             </div>
             <LineCycle lines={MACHADO.lines} enabled={motion} />
-          </div>
+          </StageLink>
           <Caption project={MACHADO} wide />
         </article>
 
         <div className={s.pair}>
           {/* 02 — Nord Arch */}
           <article id={NORD.id} className={s.half} data-ex-group>
-            <div className={`${s.stage} ${s.stageNord}`} data-ex-media>
+            <StageLink project={NORD} className={`${s.stage} ${s.stageNord}`}>
               <div className={`${s.print} ${s.nordDesk}`}>
                 <ClipFrame clip={NORD.clip} className={s.fill} />
               </div>
               <div className={`${s.print} ${s.printMobile} ${s.nordMob}`}>
                 <Img media={NORD.mobile} className={s.fill} />
               </div>
-            </div>
+            </StageLink>
             <Caption project={NORD} />
           </article>
 
           {/* 03 — Zion */}
           <article id={ZION.id} className={s.half} data-ex-group>
-            <div className={`${s.stage} ${s.stageZion}`} data-ex-media>
+            <StageLink project={ZION} className={`${s.stage} ${s.stageZion}`}>
               <div className={`${s.print} ${s.zionDesk}`}>
                 <Img media={ZION.desktop} className={s.fill} />
               </div>
               <div className={`${s.print} ${s.printMobile} ${s.zionMob}`}>
                 <ClipFrame clip={ZION.clip} className={s.fill} />
               </div>
-            </div>
+            </StageLink>
             <Caption project={ZION} />
           </article>
         </div>
@@ -124,7 +126,7 @@ function Caption({
   project,
   wide = false,
 }: {
-  project: { index: string; name: string; category: string; description: string };
+  project: Project;
   wide?: boolean;
 }) {
   return (
@@ -133,6 +135,19 @@ function Caption({
         <span className={s.num}>{project.index}</span>
         <h3 className={wide ? s.nameLarge : s.name}>{project.name}</h3>
         <p className={s.category}>{project.category}</p>
+        {/* O endereço é a prova — dá para conferir — e é o único ponto de
+            foco do projeto: texto de link que já diz para onde leva. */}
+        {project.site && (
+          <p className={s.site}>
+            <a href={href(project)} className={s.siteLink} {...OPEN} {...cm(project)}>
+              {project.site}
+              <span aria-hidden className={s.siteArrow}>
+                <TriArrow dir="up-right" />
+              </span>
+              <span className="sr-only"> (abre o site em nova aba)</span>
+            </a>
+          </p>
+        )}
       </div>
       <p className={s.desc} data-ex-text>
         {project.description}
@@ -141,15 +156,47 @@ function Caption({
   );
 }
 
-function Img({ media, className }: { media: Media; className?: string }) {
+const OPEN = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+const href = (p: Project) => `https://${p.site}`;
+
+/** `data-cm-project` basta: o listener global em Analytics.tsx emite o evento. */
+const cm = (p: Project) => ({ "data-cm-project": p.slug, "data-cm-id": `lp-projeto-${p.slug}` });
+
+/**
+ * O palco repete o link da legenda, porque é nele que a pessoa clica. Fora da
+ * ordem de foco e da árvore de acessibilidade: para o leitor de tela o projeto
+ * tem um link só, o do nome.
+ */
+function StageLink({ project, children, className }: { project: Project; children: React.ReactNode; className: string }) {
+  if (!project.site) return <div className={className} data-ex-media>{children}</div>;
+  return (
+    <a href={href(project)} className={className} data-ex-media tabIndex={-1} aria-hidden {...OPEN} {...cm(project)}>
+      {children}
+    </a>
+  );
+}
+
+function Img({ media, className, eager = false }: { media: Media; className?: string; eager?: boolean }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={media.src} width={media.width} height={media.height} alt={media.alt} loading="lazy" decoding="async" className={className} />
+    <img
+      src={media.src}
+      width={media.width}
+      height={media.height}
+      alt={media.alt}
+      // A entrada abre o palco com clip-path: se a imagem ainda não chegou, a
+      // revelação roda sobre um palco vazio. A primeira peça não espera.
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+      className={className}
+    />
   );
 }
 
 /** Poster por cima do vídeo; some quando o vídeo de fato começa a tocar. */
-function ClipFrame({ clip, className }: { clip: Clip; className?: string }) {
+function ClipFrame({ clip, className, eager = false }: { clip: Clip; className?: string; eager?: boolean }) {
   return (
     <div className={s.clip} data-ex-clip>
       <video
@@ -162,7 +209,7 @@ function ClipFrame({ clip, className }: { clip: Clip; className?: string }) {
         tabIndex={-1}
         data-ex-video
       />
-      <Img media={clip.poster} className={`${className ?? ""} ${s.poster}`} />
+      <Img media={clip.poster} className={`${className ?? ""} ${s.poster}`} eager={eager} />
     </div>
   );
 }

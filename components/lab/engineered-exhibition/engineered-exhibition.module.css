@@ -19,7 +19,9 @@
   --ex-pad-x: clamp(24px, 5vw, 80px);
   --ex-pad-y: clamp(56px, 5.6vw, 80px);
   --ex-mineral: #e6e3dd;
-  --ex-graphite: #1d1d1d;
+  /* Um degrau legível acima do #121212 da seção. Em #1d1d1d o palco sumia no
+     fundo e as telas da Zion pareciam soltas na página. */
+  --ex-graphite: #262626;
   background: rgb(var(--cbm-raised));
   color: var(--ex-warm);
 }
@@ -125,9 +127,17 @@
 
 /* ---------------- Palcos ---------------- */
 
+/* O palco é `<a>` quando o projeto tem site no ar, e `<div>` quando não tem.
+   O fio de 1px é o mesmo da régua da seção: sem ele o palco preto da Machado
+   e o grafite da Zion não têm borda nenhuma contra o fundo. */
 .stage {
   position: relative;
+  display: block;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  outline: 1px solid var(--ex-rule);
+  outline-offset: -1px;
 }
 
 .fill {
@@ -151,13 +161,14 @@
   opacity: 0;
 }
 
-/* 01 — a tela inteira do site na largura toda da grade, sem margem: o preto
-   do palco é o preto do próprio site. */
+/* 01 — faixa na largura toda da grade: o preto do palco é o preto do próprio
+   site. A proporção é a do recorte (scripts/crop-lp-media.py), que tirou o
+   cabeçalho e os botões do cliente e deixou caminhão, título e descrição. */
 .feature {
   margin: clamp(32px, 3.4vw, 48px) 0 0;
 }
 .stageMachado {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1920 / 740;
   background: #000;
 }
 .machadoFrame {
@@ -277,6 +288,36 @@
   color: var(--ex-soft);
 }
 
+.siteLink:focus-visible {
+  outline: 2px solid var(--ex-signal);
+  outline-offset: 4px;
+}
+
+/* O endereço impresso: a prova que dá para conferir. */
+.site {
+  grid-column: 2;
+  margin: 2px 0 0;
+}
+.siteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: var(--ex-soft);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.siteLink:hover {
+  color: var(--ex-white);
+}
+.siteArrow {
+  display: inline-flex;
+  color: var(--ex-signal);
+}
+
 .desc {
   max-width: 34em;
   margin: 0;
@@ -346,8 +387,24 @@
   .headMain {
     grid-column: 1 / -1;
   }
+  /* Sem a coluna da direita, o índice vira uma fileira sob o título: a
+     numeração do catálogo continua existindo fora do desktop. */
   .index {
-    display: none;
+    grid-column: 1 / -1;
+    margin-top: clamp(24px, 3.5vw, 32px);
+  }
+  .index ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+  .index li + li {
+    border-top: 0;
+  }
+  .index a {
+    padding: 0;
+    gap: 10px;
+    font-size: 13px;
   }
   .pair {
     grid-template-columns: minmax(0, 1fr);
@@ -365,12 +422,29 @@
  */
 
 @media (max-width: 719px) {
+  /* Três nomes não cabem numa fileira em 390px: em vez de quebrar 2+1 e
+     ficar torto, volta a ser lista, como no desktop. */
+  .index ol {
+    flex-direction: column;
+    gap: 0;
+  }
+  .index li + li {
+    border-top: 1px solid var(--ex-rule);
+  }
+  .index a {
+    padding: 9px 0;
+  }
+
   .feature {
     margin-top: 28px;
   }
+  /* No celular a faixa de 2,6:1 teria 150px de altura: ilegível. Entra a
+     composição vertical, com os painéis de cada linha (já sem os botões do
+     cliente) se revezando. */
   .stageMachado {
-    aspect-ratio: 780 / 1046;
+    aspect-ratio: 780 / 860;
     margin-inline: calc(-1 * var(--ex-pad-x));
+    outline: 0;
   }
   .machadoFrame {
     display: none;

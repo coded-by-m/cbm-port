@@ -43,3 +43,6 @@ ds-bundle/
 .design-sync/learnings/
 .design-sync/node_modules
 .design-sync/ds-package/
+
+# landing-media — capturas cruas dos sites (input do crop-lp-media.py)
+landing-media/
