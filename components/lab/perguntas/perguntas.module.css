@@ -1,0 +1,329 @@
+/*
+ * Seção 07 — "Essential Clarity". Perguntas frequentes.
+ *
+ * Grafite escuro, canto reto, fio fino contínuo. Nenhum cartão: o que
+ * separa uma pergunta da outra é um filete de 1px que atravessa a coluna
+ * inteira, como na Rama e na Altra. Se aparecer caixa, borda em volta ou
+ * raio aqui, saiu do lugar.
+ */
+
+.secao {
+  --tinta: #ebe6de; /* branco quente — as perguntas */
+  --tinta-forte: rgb(var(--cbm-white)); /* off-white — a manchete e as cifras */
+  --tinta-fraca: #aaa6a0; /* cinza claro — as respostas, 7,9:1 no grafite */
+  /* Numeração, eyebrow e "a partir de". Era #6f6b65 e dava 3,54:1 em
+     11px — reprova. Esta é a mesma família quente, só mais clara: 4,8:1.
+     Letra miúda não tem desconto de contraste. */
+  --tinta-muda: #848078;
+  --fio: rgb(245 242 237 / 0.13);
+  --fio-forte: rgb(245 242 237 / 0.3);
+  --sinal: rgb(var(--cbm-red));
+
+  --pad: clamp(24px, 5vw, 48px);
+  --medida: 1240px;
+  --coluna-gap: clamp(32px, 4.5vw, 72px);
+  /* Curto e confortável: a linha fechada tem a altura de um toque
+     tranquilo (56px no celular) sem virar lista de menu. */
+  --linha-pad: clamp(17px, 1.5vw, 21px);
+
+  position: relative;
+  background: rgb(var(--cbm-raised));
+  color: var(--tinta);
+  padding-block: clamp(72px, 8vw, 128px);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--medida);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/*
+ * 40 / 60 com uma calha no meio, e os dois blocos pousados no topo. A
+ * manchete não acompanha o acordeão quando ele cresce — é âncora, não
+ * legenda.
+ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1fr);
+  gap: var(--coluna-gap);
+  align-items: start;
+}
+
+/* ---------------- Esquerda ---------------- */
+
+/*
+ * A manchete gruda enquanto as onze perguntas passam.
+ *
+ * Sem isso, a coluna da esquerda fica 700px vazia abaixo de um bloco de
+ * 230px — e aí o Editorial Split vira exatamente o erro que o briefing
+ * mandou não repetir: espaço negativo sem intenção. Grudando, a coluna
+ * passa a ter função (a âncora acompanha a leitura) e o vão deixa de ser
+ * sobra. Em tela baixa ou com todas as perguntas fechadas não há curso
+ * para grudar, e o comportamento é o mesmo de antes.
+ */
+.cabeca {
+  align-self: stretch;
+  padding-top: var(--linha-pad);
+}
+.cabecaInterna {
+  position: sticky;
+  top: clamp(24px, 10vh, 104px);
+}
+
+.eyebrow {
+  margin: 0 0 clamp(14px, 1.4vw, 20px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta-muda);
+}
+
+.headline {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: var(--tinta-forte);
+  text-wrap: balance;
+}
+
+/* ---------------- O acordeão ---------------- */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O fio vai embaixo de cada linha, inclusive da última, e nenhum em cima
+   da primeira: é assim nas duas referências, e é o que faz a pilha
+   terminar resolvida em vez de aberta. */
+.item {
+  border-bottom: 1px solid var(--fio);
+}
+
+.titulo {
+  margin: 0;
+  font: inherit;
+  font-weight: inherit;
+}
+
+/*
+ * A linha inteira é o botão — não só o texto da pergunta e não só o
+ * sinal. Com onze linhas, qualquer alvo menor que isso vira caça ao
+ * pixel.
+ */
+.gatilho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: 100%;
+  padding: var(--linha-pad) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gatilho:focus-visible {
+  outline: 2px solid var(--sinal);
+  outline-offset: 3px;
+}
+
+.index {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--tinta-muda);
+  font-variant-numeric: tabular-nums;
+}
+.item[data-aberta] .index { color: var(--sinal); }
+
+.pergunta {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(15.5px, 1.35vw, 20px);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+  transition: color 160ms ease;
+}
+.gatilho:hover .pergunta { color: var(--tinta-forte); }
+.item[data-aberta] .pergunta { color: var(--tinta-forte); }
+
+/* Mais e menos, em dois traços de 1px. Alinhado à direita, na linha da
+   pergunta. */
+.sinal {
+  position: relative;
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.sinalBarra {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--sinal);
+  transform: translateY(-50%);
+}
+.sinalBarraV {
+  inset: 0 auto 0 50%;
+  width: 1px;
+  height: auto;
+  transform: translateX(-50%) scaleY(1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.item[data-aberta] .sinalBarraV { transform: translateX(-50%) scaleY(0); }
+
+/*
+ * A abertura. `0fr → 1fr` é animável e dispensa medir altura: nada de
+ * `scrollHeight`, nada de salto quando a fonte troca. `visibility`
+ * garante que, fechada, a resposta sai mesmo — da tabulação e do leitor
+ * de tela — e ela só some no fim da transição, para não piscar.
+ */
+.caixa {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 240ms;
+}
+.item[data-aberta] .caixa {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.caixaInterna {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* A resposta nasce no mesmo eixo da pergunta, recuada pela largura da
+   numeração: é o recuo que diz "isto pertence àquela linha". */
+.resposta {
+  margin: 0 0 clamp(14px, 1.4vw, 18px);
+  padding-left: calc(2ch + clamp(14px, 1.6vw, 24px));
+  max-width: 62ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.62;
+  color: var(--tinta-fraca);
+}
+.resposta:last-child { margin-bottom: clamp(20px, 2vw, 28px); }
+
+/* ---------------- Os valores da pergunta 01 ---------------- */
+
+/*
+ * A intervenção clara: dois fios off-white abraçando as duas linhas de
+ * valor, e a cifra no off-white da marca. Fio e tipografia, não caixa —
+ * um retângulo preenchido aqui viraria tabela de planos, que é
+ * exatamente o que o briefing veda.
+ */
+.valores {
+  margin: 0 0 clamp(16px, 1.6vw, 22px);
+  margin-left: calc(2ch + clamp(14px, 1.6vw, 24px));
+  padding: clamp(14px, 1.4vw, 18px) 0;
+  border-top: 1px solid var(--fio-forte);
+  border-bottom: 1px solid var(--fio-forte);
+  display: grid;
+  gap: clamp(10px, 1vw, 14px);
+  max-width: 34rem;
+}
+.valor {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.valorRotulo {
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 1vw, 14.5px);
+  color: var(--tinta-fraca);
+}
+.valorCifra {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: none;
+}
+.valorDe {
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--tinta-muda);
+}
+.valorNumero {
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--tinta-forte);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------- Tablet ---------------- */
+
+@media (max-width: 1080px) {
+  .split { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); }
+  .headline { font-size: clamp(26px, 3.6vw, 36px); }
+}
+
+/* ---------------- Celular ---------------- */
+
+@media (max-width: 760px) {
+  .secao { --linha-pad: 17px; }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 7vw, 40px);
+  }
+  .cabeca { padding-top: 0; }
+
+  /* O recuo da resposta sai: em 320px, 2ch mais a calha comem a linha. */
+  .resposta,
+  .valores { padding-left: 0; margin-left: 0; }
+  .resposta { max-width: none; }
+
+  /* O valor desce para a própria linha quando o rótulo e a cifra não
+     cabem lado a lado. */
+  .valor {
+    display: grid;
+    gap: 2px;
+    justify-content: start;
+  }
+  .valorCifra { gap: 7px; }
+}
+
+/* ---------------- Movimento reduzido ---------------- */
+
+/*
+ * A abertura continua acontecendo, só que instantânea. Tirar a transição
+ * é o pedido; tirar o acordeão não é.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .caixa,
+  .item[data-aberta] .caixa {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
+  .sinalBarraV,
+  .pergunta { transition-duration: 0.01ms; }
+}

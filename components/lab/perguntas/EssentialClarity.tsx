@@ -1,0 +1,178 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { BLOCO, PERGUNTAS, VALORES } from "./dados";
+import s from "./perguntas.module.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Seção 07 — "Essential Clarity". Perguntas frequentes.
+ *
+ * Editorial Split: manchete à esquerda em ~40%, acordeão à direita em
+ * ~60%, os dois alinhados pelo topo. A direção de arte vem da Rama
+ * (grafite quase preto, manchete grande, fios finos contínuos, o acento da
+ * marca só no indicador) e a estrutura, da Altra (fio embaixo de cada
+ * linha, indicador na ponta direita, resposta recuada no mesmo eixo da
+ * pergunta, ritmo vertical curto).
+ *
+ * TRÊS DECISÕES QUE CARREGAM A SEÇÃO:
+ *
+ * 1. A ALTURA É CSS, NÃO JAVASCRIPT. A resposta abre com
+ *    `grid-template-rows: 0fr → 1fr`, que é animável e não precisa medir
+ *    nada. Sem `scrollHeight`, sem `ResizeObserver`, sem salto quando a
+ *    fonte carrega ou quando o texto reflui.
+ * 2. FECHADA, A RESPOSTA SOME DE VERDADE. `visibility: hidden` tira o
+ *    conteúdo da árvore de acessibilidade e da ordem de tabulação — não
+ *    adianta esconder só visualmente e deixar onze respostas no caminho de
+ *    quem navega por teclado ou leitor de tela.
+ * 3. O ACENTO É SÓ O INDICADOR. O vermelho aparece no mais/menos e na
+ *    linha de foco, em nenhum outro lugar. É o que a Rama faz com o
+ *    amarelo, e é o que mantém onze linhas legíveis em vez de festivas.
+ *
+ * Parâmetro `estatico`: desliga a revelação de entrada para screenshot.
+ */
+export function EssentialClarity({
+  estatico = false,
+  secao = "perguntas-07",
+}: {
+  estatico?: boolean;
+  secao?: string;
+}) {
+  const raiz = useRef<HTMLElement>(null);
+  const lista = useRef<HTMLOListElement>(null);
+
+  /* A 01 abre por padrão, a pedido do briefing: o investimento é a objeção
+     que a pessoa veio resolver, e deixá-la fechada é esconder o preço. */
+  const [aberta, setAberta] = useState<string | null>(PERGUNTAS[0].id);
+
+  useLayoutEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      /* Uma revelação só, em dois blocos. Nada por pergunta: onze entradas
+         individuais viram enfeite e atrasam a leitura, que é o contrário
+         do que esta seção existe para fazer. */
+      gsap.from(el.querySelectorAll("[data-entra]"), {
+        y: 16,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: { trigger: el, start: "top 76%", once: true },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [estatico]);
+
+  /* Teclado: além de Enter e Espaço, que o <button> já dá de graça, as
+     setas andam entre as perguntas e Home/End vão às pontas. É o padrão
+     ARIA de acordeão, e com onze linhas ele deixa de ser luxo. */
+  function navegar(e: React.KeyboardEvent<HTMLButtonElement>) {
+    const teclas = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!teclas.includes(e.key)) return;
+    const botoes = Array.from(
+      lista.current?.querySelectorAll<HTMLButtonElement>("button[aria-expanded]") ?? [],
+    );
+    const i = botoes.indexOf(e.currentTarget);
+    if (i < 0) return;
+    e.preventDefault();
+    const destino =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? botoes.length - 1
+          : (i + (e.key === "ArrowDown" ? 1 : -1) + botoes.length) % botoes.length;
+    botoes[destino]?.focus();
+  }
+
+  return (
+    <section className={s.secao} ref={raiz} data-cm-section={secao} aria-labelledby="p07-titulo">
+      <div className={s.wrap}>
+        <div className={s.split}>
+          {/* ---------------- Esquerda ---------------- */}
+          <header className={s.cabeca} data-entra>
+            <div className={s.cabecaInterna}>
+              <p className={s.eyebrow}>{BLOCO.eyebrow}</p>
+              <h2 id="p07-titulo" className={s.headline}>
+                {BLOCO.headline}
+              </h2>
+            </div>
+          </header>
+
+          {/* ---------------- Direita ---------------- */}
+          <ol className={s.lista} ref={lista} data-entra>
+            {PERGUNTAS.map((p) => {
+              const abertaAqui = aberta === p.id;
+              return (
+                <li key={p.id} className={s.item} data-aberta={abertaAqui || undefined}>
+                  <h3 className={s.titulo}>
+                    <button
+                      type="button"
+                      className={s.gatilho}
+                      id={`p07-botao-${p.id}`}
+                      aria-expanded={abertaAqui}
+                      aria-controls={`p07-resposta-${p.id}`}
+                      onClick={() => setAberta(abertaAqui ? null : p.id)}
+                      onKeyDown={navegar}
+                    >
+                      <span className={s.index} aria-hidden>
+                        {p.index}
+                      </span>
+                      <span className={s.pergunta}>{p.q}</span>
+                      {/* Mais e menos desenhados com dois traços: a barra
+                          vertical encolhe a zero quando abre. Sem ícone de
+                          biblioteca e sem rotação de seta. */}
+                      <span className={s.sinal} aria-hidden>
+                        <span className={s.sinalBarra} />
+                        <span className={`${s.sinalBarra} ${s.sinalBarraV}`} />
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    className={s.caixa}
+                    id={`p07-resposta-${p.id}`}
+                    role="region"
+                    aria-labelledby={`p07-botao-${p.id}`}
+                  >
+                    <div className={s.caixaInterna}>
+                      {/* Só a 01. Dois valores com destaque tipográfico,
+                          entre dois fios off-white — a intervenção clara
+                          que o briefing abriu espaço para, sem virar
+                          cartão nem tabela de planos. */}
+                      {p.valores && (
+                        <dl className={s.valores}>
+                          {VALORES.map((v) => (
+                            <div key={v.id} className={s.valor}>
+                              <dt className={s.valorRotulo}>{v.rotulo}</dt>
+                              <dd className={s.valorCifra}>
+                                <span className={s.valorDe}>{v.de}</span>
+                                <span className={s.valorNumero}>{v.valor}</span>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+
+                      {p.a.map((paragrafo) => (
+                        <p key={paragrafo} className={s.resposta}>
+                          {paragrafo}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
