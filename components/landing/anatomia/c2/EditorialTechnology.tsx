@@ -28,7 +28,12 @@ import s from "./c2.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Seção 05, alternativa C2 — "Editorial Technology".
+ * Seção 05 da landing — "Editorial Technology" (direção C2, definida em
+ * 06/12/2026). Esta é a seção que vai ao ar; a C1 ao lado é a alternativa
+ * que ficou guardada. Por isso a pasta mora em `components/landing/` e não
+ * em `components/lab/`: `/lab/anatomia` é um visualizador dela, não a casa
+ * dela.
+ *
  *
  * Mesma arquitetura de informação da C1, outra composição. Aqui a mídia
  * manda: as evidências são grandes, escalonadas, e o Coded Insights é
@@ -52,7 +57,16 @@ gsap.registerPlugin(ScrollTrigger);
  *    briefing veda glassmorphism, glow e partículas, e a Linear consegue o
  *    efeito sem nenhum dos três.
  */
-export function EditorialTechnology({ estatico = false }: { estatico?: boolean }) {
+export function EditorialTechnology({
+  estatico = false,
+  /* O nome da seção na medição. No laboratório as duas direções convivem e
+     precisam ser distinguíveis; na landing o que interessa é o papel que a
+     seção cumpre na página. */
+  secao = "anatomia-c2",
+}: {
+  estatico?: boolean;
+  secao?: string;
+}) {
   const raiz = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -171,7 +185,7 @@ export function EditorialTechnology({ estatico = false }: { estatico?: boolean }
   }, [estatico]);
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section="anatomia-c2">
+    <section id="capacidades" className={s.secao} ref={raiz} data-cm-section={secao}>
       {/* A grade técnica, à vista e atrás de tudo. */}
       <div className={s.grade} aria-hidden>
         {Array.from({ length: 11 }, (_, i) => (

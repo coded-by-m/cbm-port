@@ -3,6 +3,10 @@ import "./landing.css";
 import { Contact, Footer } from "@/components/landing/Contact";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
+/* Seção 05 da landing nova, "Editorial Technology" — a direção C2, definida
+   em 06/12/2026. Mora em `components/landing/anatomia/`; `/lab/anatomia` é
+   só o visualizador que mantém a C1 à mão como alternativa. */
+import { EditorialTechnology as Capabilities } from "@/components/landing/anatomia/c2/EditorialTechnology";
 import { Projects } from "@/components/landing/Projects";
 import {
   About,
@@ -73,6 +77,12 @@ export default function LandingPage() {
         <Hero />
         <Projects />
         <Situations />
+        {/* Entre "resolve o meu caso?" e "o que eu recebo?": o que o estúdio
+            constrói, como constrói e a prova disso — o Coded Insights real,
+            o atendimento direto, os documentos do método. Não substitui as
+            entregas abaixo (domínio, hospedagem, código, o que fica de fora
+            continuam só lá): responde a pergunta anterior a ela. */}
+        <Capabilities secao="capacidades" />
         <Deliverables />
         <Process />
         <About />
