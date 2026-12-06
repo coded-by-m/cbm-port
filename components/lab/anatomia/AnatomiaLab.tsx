@@ -9,11 +9,16 @@ import s from "./anatomia-lab.module.css";
 /**
  * Creative Playground da seção 05 — Anatomy of Excellence.
  *
- *   c1  "Architectural Capability"  rigor de grade, chapa repartida, off-white
  *   c2  "Editorial Technology"      mídia em primeiro plano, palco cortado
+ *   c1  "Architectural Capability"  rigor de grade, chapa repartida, off-white
+ *
+ * A C2 é a direção DEFINIDA (aprovada em 06/12/2026) e por isso é a que
+ * abre. A C1 fica como alternativa — uma segunda leitura da mesma copy e
+ * das mesmas evidências é útil de ter à mão —, não porque a escolha ainda
+ * esteja em aberto.
  *
  * As duas usam a mesma copy aprovada e as MESMAS evidências reais: o que
- * está em teste é a composição.
+ * estava em teste era a composição.
  *
  * A barra lista as dependências de mídia em vez de escondê-las num
  * documento: elas fazem parte do que está sendo avaliado. A que bloqueava
@@ -26,12 +31,12 @@ import s from "./anatomia-lab.module.css";
 export type Versao = "c1" | "c2";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
-  { id: "c1", rotulo: "C1 · Architectural Capability", nota: "rigor de grade, chapa repartida, off-white" },
-  { id: "c2", rotulo: "C2 · Editorial Technology", nota: "mídia em primeiro plano, palco cortado" },
+  { id: "c2", rotulo: "C2 · Editorial Technology", nota: "direção definida — mídia em primeiro plano, palco cortado" },
+  { id: "c1", rotulo: "C1 · Architectural Capability", nota: "alternativa — rigor de grade, chapa repartida, off-white" },
 ];
 
 export function AnatomiaLab({
-  inicial = "c1",
+  inicial = "c2",
   estatico = false,
   limpo = false,
 }: {
