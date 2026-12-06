@@ -336,10 +336,10 @@
 /* ---------------- O painel no celular ---------------- */
 
 /*
- * Aqui não há escala que resolva. O texto do painel tem 11px NA PRÓPRIA
- * captura; reduzido para caber numa coluna de 342px ele fica em 2,4px, e o
- * briefing pede a interface LEGÍVEL no celular, não um borrão com forma de
- * dashboard. Encolher a versão desktop é exatamente o que ele proíbe.
+ * Aqui não há escala que resolva. Reduzido para caber numa coluna de
+ * 342px, o texto do painel fica abaixo de 4px, e o briefing pede a
+ * interface LEGÍVEL no celular, não um borrão com forma de dashboard.
+ * Encolher a versão desktop é exatamente o que ele proíbe.
  *
  * Então a moldura passa a rolar por dentro e a imagem fica no tamanho
  * natural: o texto volta aos 11px reais e se lê. A página continua sem
@@ -347,24 +347,34 @@
  * dica embaixo diz que dá para fazer isso.
  */
 @media (max-width: 900px) {
+  /* Altura fixa e a imagem puxada pelos dois eixos por `--foco-x/y`: o
+     quadro mostra um RECORTE da tela, escolhido por tela. Sem isso ele
+     abre no canto superior esquerdo, que nas três é a barra lateral — a
+     única parte do painel sem número nenhum. */
   .telaQuadro {
+    /* Alta o bastante para caber o cartão que o foco aponta, e não mais:
+       sobra embaixo vira um retângulo de página vazia dentro da moldura. */
+    height: clamp(320px, 48vh, 420px);
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
   }
+  /* 1582px é a largura LÓGICA da captura — a janela em que o painel foi
+     fotografado. Nela o texto do painel volta ao tamanho que tinha no
+     navegador e se lê. O arquivo tem 3200px, mas exibi-lo em 3200 só faria
+     o leitor rolar o dobro para ver a mesma coisa. */
   .telaFoto {
-    width: auto;
+    width: 1582px;
     max-width: none;
+    margin: calc(-1 * var(--foco-y, 0px)) 0 0 calc(-1 * var(--foco-x, 0px));
   }
   .telaDica {
     display: block;
   }
-  /* A marca de registro acompanha a borda do quadro, não a da imagem. */
+  /* As marcas de registro acompanhariam as bordas da IMAGEM, que estão
+     fora do quadro nos dois eixos — ficariam penduradas no vazio. */
   .marca {
-    position: sticky;
-  }
-  .marca[data-canto="tr"],
-  .marca[data-canto="br"] {
     display: none;
   }
 }

@@ -261,6 +261,14 @@ export const DEPENDENCIAS = [
  * alterado: 3.280 sessões, 304 conversões, 9,3% de taxa, 341 eventos de
  * `whatsapp_click` são o que o painel mostrava na hora da captura.
  *
+ * A janela foi fixada em 1600×1000 e o arquivo saiu em 2× (3200×2000). As
+ * duas coisas importam. A LARGURA DA JANELA é o que decide o tamanho do
+ * texto dentro do painel: numa janela de 3136px o painel cabe inteiro mas
+ * a letra fica minúscula, e reduzida para a coluna da seção some. A 1600
+ * o painel se reorganiza, a letra cresce e sobrevive à redução. O 2× é o
+ * que mantém a interface nítida em tela retina e nas larguras grandes,
+ * onde a moldura passa de 1600px.
+ *
  * O NOME E O DOMÍNIO DO CLIENTE FORAM MASCARADOS antes da captura, trocados
  * por "Cliente" e "site-do-cliente.com.br". Isso é tarja, não invenção: o
  * que some é a identificação de um terceiro que não autorizou a publicação
@@ -268,32 +276,59 @@ export const DEPENDENCIAS = [
  * legenda na página diz isso em voz alta — captura sem procedência não é
  * demonstração, é enfeite.
  *
- * As três são a mesma moldura (1568×744), porque são a mesma janela do
- * mesmo painel. A proporção da composição saiu daqui, e não o contrário.
+ * As três são a mesma moldura, porque são a mesma janela do mesmo painel.
+ * A proporção da composição saiu daqui, e não o contrário.
+ *
+ * `foco` é só para o celular, onde a tela inteira não cabe e o quadro
+ * mostra um RECORTE dela. Sem ele o quadro abre sempre no canto superior
+ * esquerdo, que nas três é a barra lateral — a única parte do painel sem
+ * número nenhum. Cada tela aponta o cartão que vale ser visto primeiro; o
+ * resto continua lá, a um arrasto de distância.
+ *
+ * O par é o CANTO SUPERIOR ESQUERDO do recorte, em px lógicos medidos na
+ * captura, e a janela que ele abre é de ~342 × ~405 px (a largura útil de
+ * um aparelho de 390 e a altura da moldura). Os três foram escolhidos
+ * assim: um bloco inteiro dentro da janela, sem meia palavra na borda
+ * esquerda e sem faixa vazia embaixo. Mexeu na altura da moldura em
+ * `pecas.module.css`, confira os três de novo.
  */
 export const INSIGHTS_TELAS = [
   {
     id: "visao-geral",
+    /** Abre no cartão da meta principal inteiro: o título, o medidor em
+     *  19 de 20 e o "95% do alvo" logo abaixo. */
+    foco: { x: 1110, y: 495 },
     rotulo: "Visão geral",
     src: "/lab/anatomia/insights-visao-geral.webp",
     alt: "Visão geral de um site no Coded Insights: 3.280 sessões, 304 conversões da meta principal e 9,3% de taxa de conversão em 90 dias.",
   },
   {
     id: "origem",
+    /** Abre na pergunta "De onde vêm as visitas?" com o treemap de canais
+     *  embaixo dela: 59,8% da busca paga e 24,6% do direto. */
+    foco: { x: 280, y: 20 },
     rotulo: "Origem do tráfego",
     src: "/lab/anatomia/insights-origem-trafego.webp",
     alt: "Tela de aquisição do Coded Insights: de onde vêm as visitas, por canal, e qual canal converte melhor.",
   },
   {
     id: "whatsapp",
+    /** Abre na pergunta "Quanto cada meta entregou?" com o primeiro
+     *  indicador inteiro — 304 sessões com conversão — e o começo do segundo. */
+    foco: { x: 280, y: 40 },
     rotulo: "Cliques no WhatsApp",
     src: "/lab/anatomia/insights-whatsapp.webp",
     alt: "Tela de conversões do Coded Insights: a meta Pedido de orçamento pelo WhatsApp e o funil de onde as pessoas desistem.",
   },
 ] as const;
 
-/** A moldura das três capturas. A composição se ajusta à mídia. */
-export const INSIGHTS_TELA = { width: 1568, height: 744 } as const;
+/** A moldura das três capturas, em medida lógica — o arquivo tem o dobro
+ *  disso. É esta que vale para reservar espaço e para o tamanho natural no
+ *  celular; a outra é só nitidez.
+ *
+ *  1582 e não 1600: a barra de rolagem do navegador entrou na captura e,
+ *  emoldurada, lia como um fio solto na borda direita. */
+export const INSIGHTS_TELA = { width: 1582, height: 1000 } as const;
 
 /** Procedência, não legenda decorativa. Fica visível na seção. */
 export const NOTA_PROCEDENCIA_INSIGHTS =

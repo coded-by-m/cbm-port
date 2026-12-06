@@ -1,5 +1,7 @@
 "use client";
 
+import type React from "react";
+
 import {
   DOCUMENTOS,
   INSIGHTS_CAPACIDADES,
@@ -220,7 +222,13 @@ export function TelaInsights({
   prioritaria?: boolean;
 }) {
   return (
-    <figure className={[s.tela, className].filter(Boolean).join(" ")} data-tela={tela.id}>
+    <figure
+      className={[s.tela, className].filter(Boolean).join(" ")}
+      data-tela={tela.id}
+      style={
+        { "--foco-x": `${tela.foco.x}px`, "--foco-y": `${tela.foco.y}px` } as React.CSSProperties
+      }
+    >
       <div className={s.telaQuadro}>
         {["tl", "tr", "bl", "br"].map((c) => (
           <span key={c} className={s.marca} data-canto={c} aria-hidden />

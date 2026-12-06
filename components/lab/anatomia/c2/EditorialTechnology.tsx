@@ -295,12 +295,16 @@ export function EditorialTechnology({ estatico = false }: { estatico?: boolean }
 
         {/* O palco: sangra pelas duas bordas e é cortado embaixo. */}
         <div className={s.palco} data-palco>
-          {/* A visão geral vai ao centro, na frente: é ela que responde à
-              manchete ("seus resultados à vista"). As outras duas entram
-              como vislumbres, cortadas pelas bordas — é o que diz que o
-              painel continua para fora do quadro. */}
+          {/* A tela de conversões vai ao centro, na frente. É ela que
+              responde à manchete ("seus resultados à vista") NA PARTE QUE
+              SOBREVIVE AO CORTE: 304 conversões, 9,3%, 341 eventos e a
+              meta em 95% do alvo ficam todos no terço de cima da captura.
+              A visão geral, que seria a escolha óbvia, guarda os números
+              embaixo e perderia para a própria moldura. As outras duas
+              entram como vislumbres cortados pelas bordas — é o que diz
+              que o painel continua para fora do quadro. */}
           <div className={s.chapas}>
-            {[INSIGHTS_TELAS[1], INSIGHTS_TELAS[0], INSIGHTS_TELAS[2]].map((tela, i) => (
+            {[INSIGHTS_TELAS[0], INSIGHTS_TELAS[2], INSIGHTS_TELAS[1]].map((tela, i) => (
               <div className={s.chapa} key={tela.id} data-chapa data-plano={i}>
                 <TelaInsights tela={tela} prioritaria={i === 1} />
               </div>

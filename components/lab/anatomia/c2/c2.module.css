@@ -362,7 +362,7 @@
  * um retângulo vazio menor continua lendo. Uma CAPTURA menor não: reduzida
  * a um terço, a interface vira textura e o painel deixa de provar o que
  * está ali para provar. Então as três têm a MESMA largura, limitada pela
- * largura real do arquivo (1568px) para a imagem nunca ser ampliada, e a
+ * largura lógica do arquivo (1582px) para a imagem nunca ser esticada, e a
  * fileira inteira é muito mais larga que a janela. O que se vê é a tela do
  * meio por inteiro e uma fatia de cada vizinha — que é o que diz "o painel
  * continua para fora do quadro".
@@ -374,7 +374,12 @@
 .palco {
   position: relative;
   overflow: hidden;
-  height: clamp(300px, 30vw, 540px);
+  /* Alto o bastante para o corte cair DEPOIS dos números. Com a captura
+     anterior, mais larga e mais baixa, 30vw bastava; a de 1600×1000 é mais
+     alta e o mesmo corte engolia tudo que interessava, deixando à vista só
+     o cabeçalho do painel. Um palco que corta antes da evidência não corta
+     nada: esconde. */
+  height: clamp(320px, 39vw, 780px);
   /* O fio das molduras sobe um grau: o fundo do palco é mais escuro
      (#0a0a0a) que o resto da seção e a borda sumia dentro dele. */
   --ev-fio: rgb(245 242 237 / 0.26);
@@ -394,7 +399,7 @@
   flex: none;
   /* Nunca maior que o arquivo: ampliar uma captura de interface a borra, e
      uma demonstração borrada prova o contrário do que pretende. */
-  width: min(1568px, 86vw);
+  width: min(1582px, 86vw);
 }
 /* Profundidade por valor: a do meio na frente e clara, as laterais atrás e
    escurecidas. Nenhuma sombra envolvida. Meio grau só: a interface já é
