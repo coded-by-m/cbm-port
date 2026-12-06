@@ -1,0 +1,365 @@
+/*
+ * Seção 06 — "Editorial Masonry". Nosso Processo.
+ *
+ * Fundo off-white contínuo, canto reto, sem borda, sem sombra, sem cartão.
+ * A separação entre um bloco e o outro é ritmo, nunca moldura: se aparecer
+ * um contorno aqui, alguma coisa saiu do lugar.
+ *
+ * O off-white é o MESMO da seção 05 (#efede8) de propósito — as duas
+ * superfícies claras da página precisam ser a mesma superfície.
+ */
+
+.secao {
+  --papel: #efede8;
+  --tinta: #141414;
+  --tinta-media: #4a4844;
+  --fraco: #5a5751;
+  --fio: rgb(20 20 20 / 0.14);
+
+  /* O vermelho oficial na manchete. Sobre o off-white ele dá 3,14:1, que
+     passa em texto grande (≥ 24px em peso forte) e só nele — por isso a
+     manchete é o único lugar onde este vermelho aparece. */
+  --sinal: rgb(var(--cbm-red));
+  /* A mesma matiz rebaixada só em luminância, 4,77:1, para as peças
+     pequenas. É o mesmo token da seção 05. */
+  --sinal-papel: #c9242e;
+
+  /*
+   * AS DUAS PROPORÇÕES DO MURO, em altura por largura de coluna:
+   * 1,25 = 4:5 (a alta) e 0,5625 = 16:9 (a larga).
+   *
+   * Elas são números soltos, e não `aspect-ratio` escrito na mão, porque
+   * governam DUAS coisas ao mesmo tempo: a moldura de cada foto e a costura
+   * do masonry lá embaixo. Mudar uma delas aqui reequilibra as duas sozinho.
+   */
+  --alta: 1.25;
+  --larga: 0.5625;
+
+  --pad: clamp(24px, 5vw, 48px);
+  --medida: 1240px;
+  --col-gap: clamp(20px, 1.7vw, 28px);
+  --gap-foto-titulo: clamp(12px, 1vw, 16px);
+  --gap-titulo-desc: clamp(8px, 0.7vw, 12px);
+  --gap-bloco: clamp(32px, 2.6vw, 44px);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--papel);
+  color: var(--tinta);
+  padding-block: clamp(72px, 9vw, 148px);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--medida);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------------- Cabeçalho ---------------- */
+
+/*
+ * Manchete à esquerda, introdução miúda à direita, as duas pousadas na
+ * mesma linha de base. A introdução termina exatamente na margem direita
+ * do muro — é esse alinhamento que faz o cabeçalho pertencer ao grid em
+ * vez de flutuar acima dele.
+ */
+.cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.46fr);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+
+.headline {
+  margin: clamp(14px, 1.4vw, 22px) 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  /* Duas linhas no desktop, nunca três: a referência resolve a manchete
+     num bloco compacto no canto, e em três linhas ela deixa de ser canto e
+     vira parede — e passa a competir com as fotografias, que são o assunto.
+     Medido na coluna de 754px: "Do primeiro contato" pede 710px a 50px de
+     corpo e 799px a 56px. Daí o teto. */
+  font-size: clamp(30px, 3.5vw, 50px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--sinal);
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 0;
+  justify-self: end;
+  text-align: right;
+  max-width: 40ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  line-height: 1.6;
+  color: var(--tinta-media);
+}
+
+/* ---------------- O muro ---------------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--col-gap);
+  row-gap: var(--gap-bloco);
+  align-items: start;
+  margin: clamp(52px, 5.6vw, 92px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * A ordem no DOM é 01, 02, 03, 04. A coluna é decidida aqui, e só aqui.
+ *
+ *   esquerda   01 (alta)    03 (larga)
+ *   direita    02 (larga)   04 (alta)
+ */
+.peca { display: flow-root; }
+.peca:nth-child(1) { grid-area: 1 / 1; }
+.peca:nth-child(2) { grid-area: 1 / 2; }
+.peca:nth-child(3) { grid-area: 2 / 1; }
+.peca:nth-child(4) { grid-area: 2 / 2; }
+
+/*
+ * A COSTURA DO MASONRY, e é uma linha só.
+ *
+ * A primeira fila tem a altura da peça 01, que é a alta. A peça 02 é larga,
+ * então sobra, embaixo dela, exatamente a diferença entre as duas alturas:
+ * (1,25 − 0,5625) larguras de coluna. Puxar a peça 04 para cima nessa mesma
+ * medida fecha o vão e a coluna da direita vira uma pilha contínua — que é
+ * o que a referência faz com três colunas e seis peças.
+ *
+ * Margem em porcentagem resolve contra a LARGURA da área de grade, isto é,
+ * contra a largura da coluna: é exatamente a unidade em que as duas
+ * proporções estão escritas. Por isso isto vale em qualquer largura de tela
+ * e não precisa de medição em tempo de execução.
+ *
+ * As duas colunas terminam juntas de graça: cada uma tem uma alta e uma
+ * larga, então somam a mesma altura de imagem. É por isso que `forma` nunca
+ * muda sozinha em `dados.ts`.
+ */
+.peca:nth-child(4) {
+  margin-top: calc((var(--larga) - var(--alta)) * 100%);
+}
+
+.quadro {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+.peca[data-forma="alta"] .quadro { aspect-ratio: 1 / var(--alta); }
+.peca[data-forma="larga"] .quadro { aspect-ratio: 1 / var(--larga); }
+
+/*
+ * A foto é renderizada 8% mais alta que a moldura: é a folga do parallax.
+ * O deslocamento acontece dentro do quadro e nunca descobre a borda. Sem
+ * motion, a sobra é só um corte um pouco mais fechado.
+ */
+.foto {
+  position: absolute;
+  left: 0;
+  top: -4%;
+  display: block;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+}
+
+.texto { margin-top: var(--gap-foto-titulo); }
+
+/* Título à esquerda, numeração na ponta direita, os dois na mesma linha de
+   base. É esse par que cria a segunda margem vertical dentro da coluna. */
+.linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(21px, 1.95vw, 29px);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  color: var(--tinta);
+}
+
+.marca {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+  white-space: nowrap;
+}
+.colchete { color: var(--tinta); }
+/* Quadrado, não bolinha: é a marca que a landing já usa nas listas. */
+.ponto {
+  width: 5px;
+  height: 5px;
+  background: var(--sinal-papel);
+  display: inline-block;
+}
+.numero { margin-left: 6px; }
+
+.desc {
+  margin: var(--gap-titulo-desc) 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.02vw, 15.5px);
+  line-height: 1.55;
+  color: var(--tinta-media);
+  max-width: 48ch;
+  /* Duas linhas garantidas em todas as larguras de duas colunas. É o que
+     mantém as duas pontas de baixo do muro na mesma linha quando uma
+     descrição é mais curta que a outra. */
+  min-height: calc(2 * 1.55em);
+}
+
+/* ---------------- Prazos ---------------- */
+
+/*
+ * Faixa, não subseção: um fio em cima, duas linhas de prazo à esquerda, as
+ * ressalvas à direita no corpo da letra miúda. Nada de cartão e nada de
+ * título — o briefing pede que isto não cresça.
+ */
+.faixa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  align-items: start;
+  margin-top: clamp(48px, 5vw, 80px);
+  padding-top: clamp(18px, 1.8vw, 26px);
+  border-top: 1px solid var(--fio);
+}
+
+.prazos {
+  margin: 0;
+  display: grid;
+  gap: clamp(8px, 0.8vw, 12px);
+}
+.prazo {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.2vw, 20px);
+}
+.prazoValor {
+  flex: none;
+  min-width: 8ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.1;
+  color: var(--tinta);
+}
+.prazoTipo {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.4;
+  color: var(--fraco);
+}
+
+.ressalvas {
+  display: grid;
+  gap: 6px;
+  justify-self: end;
+  max-width: 48ch;
+}
+.ressalva {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  line-height: 1.5;
+  color: var(--fraco);
+  text-align: right;
+}
+
+.notaFoto {
+  margin: clamp(26px, 2.8vw, 40px) 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--fraco);
+  max-width: 72ch;
+}
+
+/* ---------------- Tablet ---------------- */
+
+/*
+ * A vertical encolhe de 4:5 para perto do quadrado. Com a coluna larga de
+ * tablet, 4:5 viraria uma foto de altura de página — e a costura do masonry
+ * se reequilibra sozinha, porque sai da mesma variável.
+ */
+@media (max-width: 1100px) {
+  .secao { --alta: 1.08; }
+  .cabeca { grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr); }
+  .headline { font-size: clamp(32px, 4.6vw, 48px); }
+}
+
+/* ---------------- Celular ---------------- */
+
+/*
+ * Uma coluna, na ordem 01 → 02 → 03 → 04, que é a ordem do DOM: aqui o
+ * CSS simplesmente para de intervir. A alternância alta / larga / larga /
+ * alta permanece — é ela que impede a sequência de virar quatro retângulos
+ * iguais empilhados.
+ */
+@media (max-width: 760px) {
+  .secao { --alta: 1.25; }
+
+  .grade {
+    grid-template-columns: 1fr;
+    row-gap: clamp(38px, 8vw, 54px);
+  }
+  .grade .peca:nth-child(n) {
+    grid-area: auto;
+    margin-top: 0;
+  }
+
+  .cabeca {
+    grid-template-columns: 1fr;
+    gap: clamp(16px, 4vw, 24px);
+    align-items: start;
+  }
+  .intro {
+    justify-self: start;
+    text-align: left;
+    max-width: none;
+  }
+
+  .desc {
+    min-height: 0;
+    max-width: none;
+  }
+
+  .faixa {
+    grid-template-columns: 1fr;
+    row-gap: clamp(20px, 5vw, 28px);
+  }
+  .ressalvas {
+    justify-self: start;
+    max-width: none;
+  }
+  .ressalva { text-align: left; }
+}

@@ -1,0 +1,56 @@
+/*
+ * Moldura do playground da seção 06. Só a casca: o dossiê de pendências
+ * copia a linguagem do laboratório da seção 05 (monoespaçada, fria, sem
+ * concorrer com a seção) de propósito — os dois são a mesma ferramenta.
+ */
+
+.main {
+  min-height: 100vh;
+  background: rgb(var(--cbm-base));
+}
+
+.dossie {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  color: #9a9a9a;
+}
+.dossieTitulo {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e6e6e6;
+}
+.dossieIntro {
+  margin: 0 0 28px;
+  max-width: 70ch;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.dossieLista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #262626;
+}
+.dossieItem {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid #1c1c1c;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.dossieOQue {
+  color: #e6e6e6;
+  font-weight: 400;
+}
+.dossieMedida {
+  color: #7a7a7a;
+}
+.dossiePorQue {
+  max-width: 76ch;
+  color: #6b6b6b;
+}

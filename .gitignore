@@ -49,3 +49,6 @@ landing-media/
 
 # .nexa-raw — PNGs crus da fotografia conceitual da Nexa (input do prepara-nexa.py)
 .nexa-raw/
+
+# .processo-raw — PNGs crus da fotografia conceitual da seção 06 (input do prepara-processo.py)
+.processo-raw/
