@@ -14,6 +14,12 @@ DUAS REGRAS, as mesmas de `recorta-ficha.py`:
    tira que não se lê. Os limites abaixo foram medidos nos arquivos, não
    estimados.
 
+As três telas do Coded Insights NÃO passam por aqui: elas não são recorte
+de captura de site, são capturas do painel em produção
+(insights.codedbym.com, 06/12/2026), tiradas com o nome e o domínio do
+cliente mascarados no DOM antes do clique. Procedência e regras em
+`components/lab/anatomia/dados.ts`, em INSIGHTS_TELAS.
+
 E uma regra nova, desta seção: CADA EVIDÊNCIA DECLARA DE QUE PROJETO É. Os
 números de performance são do Machado; a interface de estrutura é da Nord
 Arch. Sem a etiqueta, o leitor atribui o número à imagem que está vendo.

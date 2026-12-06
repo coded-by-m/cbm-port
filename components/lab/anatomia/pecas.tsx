@@ -6,7 +6,8 @@ import {
   MACHADO,
   NORD,
   NORD_ESTRUTURA,
-  NOTA_DEPENDENCIA_INSIGHTS,
+  INSIGHTS_TELA,
+  INSIGHTS_TELAS,
   PROVA_TECNICA,
 } from "./dados";
 import s from "./pecas.module.css";
@@ -25,8 +26,8 @@ import s from "./pecas.module.css";
  *   --ev-superficie fundo das chapas
  *   --ev-sinal     o vermelho da marca, onde ele marca estado
  *
- * Nenhuma peça inventa conteúdo. Onde não há mídia real, há reserva
- * declarada — ver `ReservaInsights`.
+ * Nenhuma peça inventa conteúdo. A tela do painel é captura real do
+ * produto em produção — ver `TelaInsights`.
  */
 
 /* ---------------------------------------------------------------- *
@@ -191,62 +192,52 @@ export function SiteMedido({ className }: { className?: string }) {
  * ---------------------------------------------------------------- */
 
 /**
- * O espaço do Coded Insights, reservado e declarado.
+ * Uma tela real do Coded Insights.
  *
- * O briefing é explícito: "Caso as capturas reais da plataforma ainda não
- * estejam disponíveis, sinalize a dependência e prepare o espaço
- * correspondente. Não invente funcionalidades, interfaces ou dados
- * analíticos." Não existe nenhuma captura do painel no repositório, então
- * aqui não há painel desenhado — nem um gráfico decorativo, nem um número
- * de exemplo, nem uma barra lateral plausível. Haveria a tentação: é o
- * destaque visual da seção e uma reserva parece inacabada. Mas um painel
- * inventado viraria a única parte mentirosa de uma seção que existe para
- * provar competência.
+ * Até 06/12/2026 este lugar era uma reserva declarada: o briefing manda
+ * sinalizar a dependência em vez de inventar interface, e não havia
+ * captura nenhuma no repositório. Agora há três, tiradas do painel em
+ * produção. O que mudou foi a mídia; a regra não mudou — nenhum número
+ * aqui foi retocado, nenhuma funcionalidade foi acrescentada à imagem.
  *
- * A reserva tem a proporção exata da captura pedida (1600×1000), marcas de
- * registro nos cantos e a medida escrita, para a direção poder ser julgada
- * agora e a imagem entrar depois sem redesenhar nada.
+ * A única edição é tarja: o nome e o domínio do cliente foram trocados por
+ * "Cliente" e "site-do-cliente.com.br" ANTES da captura, porque publicar a
+ * performance de um terceiro exige o sim dele. A procedência disso fica
+ * escrita na seção, não escondida neste comentário.
  *
- * O que aparece de verdade são as três capacidades reais do painel, que
- * vêm da descrição pública já aprovada em `data/servicePages.ts`.
- *
- * `legenda` nomeia QUAL das três capturas pedidas vai naquela reserva, para
- * a composição que mostra as três em sequência. `semNota` tira o parágrafo
- * quando a nota já aparece uma vez para o conjunto — repetida três vezes
- * ela vira ruído e para de ser lida.
+ * A moldura é a da própria captura (1568×744). A peça não impõe proporção:
+ * a composição se ajusta à mídia, e não o contrário.
  */
-export function ReservaInsights({
+export function TelaInsights({
   className,
-  legenda = "Espaço reservado",
-  semNota = false,
-  ancora = "centro",
+  tela,
+  prioritaria = false,
 }: {
   className?: string;
-  legenda?: string;
-  semNota?: boolean;
-  /** Para onde o miolo encosta. Numa chapa cortada pela borda da tela, o
-   *  miolo centrado cai fora do quadro e a legenda sai partida no meio da
-   *  palavra — o que lê como bloco quebrado, não como corte deliberado.
-   *  `esquerda`/`direita` encostam o miolo na aresta que continua à vista. */
-  ancora?: "centro" | "esquerda" | "direita";
+  tela: (typeof INSIGHTS_TELAS)[number];
+  /** A tela que abre o bloco carrega sem lazy: é o destaque visual da
+   *  seção e aparecer meio segundo depois do texto estraga a entrada. */
+  prioritaria?: boolean;
 }) {
   return (
-    <div className={[s.reserva, className].filter(Boolean).join(" ")} data-reserva>
-      <div
-        className={s.reservaQuadro}
-        role="img"
-        aria-label={`${legenda}. ${NOTA_DEPENDENCIA_INSIGHTS}`}
-      >
+    <figure className={[s.tela, className].filter(Boolean).join(" ")} data-tela={tela.id}>
+      <div className={s.telaQuadro}>
         {["tl", "tr", "bl", "br"].map((c) => (
           <span key={c} className={s.marca} data-canto={c} aria-hidden />
         ))}
-        <div className={s.reservaMiolo} aria-hidden data-ancora={ancora}>
-          <span className={s.reservaSelo}>{legenda}</span>
-          <span className={s.reservaMedida}>1600 × 1000</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={s.telaFoto}
+          src={tela.src}
+          width={INSIGHTS_TELA.width}
+          height={INSIGHTS_TELA.height}
+          alt={tela.alt}
+          loading={prioritaria ? "eager" : "lazy"}
+          decoding="async"
+        />
       </div>
-      {!semNota && <p className={s.reservaNota}>{NOTA_DEPENDENCIA_INSIGHTS}</p>}
-    </div>
+      <figcaption className={s.telaDica}>Arraste o painel para o lado para ver o resto.</figcaption>
+    </figure>
   );
 }
 

@@ -356,23 +356,28 @@
 
 /* O palco sangra pelas duas bordas e é CORTADO embaixo: a interface nunca
    aparece inteira e flutuando. É o que diz "produto", e não "screenshot". */
-/* A geometria aqui tem uma condição a cumprir: as chapas têm de ser mais
-   ALTAS que o palco e mais LARGAS que a tela, senão não há corte nenhum e
-   o que aparece é um screenshot flutuando com folga em volta — exatamente
-   o oposto do que a Linear faz. Na primeira montagem as três cabiam
-   inteiras dentro do palco. Agora não cabem: a de trás recebe recuo de
-   topo suficiente para também ser cortada embaixo. */
+/* A geometria do palco, refeita quando as capturas reais chegaram.
+ *
+ * Enquanto eram reservas, as três chapas podiam ter tamanhos diferentes —
+ * um retângulo vazio menor continua lendo. Uma CAPTURA menor não: reduzida
+ * a um terço, a interface vira textura e o painel deixa de provar o que
+ * está ali para provar. Então as três têm a MESMA largura, limitada pela
+ * largura real do arquivo (1568px) para a imagem nunca ser ampliada, e a
+ * fileira inteira é muito mais larga que a janela. O que se vê é a tela do
+ * meio por inteiro e uma fatia de cada vizinha — que é o que diz "o painel
+ * continua para fora do quadro".
+ *
+ * E o palco é mais baixo que as chapas, então as três são cortadas na
+ * mesma linha embaixo. É o corte da Linear: a interface entra por baixo e
+ * a seção a corta, em vez de ela flutuar inteira com folga em volta.
+ */
 .palco {
   position: relative;
   overflow: hidden;
-  height: clamp(290px, 26vw, 700px);
-  /* As chapas sobem um grau de contraste em relação ao resto da seção: o
-     fundo do palco é mais escuro (#0a0a0a) e, nos valores do corpo, as três
-     reservas sumiam dentro dele — o leitor via um buraco preto, não três
-     planos. Com a captura real no lugar isto deixa de pesar, mas a
-     composição precisa ser julgável agora. */
-  --ev-fio: rgb(245 242 237 / 0.22);
-  --ev-superficie: rgb(245 242 237 / 0.055);
+  height: clamp(300px, 30vw, 540px);
+  /* O fio das molduras sobe um grau: o fundo do palco é mais escuro
+     (#0a0a0a) que o resto da seção e a borda sumia dentro dele. */
+  --ev-fio: rgb(245 242 237 / 0.26);
 }
 .chapas {
   position: absolute;
@@ -380,27 +385,24 @@
   top: 0;
   display: flex;
   align-items: flex-start;
-  gap: clamp(14px, 1.6vw, 28px);
-  /* Sempre mais larga que a janela, em qualquer largura: é o sangramento. */
-  width: calc(100vw + clamp(280px, 32vw, 760px));
+  gap: clamp(10px, 1vw, 18px);
   /* `--explora` desliza o conjunto um pouco para a esquerda conforme a
      seção passa: exploração controlada, não carrossel. */
   transform: translateX(calc(-50% - var(--explora, 0) * clamp(20px, 3vw, 60px)));
 }
 .chapa {
-  flex: 1;
-  min-width: 0;
+  flex: none;
+  /* Nunca maior que o arquivo: ampliar uma captura de interface a borra, e
+     uma demonstração borrada prova o contrário do que pretende. */
+  width: min(1568px, 86vw);
 }
 /* Profundidade por valor: a do meio na frente e clara, as laterais atrás e
-   escurecidas. Nenhuma sombra envolvida. */
+   escurecidas. Nenhuma sombra envolvida. Meio grau só: a interface já é
+   escura, e a 0,5 as laterais viravam duas tiras pretas que não liam como
+   tela nenhuma. */
 .chapa[data-plano="0"],
 .chapa[data-plano="2"] {
-  filter: brightness(0.6);
-  margin-top: clamp(26px, 9vw, 230px);
-}
-/* A tela do meio é o assunto; as laterais são vislumbres. */
-.chapa[data-plano="1"] {
-  flex: 1.9;
+  filter: brightness(0.72);
 }
 .reservaNotaC2 {
   margin: clamp(20px, 2.2vw, 34px) 0 0;
@@ -522,8 +524,9 @@
     display: none;
   }
   .chapa[data-plano="1"] {
+    flex: 1;
+    width: 100%;
     filter: none;
-    margin-top: 0;
   }
   .atendimentoInner {
     grid-template-columns: minmax(0, 1fr);

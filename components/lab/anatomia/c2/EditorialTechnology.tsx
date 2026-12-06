@@ -11,7 +11,7 @@ import {
   HEADLINE_2_LINHAS,
   INSIGHTS,
   INSIGHTS_TELAS,
-  NOTA_DEPENDENCIA_INSIGHTS,
+  NOTA_PROCEDENCIA_INSIGHTS,
   SERVICOS,
 } from "../dados";
 import {
@@ -20,7 +20,7 @@ import {
   EstruturaNord,
   PlacaDocumentos,
   ProvaTecnica,
-  ReservaInsights,
+  TelaInsights,
   SiteMedido,
 } from "../pecas";
 import s from "./c2.module.css";
@@ -295,21 +295,21 @@ export function EditorialTechnology({ estatico = false }: { estatico?: boolean }
 
         {/* O palco: sangra pelas duas bordas e é cortado embaixo. */}
         <div className={s.palco} data-palco>
+          {/* A visão geral vai ao centro, na frente: é ela que responde à
+              manchete ("seus resultados à vista"). As outras duas entram
+              como vislumbres, cortadas pelas bordas — é o que diz que o
+              painel continua para fora do quadro. */}
           <div className={s.chapas}>
-            {INSIGHTS_TELAS.map((tela, i) => (
-              <div className={s.chapa} key={tela} data-chapa data-plano={i}>
-                <ReservaInsights
-                  legenda={tela}
-                  semNota
-                  ancora={i === 0 ? "direita" : i === 2 ? "esquerda" : "centro"}
-                />
+            {[INSIGHTS_TELAS[1], INSIGHTS_TELAS[0], INSIGHTS_TELAS[2]].map((tela, i) => (
+              <div className={s.chapa} key={tela.id} data-chapa data-plano={i}>
+                <TelaInsights tela={tela} prioritaria={i === 1} />
               </div>
             ))}
           </div>
         </div>
 
         <div className={s.inner}>
-          <p className={s.reservaNotaC2}>{NOTA_DEPENDENCIA_INSIGHTS}</p>
+          <p className={s.reservaNotaC2}>{NOTA_PROCEDENCIA_INSIGHTS}</p>
           <div className={s.capacidadesFaixa} data-capacidades>
             <CapacidadesInsights />
           </div>

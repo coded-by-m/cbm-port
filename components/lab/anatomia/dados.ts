@@ -216,13 +216,13 @@ export const MACHADO = {
  */
 export const DEPENDENCIAS = [
   {
-    id: "insights",
+    id: "insights-autorizacao",
     bloco: "04 / Inteligência de resultados",
-    o_que: "Capturas reais da interface do Coded Insights",
-    medida: "3 telas em 1600×1000 (visão geral, origem do tráfego, cliques no WhatsApp)",
+    o_que: "Autorização do cliente para mostrar o painel com o nome dele",
+    medida: "um sim por escrito",
     por_que:
-      "É o destaque visual da seção e não existe nenhuma captura no repositório. Desenhar um painel plausível seria inventar interface, que o briefing proíbe.",
-    bloqueia: true,
+      "As três capturas são reais e já estão na seção, mas com o nome e o domínio do cliente mascarados. Com autorização, elas podem ser recapturadas sem tarja — e aí a demonstração ganha um nome próprio.",
+    bloqueia: false,
   },
   {
     id: "wireframe",
@@ -253,10 +253,48 @@ export const DEPENDENCIAS = [
   },
 ] as const;
 
-/** As três telas que a dependência `insights` pede, nomeadas. A reserva da
- *  C2 mostra uma para cada — assim o que falta fica específico, e não um
- *  retângulo genérico. */
-export const INSIGHTS_TELAS = ["Visão geral", "Origem do tráfego", "Cliques no WhatsApp"] as const;
+/**
+ * As três telas reais do Coded Insights.
+ *
+ * Capturadas no painel em produção (insights.codedbym.com) em 06/12/2026,
+ * no site de um cliente real, recorte de 90 dias. Nenhum número foi
+ * alterado: 3.280 sessões, 304 conversões, 9,3% de taxa, 341 eventos de
+ * `whatsapp_click` são o que o painel mostrava na hora da captura.
+ *
+ * O NOME E O DOMÍNIO DO CLIENTE FORAM MASCARADOS antes da captura, trocados
+ * por "Cliente" e "site-do-cliente.com.br". Isso é tarja, não invenção: o
+ * que some é a identificação de um terceiro que não autorizou a publicação
+ * dos próprios números; a interface e os dados continuam os reais. A
+ * legenda na página diz isso em voz alta — captura sem procedência não é
+ * demonstração, é enfeite.
+ *
+ * As três são a mesma moldura (1568×744), porque são a mesma janela do
+ * mesmo painel. A proporção da composição saiu daqui, e não o contrário.
+ */
+export const INSIGHTS_TELAS = [
+  {
+    id: "visao-geral",
+    rotulo: "Visão geral",
+    src: "/lab/anatomia/insights-visao-geral.webp",
+    alt: "Visão geral de um site no Coded Insights: 3.280 sessões, 304 conversões da meta principal e 9,3% de taxa de conversão em 90 dias.",
+  },
+  {
+    id: "origem",
+    rotulo: "Origem do tráfego",
+    src: "/lab/anatomia/insights-origem-trafego.webp",
+    alt: "Tela de aquisição do Coded Insights: de onde vêm as visitas, por canal, e qual canal converte melhor.",
+  },
+  {
+    id: "whatsapp",
+    rotulo: "Cliques no WhatsApp",
+    src: "/lab/anatomia/insights-whatsapp.webp",
+    alt: "Tela de conversões do Coded Insights: a meta Pedido de orçamento pelo WhatsApp e o funil de onde as pessoas desistem.",
+  },
+] as const;
 
-export const NOTA_DEPENDENCIA_INSIGHTS =
-  "Espaço reservado para as capturas reais do Coded Insights. Nenhuma interface foi desenhada aqui: o painel existe, as capturas ainda não estão no repositório.";
+/** A moldura das três capturas. A composição se ajusta à mídia. */
+export const INSIGHTS_TELA = { width: 1568, height: 744 } as const;
+
+/** Procedência, não legenda decorativa. Fica visível na seção. */
+export const NOTA_PROCEDENCIA_INSIGHTS =
+  "Painel real do Coded Insights, capturado em 06/12/2026 num site de cliente, recorte de 90 dias. Os números são os do painel; o nome e o domínio do cliente foram mascarados.";

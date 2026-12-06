@@ -216,25 +216,38 @@
   border: 1px solid var(--ev-fio);
 }
 
-/* ---------------- 04 / Coded Insights: a reserva ---------------- */
+/* ---------------- 04 / Coded Insights: a tela real ---------------- */
 
-.reserva {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 1.2vw, 18px);
+.tela {
+  margin: 0;
 }
-/* A proporção é a da captura pedida (1600×1000). A reserva ocupa o espaço
-   exato que a imagem vai ocupar, então a composição já pode ser julgada. */
-.reservaQuadro {
+/* A moldura não recorta nem redimensiona: ela emoldura. A proporção vem da
+   captura (1568×744), declarada em width/height no <img>, então a imagem
+   reserva o próprio espaço e nada salta quando ela carrega. */
+.telaQuadro {
   position: relative;
-  aspect-ratio: 1600 / 1000;
   border: 1px solid var(--ev-fio);
-  background: color-mix(in srgb, var(--ev-superficie) 86%, transparent);
+  background: #0a0a0a;
 }
-/* Marcas de registro nos cantos, como prancha de impressão. É o que
-   distingue uma reserva deliberada de um bloco que não carregou. */
+.telaFoto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.telaDica {
+  display: none;
+  margin: clamp(8px, 1vw, 12px) 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ev-fraco);
+}
+/* Marcas de registro nos cantos, como prancha de impressão. Vieram da
+   reserva que existia aqui antes e ficaram: dizem que o que está dentro é
+   um documento posicionado, não uma imagem solta. */
 .marca {
   position: absolute;
+  z-index: 1;
   width: 12px;
   height: 12px;
   border: 0 solid var(--ev-sinal);
@@ -262,54 +275,6 @@
   right: -1px;
   border-bottom-width: 1px;
   border-right-width: 1px;
-}
-.reservaMiolo {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-/* Chapa cortada pela borda da tela: o miolo encosta na aresta que continua
-   à vista. Centrado, ele caía fora do quadro e a legenda aparecia partida
-   ("CLIQUES NO WHATSA"), que lê como bloco quebrado e não como corte. */
-.reservaMiolo[data-ancora="esquerda"] {
-  align-items: flex-start;
-  padding-left: clamp(16px, 1.8vw, 28px);
-}
-.reservaMiolo[data-ancora="direita"] {
-  align-items: flex-end;
-  padding-right: clamp(16px, 1.8vw, 28px);
-}
-/* Só a chapa inteira carrega a medida. Repetida em três planos, ela vira
-   ruído e tira da legenda o pouco espaço que sobrou. */
-.reservaMiolo:not([data-ancora="centro"]) .reservaMedida {
-  display: none;
-}
-.reservaSelo {
-  font-family: "Satoshi", sans-serif;
-  font-weight: 700;
-  font-size: clamp(10px, 0.78vw, 11px);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ev-fraco);
-}
-.reservaMedida {
-  font-family: "Panchang", sans-serif;
-  font-weight: 700;
-  font-size: clamp(18px, 1.8vw, 28px);
-  letter-spacing: -0.02em;
-  color: var(--ev-fraco);
-}
-.reservaNota {
-  margin: 0;
-  max-width: 62ch;
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(11px, 0.82vw, 12px);
-  line-height: 1.55;
-  color: var(--ev-fraco);
 }
 
 .capacidades {
@@ -365,6 +330,42 @@
   .creditoFonte {
     margin-left: 0;
     width: 100%;
+  }
+}
+
+/* ---------------- O painel no celular ---------------- */
+
+/*
+ * Aqui não há escala que resolva. O texto do painel tem 11px NA PRÓPRIA
+ * captura; reduzido para caber numa coluna de 342px ele fica em 2,4px, e o
+ * briefing pede a interface LEGÍVEL no celular, não um borrão com forma de
+ * dashboard. Encolher a versão desktop é exatamente o que ele proíbe.
+ *
+ * Então a moldura passa a rolar por dentro e a imagem fica no tamanho
+ * natural: o texto volta aos 11px reais e se lê. A página continua sem
+ * rolagem horizontal — quem rola é o quadro, por vontade de quem lê, e a
+ * dica embaixo diz que dá para fazer isso.
+ */
+@media (max-width: 900px) {
+  .telaQuadro {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .telaFoto {
+    width: auto;
+    max-width: none;
+  }
+  .telaDica {
+    display: block;
+  }
+  /* A marca de registro acompanha a borda do quadro, não a da imagem. */
+  .marca {
+    position: sticky;
+  }
+  .marca[data-canto="tr"],
+  .marca[data-canto="br"] {
+    display: none;
   }
 }
 

@@ -10,6 +10,8 @@ import {
   COMPETENCIAS,
   HEADLINE_2_LINHAS,
   INSIGHTS,
+  INSIGHTS_TELAS,
+  NOTA_PROCEDENCIA_INSIGHTS,
   SERVICOS,
 } from "../dados";
 import {
@@ -18,7 +20,7 @@ import {
   EstruturaNord,
   PlacaDocumentos,
   ProvaTecnica,
-  ReservaInsights,
+  TelaInsights,
   SiteMedido,
 } from "../pecas";
 import s from "./c1.module.css";
@@ -137,14 +139,18 @@ export function ArchitecturalCapability({ estatico = false }: { estatico?: boole
         scrollTrigger: quando(prova, "top 88%"),
       });
 
-      /* 04 Insights: a reserva entra por máscara, inteira. */
-      const reserva = el.querySelector("[data-reserva]");
-      gsap.from(reserva, {
-        clipPath: "inset(0% 0% 100% 0%)",
-        duration: 1.1,
-        ease: "power3.inOut",
-        scrollTrigger: quando(reserva, "top 84%"),
-      });
+      /* 04 Insights: a prancha do painel entra por máscara, inteira, de
+         baixo para cima — é a entrada de uma prancha sendo posta na mesa,
+         não um fade. Uma só, porque é uma só. */
+      const tela = el.querySelector("[data-tela]");
+      if (tela) {
+        gsap.from(tela, {
+          clipPath: "inset(0% 0% 100% 0%)",
+          duration: 1.1,
+          ease: "power3.inOut",
+          scrollTrigger: quando(tela, "top 84%"),
+        });
+      }
       gsap.from(el.querySelectorAll("[data-capacidade]"), {
         opacity: 0,
         y: 12,
@@ -268,30 +274,36 @@ export function ArchitecturalCapability({ estatico = false }: { estatico?: boole
         </div>
       </div>
 
-      {/* NÍVEL 02 — Coded Insights, a largura inteira. */}
+      {/* NÍVEL 02 — Coded Insights.
+          A tela ocupa a largura inteira da grade e aparece INTEIRA, dentro
+          dos fios. Na C2 ela sangra e é cortada; aqui ela é uma prancha
+          posicionada, que é a voz desta direção. A 725px, na montagem
+          anterior em duas colunas, a interface virava textura e deixava de
+          provar o que está ali para provar. */}
       <div className={s.insightsFaixa}>
-        <div className={s.insights}>
-          <div className={s.insightsTexto}>
+        <div className={s.insightsCabeca}>
+          <div className={s.insightsEsq}>
             <header className={s.compCabeca}>
               <span className={s.compIndex}>{INSIGHTS.index}</span>
               <span className={s.compFio} aria-hidden />
               <span className={s.compRotulo}>{INSIGHTS.rotulo}</span>
             </header>
             <h3 className={s.insightsTitulo}>{INSIGHTS.titulo}</h3>
+          </div>
+          <div className={s.insightsDir}>
             <p className={s.insightsDesc}>{INSIGHTS.texto}</p>
-            {/* As três capacidades moram DENTRO da coluna da proposta, não
-                numa faixa abaixo das duas. É o arranjo da Linear: a
-                afirmação e a lista do que o produto mostra de um lado, o
-                produto do outro. E resolve o que a primeira montagem tinha
-                de pior — 240px de vazio entre a descrição e a microcopy,
-                num bloco que já tem uma reserva vazia do lado. */}
-            <div className={s.capacidadesC1} data-capacidades>
-              <CapacidadesInsights className={s.capacidadesPilha} />
-            </div>
             <p className={s.microcopy}>{INSIGHTS.microcopy}</p>
           </div>
-          <ReservaInsights className={s.reservaC1} />
         </div>
+
+        <TelaInsights className={s.telaC1} tela={INSIGHTS_TELAS[0]} prioritaria />
+
+        {/* A régua de legenda embaixo da prancha: o que o painel mostra, e
+            de onde veio a captura. */}
+        <div className={s.capacidadesFaixa} data-capacidades>
+          <CapacidadesInsights />
+        </div>
+        <p className={s.procedencia}>{NOTA_PROCEDENCIA_INSIGHTS}</p>
       </div>
 
       {/* NÍVEL 03 — o contraponto humano, em off-white. */}

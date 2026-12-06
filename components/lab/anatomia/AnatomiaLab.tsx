@@ -16,9 +16,9 @@ import s from "./anatomia-lab.module.css";
  * está em teste é a composição.
  *
  * A barra lista as dependências de mídia em vez de escondê-las num
- * documento. Elas fazem parte do que está sendo avaliado — principalmente
- * a do Coded Insights, que é o destaque visual da seção e hoje é uma
- * reserva. Quem olha a página precisa saber disso sem perguntar.
+ * documento: elas fazem parte do que está sendo avaliado. A que bloqueava
+ * a seção — as capturas do Coded Insights — foi resolvida em 06/12/2026;
+ * o que sobrou não impede nenhuma das duas direções de ser julgada.
  *
  * Parâmetros: `?v=c1|c2`, `?static=1` (sem motion), `?clean=1` (sem a barra).
  */
@@ -62,7 +62,7 @@ export function AnatomiaLab({
           </div>
           <p className={s.pendencia}>
             <span className={s.pendenciaMarca} aria-hidden />
-            {DEPENDENCIAS.length} mídias pendentes · {bloqueando} bloqueia a seção
+            {DEPENDENCIAS.length} pendências · {bloqueando === 0 ? "nenhuma bloqueia" : `${bloqueando} bloqueia a seção`}
           </p>
         </div>
       )}
@@ -81,8 +81,8 @@ export function AnatomiaLab({
         <section className={s.dossie}>
           <h2 className={s.dossieTitulo}>Mídias que faltam</h2>
           <p className={s.dossieIntro}>
-            O briefing proíbe inventar interface, métrica ou funcionalidade. O que não existe está
-            reservado na composição, com a medida certa, e listado aqui.
+            O briefing proíbe inventar interface, métrica ou funcionalidade. Nada aqui impede a
+            seção de rodar: é o que ainda melhora a prova que ela apresenta.
           </p>
           <ul className={s.dossieLista}>
             {DEPENDENCIAS.map((d) => (
