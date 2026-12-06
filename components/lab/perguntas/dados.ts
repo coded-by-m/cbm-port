@@ -35,13 +35,36 @@ import {
  *
  * Quando a V1.2 aparecer, trocar os textos de `fonte: "montada"` é uma
  * edição só, e as "canonica" provavelmente nem precisam mudar.
+ *
+ * ENQUANTO ISSO NÃO ACONTECE, AS RESPOSTAS COMERCIAIS DESTA SEÇÃO NÃO
+ * ESTÃO DEFINITIVAMENTE APROVADAS. A dependência está registrada em
+ * `docs/lp/pendencias-comerciais.md`, com a tabela de procedência das
+ * onze e o que falta conferir com o Master estratégico. Esse documento e
+ * o dossiê do playground são os ÚNICOS lugares onde a procedência
+ * aparece: a seção publicada não exibe nada disso.
  * ────────────────────────────────────────────────────────────────────────
  */
 
 export const BLOCO = {
   eyebrow: "PERGUNTAS FREQUENTES",
   headline: "Tudo o que você precisa saber antes de começar.",
+  /**
+   * A manchete quebrada à mão, em três grupos que nunca se partem por
+   * dentro. Deixada à sorte do navegador, numa coluna de 429px ela saía em
+   * quatro linhas com "de" sozinho no fim de uma delas — quebra de agência,
+   * não de editorial. Cada grupo é uma unidade de sentido, e a linha só
+   * pode quebrar entre eles. Em tela larga os três podem caber em menos
+   * linhas; o que não acontece nunca é um grupo rachar no meio.
+   *
+   * Se mexer no texto, mexa aqui também: a guarda abaixo confere que a
+   * soma dos grupos é exatamente a manchete.
+   */
+  headlineGrupos: ["Tudo o que você", "precisa saber", "antes de começar."],
 } as const;
+
+if (BLOCO.headlineGrupos.join(" ") !== BLOCO.headline) {
+  throw new Error("Os grupos de quebra não reconstroem a manchete da seção 07.");
+}
 
 export type Fonte = "canonica" | "briefing" | "montada";
 

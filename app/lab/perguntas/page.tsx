@@ -39,7 +39,11 @@ export default function PerguntasLabPage({
             onde veio: <b>canônica</b> é importada de <code>data/servicePages.ts</code> e não
             pode divergir do resto do site; <b>briefing</b> veio do seu texto, ao pé da letra;{" "}
             <b>montada</b> é redação minha feita só com fatos já aprovados em outro lugar.{" "}
-            {montadas.length} das {PERGUNTAS.length} são montadas e precisam da sua leitura.
+            {montadas.length} das {PERGUNTAS.length} são montadas e precisam da sua leitura.{" "}
+            Até você conferir com o Master estratégico, as respostas comerciais{" "}
+            <b>não estão definitivamente aprovadas</b> — a dependência está registrada em{" "}
+            <code>docs/lp/pendencias-comerciais.md</code>. Esta área existe só aqui e na
+            documentação: a seção publicada não exibe procedência.
           </p>
           <ul className={s.dossieLista}>
             {PERGUNTAS.map((p) => (

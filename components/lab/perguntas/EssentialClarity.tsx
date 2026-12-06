@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BLOCO, PERGUNTAS, VALORES } from "./dados";
@@ -98,9 +98,23 @@ export function EssentialClarity({
           {/* ---------------- Esquerda ---------------- */}
           <header className={s.cabeca} data-entra>
             <div className={s.cabecaInterna}>
-              <p className={s.eyebrow}>{BLOCO.eyebrow}</p>
+              {/* O losango da marca, 7px girados a 45°, igual ao das seções
+                  04, 05 e 06 e ao do SiteHeader. É o único vermelho fora do
+                  acordeão. */}
+              <p className={s.eyebrow}>
+                <span className={s.losango} aria-hidden />
+                {BLOCO.eyebrow}
+              </p>
+              {/* Quebra guiada: cada grupo é inline-block, então a linha só
+                  pode quebrar ENTRE grupos. O texto lido por leitor de tela
+                  continua sendo a frase inteira, com os espaços no meio. */}
               <h2 id="p07-titulo" className={s.headline}>
-                {BLOCO.headline}
+                {BLOCO.headlineGrupos.map((grupo, i) => (
+                  <Fragment key={grupo}>
+                    {i > 0 && " "}
+                    <span className={s.headlineGrupo}>{grupo}</span>
+                  </Fragment>
+                ))}
               </h2>
             </div>
           </header>
@@ -142,10 +156,12 @@ export function EssentialClarity({
                     aria-labelledby={`p07-botao-${p.id}`}
                   >
                     <div className={s.caixaInterna}>
-                      {/* Só a 01. Dois valores com destaque tipográfico,
-                          entre dois fios off-white — a intervenção clara
-                          que o briefing abriu espaço para, sem virar
-                          cartão nem tabela de planos. */}
+                      {/* Só a 01. Duas chapas off-white compactas, lado a
+                          lado, separadas por um fio de 2px do próprio
+                          grafite: a intervenção clara que o briefing abriu
+                          espaço para. São duas superfícies, não um cartão —
+                          canto reto, sem borda, sem sombra, e grudadas no
+                          mesmo eixo da resposta. */}
                       {p.valores && (
                         <dl className={s.valores}>
                           {VALORES.map((v) => (

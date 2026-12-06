@@ -11,13 +11,20 @@
   --tinta: #ebe6de; /* branco quente — as perguntas */
   --tinta-forte: rgb(var(--cbm-white)); /* off-white — a manchete e as cifras */
   --tinta-fraca: #aaa6a0; /* cinza claro — as respostas, 7,9:1 no grafite */
-  /* Numeração, eyebrow e "a partir de". Era #6f6b65 e dava 3,54:1 em
-     11px — reprova. Esta é a mesma família quente, só mais clara: 4,8:1.
-     Letra miúda não tem desconto de contraste. */
-  --tinta-muda: #848078;
+  /* Eyebrow. Era #6f6b65 e dava 3,54:1 em 11px — reprova. Esta é a mesma
+     família quente, só mais clara. Letra miúda não tem desconto de
+     contraste. */
+  --tinta-muda: #948f86;
+  /* A numeração é o índice de onze linhas e precisa ser lida de relance,
+     não garimpada: um degrau acima do eyebrow. */
+  --tinta-index: #b1aca3;
   --fio: rgb(245 242 237 / 0.13);
-  --fio-forte: rgb(245 242 237 / 0.3);
   --sinal: rgb(var(--cbm-red));
+
+  /* As duas chapas da pergunta 01 — o mesmo papel das seções 05 e 06. */
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  --papel-fraco: #5a5751; /* 6,1:1 no papel */
 
   --pad: clamp(24px, 5vw, 48px);
   --medida: 1240px;
@@ -29,7 +36,10 @@
   position: relative;
   background: rgb(var(--cbm-raised));
   color: var(--tinta);
-  padding-block: clamp(72px, 8vw, 128px);
+  /* Encurtado de 72–128 para 60–104: a seção fica mais próxima da vizinha
+     em cima e da conversão embaixo, que é o que uma seção de objeções
+     pede. Discreto de propósito — o ritmo da pilha não muda. */
+  padding-block: clamp(60px, 6.6vw, 104px);
   overflow-x: clip;
 }
 
@@ -68,30 +78,68 @@
   align-self: stretch;
   padding-top: var(--linha-pad);
 }
+/*
+ * O `top` passa de 84px (a altura da navbar fixa do site) para não encostar
+ * nela quando a seção subir para a landing, e o grude termina na própria
+ * `.cabeca`: não há `position: fixed` aqui, então a manchete nunca sai da
+ * seção nem cobre a navegação.
+ */
 .cabecaInterna {
   position: sticky;
   top: clamp(24px, 10vh, 104px);
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0 0 clamp(14px, 1.4vw, 20px);
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
   font-size: 11px;
+  line-height: 16px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--tinta-muda);
 }
 
+/* O losango da marca: 7px girados a 45°, igual ao das seções 04, 05 e 06. */
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--sinal);
+  transform: rotate(45deg);
+}
+
+/*
+ * O corpo caiu de 44px para 33px no topo da escala, e é por medida, não
+ * por gosto: a coluna da esquerda tem 429px fixos (a medida de 1240px
+ * trava a partir de 1440), e "antes de começar." pede 463px a 36px. A 44px
+ * o grupo mais largo não cabia na coluna e rachava por dentro — a manchete
+ * saía em cinco linhas, com "começar." sozinho embaixo. A 33px os três
+ * grupos entram inteiros, com 12px de folga, e a frase fecha em três
+ * linhas com uma unidade de sentido em cada.
+ *
+ * Contra as perguntas de 20px a hierarquia continua clara, e a manchete
+ * passa a ser um bloco sólido em vez de uma escada.
+ */
 .headline {
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 600;
-  font-size: clamp(28px, 3.1vw, 44px);
-  line-height: 1.02;
+  font-size: clamp(27px, 2.3vw, 33px);
+  line-height: 1.08;
   letter-spacing: -0.022em;
   color: var(--tinta-forte);
-  text-wrap: balance;
+}
+/* Cada grupo é uma unidade que não racha: a linha quebra entre eles e só
+   entre eles. Sem `nowrap` de propósito — se um dia a coluna apertar além
+   do previsto, o grupo reflui em vez de furar o layout.
+   `text-wrap: balance` saiu: com os grupos definidos à mão, ele só tinha
+   como atrapalhar. */
+.headlineGrupo {
+  display: inline-block;
 }
 
 /* ---------------- O acordeão ---------------- */
@@ -145,8 +193,9 @@
   font-weight: 500;
   font-size: 11px;
   letter-spacing: 0.1em;
-  color: var(--tinta-muda);
+  color: var(--tinta-index);
   font-variant-numeric: tabular-nums;
+  transition: color 160ms ease;
 }
 .item[data-aberta] .index { color: var(--sinal); }
 
@@ -162,30 +211,53 @@
 .gatilho:hover .pergunta { color: var(--tinta-forte); }
 .item[data-aberta] .pergunta { color: var(--tinta-forte); }
 
-/* Mais e menos, em dois traços de 1px. Alinhado à direita, na linha da
-   pergunta. */
+/*
+ * Mais e menos, dois traços cruzados.
+ *
+ * TRÊS COISAS FORAM AJUSTADAS AQUI, E NENHUMA É ENFEITE:
+ *
+ * 1. ALINHA COM A PRIMEIRA LINHA DA PERGUNTA, não com o centro do botão.
+ *    O sinal herda o `font-size` e o `line-height` da pergunta e tem a
+ *    altura de uma linha dela, então em pergunta de duas linhas — o caso
+ *    normal no celular — ele fica na altura da primeira, e não flutuando
+ *    no meio do bloco como antes.
+ * 2. TRAÇO DE 1,5px. Em 1px, no grafite, o vermelho sumia em tela comum e
+ *    serrilhava em tela retina. 1,5px é o mínimo que desenha firme nos
+ *    dois.
+ * 3. O VERMELHO SOBE EM VEZ DE GRITAR. Parado, o sinal é vermelho a 72%:
+ *    onze deles em fila a 100% viram pontilhado festivo. No hover e na
+ *    linha aberta ele vai a 100% — o acento passa a marcar o estado, que é
+ *    o trabalho dele.
+ */
 .sinal {
   position: relative;
-  align-self: center;
-  width: 13px;
-  height: 13px;
+  align-self: start;
+  font-size: clamp(15.5px, 1.35vw, 20px);
+  line-height: 1.35;
+  width: 12px;
+  height: 1.35em;
   flex: none;
+  color: rgb(var(--cbm-red) / 0.72);
+  transition: color 160ms ease;
 }
+.gatilho:hover .sinal,
+.item[data-aberta] .sinal { color: var(--sinal); }
+
 .sinalBarra {
   position: absolute;
   inset: 50% 0 auto 0;
-  height: 1px;
-  background: var(--sinal);
+  height: 1.5px;
+  background: currentColor;
   transform: translateY(-50%);
 }
 .sinalBarraV {
-  inset: 0 auto 0 50%;
-  width: 1px;
-  height: auto;
-  transform: translateX(-50%) scaleY(1);
+  inset: 50% auto auto 50%;
+  width: 1.5px;
+  height: 12px;
+  transform: translate(-50%, -50%) scaleY(1);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.item[data-aberta] .sinalBarraV { transform: translateX(-50%) scaleY(0); }
+.item[data-aberta] .sinalBarraV { transform: translate(-50%, -50%) scaleY(0); }
 
 /*
  * A abertura. `0fr → 1fr` é animável e dispensa medir altura: nada de
@@ -229,52 +301,64 @@
 /* ---------------- Os valores da pergunta 01 ---------------- */
 
 /*
- * A intervenção clara: dois fios off-white abraçando as duas linhas de
- * valor, e a cifra no off-white da marca. Fio e tipografia, não caixa —
- * um retângulo preenchido aqui viraria tabela de planos, que é
- * exatamente o que o briefing veda.
+ * A intervenção clara: DUAS chapas off-white compactas, lado a lado,
+ * apoiadas no mesmo eixo da resposta.
+ *
+ * O que as mantém duas superfícies e não um cartão: canto reto, nenhuma
+ * borda, nenhuma sombra, e um fio de 2px do próprio grafite entre elas —
+ * o `gap` é o fundo da seção aparecendo, não uma linha desenhada. Elas
+ * nascem e morrem com a resposta 01, dentro do acordeão.
+ *
+ * Por que off-white e não mais um fio: é a única vez que o preço aparece
+ * em toda a seção. Inverter a superfície faz a pessoa achar os dois
+ * números sem procurar, e é a mesma troca de chapa que as seções 05 e 06
+ * já usam — não é um elemento novo, é o papel da casa.
  */
 .valores {
   margin: 0 0 clamp(16px, 1.6vw, 22px);
   margin-left: calc(2ch + clamp(14px, 1.6vw, 24px));
-  padding: clamp(14px, 1.4vw, 18px) 0;
-  border-top: 1px solid var(--fio-forte);
-  border-bottom: 1px solid var(--fio-forte);
   display: grid;
-  gap: clamp(10px, 1vw, 14px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
   max-width: 34rem;
 }
 .valor {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  gap: clamp(7px, 0.7vw, 10px);
+  padding: clamp(13px, 1.3vw, 16px) clamp(14px, 1.4vw, 18px);
+  background: var(--papel);
+  color: var(--papel-tinta);
 }
 .valorRotulo {
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(13px, 1vw, 14.5px);
-  color: var(--tinta-fraca);
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--papel-fraco);
 }
 .valorCifra {
   margin: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex: none;
+  display: grid;
+  gap: 3px;
 }
+/* "a partir de" fica, e fica separado da cifra: é a ressalva comercial
+   aprovada, não um adorno da tipografia. */
 .valorDe {
   font-family: "Satoshi", sans-serif;
   font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--tinta-muda);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--papel-fraco);
 }
 .valorNumero {
   font-family: "Panchang", sans-serif;
   font-weight: 600;
-  font-size: clamp(20px, 1.9vw, 27px);
+  font-size: clamp(22px, 2.1vw, 29px);
   line-height: 1;
-  letter-spacing: -0.015em;
-  color: var(--tinta-forte);
+  letter-spacing: -0.018em;
+  color: var(--papel-tinta);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -283,7 +367,10 @@
 
 @media (max-width: 1080px) {
   .split { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); }
-  .headline { font-size: clamp(26px, 3.6vw, 36px); }
+  /* A coluna encolhe mais rápido que a tela, então o corpo acompanha: o
+     grupo mais largo pede 12,9× o font-size, e 2,9vw mantém a conta
+     abaixo da coluna em toda a faixa do tablet. */
+  .headline { font-size: clamp(22px, 2.9vw, 31px); }
 }
 
 /* ---------------- Celular ---------------- */
@@ -296,20 +383,25 @@
     gap: clamp(28px, 7vw, 40px);
   }
   .cabeca { padding-top: 0; }
+  /* Grudar é comportamento de desktop. Em coluna única a manchete fica
+     ACIMA do acordeão, e grudada ela passaria por cima das perguntas. */
+  .cabecaInterna { position: static; }
+
+  /* A quebra guiada vale no celular também. Solta, a 28px em 332px, a
+     frase saía em quatro linhas com "começar." sozinha embaixo — a órfã
+     que esta manchete não pode ter. A 25px os três grupos cabem na
+     largura do aparelho e a manchete fecha em três linhas, do mesmo
+     jeito que no desktop. 6,5vw mantém a conta de pé de 320px a 600px. */
+  .headline { font-size: clamp(21px, 6.5vw, 28px); }
 
   /* O recuo da resposta sai: em 320px, 2ch mais a calha comem a linha. */
   .resposta,
   .valores { padding-left: 0; margin-left: 0; }
   .resposta { max-width: none; }
 
-  /* O valor desce para a própria linha quando o rótulo e a cifra não
-     cabem lado a lado. */
-  .valor {
-    display: grid;
-    gap: 2px;
-    justify-content: start;
-  }
-  .valorCifra { gap: 7px; }
+  /* As duas chapas empilham. Lado a lado em 320px, "R$ 1.500" não caberia
+     sem apertar o número — e o número é o que a pessoa veio ver. */
+  .valores { grid-template-columns: 1fr; }
 }
 
 /* ---------------- Movimento reduzido ---------------- */
