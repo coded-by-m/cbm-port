@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AnatomiaLab, type Versao } from "@/components/landing/anatomia/AnatomiaLab";
+import { AnatomiaLab, type Versao } from "@/components/lab/anatomia/AnatomiaLab";
 
 export const metadata: Metadata = { title: "Laboratório · anatomia da excelência (playground)" };
 
