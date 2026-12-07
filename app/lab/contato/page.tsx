@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalStatement, type Estado } from "@/components/lab/contato/FinalStatement";
+import { FinalStatementV2 } from "@/components/lab/contato/v2/FinalStatementV2";
 import { DEPENDENCIAS } from "@/components/lab/contato/dados";
 import s from "./page.module.css";
 
@@ -15,12 +16,32 @@ const ESTADOS: { id: Estado; rotulo: string; nota: string }[] = [
 ];
 
 /**
+ * As duas composições vivas. A V1 fica de pé para comparação, como
+ * pedido — não é histórico de git, é uma rota que abre.
+ */
+const VERSOES = [
+  {
+    id: "v2",
+    rotulo: "V2 · Refinamento premium",
+    nota: "campo em escala de manchete, chapa off-white no tipo de projeto, WhatsApp dentro da grade",
+  },
+  {
+    id: "v1",
+    rotulo: "V1 · Primeira entrega",
+    nota: "a composição original, preservada para comparação",
+  },
+] as const;
+
+type VersaoId = (typeof VERSOES)[number]["id"];
+
+/**
  * Creative Playground da seção 08 (The Final Statement). Herda o noindex
  * de `app/lab/layout.tsx`.
  *
+ *   ?v=v2|v1                                    troca de composição (V2 é o padrão)
  *   ?estado=erro|sem-backend|enviando|sucesso   força um estado
  *   ?static=1                                   sem a revelação de entrada
- *   ?clean=1                                    sem o dossiê e sem a barra
+ *   ?clean=1                                    sem o dossiê e sem as barras
  */
 export default function ContatoLabPage({
   searchParams,
@@ -32,36 +53,62 @@ export default function ContatoLabPage({
     return Array.isArray(v) ? v[0] : v;
   };
   const limpo = um("clean") === "1";
-  const pedido = um("estado");
-  const estado: Estado =
-    ESTADOS.find((e) => e.id === pedido)?.id ?? "inicial";
+  const estatico = um("static") === "1";
+  const estado: Estado = ESTADOS.find((e) => e.id === um("estado"))?.id ?? "inicial";
+  const versao: VersaoId = VERSOES.find((v) => v.id === um("v"))?.id ?? "v2";
+
+  const link = (p: Partial<{ v: string; estado: string }>) => {
+    const q = new URLSearchParams();
+    q.set("v", p.v ?? versao);
+    q.set("estado", p.estado ?? estado);
+    if (estatico) q.set("static", "1");
+    return `/lab/contato?${q.toString()}`;
+  };
+
+  const Secao = versao === "v1" ? FinalStatement : FinalStatementV2;
 
   return (
     <main className={s.main} id="top">
       {!limpo && (
-        <nav className={s.barra} aria-label="Estados do formulário">
-          <span className={s.barraTitulo}>Estados</span>
-          {ESTADOS.map((e) => (
-            <Link
-              key={e.id}
-              href={`/lab/contato?estado=${e.id}`}
-              className={s.barraItem}
-              data-ativo={estado === e.id ? "" : undefined}
-              title={e.nota}
-            >
-              {e.rotulo}
-            </Link>
-          ))}
-          <span className={s.barraNota}>
-            {ESTADOS.find((e) => e.id === estado)?.nota}
-          </span>
-        </nav>
+        <>
+          <nav className={s.barra} aria-label="Composições">
+            <span className={s.barraTitulo}>Composição</span>
+            {VERSOES.map((v) => (
+              <Link
+                key={v.id}
+                href={link({ v: v.id })}
+                className={s.barraItem}
+                data-ativo={versao === v.id ? "" : undefined}
+                title={v.nota}
+              >
+                {v.rotulo}
+              </Link>
+            ))}
+            <span className={s.barraNota}>{VERSOES.find((v) => v.id === versao)?.nota}</span>
+          </nav>
+
+          <nav className={s.barra} aria-label="Estados do formulário">
+            <span className={s.barraTitulo}>Estados</span>
+            {ESTADOS.map((e) => (
+              <Link
+                key={e.id}
+                href={link({ estado: e.id })}
+                className={s.barraItem}
+                data-ativo={estado === e.id ? "" : undefined}
+                title={e.nota}
+              >
+                {e.rotulo}
+              </Link>
+            ))}
+            <span className={s.barraNota}>{ESTADOS.find((e) => e.id === estado)?.nota}</span>
+          </nav>
+        </>
       )}
 
       {/* `onEnviar` NÃO é passada: sem backend, o componente nunca mostra
           sucesso por conta própria. O estado forçado acima serve só para
           inspeção visual aqui no playground. */}
-      <FinalStatement estatico={um("static") === "1"} estadoInicial={estado} />
+      <Secao estatico={estatico} estadoInicial={estado} />
 
       {!limpo && (
         <section className={s.dossie}>
