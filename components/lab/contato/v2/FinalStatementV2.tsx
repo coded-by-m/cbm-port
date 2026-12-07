@@ -330,8 +330,11 @@ export function FinalStatementV2({
                 em corpo menor que o CTA. */}
             <div className={`${s.celula} ${s.celulaAlt}`}>
               <p className={s.rotulo}>
+                {/* O travessão entra num span de largura fixa para ocupar
+                    o mesmo avanço de "01" e manter "Outro canal" alinhado
+                    com "Empresa", logo acima. */}
                 <span className={s.num} aria-hidden>
-                  —
+                  <span className={s.numVago}>—</span>
                 </span>
                 <span className={s.nome}>Outro canal</span>
               </p>

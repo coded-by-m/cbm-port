@@ -28,7 +28,8 @@
  *
  *   3. CONTRASTE DOS SECUNDÁRIOS. Medido, não estimado — ver os tokens.
  *      O placeholder da V1 (`--tinta-muda` a 68% de opacidade) dava
- *      ~3,3:1 e reprovava; aqui ele é uma cor sólida de 5,3:1.
+ *      ~3,3:1 e reprovava; aqui ele é uma cor sólida de 7,9:1, e o
+ *      rótulo que o acompanha, de 10:1.
  *
  * O que NÃO entra, por ordem do briefing: imagem, gradiente, glow,
  * canto arredondado, enfeite. E a seção não cresce de altura para
@@ -38,22 +39,39 @@
 .secao {
   --tinta: #ebe6de;
   --tinta-forte: rgb(var(--cbm-white));
-  /* Contrastes medidos sobre o grafite da casa:
-     fraca 9,5:1 · muda 7,3:1 · placeholder 5,3:1. Todos acima de 4,5:1,
-     que é o mínimo para texto normal. A V1 tinha 8,2 / 5,8 / ~3,3. */
-  --tinta-fraca: #bdb8af;
-  --tinta-muda: #a8a39a;
-  --tinta-fantasma: #8d887f;
+  /*
+   * A rampa dos secundários, medida no navegador sobre o grafite da
+   * casa. O acabamento final subiu os três um degrau inteiro:
+   *
+   *   secundário (sub, microcopy, erro)   10,0 → 12,3:1
+   *   rótulo e numeração                   7,9 → 10,0:1
+   *   placeholder e "opcional"             5,6 →  7,9:1
+   *
+   * O valor digitado continua em 17,7:1, então a distância entre o que
+   * está ESCRITO e o que está SUGERIDO não encolheu — os dois degraus
+   * subiram juntos e a hierarquia é a mesma, só que legível.
+   */
+  --tinta-fraca: #d0cbc1;
+  --tinta-muda: #bdb8af;
+  --tinta-fantasma: #a8a39a;
+  /* O manifesto é display de 62px, onde 3:1 já basta. Fica onde estava:
+     se subisse junto com os miúdos, a segunda linha deixava de recuar e
+     o par perdia o degrau que a composição aprovada tem. */
+  --tinta-manifesto: #a8a39a;
 
   --sinal: rgb(var(--cbm-red));
   --papel: #efede8;
   --papel-tinta: #141414;
-  --papel-fraco: #5a5751;
+  /* 8,3:1 sobre o papel; eram 6,2:1. É o rótulo da chapa, a numeração
+     das opções e o contorno do losango não escolhido — subir aqui é o
+     que faz o estado "nenhum selecionado" ser visível de longe. */
+  --papel-fraco: #474440;
   --papel-fio: rgb(20 20 20 / 0.16);
   /* O vermelho da casa sobre o papel dá 3,4:1 e reprova em texto. Este
-     dá 4,7:1 e é o que escreve na chapa. A barra decorativa continua
+     dá 5,3:1 e é o que escreve na chapa — o asterisco de obrigatório e
+     a frase de erro. A barra decorativa e o losango cheio continuam
      usando o vermelho oficial, porque barra não é texto. */
-  --sinal-papel: #c9242e;
+  --sinal-papel: #bd1f28;
   /* Off-white sobre o vermelho dá 3,7:1; este grafite dá 5,2:1. */
   --sinal-tinta: #0e0e0e;
 
@@ -64,6 +82,11 @@
   --medida: 1240px;
   --celula-pad-y: clamp(19px, 1.9vw, 26px);
   --celula-pad-x: clamp(18px, 2.1vw, 30px);
+  /* A distância entre um rótulo e o que ele nomeia. Era um clamp solto
+     na célula e três clamps diferentes dentro da chapa (26px até as
+     opções, 18px até o erro, 22px até o aviso); agora é uma medida só,
+     e o rótulo da chapa respira igual ao rótulo de um campo. */
+  --celula-gap: clamp(12px, 1.3vw, 17px);
 
   position: relative;
   background: rgb(var(--cbm-base));
@@ -148,9 +171,18 @@
   color: var(--sinal);
 }
 
+/*
+ * A sub tinha medida própria, encostada à direita: começava em 789px
+ * enquanto a coluna da direita do formulário começa em 745px. Perto o
+ * bastante para parecer um alinhamento, errado o bastante para não ser
+ * um. Agora ela É a coluna da direita — mesmo início, e a mesma medida
+ * de 512px do campo "Empresa" que nasce logo abaixo dela.
+ */
 .sub {
-  margin: clamp(26px, 2.8vw, 40px) 0 0 auto;
-  max-width: 46ch;
+  /* O +1px é o fio que separa as duas colunas: ele empurra o conteúdo
+     da célula da direita em um pixel, e a sub tem de ir junto. */
+  margin: clamp(26px, 2.8vw, 40px) 0 0 calc(50% + var(--celula-pad-x) + 1px);
+  max-width: calc(50% - var(--celula-pad-x) * 2 - 1px);
   font-family: "Satoshi", sans-serif;
   font-size: clamp(14.5px, 1.1vw, 16.5px);
   line-height: 1.62;
@@ -185,7 +217,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.3vw, 17px);
+  gap: var(--celula-gap);
   transition: background-color 180ms ease;
 }
 .celula[data-larga] {
@@ -216,6 +248,10 @@
 
 /* ─────────── Rótulo permanente ─────────── */
 
+/* Sem `flex-wrap`: num rótulo longo é o NOME que encolhe e quebra por
+   dentro, e a marca "opcional" fica na primeira linha, ao lado da
+   numeração. Com wrap, os três viravam três linhas empilhadas no
+   celular — mais alto e menos legível. */
 .rotulo {
   display: flex;
   align-items: baseline;
@@ -267,12 +303,29 @@
 .nome {
   min-width: 0;
 }
+/* O travessão da célula que não é campo ocupa exatamente o avanço de
+   "01": dois dígitos tabulares mais o tracking que o `.num` aplica a
+   cada caractere. Sem isso "Outro canal" caía 2,9px à esquerda de
+   "Empresa", logo acima dele — o tipo de erro que ninguém nomeia e
+   todo mundo sente. */
+.numVago {
+  display: inline-block;
+  /* 2ch são os dois dígitos; 0,14em é o tracking que sobra, medido no
+     navegador até "Outro canal" bater em x com "Empresa". */
+  width: calc(2ch + 0.14em);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 .obrigatorio {
   color: var(--sinal);
   flex: none;
 }
+/* Fica ao lado do nome, no mesmo ponto em que o asterisco de
+   obrigatório aparece nos outros campos. Jogada no canto direito da
+   célula — que é onde estava — ela ficava a 1.000px do rótulo a que
+   pertence, e os dois marcadores do mesmo par (obrigatório/opcional)
+   moravam em lugares diferentes. */
 .opcional {
-  margin-left: auto;
   flex: none;
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -436,7 +489,10 @@
 .chapa {
   position: relative;
   min-width: 0;
-  padding: clamp(19px, 1.9vw, 26px) var(--celula-pad-x) clamp(17px, 1.7vw, 23px);
+  /* O MESMO respiro das células, em cima e embaixo. Era 26/23: a
+     faixa off-white sobrava 3px a menos no pé e a tira vazia embaixo
+     das opções lia como aparo, não como margem. */
+  padding: var(--celula-pad-y) var(--celula-pad-x);
   background: var(--papel);
   color: var(--papel-tinta);
 }
@@ -480,7 +536,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
-  margin-top: clamp(18px, 1.8vw, 26px);
+  margin-top: var(--celula-gap);
   margin-inline: calc(var(--celula-pad-x) * -1);
   background: var(--papel-fio);
   border-block: 1px solid var(--papel-fio);
@@ -604,7 +660,7 @@
 /* ─────────── Mensagens da chapa ─────────── */
 
 .erroChapa {
-  margin-top: clamp(14px, 1.4vw, 18px);
+  margin-top: var(--celula-gap);
   color: var(--sinal-papel);
 }
 .erroChapa .erroMarca {
@@ -618,7 +674,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin: clamp(16px, 1.6vw, 22px) 0 0;
+  margin: var(--celula-gap) 0 0;
   max-width: 68ch;
   font-family: "Satoshi", sans-serif;
   font-size: clamp(13.5px, 1.05vw, 15px);
@@ -813,7 +869,7 @@
   color: var(--tinta-forte);
 }
 .manifestoTexto p + p {
-  color: var(--tinta-muda);
+  color: var(--tinta-manifesto);
 }
 /* A assinatura é o SVG vetorial oficial, em escala grande. Nada de
    redesenhar o logotipo com tipografia. */
@@ -982,6 +1038,13 @@
   .area {
     font-size: clamp(17px, 4.6vw, 20px);
   }
+  /* "+55 48 99991-6638" ocupa 15,5 × o corpo. Em 320px sobram 236px
+     para ele, o que dá 15,2px de teto — daí o piso de 14px e a conta
+     em 4,2vw, que respeita a medida em toda a faixa. Sem isto o número
+     quebrava no meio, depois do hífen: "99991-" / "6638". */
+  .altLink {
+    font-size: clamp(14px, 4.2vw, 22px);
+  }
 
   .sub {
     margin-top: 22px;
@@ -1025,14 +1088,26 @@
   }
 }
 
-/* ─── Telas muito estreitas ─── */
+/* ─── Celular, de 520px para baixo ─── */
 
-@media (max-width: 400px) {
-  /* 390px de tela dão 296px úteis no campo: 296 / 12,05 = 24px, e é
-     por isso que o teto cai aqui. Acima disso o placeholder é cortado
-     no meio da palavra. */
+/*
+ * Celular de verdade, até 520px. Era 400px, e entre 401 e 520 — onde
+ * mora um iPhone Pro Max — as quatro opções ficavam em duas colunas
+ * estreitas demais: "Site institucional" e "Landing page" quebravam em
+ * duas linhas e as quatro paravam de ler como um conjunto. Abaixo de
+ * 520px a chapa vira uma coluna só, como já era nos menores.
+ */
+@media (max-width: 520px) {
+  /* 320px de tela dão 226px úteis no campo: 226 / 12,05 = 18,7px de
+     teto absoluto. 5,5vw dá 17,6px ali e deixa 14px de folga para a
+     fonte substituta — com 5,8vw a folga era de 2px. */
   .input {
-    font-size: clamp(17px, 5.8vw, 24px);
+    font-size: clamp(17px, 5.5vw, 24px);
+  }
+  /* No celular o número É o botão: a seta decorativa sai e devolve
+     40px de medida para ele caber inteiro numa linha. */
+  .altSeta {
+    display: none;
   }
   .opcoes {
     grid-template-columns: 1fr;
