@@ -1,0 +1,343 @@
+/**
+ * O ÍNDICE FIADO — esqueleto do V–A–C na superfície da casa.
+ *
+ * Medidas herdadas e por que elas são a direção, não um detalhe:
+ *  · 20px de goteira e 20px de recuo lateral;
+ *  · metadado a 5px da imagem e título a 5px dela — rótulo colado no objeto;
+ *  · metadado GRANDE: o título é só ~1,8× ele. Não é legenda miúda sob manchete;
+ *  · 150px entre fileiras, e nenhum separador desenhado;
+ *  · display em peso regular (Panchang 500, o mais leve da casa) e entrelinha 0,9;
+ *  · canto reto em toda mídia.
+ */
+
+.secao {
+  --fio: rgb(var(--cbm-gray-700));
+  --fio-fraco: rgb(var(--cbm-gray-800));
+  --goteira: 20px;
+  --recuo: clamp(20px, 2.2vw, 32px);
+  /* O intervalo entre fileiras é o vazio do V–A–C: ele é a estrutura. */
+  --intervalo: clamp(72px, 10.4vw, 150px);
+
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: rgb(var(--cbm-white));
+  padding-bottom: clamp(80px, 9vw, 130px);
+  overflow: clip;
+}
+
+/* ───────────────────────── a entrada: a sala construída ──────────────────── */
+
+.entrance {
+  position: relative;
+  min-height: clamp(300px, 33.4vw, 480px);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(56px, 7vw, 96px) var(--recuo) clamp(34px, 3.6vw, 52px);
+}
+
+.sala {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+.sala line,
+.sala rect {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.chao line {
+  stroke: var(--fio);
+}
+.teto line {
+  stroke: var(--fio-fraco);
+}
+.quinas line {
+  stroke: rgb(var(--cbm-gray-600));
+}
+.aneis rect {
+  stroke: var(--fio-fraco);
+}
+.plano {
+  stroke: rgb(var(--cbm-gray-500));
+}
+
+.abertura {
+  position: relative;
+  max-width: 1008px;
+}
+
+.eyebrow {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+
+/* Display regular, entrelinha 0,9, sem tracking inventado. */
+.headline {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5.2vw, 75px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: rgb(var(--cbm-white));
+}
+
+/* ──────────────────────────────── o corpo ────────────────────────────────── */
+
+.corpo {
+  position: relative;
+  padding: 0 var(--recuo);
+}
+
+.fiacao {
+  display: block;
+  width: 100%;
+  height: 120px;
+  fill: none;
+  pointer-events: none;
+}
+.fio {
+  stroke: rgb(var(--cbm-gray-500));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.ramo {
+  stroke: var(--fio);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+.ponta {
+  stroke: var(--fio);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.pontaVermelha {
+  stroke: rgb(var(--cbm-red));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.rotuloIndice {
+  margin: -58px 0 clamp(40px, 5vw, 72px) 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.1;
+  color: rgb(var(--cbm-gray-200));
+}
+.contagem {
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────────────────────────── as entradas ───────────────────────────────── */
+
+.entradas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--intervalo) var(--goteira);
+  align-items: start;
+}
+
+.entrada {
+  position: relative;
+  min-width: 0;
+}
+
+.alvo {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.alvo:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 6px;
+}
+
+/* Metadado ACIMA da imagem, a 5px dela. A seta abre a linha. */
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.1;
+  color: rgb(var(--cbm-gray-200));
+}
+.seta {
+  flex: none;
+  color: rgb(var(--cbm-gray-400));
+}
+.num {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--cbm-gray-400));
+}
+.tipo {
+  min-width: 0;
+}
+.ano {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--cbm-gray-400));
+}
+
+/* Canto reto, sem moldura, sem sombra. A imagem é o objeto. */
+.quadro {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0;
+  background: rgb(var(--cbm-sunken));
+}
+.alvo:hover .quadro {
+  opacity: 0.86;
+}
+
+.nome {
+  margin: 5px 0 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(22px, 2.36vw, 34px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: rgb(var(--cbm-white));
+}
+.alvo:hover .nome {
+  opacity: 0.55;
+}
+
+.procedencia {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 9px 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(12px, 1.1vw, 15px);
+  line-height: 1.25;
+  color: rgb(var(--cbm-gray-400));
+}
+.setorSep {
+  flex: none;
+}
+.setor {
+  min-width: 0;
+}
+
+/* ─────────── anotação: só onde o número existe de verdade (1 em 10) ──────── */
+
+.anotacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+.leader {
+  flex: none;
+  width: clamp(40px, 5.2vw, 76px);
+  height: 10px;
+  margin-top: 7px;
+  fill: none;
+}
+.anotacaoTexto {
+  margin: 0;
+  max-width: 34ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.35;
+  color: rgb(var(--cbm-gray-300));
+  text-wrap: pretty;
+}
+.anotacaoTexto strong {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: 1.45em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--cbm-white));
+}
+
+/* ──────────────────── a saída: palavra nua, nunca cápsula ────────────────── */
+
+.saida {
+  display: inline-block;
+  margin-top: clamp(64px, 8.4vw, 120px);
+  padding: 10px 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(24px, 3.4vw, 48px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: rgb(var(--cbm-white));
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: opacity 0.25s ease;
+}
+.saida:hover {
+  opacity: 0.55;
+}
+.saida:active {
+  opacity: 0.4;
+  transform: scale(0.99);
+}
+.saida:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 5px;
+}
+
+/* ───────────────────────────── estreito ──────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .entradas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rotuloIndice {
+    margin-top: -48px;
+  }
+}
+
+@media (max-width: 620px) {
+  .entradas {
+    grid-template-columns: 1fr;
+  }
+  .fiacao {
+    height: 84px;
+  }
+  .rotuloIndice {
+    margin-top: -34px;
+  }
+  /* No celular o metadado vira duas linhas em vez de apertar o tipo. */
+  .meta {
+    flex-wrap: wrap;
+  }
+  .ano {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saida {
+    transition: none;
+  }
+  .saida:active {
+    transform: none;
+  }
+}
