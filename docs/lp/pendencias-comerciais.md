@@ -1,6 +1,6 @@
 # Pendências comerciais da landing nova
 
-**Versão:** 2026-12-06 · **Escopo:** as seções construídas uma a uma no `/lab` para a
+**Versão:** 2026-12-07 · **Escopo:** as seções construídas uma a uma no `/lab` para a
 `/criacao-de-sites`. · **Status:** bloqueante para publicação.
 
 Este documento existe para uma coisa só: **nenhum número, prazo ou condição comercial desta
@@ -80,7 +80,58 @@ não estão aprovados em lugar nenhum — e por isso não aparecem na seção.
 
 ---
 
-## 4. Preços públicos em vigor
+## 4. O formulário da seção 08 não tem backend
+
+A seção 08 (The Final Statement, em `/lab/contato`) é o **primeiro formulário do
+repositório**. Até ela, a landing não tinha nenhum — e isso era deliberado: o comentário de
+`components/landing/Contact.tsx` diz que *"um formulário sem backend seria um retorno
+falso"*.
+
+| O que falta | Medida | Por quê |
+|---|---|---|
+| **Rota de API para o lead** | destino do lead + confirmação | Não existe. As duas rotas em `app/` servem o vCard e um SVG. |
+| **Proteção contra spam e rate limiting** | no servidor | O que dá para fazer no cliente já está feito: campo-armadilha invisível, tempo mínimo de preenchimento e trava contra envio duplicado. Limite por IP e verificação de origem exigem servidor. |
+| **O evento `generate_lead`** | aprovar a entrada em `lib/analytics.ts` | O briefing pede `generate_lead` após confirmação do backend. **Ele não está na estratégia aprovada**: `TrackName` tem `form_submit`, e o comentário de `lib/analytics.ts` diz que lead, proposta e contrato são registrados fora do site. Hoje a seção dispara `form_submit`, sem nenhum dado pessoal, e só com confirmação real. |
+| **Razão social e CNPJ** | preencher `LEGAL` em `lib/site.ts` | A linha legal do rodapé só é renderizada quando os dois existirem. Até lá ela não aparece. |
+
+### Como a seção se comporta enquanto isso
+
+O componente recebe `onEnviar`. **Sem ela não existe caminho para o estado de sucesso** — a
+mensagem aprovada *"Seu próximo projeto começa aqui."* só pode aparecer depois de uma
+confirmação real, como o briefing exige. Sem backend, o envio válido cai no caminho honesto: o
+WhatsApp, já preenchido com tudo o que a pessoa escreveu. Nada é simulado.
+
+Os sete estados estão implementados e podem ser inspecionados em
+`/lab/contato?estado=inicial|erro|sem-backend|enviando|sucesso`.
+
+---
+
+## 5. Um bug global de formulários foi corrigido junto
+
+Durante a validação da seção 08 apareceu um problema que **não era da seção**:
+`components/analytics/Analytics.tsx` tinha um `e.stopPropagation()` dentro de um listener de
+`submit` registrado em **fase de captura na `window`**, condicionado a o Coded Insights estar
+carregado.
+
+Como esse listener roda antes de qualquer outro nó, o evento **nunca chegava ao `<form>`**.
+Nenhum `onSubmit` do React rodava, ninguém chamava `preventDefault()`, e o navegador então
+fazia o envio nativo: a página recarregava com os campos na query string e os dados da pessoa
+iam embora. Comprovado por experimento — neutralizando o Insights no navegador, o mesmo
+formulário passava a validar normalmente.
+
+Ninguém tinha esbarrado nisso porque **não havia formulário nenhum no repositório**. A
+intenção do `stopPropagation` era evitar contagem dupla com o emissor do Insights. Contar duas
+vezes é um problema de métrica; formulário que não envia é um lead perdido — então a linha
+saiu, e a deduplicação precisa ser resolvida no emissor.
+
+**Fica em aberto:** o mesmo arquivo tem `if (tracked) e.stopPropagation()` no listener de
+*clique*, também em captura na `window`. Ele não impede a navegação de links, mas mata
+qualquer `onClick` do React em elemento com `data-cm-cta` ou `data-cm-id`. Não foi mexido —
+está fora do escopo da seção 08 e merece uma decisão sua.
+
+---
+
+## 6. Preços públicos em vigor
 
 Fonte única: `PUBLIC_PRICE`, em `data/servicePages.ts`. A seção 07 **importa** esses valores, não
 os copia.

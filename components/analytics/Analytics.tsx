@@ -104,7 +104,20 @@ export function Analytics() {
         form_role: form.getAttribute("data-cm-role") || undefined,
         section: form.closest("[data-cm-section]")?.getAttribute("data-cm-section") || undefined,
       });
-      if (window.__codedInsightsInternals?.emit) e.stopPropagation();
+      /* AQUI HAVIA UM `e.stopPropagation()` quando o Coded Insights estava
+         carregado, e ele QUEBRAVA TODO FORMULÁRIO DO SITE.
+         Este listener é de CAPTURA e está na `window`, ou seja, roda antes
+         de qualquer outro nó: parar a propagação aqui fazia o evento nunca
+         chegar ao `<form>`. Nenhum `onSubmit` do React rodava, ninguém
+         chamava `preventDefault()`, e o navegador então fazia o envio
+         nativo — a página recarregava com os campos na query string e os
+         dados da pessoa iam embora.
+         Ninguém tinha esbarrado nisso porque até agora não havia
+         formulário nenhum no repositório. O primeiro é o da seção 08.
+         A intenção era evitar contagem dupla com o emissor do Insights.
+         Contar duas vezes é um problema de métrica; formulário que não
+         envia é um lead perdido. A deduplicação tem que ser resolvida no
+         emissor, não matando o evento da página. */
     };
     window.addEventListener("click", onClick, true);
     window.addEventListener("auxclick", onClick, true);

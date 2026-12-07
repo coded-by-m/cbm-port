@@ -1,0 +1,840 @@
+/*
+ * Seção 08 — "The Final Statement". Conversão + rodapé.
+ *
+ * A LEI DESTA SEÇÃO, tirada da Non-Linear Studio e medida no site dela:
+ * cada campo é uma CÉLULA da composição, e o que separa uma célula da
+ * outra é um fio de 1px que atravessa a largura inteira — nunca uma
+ * borda em volta do campo. Não existe caixa, não existe cartão, não
+ * existe raio. Se aparecer um retângulo com borda em volta de um input
+ * aqui, saiu do lugar.
+ *
+ * O input não tem moldura própria: ele É a tipografia da linha. A
+ * moldura é a grade.
+ */
+
+.secao {
+  --tinta: #ebe6de;
+  --tinta-forte: rgb(var(--cbm-white));
+  --tinta-fraca: #b0aba2; /* 8,2:1 no grafite */
+  --tinta-muda: #948f86; /* 5,8:1 — rótulos e numeração */
+  --sinal: rgb(var(--cbm-red));
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  --papel-fraco: #5a5751;
+  /* A tinta do CTA. Off-white sobre o vermelho dá 3,7:1 e reprova; este
+     grafite quase preto dá 5,2:1 e ainda é mais duro visualmente. */
+  --sinal-tinta: #0e0e0e;
+
+  --fio: rgb(245 242 237 / 0.14);
+  --fio-forte: rgb(245 242 237 / 0.26);
+
+  --pad: clamp(24px, 5vw, 48px);
+  --medida: 1240px;
+  --celula-pad-y: clamp(18px, 1.9vw, 26px);
+  --celula-pad-x: clamp(18px, 2.1vw, 30px);
+
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: var(--tinta);
+  padding-top: clamp(64px, 7.4vw, 116px);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--medida);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* O fio contínuo. É um elemento, não uma borda, porque o GSAP abre ele
+   da esquerda na entrada — uma borda não se anima assim. */
+.fio {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--fio);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ──────────────────────── Abertura ──────────────────────── */
+
+.abertura {
+  padding-bottom: clamp(36px, 4.4vw, 68px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(18px, 1.8vw, 26px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta-muda);
+}
+
+/* O losango da marca, o mesmo das seções 04 a 07. */
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--sinal);
+  transform: rotate(45deg);
+}
+
+/*
+ * A escala da hero, sem a complexidade dela: uma frase, um acento, nada
+ * atrás. 6,2vw com teto de 88px faz a manchete fechar em duas linhas na
+ * medida de 1240px.
+ */
+.headline {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 6.2vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--tinta-forte);
+}
+/* Grupos que não racham por dentro: a linha quebra entre eles e só entre
+   eles. Sem `nowrap` — se a coluna apertar além do previsto, o grupo
+   reflui em vez de furar o layout. */
+.hGrupo {
+  display: inline-block;
+}
+/* "visto" é a única palavra vermelha da seção inteira. `em` vira peso, não
+   itálico: Panchang não tem itálico e o navegador inventaria um oblíquo. */
+.destaque {
+  font-style: normal;
+  color: var(--sinal);
+}
+
+/* A subheadline recua para a direita, como a intro da seção 06: é texto
+   de apoio, e o recuo diz isso sem precisar diminuir o corpo. */
+.sub {
+  margin: clamp(26px, 2.8vw, 40px) 0 0 auto;
+  max-width: 46ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14.5px, 1.1vw, 16.5px);
+  line-height: 1.62;
+  color: var(--tinta-fraca);
+}
+
+/* ──────────────────────── A grade do formulário ──────────────────────── */
+
+.grade {
+  display: grid;
+}
+
+/* Duas células por linha, com um fio vertical entre elas. O fio é
+   `border-left` aqui porque é interno à linha e não precisa animar. */
+.linha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.linha > .celula + .celula {
+  border-left: 1px solid var(--fio);
+}
+
+/*
+ * A célula. `position: relative` serve ao fio de estado do `::after`;
+ * o `label` cobre a célula inteira, então clicar em qualquer canto dela
+ * põe o cursor no campo.
+ */
+.celula {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(96px, 9vw, 118px);
+  padding: var(--celula-pad-y) var(--celula-pad-x);
+  border: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1vw, 14px);
+  transition: background-color 180ms ease;
+}
+.celula[data-larga] {
+  grid-column: 1 / -1;
+  border-left: 0;
+}
+
+/*
+ * O fio de estado: mora na borda de baixo da célula, em cima do fio da
+ * grade. Fechado ele tem altura zero — então a grade fica limpa — e
+ * cresce para 2px no foco e no erro. ENGROSSAR é o segundo sinal: quem
+ * não distingue o vermelho ainda vê o fio mudar de espessura.
+ */
+.celula::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  background: var(--sinal);
+  transition: height 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.celula:focus-within {
+  background: rgb(245 242 237 / 0.035);
+}
+.celula:focus-within::after,
+.celula[data-erro]::after {
+  height: 2px;
+}
+
+/* ─────────── Rótulo permanente ─────────── */
+
+.rotulo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  cursor: text;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-muda);
+}
+.celula:focus-within .rotulo {
+  color: var(--tinta-fraca);
+}
+
+/*
+ * A numeração editorial, com o losango que marca o campo preenchido.
+ * Vazio ele é um contorno; preenchido, uma chapa cheia. Mudança de
+ * FORMA, não de cor — é o que faz o estado sobreviver ao daltonismo e à
+ * impressão em preto e branco.
+ */
+.num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+.num::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid var(--tinta-muda);
+  transform: rotate(45deg);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.celula[data-preenchido] .num::before {
+  background: var(--sinal);
+  border-color: var(--sinal);
+}
+.celula[data-erro] .num::before {
+  background: none;
+  border-color: var(--sinal);
+}
+
+.nome {
+  min-width: 0;
+}
+.obrigatorio {
+  color: var(--sinal);
+  flex: none;
+}
+.opcional {
+  margin-left: auto;
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--tinta-muda);
+  opacity: 0.8;
+}
+
+/* ─────────── O campo ─────────── */
+
+/*
+ * Sem moldura, sem fundo, sem raio: o valor digitado é a tipografia da
+ * linha. O anel de foco é o fio de 2px da célula mais o leve degrau de
+ * superfície — ambos grandes e visíveis, que é o que um campo deste
+ * tamanho pede.
+ */
+.input {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  outline: none;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(18px, 1.75vw, 25px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--tinta-forte);
+  caret-color: var(--sinal);
+  -webkit-tap-highlight-color: transparent;
+}
+.input::placeholder {
+  color: var(--tinta-muda);
+  opacity: 0.68;
+}
+.input:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+/* O autofill do Chrome pinta o campo de azul-claro e some com tudo. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--tinta-forte);
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--cbm-base)) inset;
+  caret-color: var(--sinal);
+}
+
+.area {
+  resize: vertical;
+  min-height: calc(1.3em * 2);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+}
+
+/* ─────────── Erro ─────────── */
+
+.erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--tinta-fraca);
+}
+/* O "!" num quadrado é o terceiro sinal do erro, depois do fio grosso e
+   da frase. Nenhum deles sozinho depende de cor. */
+.erroMarca {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 1px;
+  background: var(--sinal);
+  color: var(--sinal-tinta);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* ─────────── Tipo de projeto ─────────── */
+
+.celulaServico {
+  gap: clamp(12px, 1.2vw, 16px);
+}
+
+/* As quatro chapas, 2×2, separadas por um fio de 1px que é o fundo
+   aparecendo pelo `gap` — não uma borda desenhada em cada uma. */
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--fio-forte);
+  border: 1px solid var(--fio-forte);
+}
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: rgb(var(--cbm-base));
+  cursor: pointer;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(13px, 1.05vw, 14.5px);
+  line-height: 1.2;
+  color: var(--tinta);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.opcao:hover {
+  background: rgb(245 242 237 / 0.05);
+}
+/*
+ * Escolhido = a superfície INVERTE para o papel da casa. Não é a cor que
+ * muda de tom: é a chapa que troca de lado. Junto vem o losango cheio.
+ * Dois sinais, nenhum deles só cor.
+ */
+.opcao[data-escolhido] {
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+.opcao[data-escolhido]:hover {
+  background: var(--papel);
+}
+.opcaoMarca {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: 1px solid var(--tinta-muda);
+  transform: rotate(45deg);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.opcao[data-escolhido] .opcaoMarca {
+  background: var(--sinal);
+  border-color: var(--sinal);
+}
+/* O foco do teclado precisa aparecer na chapa, não no rádio escondido. */
+.opcao:focus-within {
+  outline: 2px solid var(--sinal);
+  outline-offset: -2px;
+}
+.opcao[data-escolhido]:focus-within {
+  outline-color: var(--papel-tinta);
+}
+
+/* ─────────── Mensagem condicional ─────────── */
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(16px, 1.6vw, 22px) var(--celula-pad-x);
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: var(--tinta-fraca);
+}
+.avisoMarca {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 6px;
+  background: var(--sinal);
+  transform: rotate(45deg);
+}
+
+/* ─────────── O CTA ─────────── */
+
+/*
+ * A linha dominante: a largura inteira da grade, vermelho oficial,
+ * tipografia de alto contraste e a seta diagonal integrada à célula —
+ * ela mora numa coluna própria, separada por um fio, como se fosse mais
+ * uma célula da composição.
+ */
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  width: 100%;
+  min-height: clamp(78px, 8.2vw, 108px);
+  padding: 0 0 0 var(--celula-pad-x);
+  border: 0;
+  border-radius: 0;
+  background: var(--sinal);
+  color: var(--sinal-tinta);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta:hover {
+  background: #ff4b54;
+}
+.cta:focus-visible {
+  outline: 2px solid var(--sinal-tinta);
+  outline-offset: -8px;
+}
+.cta:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+.ctaTexto {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 2.3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+/* A seta vive numa célula quadrada, separada por um fio da cor da tinta:
+   a mesma lógica de divisória do resto da grade, só que invertida. */
+.ctaSeta {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: clamp(78px, 8.2vw, 108px);
+  flex: none;
+  border-left: 1px solid rgb(14 14 14 / 0.22);
+  padding: clamp(24px, 2.6vw, 34px);
+  color: var(--sinal-tinta);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta:hover .ctaSeta,
+.cta:focus-visible .ctaSeta {
+  transform: translate(3px, -3px);
+}
+
+/* ─────────── Estado do envio ─────────── */
+
+.status:empty {
+  display: none;
+}
+.statusErro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: clamp(14px, 1.4vw, 18px) var(--celula-pad-x);
+  border-bottom: 1px solid var(--fio);
+  font-family: "Satoshi", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+.statusLink {
+  color: var(--tinta-forte);
+  text-underline-offset: 3px;
+}
+
+/* ─────────── Pé do formulário ─────────── */
+
+.pe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 32px);
+  padding: clamp(18px, 1.8vw, 24px) var(--celula-pad-x) 0;
+}
+.micro,
+.privacidade {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--tinta-muda);
+}
+.privacidade {
+  text-align: right;
+}
+.privacidadeLink {
+  color: var(--tinta-fraca);
+  text-underline-offset: 3px;
+}
+.privacidadeLink:hover {
+  color: var(--tinta-forte);
+}
+
+.alternativa {
+  margin: clamp(10px, 1vw, 14px) 0 0;
+  padding: 0 var(--celula-pad-x) clamp(40px, 4.2vw, 64px);
+  font-family: "Satoshi", sans-serif;
+  font-size: 13.5px;
+  color: var(--tinta-muda);
+}
+.alternativaLink {
+  color: var(--tinta-fraca);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.alternativaLink:hover {
+  color: var(--tinta-forte);
+}
+
+/* O campo-armadilha. `clip` em vez de `display:none` porque robô ignora
+   campo escondido por display. */
+.armadilha {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ──────────────────────── Sucesso ──────────────────────── */
+
+.sucesso {
+  padding: clamp(60px, 9vw, 140px) 0 clamp(60px, 8vw, 120px);
+  max-width: 24ch;
+}
+.sucesso .losango {
+  margin-bottom: clamp(20px, 2vw, 28px);
+}
+.sucessoTitulo {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5.4vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--tinta-forte);
+}
+.sucessoCorpo {
+  margin: clamp(20px, 2vw, 28px) 0 0;
+  max-width: 44ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14.5px, 1.1vw, 16.5px);
+  line-height: 1.62;
+  color: var(--tinta-fraca);
+}
+
+/* ──────────────────────── Rodapé ──────────────────────── */
+
+/* Mesma superfície da conversão: o que separa os dois é um fio, não uma
+   troca de fundo. É a integração que o briefing pede. */
+.rodape {
+  padding-top: 0;
+}
+
+.manifesto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(40px, 4.8vw, 76px) 0 clamp(36px, 4.2vw, 64px);
+}
+.manifestoTexto p {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--tinta-forte);
+}
+.manifestoTexto p + p {
+  color: var(--tinta-muda);
+}
+/* A assinatura é o SVG vetorial oficial, em escala grande. Nada de
+   redesenhar o logotipo com tipografia. */
+.assinatura {
+  flex: none;
+  opacity: 0.92;
+}
+
+.rodapeGrade {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(26px, 2.6vw, 36px) 0;
+}
+.marca {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--tinta-forte);
+  white-space: nowrap;
+}
+.marcaBy {
+  color: var(--sinal);
+}
+
+.redes,
+.legais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 26px);
+}
+.redes {
+  justify-content: center;
+}
+.rodapeLink {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-muda);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.rodapeLink:hover {
+  color: var(--tinta-forte);
+}
+.rodapeLink:focus-visible {
+  outline: 2px solid var(--sinal);
+  outline-offset: 4px;
+}
+
+.rodapeFim {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: clamp(22px, 2.2vw, 30px);
+  border-top: 1px solid var(--fio);
+}
+.copyright {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--tinta-muda);
+}
+.topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-muda);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.topo:hover {
+  color: var(--tinta-forte);
+}
+.topo:focus-visible {
+  outline: 2px solid var(--sinal);
+  outline-offset: 4px;
+}
+.topoSeta {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--fio-forte);
+  padding: 5px;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+.topo:hover .topoSeta {
+  transform: translateY(-3px);
+  border-color: var(--tinta-muda);
+}
+
+/* ──────────────────────── Tablet ──────────────────────── */
+
+@media (max-width: 1080px) {
+  .headline {
+    font-size: clamp(32px, 6.6vw, 62px);
+    max-width: 14ch;
+  }
+  .sub {
+    margin-left: 0;
+    max-width: 52ch;
+  }
+  .rodapeGrade {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 22px;
+  }
+  .redes {
+    justify-content: flex-start;
+  }
+}
+
+/* ──────────────────────── Celular ──────────────────────── */
+
+@media (max-width: 760px) {
+  .secao {
+    --celula-pad-x: 18px;
+  }
+
+  /* Uma coluna. O fio vertical entre as células vira horizontal — a
+     divisória continua existindo, só muda de eixo. */
+  .linha {
+    grid-template-columns: 1fr;
+  }
+  .linha > .celula + .celula {
+    border-left: 0;
+    border-top: 1px solid var(--fio);
+  }
+  .celula {
+    min-height: 0;
+    padding-block: 20px;
+  }
+
+  .sub {
+    margin-top: 22px;
+  }
+  .pe {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .privacidade {
+    text-align: left;
+  }
+
+  /* CTA em largura integral, com a seta ainda na própria célula. */
+  .cta {
+    min-height: 72px;
+  }
+  .ctaSeta {
+    width: 72px;
+    padding: 22px;
+  }
+
+  .manifesto {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 32px;
+  }
+  .assinatura {
+    justify-self: start;
+  }
+  .rodapeFim {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ──────────────────────── Movimento reduzido ──────────────────────── */
+
+/*
+ * A entrada some (ela é feita no GSAP, que já checa isto) e as
+ * transições de estado ficam instantâneas. O que NÃO sai é o estado em
+ * si: o fio de foco continua aparecendo, só que na hora.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .celula,
+  .celula::after,
+  .num::before,
+  .opcao,
+  .opcaoMarca,
+  .cta,
+  .ctaSeta,
+  .topoSeta {
+    transition-duration: 0.01ms;
+  }
+  .cta:hover .ctaSeta,
+  .cta:focus-visible .ctaSeta,
+  .topo:hover .topoSeta {
+    transform: none;
+  }
+}

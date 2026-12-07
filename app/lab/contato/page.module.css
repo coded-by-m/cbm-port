@@ -1,0 +1,122 @@
+/*
+ * Moldura do playground da seção 08. Mesma linguagem monoespaçada e fria
+ * dos dossiês das seções 05, 06 e 07 — é a mesma ferramenta, e ela nunca
+ * compete com a seção que está julgando.
+ */
+
+.main {
+  min-height: 100vh;
+  background: rgb(var(--cbm-base));
+}
+
+/* Barra de estados. Fica no topo, fora da seção, e some com ?clean=1. */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #1c1c1c;
+  background: #0b0b0b;
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 11px;
+}
+.barraTitulo {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+.barraItem {
+  padding: 5px 10px;
+  border: 1px solid #262626;
+  color: #9a9a9a;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+}
+.barraItem:hover {
+  border-color: #3d3d3d;
+  color: #e6e6e6;
+}
+.barraItem[data-ativo] {
+  border-color: rgb(var(--cbm-red));
+  color: #e6e6e6;
+}
+.barraNota {
+  color: #6b6b6b;
+}
+
+.dossie {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  color: #9a9a9a;
+}
+.dossieTitulo {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e6e6e6;
+}
+.dossieIntro {
+  margin: 0 0 28px;
+  max-width: 76ch;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dossieIntro b {
+  color: #e6e6e6;
+  font-weight: 400;
+}
+.dossieIntro code {
+  color: #b4b0aa;
+}
+
+.dossieLista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #262626;
+}
+.dossieItem {
+  display: grid;
+  grid-template-columns: 28px 190px 1fr;
+  gap: 4px 16px;
+  padding: 14px 0 15px 12px;
+  border-bottom: 1px solid #1c1c1c;
+  border-left: 2px solid rgb(var(--cbm-red));
+  font-size: 12px;
+  line-height: 1.55;
+}
+.dossieIndex {
+  grid-row: span 2;
+  color: #5c5c5c;
+}
+.dossieOQue {
+  color: #e6e6e6;
+  font-weight: 400;
+}
+.dossieFonte {
+  color: #7a7a7a;
+}
+.dossiePorQue {
+  grid-column: 2 / -1;
+  max-width: 82ch;
+  color: #6b6b6b;
+}
+
+@media (max-width: 720px) {
+  .dossieItem {
+    grid-template-columns: 24px 1fr;
+    padding-left: 10px;
+  }
+  .dossieIndex {
+    grid-row: span 3;
+  }
+  .dossiePorQue {
+    grid-column: 2;
+  }
+}
