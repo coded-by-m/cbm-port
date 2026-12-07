@@ -1,6 +1,13 @@
 "use client";
 
-import { Fragment, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -107,7 +114,8 @@ export function FinalStatementV2({
   useLayoutEffect(() => {
     const el = raiz.current;
     if (!el) return;
-    if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
 
     const ctx = gsap.context(() => {
       gsap.from(el.querySelectorAll("[data-fio]"), {
@@ -131,12 +139,45 @@ export function FinalStatementV2({
         y: 24,
         duration: 1,
         ease: "power3.out",
-        scrollTrigger: { trigger: el.querySelector("[data-rodape]"), start: "top 88%", once: true },
+        scrollTrigger: {
+          trigger: el.querySelector("[data-rodape]"),
+          start: "top 88%",
+          once: true,
+        },
       });
     }, el);
 
     return () => ctx.revert();
   }, [estatico]);
+
+  /**
+   * Toda mudança de campo passa por aqui. Depois da primeira tentativa
+   * de envio, um campo que ficou bom apaga o próprio erro NA HORA, sem
+   * esperar o blur — que era a última inconsistência do formulário: a
+   * chapa já limpava no instante da escolha, e os campos de texto
+   * seguravam a régua vermelha até a pessoa sair dali.
+   *
+   * O caminho é de mão única: só APAGA erro resolvido, nunca cria erro
+   * novo enquanto se digita. Acusar um e-mail incompleto na terceira
+   * letra é hostil; o erro continua nascendo no envio e no blur.
+   */
+  function atualiza(mudanca: Partial<Dados>) {
+    const proximos = { ...dados, ...mudanca };
+    setDados(proximos);
+    if (!jaTentou) return;
+    const restantes = validar(proximos);
+    setErros((atuais) => {
+      const novos: Partial<Record<CampoId, string>> = {};
+      let resolveu = false;
+      for (const campo of Object.keys(atuais) as CampoId[]) {
+        const erro = atuais[campo];
+        if (!erro) continue;
+        if (restantes[campo]) novos[campo] = erro;
+        else resolveu = true;
+      }
+      return resolveu ? novos : atuais;
+    });
+  }
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -151,7 +192,9 @@ export function FinalStatementV2({
       setEstado("inicial");
       const primeiro = (Object.keys(problemas) as CampoId[])[0];
       const alvo = form.current?.querySelector<HTMLElement>(
-        primeiro === "servico" ? `[name="c08v2-servico-${uid}"]` : `#${campoId(primeiro)}`,
+        primeiro === "servico"
+          ? `[name="c08v2-servico-${uid}"]`
+          : `#${campoId(primeiro)}`,
       );
       alvo?.focus();
       return;
@@ -166,7 +209,11 @@ export function FinalStatementV2({
     try {
       await onEnviar(dados);
       setEstado("sucesso");
-      trackEvent("form_submit", { form_id: "orcamento", form_role: "lead", section: secao });
+      trackEvent("form_submit", {
+        form_id: "orcamento",
+        form_role: "lead",
+        section: secao,
+      });
     } catch {
       setEstado("erro");
     }
@@ -174,7 +221,12 @@ export function FinalStatementV2({
 
   if (estado === "sucesso") {
     return (
-      <section className={s.secao} ref={raiz} data-cm-section={secao} aria-labelledby="c08-titulo">
+      <section
+        className={s.secao}
+        ref={raiz}
+        data-cm-section={secao}
+        aria-labelledby="c08-titulo"
+      >
         <div className={s.wrap}>
           <div className={s.sucesso} role="status">
             <span className={s.losango} aria-hidden />
@@ -190,7 +242,12 @@ export function FinalStatementV2({
   }
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section={secao} aria-labelledby="c08-titulo">
+    <section
+      className={s.secao}
+      ref={raiz}
+      data-cm-section={secao}
+      aria-labelledby="c08-titulo"
+    >
       <div className={s.wrap}>
         {/* ─────────── Abertura ─────────── */}
         <header className={s.abertura}>
@@ -224,7 +281,9 @@ export function FinalStatementV2({
           aria-describedby={`c08v2-${uid}-status`}
         >
           <div className={s.armadilha} aria-hidden>
-            <label htmlFor={`c08v2-${uid}-site-web`}>Não preencha este campo</label>
+            <label htmlFor={`c08v2-${uid}-site-web`}>
+              Não preencha este campo
+            </label>
             <input
               ref={armadilha}
               id={`c08v2-${uid}-site-web`}
@@ -259,8 +318,10 @@ export function FinalStatementV2({
                 disabled={enviando}
                 aria-required
                 aria-invalid={jaTentou && !!erros.nome}
-                aria-describedby={jaTentou && erros.nome ? erroId("nome") : undefined}
-                onChange={(e) => setDados((d) => ({ ...d, nome: e.target.value }))}
+                aria-describedby={
+                  jaTentou && erros.nome ? erroId("nome") : undefined
+                }
+                onChange={(e) => atualiza({ nome: e.target.value })}
                 onBlur={() => jaTentou && setErros(validar(dados))}
               />
             </Celula>
@@ -285,8 +346,10 @@ export function FinalStatementV2({
                 disabled={enviando}
                 aria-required
                 aria-invalid={jaTentou && !!erros.empresa}
-                aria-describedby={jaTentou && erros.empresa ? erroId("empresa") : undefined}
-                onChange={(e) => setDados((d) => ({ ...d, empresa: e.target.value }))}
+                aria-describedby={
+                  jaTentou && erros.empresa ? erroId("empresa") : undefined
+                }
+                onChange={(e) => atualiza({ empresa: e.target.value })}
                 onBlur={() => jaTentou && setErros(validar(dados))}
               />
             </Celula>
@@ -317,9 +380,11 @@ export function FinalStatementV2({
                 disabled={enviando}
                 aria-required
                 aria-invalid={jaTentou && !!erros.whatsapp}
-                aria-describedby={jaTentou && erros.whatsapp ? erroId("whatsapp") : undefined}
+                aria-describedby={
+                  jaTentou && erros.whatsapp ? erroId("whatsapp") : undefined
+                }
                 onChange={(e) =>
-                  setDados((d) => ({ ...d, whatsapp: mascaraWhatsapp(e.target.value) }))
+                  atualiza({ whatsapp: mascaraWhatsapp(e.target.value) })
                 }
                 onBlur={() => jaTentou && setErros(validar(dados))}
               />
@@ -348,7 +413,12 @@ export function FinalStatementV2({
               >
                 {WHATSAPP.display}
                 <span className={s.altSeta} aria-hidden>
-                  <svg viewBox="0 0 24 24" fill="none" width="100%" height="100%">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    width="100%"
+                    height="100%"
+                  >
                     <path
                       d="M6 18 18 6M18 6H9M18 6v9"
                       stroke="currentColor"
@@ -379,7 +449,10 @@ export function FinalStatementV2({
                 só o primeiro item de uma grade. `radiogroup` com
                 `aria-labelledby` dá a mesma semântica sem a briga de
                 layout. */}
-            <p className={`${s.rotulo} ${s.rotuloChapa}`} id={`${campoId("servico")}-rot`}>
+            <p
+              className={`${s.rotulo} ${s.rotuloChapa}`}
+              id={`${campoId("servico")}-rot`}
+            >
               <span className={s.num} aria-hidden>
                 {CAMPOS.servico.num}
               </span>
@@ -396,12 +469,18 @@ export function FinalStatementV2({
               aria-labelledby={`${campoId("servico")}-rot`}
               aria-required
               aria-invalid={jaTentou && !!erros.servico}
-              aria-describedby={jaTentou && erros.servico ? erroId("servico") : undefined}
+              aria-describedby={
+                jaTentou && erros.servico ? erroId("servico") : undefined
+              }
             >
               {SERVICOS.map((op, i) => {
                 const escolhido = dados.servico === op.id;
                 return (
-                  <label key={op.id} className={s.opcao} data-escolhido={escolhido ? "" : undefined}>
+                  <label
+                    key={op.id}
+                    className={s.opcao}
+                    data-escolhido={escolhido ? "" : undefined}
+                  >
                     <input
                       type="radio"
                       className={s.sr}
@@ -409,14 +488,12 @@ export function FinalStatementV2({
                       value={op.id}
                       checked={escolhido}
                       disabled={enviando}
-                      onChange={() => {
-                        setDados((d) => ({
-                          ...d,
+                      onChange={() =>
+                        atualiza({
                           servico: op.id,
-                          site: op.id === "redesign" ? d.site : "",
-                        }));
-                        if (jaTentou) setErros((e) => ({ ...e, servico: undefined }));
-                      }}
+                          site: op.id === "redesign" ? dados.site : "",
+                        })
+                      }
                     />
                     <span className={s.opcaoNum} aria-hidden>
                       {String(i + 1).padStart(2, "0")}
@@ -431,7 +508,11 @@ export function FinalStatementV2({
             </div>
 
             {jaTentou && erros.servico && (
-              <p className={`${s.erro} ${s.erroChapa}`} id={erroId("servico")} role="alert">
+              <p
+                className={`${s.erro} ${s.erroChapa}`}
+                id={erroId("servico")}
+                role="alert"
+              >
                 <span className={s.erroMarca} aria-hidden>
                   !
                 </span>
@@ -473,7 +554,7 @@ export function FinalStatementV2({
                     placeholder="www.suaempresa.com.br"
                     value={dados.site}
                     disabled={enviando}
-                    onChange={(e) => setDados((d) => ({ ...d, site: e.target.value }))}
+                    onChange={(e) => atualiza({ site: e.target.value })}
                   />
                 </Celula>
               </div>
@@ -486,7 +567,9 @@ export function FinalStatementV2({
             <Celula
               campo={{
                 ...CAMPOS.descricao,
-                num: mostraSite ? DESCRICAO_NUM_COM_SITE : DESCRICAO_NUM_SEM_SITE,
+                num: mostraSite
+                  ? DESCRICAO_NUM_COM_SITE
+                  : DESCRICAO_NUM_SEM_SITE,
               }}
               id={campoId("descricao")}
               erroId={erroId("descricao")}
@@ -502,7 +585,7 @@ export function FinalStatementV2({
                 placeholder={placeholderDescricao}
                 value={dados.descricao}
                 disabled={enviando}
-                onChange={(e) => setDados((d) => ({ ...d, descricao: e.target.value }))}
+                onChange={(e) => atualiza({ descricao: e.target.value })}
               />
             </Celula>
           </div>
@@ -515,7 +598,9 @@ export function FinalStatementV2({
             data-cm-cta="lp-contato-orcamento"
             disabled={enviando}
           >
-            <span className={s.ctaTexto}>{enviando ? "Enviando…" : BLOCO.cta}</span>
+            <span className={s.ctaTexto}>
+              {enviando ? "Enviando…" : BLOCO.cta}
+            </span>
             <span className={s.ctaSeta} aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" width="100%" height="100%">
                 <path
@@ -528,13 +613,18 @@ export function FinalStatementV2({
             </span>
           </button>
 
-          <div className={s.status} id={`c08v2-${uid}-status`} aria-live="polite">
+          <div
+            className={s.status}
+            id={`c08v2-${uid}-status`}
+            aria-live="polite"
+          >
             {estado === "erro" && (
               <p className={s.statusErro} role="alert">
                 <span className={s.erroMarca} aria-hidden>
                   !
                 </span>
-                Não consegui enviar agora. Seus dados continuam aqui — tente de novo ou{" "}
+                Não consegui enviar agora. Seus dados continuam aqui — tente de
+                novo ou{" "}
                 <a
                   className={s.statusLink}
                   href={`https://wa.me/${WHATSAPP.numero}?text=${encodeURIComponent(resumo)}`}
@@ -654,7 +744,10 @@ function Celula({
  * com "Empresa" e com o canal alternativo lá em cima.
  */
 function Rodape() {
-  const linhaLegal = [LEGAL.razaoSocial, LEGAL.cnpj ? `CNPJ ${LEGAL.cnpj}` : null]
+  const linhaLegal = [
+    LEGAL.razaoSocial,
+    LEGAL.cnpj ? `CNPJ ${LEGAL.cnpj}` : null,
+  ]
     .filter(Boolean)
     .join(" · ");
 
