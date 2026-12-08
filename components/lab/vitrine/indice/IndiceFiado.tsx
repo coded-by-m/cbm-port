@@ -129,6 +129,8 @@ function Entrada({ p }: { p: Peca }) {
         <img
           className={s.quadro}
           src={p.quadro}
+          srcSet={p.quadro2x ? `${p.quadro} 1440w, ${p.quadro2x} 2880w` : undefined}
+          sizes="32vw"
           width={1440}
           height={900}
           alt={`Primeira tela do site ${p.nome}`}

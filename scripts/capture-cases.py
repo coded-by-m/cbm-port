@@ -15,8 +15,8 @@ Uso (da raiz do repo):
     capture → brutos em coded-atlas/_recaptura/<slug>/ (gitignorado):
               desktop-full.png (2x), mobile-full.png (2x), sections.json,
               cand-XX.png (recortes 16:10 candidatos a "As Telas")
-    build   → public/cases/<slug>/: desktop-tall, desktop-top, card,
-              mobile-tall (todos .webp). As telas (hero-N/section-NN) são
+    build   → public/cases/<slug>/: desktop-tall, desktop-top, desktop-top@2x,
+              card, mobile-tall (todos .webp). As telas (hero-N/section-NN) são
               escolhidas à mão entre os candidatos: `pick` abaixo.
     pick    → python scripts/capture-cases.py pick <slug> hero=0,3,5 section=7,9,12,14
     mockups → python scripts/capture-cases.py mockups <slug>
@@ -257,8 +257,14 @@ def build(slugs):
         desk = Image.open(os.path.join(raw, "desktop-full.png")).convert("RGB")
         tall = fit_tall(desk, 1440)
         save_webp(tall, os.path.join(dst, "desktop-tall.webp"))
-        top = desk.crop((0, 0, desk.width, round(desk.width * 10 / 16))).resize((1440, 900), Image.LANCZOS)
-        save_webp(top, os.path.join(dst, "desktop-top.webp"))
+        # Duas resoluções da mesma primeira dobra, do bruto 2x (nunca do
+        # desktop-tall, que já é 1x — reamostrar de novo cozinha o texto):
+        #   desktop-top.webp     1440x900  → pôster do hero do case (LCP leve)
+        #   desktop-top@2x.webp  2880x1800 → chapa grande do portfólio
+        # Em tela de 1920/2560 a chapa de 1440 subia 1,3x/1,8x e borrava.
+        crop = desk.crop((0, 0, desk.width, round(desk.width * 10 / 16)))
+        save_webp(crop.resize((2880, 1800), Image.LANCZOS), os.path.join(dst, "desktop-top@2x.webp"), q=70)
+        save_webp(crop.resize((1440, 900), Image.LANCZOS), os.path.join(dst, "desktop-top.webp"))
         card_src = desk.resize((760, round(desk.height * 760 / desk.width)), Image.LANCZOS)
         save_webp(card_src.crop((0, 0, 760, 874)), os.path.join(dst, "card.webp"))
         mob = Image.open(os.path.join(raw, "mobile-full.png")).convert("RGB")

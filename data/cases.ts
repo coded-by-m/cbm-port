@@ -57,6 +57,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/mj-engenharia/desktop-tall.webp",
       top: "/cases/mj-engenharia/desktop-top.webp",
+      top2x: "/cases/mj-engenharia/desktop-top@2x.webp",
       mobile: "/cases/mj-engenharia/mobile-tall.webp",
       card: "/cases/mj-engenharia/card.webp",
     },
@@ -121,6 +122,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/estudio-lentz/desktop-tall.webp",
       top: "/cases/estudio-lentz/desktop-top.webp",
+      top2x: "/cases/estudio-lentz/desktop-top@2x.webp",
       mobile: "/cases/estudio-lentz/mobile-tall.webp",
       card: "/cases/estudio-lentz/card.webp",
     },
@@ -180,6 +182,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/valdete-costuras/desktop-tall.webp",
       top: "/cases/valdete-costuras/desktop-top.webp",
+      top2x: "/cases/valdete-costuras/desktop-top@2x.webp",
       mobile: "/cases/valdete-costuras/mobile-tall.webp",
       card: "/cases/valdete-costuras/card.webp",
     },
@@ -241,6 +244,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/stige/desktop-tall.webp",
       top: "/cases/stige/desktop-top.webp",
+      top2x: "/cases/stige/desktop-top@2x.webp",
       mobile: "/cases/stige/mobile-tall.webp",
       card: "/cases/stige/card.webp",
     },
@@ -301,6 +305,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/nord-arch/desktop-tall.webp",
       top: "/cases/nord-arch/desktop-top.webp",
+      top2x: "/cases/nord-arch/desktop-top@2x.webp",
       mobile: "/cases/nord-arch/mobile-tall.webp",
       card: "/cases/nord-arch/card.webp",
     },
@@ -362,6 +367,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/cafe-aroma/desktop-tall.webp",
       top: "/cases/cafe-aroma/desktop-top.webp",
+      top2x: "/cases/cafe-aroma/desktop-top@2x.webp",
       mobile: "/cases/cafe-aroma/mobile-tall.webp",
       card: "/cases/cafe-aroma/card.webp",
     },
@@ -407,6 +413,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/machado/desktop-tall.webp",
       top: "/cases/machado/desktop-top.webp",
+      top2x: "/cases/machado/desktop-top@2x.webp",
       mobile: "/cases/machado/mobile-tall.webp",
       card: "/cases/machado/card.webp",
     },
@@ -462,6 +469,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/maison-etoile/desktop-tall.webp",
       top: "/cases/maison-etoile/desktop-top.webp",
+      top2x: "/cases/maison-etoile/desktop-top@2x.webp",
       mobile: "/cases/maison-etoile/mobile-tall.webp",
       card: "/cases/maison-etoile/card.webp",
     },
@@ -514,6 +522,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/forma-viva/desktop-tall.webp",
       top: "/cases/forma-viva/desktop-top.webp",
+      top2x: "/cases/forma-viva/desktop-top@2x.webp",
       mobile: "/cases/forma-viva/mobile-tall.webp",
       card: "/cases/forma-viva/card.webp",
     },
@@ -566,6 +575,7 @@ export const cases: CaseProject[] = [
     preview: {
       desktop: "/cases/estudio-monteiro/desktop-tall.webp",
       top: "/cases/estudio-monteiro/desktop-top.webp",
+      top2x: "/cases/estudio-monteiro/desktop-top@2x.webp",
       mobile: "/cases/estudio-monteiro/mobile-tall.webp",
       card: "/cases/estudio-monteiro/card.webp",
     },

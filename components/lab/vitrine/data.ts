@@ -6,7 +6,9 @@
  * de `BOBINA` em `data/projetos.ts`. Se um case mudar, as duas direções
  * acompanham — não existe segunda lista para desencontrar da primeira.
  *
- * Mídia: `preview.top` é o primeiro quadro do site, 1440×900 em todos os dez.
+ * Mídia: `preview.top` é o primeiro quadro do site, 1440×900 em todos os dez,
+ * com `preview.top2x` em 2880×1800 ao lado. As direções servem os dois por
+ * `srcSet` + `sizes` medidos: a tela grande recebe o 2x, o celular o leve.
  * Proporção idêntica nos dez é o que permite comparar projeto com projeto sem
  * que o enquadramento decida quem parece melhor.
  *
@@ -35,6 +37,8 @@ export interface Peca {
   conceito: boolean;
   /** Primeiro quadro do site, 1440×900. */
   quadro: string;
+  /** O mesmo quadro em 2880x1800, servido por srcSet em tela grande. */
+  quadro2x?: string;
   /** Página do case no próprio site. */
   href: string;
   /**
@@ -60,6 +64,7 @@ export const PECAS: Peca[] = cases
       site: c.siteUrl,
       conceito: c.concept === true,
       quadro: c.preview!.top!,
+      quadro2x: c.preview?.top2x,
       href: `/cases/${c.slug}`,
       resultado: m
         ? { valor: m.value, rotulo: m.label, periodo: m.period }

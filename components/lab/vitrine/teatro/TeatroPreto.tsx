@@ -63,6 +63,8 @@ function Capitulo({ p }: { p: Peca }) {
         <img
           className={s.palco}
           src={p.quadro}
+          srcSet={p.quadro2x ? `${p.quadro} 1440w, ${p.quadro2x} 2880w` : undefined}
+          sizes="98vw"
           width={1440}
           height={900}
           alt=""
@@ -114,6 +116,8 @@ function Peca2({ p }: { p: Peca }) {
         <img
           className={s.miniatura}
           src={p.quadro}
+          srcSet={p.quadro2x ? `${p.quadro} 1440w, ${p.quadro2x} 2880w` : undefined}
+          sizes="49vw"
           width={1440}
           height={900}
           alt={`Primeira tela do site ${p.nome}`}

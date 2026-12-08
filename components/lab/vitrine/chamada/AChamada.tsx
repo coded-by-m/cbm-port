@@ -144,6 +144,8 @@ export function AChamada({ estatico = false }: { estatico?: boolean }) {
                 className={s.chapa}
                 data-ativo={i === ativo || undefined}
                 src={p.quadro}
+                srcSet={p.quadro2x ? `${p.quadro} 1440w, ${p.quadro2x} 2880w` : undefined}
+                sizes="100vw"
                 width={1440}
                 height={900}
                 alt=""

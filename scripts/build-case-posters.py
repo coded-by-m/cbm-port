@@ -1,19 +1,20 @@
 """
-Gera o "pôster" do hero de cada case: o primeiro quadro do print de página
-inteira (`preview.desktop`), recortado em 16:10 e leve.
+Gera o "pôster" do hero de cada case a partir do print de página inteira.
 
-O hero do case mostra só o topo do print, mas o print inteiro tem 5–10 mil
-px de altura. Sem o pôster, nada aparece no quadro até ele baixar inteiro —
-e ele é o maior elemento da primeira dobra (LCP). O pôster fica atrás do
-print, com os mesmos pixels no topo; quando o print chega, cobre o pôster
-sem salto visível.
+ATENÇÃO — esta NÃO é mais a fonte do `desktop-top`. Quando existe o bruto
+(coded-atlas/_recaptura/<slug>/desktop-full.png, 2880px), quem manda é
+`scripts/capture-cases.py build`: ele corta a primeira dobra do bruto e
+salva duas resoluções (1440x900 para o pôster e 2880x1800 para a chapa
+grande do portfólio). Derivar do `desktop-tall`, que já está em 1x, é um
+reamostramento de segunda geração — o texto do print sai cozido.
+
+Este script fica só para o caso sem bruto: ele pula qualquer case que tenha
+recaptura e avisa. Não produz @2x, porque a fonte de 1440px não tem pixels
+para isso.
 
 Uso (da raiz do repo):
     pip install pillow
     python scripts/build-case-posters.py
-
-Saída: public/cases/<pasta>/desktop-top.webp para cada `desktop-tall.*`.
-Depois, aponte `preview.top` do case em data/cases.ts para o arquivo.
 """
 
 import glob
@@ -21,10 +22,22 @@ import os
 
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAX_W = 1440  # o quadro do hero não passa de 860px; 1440 cobre tela 1.7x
+Image.MAX_IMAGE_PIXELS = None
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "coded-atlas", "_recaptura")
+MAX_W = 1440
+
+# Pasta em public/cases quando difere do slug da recaptura.
+RAW_FOLDER = {"machado": "machado-plataformas"}
+
+pulados = []
 for src in sorted(glob.glob(os.path.join(ROOT, "public", "cases", "*", "desktop-tall.*"))):
+    folder = os.path.basename(os.path.dirname(src))
+    raw = os.path.join(RAW, RAW_FOLDER.get(folder, folder), "desktop-full.png")
+    if os.path.exists(raw):
+        pulados.append(folder)
+        continue
     im = Image.open(src).convert("RGB")
     w, h = im.size
     crop_h = round(w * 10 / 16)
@@ -34,3 +47,7 @@ for src in sorted(glob.glob(os.path.join(ROOT, "public", "cases", "*", "desktop-
     out = os.path.join(os.path.dirname(src), "desktop-top.webp")
     top.save(out, "WEBP", quality=80, method=6)
     print(os.path.relpath(out, ROOT), top.size, os.path.getsize(out) // 1024, "KB")
+
+if pulados:
+    print(f"\n{len(pulados)} case(s) com bruto — gere por capture-cases.py build:")
+    print("  python scripts/capture-cases.py build " + " ".join(RAW_FOLDER.get(f, f) for f in pulados))

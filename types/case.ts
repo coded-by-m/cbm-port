@@ -88,6 +88,14 @@ export interface CaseProject {
      * baixar, com os mesmos pixels do topo — é o LCP da página.
      */
     top?: string;
+    /**
+     * O mesmo recorte do `top` em 2880x1800 (scripts/capture-cases.py build).
+     * O `top` é leve de propósito, porque é o pôster do LCP no hero do case;
+     * quando a mesma imagem aparece grande (a chapa do portfólio ocupa a
+     * largura da tela), 1440 sobe 1,3x em 1920 e 1,8x em 2560 e borra.
+     * Entra por `srcSet`, então o celular continua baixando só o leve.
+     */
+    top2x?: string;
   };
   /**
    * Tipo de entrega — dirige a cor do apex do fragmento na Paisagem.
