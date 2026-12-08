@@ -29,7 +29,13 @@
   --pc-medida: 1760px;
   --papel: #efede8;
   --papel-tinta: #141414;
-  --papel-fraco: #5a5751;
+  /* O secundário da lâmina tem de pesar o MESMO que o secundário do lado
+     grafite: rótulo e resumo são o mesmo elemento nos dois painéis, e a
+     comparação só é honesta se a diferença entre eles for de composição, não
+     de contraste. Medido no navegador: #5a5751 dava 6,15:1 sobre o off-white
+     contra 7,74:1 do #aaa6a0 sobre o grafite — o painel 02 vinha meio degrau
+     mais apagado de graça. #4b4943 dá 7,77:1, e os dois lados empatam. */
+  --papel-fraco: #4b4943;
 
   position: relative;
   background: rgb(var(--cbm-raised));
@@ -282,7 +288,13 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(24px, 2.6vw, 42px);
+  /* 2,45vw com piso de 23px, e não 2,6vw/24px: "completamente diferentes." é
+     o grupo mais largo da seção (19,3px de largura por px de corpo) e vinha
+     raspando a coluna de sete. Medido: a 903px de janela sobravam 2px entre o
+     grupo e a borda da coluna — folga que some com a fonte de fallback antes
+     de o Panchang carregar, e aí o fecho vira quatro linhas com "diferentes."
+     órfã. Agora a folga é de 22px a 903px e cresce daí para cima. */
+  font-size: clamp(23px, 2.45vw, 42px);
   line-height: 1.08;
   letter-spacing: -0.022em;
   color: var(--pc-soft);
@@ -328,7 +340,11 @@
   font-family: "Satoshi", sans-serif;
   font-size: 11px;
   line-height: 1.6;
-  color: rgb(170 166 160 / 0.88);
+  /* Sem o alpha de 0,88 que a deixava em 6,22:1. Esta é a linha que diz que a
+     Nexa não existe: é a ressalva que sustenta a honestidade da seção, e
+     ressalva não se esconde. Em --pc-soft ela lê a 7,74:1, igual ao resto do
+     secundário; os 11px já a põem no lugar certo da hierarquia. */
+  color: var(--pc-soft);
 }
 
 /* ---------------- Telas estreitas ---------------- */
@@ -372,5 +388,30 @@
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--pc-fio);
+  }
+}
+
+/* ---------------- Celular estreito ---------------- */
+
+/*
+ * A manchete tem quebra guiada em três grupos (HEADLINE_LINHAS), e grupo
+ * guiado que não cabe racha por dentro — é assim que nasce linha órfã.
+ *
+ * Medido, com a manchete nos 22px do piso antigo: o grupo mais largo ("O
+ * primeiro julgamento") pede 341px. A coluna tem 342px a 390px de janela —
+ * UM pixel de folga, o desenho de três linhas por um fio. A 360px ele já não
+ * cabe e viram quatro linhas; a 321px, cinco, com "do" pendurado sozinho.
+ *
+ * A medida abaixo é a largura da coluna dividida pelos 15,5px que o grupo
+ * ocupa por pixel de corpo, menos 12px de folga: o maior grupo passa a caber
+ * inteiro de 360px para cima, e a 321px ele quebra no único ponto bom que
+ * tem — "O primeiro" / "julgamento". Teto de 22px para não mexer em nada
+ * acima de 430px, piso de 19px para a manchete não encolher abaixo do
+ * display. Acima de 480px o padding passa a crescer com a janela e a conta
+ * linear deixaria de valer: por isso a query para aqui.
+ */
+@media (max-width: 480px) {
+  .headline {
+    font-size: clamp(19px, calc(6.4vw - 3.8px), 22px);
   }
 }
