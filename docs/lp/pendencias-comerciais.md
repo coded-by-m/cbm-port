@@ -84,8 +84,8 @@ não estão aprovados em lugar nenhum — e por isso não aparecem na seção.
 
 A seção 08 (The Final Statement, em `/lab/contato`) é o **primeiro formulário do
 repositório**. Até ela, a landing não tinha nenhum — e isso era deliberado: o comentário de
-`components/landing/Contact.tsx` diz que *"um formulário sem backend seria um retorno
-falso"*.
+`components/landing/Contact.tsx` (removido com a landing anterior em 08/12/2026) dizia que
+*"um formulário sem backend seria um retorno falso"*.
 
 | O que falta | Medida | Por quê |
 |---|---|---|

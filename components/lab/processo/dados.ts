@@ -8,7 +8,7 @@
  *    do briefing e não foram reescritos — nem para caber melhor na coluna.
  * 2. NENHUM NÚMERO INVENTADO. Os prazos são os do briefing (10 e 20 dias
  *    úteis) e vêm acompanhados das duas ressalvas que o briefing manda junto.
- *    Ver a nota em PRAZOS sobre a divergência com `data/criacaoDeSites.ts`.
+ *    Ver a nota em PRAZOS sobre a divergência com o resto do site.
  * 3. O QUE É PROVISÓRIO ESTÁ ESCRITO, não escondido. As quatro fotografias
  *    são conceituais e a seção diz isso na própria página.
  */
@@ -99,11 +99,11 @@ if (ALTAS !== 2 || ETAPAS.length !== 4) {
  * não cartão e não subseção. As duas ressalvas vêm junto porque vieram
  * juntas no briefing — prazo sem ressalva vira promessa.
  *
- * ATENÇÃO: a landing em produção (`data/criacaoDeSites.ts`, PROCESS.deadline)
- * diz hoje "a partir de 5 dias úteis" para landing page e "a partir de 15"
- * para institucional. Os números abaixo são os do briefing desta seção e
- * DIVERGEM. Antes de a seção ir ao ar, os dois lugares precisam combinar —
- * é promessa comercial, não detalhe de layout.
+ * ATENÇÃO: a landing anterior (5 e 15 dias úteis) saiu em 08/12/2026, mas a
+ * home (`data/home.ts`), a calculadora (`data/calculadoraPreco.ts`) e dois
+ * guias ainda dizem "a partir de 5" e "a partir de 15". Os números abaixo
+ * são os do briefing desta seção e DIVERGEM deles — é promessa comercial,
+ * não detalhe de layout, e a decisão é do Matheus.
  */
 export const PRAZOS = {
   linhas: [
@@ -139,8 +139,8 @@ export const DEPENDENCIAS = [
   {
     id: "prazos",
     o_que: "Qual prazo vale: 10/20 ou 5/15 dias úteis",
-    medida: "uma decisão, escrita nos dois lugares",
+    medida: "uma decisão, escrita em todos os lugares",
     por_que:
-      "O briefing desta seção diz 10 e 20; a landing em produção diz 5 e 15. Duas promessas diferentes na mesma página não podem subir.",
+      "O briefing desta seção diz 10 e 20; a home, a calculadora e dois guias dizem 5 e 15. Duas promessas diferentes no mesmo site.",
   },
 ] as const;

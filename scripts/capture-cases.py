@@ -284,8 +284,8 @@ def build(slugs):
         save_webp(fit_tall(mob, 560), os.path.join(dst, "mobile-tall.webp"))
         # Primeira tela do celular (390x844 a 2x), do bruto e sem reamostrar:
         # é o que o aparelho mostra na composição do portfólio. Nome próprio
-        # porque `mobile-top.webp` já existe em três cases com outra medida,
-        # fixada em data/criacaoDeSites.ts.
+        # porque `mobile-top.webp` era o nome da peça da landing antiga
+        # (outra medida), removida em 2026-12-08.
         mob_top = mob.crop((0, 0, mob.width, round(mob.width * 844 / 390)))
         save_webp(mob_top, os.path.join(dst, "mobile-top@2x.webp"), q=74)
 

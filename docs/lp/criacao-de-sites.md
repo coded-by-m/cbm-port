@@ -1,5 +1,12 @@
 # Landing comercial `/criacao-de-sites`
 
+> **2026-12-08 — landing nova no ar nesta rota.** A página foi remontada com as oito seções
+> aprovadas no `/lab` (ordem e âncoras em `app/criacao-de-sites/page.tsx`). As decisões de
+> copy e de estrutura descritas abaixo são da landing anterior e ficam como histórico; o que
+> continua valendo: `noindex`, a única ação é o orçamento, voz em primeira pessoa e sem jargão.
+> Agora **há formulário** (seção 08): sem backend de leads, ele leva ao WhatsApp com o resumo.
+> Pendências comerciais: `docs/lp/pendencias-comerciais.md`.
+
 **Versão:** 2026-11-17 · **Branch:** `feat/lp-criacao-de-sites-v2` · **Status:** pronta para revisão, não publicada.
 
 Substitui a landing anterior (crítica de 27/40 no celular). Publicar e ligar campanha dependem da
@@ -90,14 +97,18 @@ direção visual saiu da identidade da marca (`DESIGN-LANGUAGE.md`), não de ref
 
 | Arquivo | Papel |
 |---|---|
-| `app/criacao-de-sites/page.tsx` | Rota, metadados e ordem das seções |
-| `app/criacao-de-sites/landing.css` | Estilos da rota (prefixo `cs-`), só carregados aqui |
-| `data/criacaoDeSites.ts` | Toda a copy e a estrutura; preços vêm de `PUBLIC_PRICE` |
-| `components/landing/*` | Cabeçalho, abertura (com `HeroWall`), projetos, seções, contato e rodapé |
-| `lib/terrain.ts`, `app/criacao-de-sites/terreno.svg/route.ts` | Terreno triangulado do contato, gerado estático no build |
-| `scripts/build-lp-shots.py` | Gera `mobile-top.webp` dos três clientes |
+| `app/criacao-de-sites/page.tsx` | Rota, metadados e ordem das oito seções |
+| `app/criacao-de-sites/page.module.css` | Só o link "Pular para o conteúdo" e o fundo da página |
+| `data/criacaoDeSites.ts` | Endereço, metadados, mensagem do WhatsApp e a copy da abertura |
+| `components/lab/hero`, `editorial-voices`, `vitrine/monumental`, `percepcao/a2`, `anatomia/c2`, `processo`, `perguntas`, `contato/v2` | As oito seções, na ordem. Cada uma guarda a própria copy em `dados.ts` e tem rota de comparação no `/lab` |
+| `public/cases/machado/reel-hero-*` | Vídeo e pôster do palco da abertura (Machado local) |
 | `lib/analytics.ts`, `components/analytics/Analytics.tsx` | Eventos `cta_click` e `project_open` |
+| `lib/campaign.ts` | Origem da campanha anexada às mensagens de WhatsApp |
 | `lib/site.ts` (`LEGAL`) | Razão social e CNPJ do rodapé, quando informados |
+
+Removidos em 2026-12-08 com a landing anterior: `components/landing/*`,
+`app/criacao-de-sites/landing.css`, `lib/terrain.ts` e a rota `terreno.svg`,
+`scripts/build-lp-shots.py` e os três `mobile-top.webp`.
 
 `components/lp/LpBlocks.tsx`, `LpHeroWall.tsx` e `data/landings.ts` (`LANDING`) ficaram como estavam:
 ainda são usados pelo `/lab/revisao` e pelo design-sync. Podem sair depois do envio ao Claude Design.

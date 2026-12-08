@@ -84,9 +84,9 @@ export type Pergunta = {
 
 /**
  * Os prazos são os do briefing da seção 06 (10 e 20 dias úteis), que o
- * Matheus aprovou em 06/12/2026 junto com a seção. `data/criacaoDeSites.ts`
- * ainda diz "a partir de 5" e "a partir de 15": é a página antiga que está
- * desatualizada, e os dois precisam combinar antes de a landing nova subir.
+ * Matheus aprovou em 06/12/2026 junto com a seção. A landing antiga (5 e 15)
+ * saiu em 08/12/2026, mas a home, a calculadora e dois guias ainda dizem
+ * "a partir de 5" e "a partir de 15": falta decidir qual vale e alinhar.
  */
 export const PRAZO = { landing: "10 dias úteis", institucional: "20 dias úteis" } as const;
 
@@ -127,7 +127,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
     fonte: "briefing",
     origem:
-      "Números e ressalvas do briefing da seção 06, aprovada em 06/12/2026. A última frase é de PROCESS.deadline.note. ATENÇÃO: data/criacaoDeSites.ts ainda publica 5 e 15 dias úteis.",
+      "Números e ressalvas do briefing da seção 06, aprovada em 06/12/2026. A última frase vem da landing anterior (PROCESS.deadline.note, removida em 08/12/2026). ATENÇÃO: a home (data/home.ts), a calculadora (data/calculadoraPreco.ts) e dois guias ainda publicam 5 e 15 dias úteis.",
   },
   {
     id: "mensalidade",
@@ -165,7 +165,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     ],
     fonte: "montada",
     origem:
-      'Frase 1: os quatro campos "Sua parte" de PROCESS, em data/criacaoDeSites.ts, condensados numa linha. Frase 2: LAYOUT_AJUSTES, importada inteira.',
+      'Frase 1: os quatro campos "Sua parte" de PROCESS, da landing anterior (removida em 08/12/2026), condensados numa linha. Frase 2: LAYOUT_AJUSTES, importada inteira.',
   },
   {
     id: "redesign",
@@ -258,9 +258,9 @@ export const DEPENDENCIAS = [
   {
     id: "prazos",
     o_que: "Alinhar o prazo publicado",
-    medida: "10/20 ou 5/15 dias úteis, escrito nos dois lugares",
+    medida: "10/20 ou 5/15 dias úteis, escrito em todos os lugares",
     por_que:
-      "Esta seção usa 10 e 20, do briefing da seção 06. data/criacaoDeSites.ts ainda publica 5 e 15. As duas não podem subir juntas.",
+      "Esta seção usa 10 e 20, do briefing da seção 06. A landing antiga saiu, mas a home (data/home.ts), a calculadora (data/calculadoraPreco.ts) e dois guias ainda publicam 5 e 15.",
   },
   {
     id: "parcelamento",

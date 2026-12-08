@@ -16,8 +16,8 @@ import s from "./hero-monumental.module.css";
  *
  * Hierarquia, a mesma do briefing "referência 02": 1 rótulo → 2 headline →
  * 3 mídia → 4 apoio → 5 tipografia monumental. Aqui a headline é a promessa
- * da landing e a mídia é o Machado Plataformas, o mesmo `figureSlug` da hero
- * atual — o único projeto com resultado medido, que entra como apoio embaixo
+ * da landing e a mídia é o Machado Plataformas (`HERO.figureSlug`)
+ * — o único projeto com resultado medido, que entra como apoio embaixo
  * do conjunto, com período e procedência inteiros.
  *
  * A palavra de muro é a assinatura, CODED BY M: na seção 03 ela é o nome do
@@ -29,27 +29,13 @@ import s from "./hero-monumental.module.css";
  * primeiro quadro (LCP). A entrada só mexe na opacidade da palavra, que é
  * decorativa, e na posição dos aparelhos.
  *
- * Texto: a direção aprovada (2026-12-08) vive em `TEXTO`, aqui, e não em
- * `data/criacaoDeSites.ts`: aquele arquivo alimenta a landing no ar, que só
- * muda quando a landing nova subir inteira. Rótulo, cidade, nota do CTA e a
- * mensagem do WhatsApp continuam vindo de lá. O CTA preserva os parâmetros
- * de campanha (useCampaignHref) e leva os mesmos ids de medição da hero
- * atual.
+ * Texto: `data/criacaoDeSites.ts` (HERO, WA_MESSAGE), a direção aprovada
+ * em 2026-12-08. O CTA preserva os parâmetros de campanha (useCampaignHref)
+ * e leva os ids de medição `lp-hero*`.
  *
  * O CTA mora numa ilha clara: é o único ponto off-white grande da dobra,
  * então a decisão é o que mais pesa depois do título.
  */
-
-const TEXTO = {
-  titulo: "Um site à altura do que você construiu.",
-  sub: "Desenvolvo sites institucionais e landing pages sob medida para empresas que já fazem um bom trabalho no mundo real, mas ainda não mostram isso com a mesma força no digital.",
-  cta: "Solicitar orçamento",
-  ilha: "Fale direto comigo",
-  links: [
-    { href: "#projetos", label: "Ver projetos", id: "lp-hero-projetos" },
-    { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
-  ],
-} as const;
 
 /**
  * O Machado em movimento: gravado da versão LOCAL do site (a mesma das
@@ -155,13 +141,13 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
         <div className={s.cabeca}>
           <p className={s.rotulo}>{HERO.kicker}</p>
           <h1 id="hero-titulo" className={s.titulo}>
-            {TEXTO.titulo}
+            {HERO.headline}
           </h1>
         </div>
-        <p className={s.sub}>{TEXTO.sub}</p>
+        <p className={s.sub}>{HERO.sub}</p>
 
         <div className={s.ilha}>
-          <p className={s.ilhaRotulo}>{TEXTO.ilha}</p>
+          <p className={s.ilhaRotulo}>{HERO.ctaEyebrow}</p>
           <a
             className={s.primario}
             href={wa}
@@ -172,7 +158,7 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
             data-cm-cta="lp-hero"
           >
             <WhatsAppIcon size={16} />
-            <span className={s.primarioTexto}>{TEXTO.cta}</span>
+            <span className={s.primarioTexto}>{HERO.cta}</span>
             <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
             <svg className={s.seta} viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
               <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
@@ -180,7 +166,7 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
           </a>
           <p className={s.nota}>{HERO.ctaNote}</p>
           <ul className={s.links}>
-            {TEXTO.links.map((l) => (
+            {HERO.links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} data-cm-cta={l.id}>
                   {l.label}
