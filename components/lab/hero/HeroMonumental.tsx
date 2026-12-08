@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useCampaignHref } from "@/components/lp/LpCta";
@@ -51,6 +51,74 @@ const TEXTO = {
   ],
 } as const;
 
+/**
+ * O Machado em movimento: gravado da versão LOCAL do site (a mesma das
+ * telas paradas, f849551 + CSS, servida em 127.0.0.1:4317), com o roteiro
+ * hero parado → uma rolagem contínua até a Linha Leve → parado. O fim funde
+ * de volta no começo (0,8 s), então o loop de 10 s não tem corte. Pôster =
+ * primeiro quadro do próprio loop: o que pinta antes do vídeo é o mesmo
+ * quadro em que ele começa.
+ */
+const REEL = {
+  computador: {
+    poster: "/cases/machado/reel-hero-desktop.webp",
+    webm: "/cases/machado/reel-hero-desktop.webm",
+    mp4: "/cases/machado/reel-hero-desktop.mp4",
+  },
+  celular: {
+    poster: "/cases/machado/reel-hero-mobile.webp",
+    webm: "/cases/machado/reel-hero-mobile.webm",
+    mp4: "/cases/machado/reel-hero-mobile.mp4",
+  },
+} as const;
+
+/**
+ * Toca os vídeos do palco só no cliente, e só se fizer sentido: nada em
+ * `?static=1` nem com movimento reduzido (fica o pôster), pausa fora da tela
+ * e respeita o botão de pausa (WCAG 2.2.2: movimento automático acima de
+ * 5 s precisa de controle).
+ */
+function useReel(raiz: RefObject<HTMLElement>, estatico: boolean) {
+  const [pausado, setPausado] = useState(true);
+  const [permitido, setPermitido] = useState(false);
+  const querPausa = useRef(false);
+
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || estatico) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setPermitido(true);
+    const videos = Array.from(el.querySelectorAll<HTMLVideoElement>("video[data-reel]"));
+    const tocar = () => {
+      if (querPausa.current) return;
+      Promise.all(videos.map((v) => v.play().catch(() => {}))).then(() => setPausado(videos.every((v) => v.paused)));
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) tocar();
+      else videos.forEach((v) => v.pause());
+    });
+    io.observe(el.querySelector("[data-dispositivos]") ?? el);
+    return () => io.disconnect();
+  }, [raiz, estatico]);
+
+  const alternar = () => {
+    const el = raiz.current;
+    if (!el) return;
+    const videos = Array.from(el.querySelectorAll<HTMLVideoElement>("video[data-reel]"));
+    if (pausado) {
+      querPausa.current = false;
+      videos.forEach((v) => v.play().catch(() => {}));
+      setPausado(false);
+    } else {
+      querPausa.current = true;
+      videos.forEach((v) => v.pause());
+      setPausado(true);
+    }
+  };
+
+  return { pausado, permitido, alternar };
+}
+
 const PECA = PECAS.find((p) => p.slug === HERO.figureSlug)!;
 const PROVA = CLIENT_PROOF.find((p) => p.slug === HERO.figureSlug)?.metric;
 
@@ -60,6 +128,7 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
 
   useMuro(raiz);
   useDeriva(raiz, estatico);
+  const reel = useReel(raiz, estatico);
 
   return (
     <section
@@ -132,30 +201,37 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
 
         <div className={s.dispositivos} data-dispositivos>
           <figure className={s.computador}>
-            <img
-              src={PECA.quadro}
-              srcSet={PECA.quadro2x ? `${PECA.quadro} 1440w, ${PECA.quadro2x} 2880w` : undefined}
-              sizes="(max-width: 900px) 84vw, 68vw"
+            <video
+              data-reel
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster={REEL.computador.poster}
               width={1440}
               height={900}
-              alt={`Primeira tela do site ${PECA.nome} no computador`}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
+              aria-label={`O site ${PECA.nome} no computador, da primeira tela à linha de produtos`}
+            >
+              <source src={REEL.computador.webm} type="video/webm" />
+              <source src={REEL.computador.mp4} type="video/mp4" />
+            </video>
           </figure>
-          {PECA.celular && (
-            <figure className={s.celular}>
-              <img
-                src={PECA.celular}
-                width={780}
-                height={1688}
-                alt={`Primeira tela do site ${PECA.nome} no celular`}
-                loading="eager"
-                decoding="async"
-              />
-            </figure>
-          )}
+          <figure className={s.celular}>
+            <video
+              data-reel
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster={REEL.celular.poster}
+              width={520}
+              height={1126}
+              aria-label={`O site ${PECA.nome} no celular`}
+            >
+              <source src={REEL.celular.webm} type="video/webm" />
+              <source src={REEL.celular.mp4} type="video/mp4" />
+            </video>
+          </figure>
         </div>
 
         <div className={s.legenda}>
@@ -165,6 +241,18 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
             <p className={s.legMeta}>
               {PECA.tipo} · {PECA.ano}
             </p>
+            {reel.permitido && (
+              <button type="button" className={s.pausa} onClick={reel.alternar}>
+                <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden focusable="false">
+                  {reel.pausado ? (
+                    <path d="M2 1l7 4-7 4z" fill="currentColor" />
+                  ) : (
+                    <path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor" />
+                  )}
+                </svg>
+                {reel.pausado ? "Tocar vídeo" : "Pausar vídeo"}
+              </button>
+            )}
           </div>
           {PROVA && (
             <div className={s.prova}>

@@ -379,6 +379,27 @@
     0 20px 40px -20px rgb(0 0 0 / 0.75);
 }
 
+/* As telas são vídeo: as mesmas medidas que a seção 03 dá às imagens. */
+.palco .computador video,
+.palco .celular video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--sup-2);
+}
+
+.palco .computador video {
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+}
+
+.palco .celular video {
+  aspect-ratio: 390 / 844;
+  border-radius: 7.6% / 3.5%;
+}
+
 /* ── 4 · apoio: o que está na tela e o que ele mediu ──────────────────── */
 .legenda {
   display: grid;
@@ -410,6 +431,34 @@
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--texto);
+}
+
+.pausa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-2);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.pausa:hover {
+  color: var(--texto);
+}
+
+.pausa:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 4px;
 }
 
 .prova {
