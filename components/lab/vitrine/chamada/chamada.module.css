@@ -1,0 +1,430 @@
+/**
+ * A CHAMADA — o mecanismo da seção WORK do Spatzek IV nas vozes da casa.
+ *
+ * Medidas herdadas da referência (medidas no navegador a 1440, não lembradas):
+ *  · nome de 60px numa linha de 58px — display encostado, lista apertada;
+ *  · filete de 1px em cima e embaixo da linha aberta;
+ *  · teaser de 18px à direita, dentro da linha;
+ *  · rótulo miúdo no alto à esquerda;
+ *  · mídia do projeto ocupando a tela inteira atrás da lista.
+ *
+ * A troca de voz: Satoshi em repouso, Panchang na abertura. Lá é
+ * suisse-book → sang-bleu. A Panchang entra a 0,92 do corpo da Satoshi porque
+ * ela desenha maior no mesmo corpo — o número veio de medir as duas, do mesmo
+ * jeito que a referência usa 60px → 53,25px (0,8875).
+ *
+ * Exatamente uma linha está aberta o tempo todo, e o fundo é sempre o projeto
+ * dela. A referência deixa fundo e hover discordarem; aqui não há estado em
+ * que a seção não esteja dizendo de qual projeto está falando.
+ */
+
+.secao {
+  --recuo: clamp(16px, 1.6vw, 24px);
+  /* Corpo do nome. O teto de 64px é o que mantém dez linhas numa tela de
+     1440 sem a lista virar rolagem própria. */
+  --nome: clamp(26px, 4.3vw, 64px);
+  --lh: calc(var(--nome) * 0.9);
+  /* Quanto a linha cresce ao abrir. Modesto de propósito: com dez linhas e o
+     mouse descendo a lista, abertura grande empurra a linha de baixo para
+     fora do cursor e a seção fica piscando entre dois estados. */
+  --abre: clamp(5px, 0.62vw, 9px);
+  --t: 0.5s cubic-bezier(0.22, 0.72, 0.2, 1);
+
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: rgb(var(--cbm-gray-200));
+  padding-bottom: clamp(56px, 6.4vw, 96px);
+  overflow: clip;
+}
+
+/* ──────────────────────────────── abertura ───────────────────────────────── */
+
+.abertura {
+  max-width: 1008px;
+  padding: clamp(56px, 6.6vw, 96px) var(--recuo) clamp(30px, 3.4vw, 48px);
+}
+
+.eyebrow {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.headline {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 60px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: rgb(var(--cbm-white));
+}
+
+/* ─────────────────────── o quadro: fundo + lista ─────────────────────────── */
+
+.quadro {
+  position: relative;
+  padding: clamp(22px, 2.4vw, 34px) var(--recuo) clamp(26px, 2.8vw, 40px);
+  isolation: isolate;
+}
+
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  background: rgb(var(--cbm-sunken));
+}
+
+.chapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transition: opacity var(--t);
+}
+.chapa[data-ativo] {
+  opacity: 1;
+}
+
+/**
+ * A cortina. O fundo é print de site de cliente, e site de cliente costuma ser
+ * claro — sem isto o nome branco cai num hero branco e some. Os valores saíram
+ * de amostrar a luminância real sob a faixa da lista nas dez imagens e subir a
+ * opacidade até o pior caso passar; estão registrados no relatório da direção.
+ * O gradiente deixa a direita mais aberta porque é onde não há texto: ali a
+ * imagem pode aparecer.
+ */
+.cortina {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(var(--cbm-base) / 0.95) 0%,
+      rgb(var(--cbm-base) / 0.93) 50%,
+      rgb(var(--cbm-base) / 0.8) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--cbm-base) / 0.45) 0%,
+      rgb(var(--cbm-base) / 0.2) 45%,
+      rgb(var(--cbm-base) / 0.5) 100%
+    );
+}
+
+/* ──────────────────────────── o rótulo miúdo ─────────────────────────────── */
+
+.rotulo {
+  margin: 0 0 clamp(18px, 2vw, 30px);
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-300));
+}
+.rotuloForte {
+  color: rgb(var(--cbm-gray-200));
+}
+.rotuloSep {
+  display: inline-block;
+  padding: 0 0.6em;
+  color: rgb(var(--cbm-gray-500));
+}
+
+/* ─────────────────────────────── a lista ─────────────────────────────────── */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linha {
+  position: relative;
+}
+
+.alvo {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: 0;
+}
+.alvo:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 4px;
+}
+
+/* Os dois filetes. Nascem da esquerda, como a linha se abrindo. */
+.filete {
+  display: block;
+  height: 1px;
+  /* gray-400, não gray-500: o filete atravessa a linha inteira e sai na borda
+     direita, onde a cortina é mais fraca. Em gray-500 o pior caso media 2,90:1
+     contra o alvo de 3:1 de objeto gráfico — raspando por 0,1. Em gray-400 o
+     pior caso é 4,25:1, e sobre o preto chapado ele lê a 6,12:1. */
+  background: rgb(var(--cbm-gray-400));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t);
+}
+.linha[data-ativo] .filete {
+  transform: scaleX(1);
+}
+
+/* O corpo cresce ao abrir — é isto que afasta as linhas vizinhas. */
+.corpo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: clamp(16px, 2.4vw, 40px);
+  padding-block: 0;
+  transition: padding-block var(--t);
+}
+.linha[data-ativo] .corpo {
+  padding-block: var(--abre);
+}
+
+/* ── o nome em duas vozes ─────────────────────────────────────────────────── */
+
+.mascara {
+  display: block;
+  height: var(--lh);
+  min-width: 0;
+  /* Dois pixels de respiro: a máscara é item flex de largura fracionária e o
+     arredondamento estava cortando a borda da última letra em quase todas as
+     linhas — 1px, invisível de longe, mas é a última letra do nome do cliente. */
+  padding-inline-end: 2px;
+  overflow: clip;
+}
+.rolo {
+  display: block;
+  transition: transform var(--t);
+}
+.linha[data-ativo] .rolo {
+  transform: translateY(calc(-1 * var(--lh)));
+}
+
+.vozRepouso,
+.vozTroca {
+  display: block;
+  height: var(--lh);
+  line-height: var(--lh);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* A grotesca da casa, em repouso. */
+.vozRepouso {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: var(--nome);
+  letter-spacing: -0.018em;
+  color: rgb(var(--cbm-gray-200));
+}
+
+/**
+ * O display da casa, na abertura.
+ *
+ * 0,80 do corpo da Satoshi, e o número não é gosto: medido no canvas com as
+ * duas fontes reais, a Panchang é 1,611× mais larga que a Satoshi por px de
+ * corpo. O nome mais largo da lista é "Maison Étoile Interiors", a 19,9px de
+ * largura por px de corpo, e o mais apertado contra o teaser é "Machado
+ * Plataformas" (19,8), que divide a linha com "2026 / SITE INSTITUCIONAL".
+ * A 0,92 o Machado estourava a máscara em 22px no desktop e 59px a 821. A
+ * 0,80 sobra folga em toda largura — a menor é 46px, logo acima do ponto em
+ * que a lista passa a empilhar.
+ */
+.vozTroca {
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: calc(var(--nome) * 0.8);
+  letter-spacing: -0.01em;
+  color: rgb(var(--cbm-white));
+}
+
+/* ── o teaser que entra na linha aberta ───────────────────────────────────── */
+
+.teaser {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(11px, 1.05vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* gray-200, não gray-300: o teaser é o único texto que fica na borda direita,
+     onde a cortina é mais fraca de propósito. Medido sobre as dez imagens, em
+     gray-300 ele caía a 4,19:1 sobre o hero claro da Forma Viva — reprova AA.
+     Em gray-200, com a cortina a 0,80 na borda, o pior caso vira 8,2:1. */
+  color: rgb(var(--cbm-gray-200));
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    opacity var(--t),
+    transform var(--t);
+}
+.linha[data-ativo] .teaser {
+  opacity: 1;
+  transform: none;
+}
+.teaserAno {
+  font-variant-numeric: tabular-nums;
+}
+.teaserBarra {
+  color: rgb(var(--cbm-gray-500));
+}
+
+/* ── a legenda do projeto ativo ───────────────────────────────────────────── */
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: clamp(22px, 2.4vw, 36px) 0 0;
+  max-width: 62ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.4;
+  color: rgb(var(--cbm-gray-300));
+  text-wrap: pretty;
+}
+.legendaProc {
+  color: rgb(var(--cbm-gray-200));
+}
+.legendaSep {
+  display: inline-block;
+  padding: 0 0.62em;
+  color: rgb(var(--cbm-gray-500));
+}
+.legendaFato {
+  min-width: 0;
+}
+
+/* ─────────────────── a saída: palavra nua, nunca cápsula ─────────────────── */
+
+.saida {
+  display: inline-block;
+  margin: clamp(40px, 4.6vw, 68px) var(--recuo) 0;
+  padding: 10px 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 44px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: rgb(var(--cbm-white));
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: opacity 0.25s ease;
+}
+.saida:hover {
+  opacity: 0.55;
+}
+.saida:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 5px;
+}
+
+/* Texto que só o leitor de tela recebe. */
+.apenasLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───────────────────────────── sem apontador ─────────────────────────────── */
+
+/**
+ * Celular não tem hover, e uma lista em que nada abre é uma lista que esconde
+ * metade do que sabe. Aqui toda linha fica aberta: filetes, voz de display e
+ * teaser visíveis nas dez. O fundo sai de cena — sem apontador não há como
+ * trocar de projeto, e uma imagem só, fixa, seria mobília.
+ *
+ * O corte é 900px, não 820: abaixo disso o nome em display e o teaser não
+ * cabem na mesma linha sem apertar o nome mais largo contra o mais comprido
+ * dos teasers. Medido, não arbitrado.
+ */
+@media (max-width: 900px) {
+  .secao {
+    --nome: clamp(26px, 6.6vw, 44px);
+  }
+  .fundo {
+    display: none;
+  }
+  .quadro {
+    padding-inline: var(--recuo);
+  }
+  .corpo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: var(--abre);
+  }
+  .filete {
+    transform: scaleX(1);
+  }
+  .mascara {
+    height: auto;
+    overflow: visible;
+  }
+  .rolo {
+    transform: none !important;
+  }
+  /* Uma voz só, a de display: duas linhas por projeto viraria ruído. */
+  .vozRepouso {
+    display: none;
+  }
+  .vozTroca {
+    height: auto;
+    line-height: 0.95;
+    white-space: normal;
+  }
+  .teaser {
+    opacity: 1;
+    transform: none;
+  }
+  .legenda {
+    display: none;
+  }
+}
+
+/* ────────────────────────────── sem movimento ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .secao {
+    --t: 0.01ms;
+  }
+  .saida {
+    transition: none;
+  }
+}
+
+/* ?static=1 — congela tudo para captura. */
+.secao[data-estatico] .chapa,
+.secao[data-estatico] .filete,
+.secao[data-estatico] .corpo,
+.secao[data-estatico] .rolo,
+.secao[data-estatico] .teaser,
+.secao[data-estatico] .saida {
+  transition: none;
+}

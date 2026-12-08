@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IndiceFiado } from "./indice/IndiceFiado";
 import { TeatroPreto } from "./teatro/TeatroPreto";
+import { AChamada } from "./chamada/AChamada";
 import { PECAS } from "./data";
 import s from "./vitrine-lab.module.css";
 
@@ -19,11 +20,13 @@ import s from "./vitrine-lab.module.css";
  *            Sourcegraph.
  *   teatro   O TEATRO PRETO — Channel Studio: um projeto por vez em escala de
  *            monumento (os 3 curados) e índice compacto para os outros 7.
+ *   chamada  A CHAMADA — Spatzek Portfolio IV: lista de nomes em display sobre
+ *            a mídia do projeto ativo; a linha abre e o nome troca de voz.
  *
- * Parâmetros: `?v=indice|teatro`, `?static=1`, `?clean=1`.
+ * Parâmetros: `?v=indice|teatro|chamada`, `?static=1`, `?clean=1`.
  */
 
-export type Versao = "indice" | "teatro";
+export type Versao = "indice" | "teatro" | "chamada";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
   {
@@ -35,6 +38,11 @@ const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
     id: "teatro",
     rotulo: "3 · Teatro Preto",
     nota: "Channel Studio: palco monumental 3 + índice 7",
+  },
+  {
+    id: "chamada",
+    rotulo: "4 · A Chamada",
+    nota: "Spatzek IV: lista em display, troca de voz na linha aberta",
   },
 ];
 
@@ -111,6 +119,7 @@ export function VitrineLab({
       <div className={s.palco}>
         {v === "indice" && <IndiceFiado estatico={estatico} />}
         {v === "teatro" && <TeatroPreto estatico={estatico} />}
+        {v === "chamada" && <AChamada estatico={estatico} />}
       </div>
     </main>
   );
