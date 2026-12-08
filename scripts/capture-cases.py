@@ -12,11 +12,12 @@ Uso (da raiz do repo):
     python scripts/capture-cases.py capture maison-etoile forma-viva
     python scripts/capture-cases.py build   maison-etoile forma-viva
 
+    capture machado-plataformas=http://localhost:4317/   → de outro endereço
     capture → brutos em coded-atlas/_recaptura/<slug>/ (gitignorado):
               desktop-full.png (2x), mobile-full.png (2x), sections.json,
               cand-XX.png (recortes 16:10 candidatos a "As Telas")
     build   → public/cases/<slug>/: desktop-tall, desktop-top, desktop-top@2x,
-              card, mobile-tall (todos .webp). As telas (hero-N/section-NN) são
+              card, mobile-tall, mobile-top@2x (todos .webp). As telas (hero-N/section-NN) são
               escolhidas à mão entre os candidatos: `pick` abaixo.
     pick    → python scripts/capture-cases.py pick <slug> hero=0,3,5 section=7,9,12,14
     mockups → python scripts/capture-cases.py mockups <slug>
@@ -183,8 +184,14 @@ def capture(slugs):
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for slug in slugs:
-            t = TARGETS[slug]
+        for arg in slugs:
+            # `slug=url` captura de outro endereço (ex.: a versão nova de um
+            # cliente rodando local, antes de ir ao ar) sem trocar o alvo
+            # de produção. O endereço usado fica gravado no sections.json.
+            slug, _, url = arg.partition("=")
+            t = dict(TARGETS[slug])
+            if url:
+                t["url"] = url
             out = os.path.join(RAW, slug)
             os.makedirs(out, exist_ok=True)
             meta = {"url": t["url"]}
@@ -214,10 +221,16 @@ def candidates(slug):
     meta = json.load(open(os.path.join(out, "sections.json"), encoding="utf-8"))
     full = Image.open(os.path.join(out, "desktop-full.png")).convert("RGB")
     scale = full.width / 1440
-    tops = [0] + [s["top"] for s in meta["sections"]]
+    secoes = sorted(set([0] + [s["top"] for s in meta["sections"]]))
     # Site sem <section> (Monteiro) rende 2 candidatos: completa com uma
-    # janela por tela.
-    tops += list(range(900, int(full.height / scale), 900))
+    # janela por tela — mas só onde não há topo de seção perto. Antes a
+    # janela fixa (2700) chegava primeiro e apagava o topo real (2816), e o
+    # recorte saía com uma faixa da seção anterior por cima.
+    janelas = [
+        y for y in range(900, int(full.height / scale), 900)
+        if all(abs(y - t) >= 450 for t in secoes)
+    ]
+    tops = secoes + janelas
     picked = []
     for y in sorted(set(tops)):
         if picked and y - picked[-1] < 450:
@@ -269,6 +282,12 @@ def build(slugs):
         save_webp(card_src.crop((0, 0, 760, 874)), os.path.join(dst, "card.webp"))
         mob = Image.open(os.path.join(raw, "mobile-full.png")).convert("RGB")
         save_webp(fit_tall(mob, 560), os.path.join(dst, "mobile-tall.webp"))
+        # Primeira tela do celular (390x844 a 2x), do bruto e sem reamostrar:
+        # é o que o aparelho mostra na composição do portfólio. Nome próprio
+        # porque `mobile-top.webp` já existe em três cases com outra medida,
+        # fixada em data/criacaoDeSites.ts.
+        mob_top = mob.crop((0, 0, mob.width, round(mob.width * 844 / 390)))
+        save_webp(mob_top, os.path.join(dst, "mobile-top@2x.webp"), q=74)
 
 
 def pick(slug, args):
