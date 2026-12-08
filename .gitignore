@@ -52,3 +52,5 @@ landing-media/
 
 # .processo-raw — PNGs crus da fotografia conceitual da seção 06 (input do prepara-processo.py)
 .processo-raw/
+
+.vercel
