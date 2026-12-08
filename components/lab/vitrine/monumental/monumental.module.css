@@ -1,0 +1,342 @@
+/**
+ * Direção 5 — Monumental. Tokens da paleta (lib/palette.ts); as duas faces
+ * do sistema, Panchang e Satoshi. A palavra de fundo não usa branco nem
+ * vermelho: é carvão sobre o preto da base.
+ */
+
+.secao {
+  --recuo: clamp(16px, 4vw, 72px);
+  --borda: rgb(var(--cbm-gray-800));
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: rgb(var(--cbm-white));
+  padding-block: clamp(72px, 9vw, 152px) clamp(64px, 8vw, 128px);
+  overflow-x: clip;
+}
+
+/* ── 1 · rótulo, 2 · headline ─────────────────────────────────────────── */
+.abertura {
+  padding-inline: var(--recuo);
+  margin-bottom: clamp(24px, 4vw, 64px);
+}
+
+.eyebrow {
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+  margin: 0 0 18px;
+}
+
+.headline {
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 3.2vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 17em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ── o palco ──────────────────────────────────────────────────────────── */
+.palco {
+  --p: 0.5;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* O topo reserva a metade de cima da palavra; o computador começa ali. */
+  padding: calc(var(--tam, 18vw) * 0.46 + clamp(28px, 3.4vw, 56px)) var(--recuo)
+    clamp(40px, 4.5vw, 72px);
+}
+
+/* Atmosfera: uma luz baixa atrás do conjunto, para a palavra ganhar volume. */
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 64% 46% at 50% 38%,
+    rgb(var(--cbm-gray-800) / 0.55) 0%,
+    rgb(var(--cbm-gray-800) / 0.18) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.palco + .palco {
+  border-top: 1px solid var(--borda);
+}
+
+/* ── 5 · a palavra de fundo ───────────────────────────────────────────── */
+.palavra {
+  position: absolute;
+  z-index: -1;
+  top: clamp(24px, 3vw, 48px);
+  left: 50%;
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--tam, 20vw);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  /* Carvão com luz no alto: textura, não leitura. Pior caso ~1,5:1 sobre a base. */
+  background: linear-gradient(
+    180deg,
+    rgb(var(--cbm-gray-700) / 0.62) 0%,
+    rgb(var(--cbm-gray-800)) 46%,
+    rgb(var(--cbm-gray-800) / 0.4) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateX(calc(-50% + (0.5 - var(--p)) * 9%));
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── 3 · a mídia ──────────────────────────────────────────────────────── */
+.dispositivos {
+  position: relative;
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-bottom: 4%;
+  transform: translateY(calc((0.5 - var(--p)) * 36px));
+  will-change: transform;
+}
+
+.computador,
+.celular {
+  margin: 0;
+  background: rgb(var(--cbm-sunken));
+  box-shadow:
+    0 0 0 1px rgb(var(--cbm-gray-700) / 0.7),
+    0 48px 96px -28px rgb(0 0 0 / 0.9),
+    0 18px 36px -18px rgb(0 0 0 / 0.7);
+}
+
+.computador img,
+.celular img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* O computador: tela com moldura fina, sem pé — o pé tiraria o peso da palavra. */
+.computador {
+  width: 80%;
+  padding: 0.55%;
+  border-radius: 10px;
+}
+
+.computador img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 5px;
+}
+
+/* O celular: encaixado no canto do computador, base na mesma linha. */
+.celular {
+  position: absolute;
+  bottom: 0;
+  right: 2%;
+  width: 19%;
+  padding: 1.1%;
+  border-radius: 9% / 4.2%;
+}
+
+.celular img {
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 7.6% / 3.5%;
+}
+
+.palco[data-lado="esquerda"] .computador {
+  margin-left: auto;
+}
+
+.palco[data-lado="esquerda"] .celular {
+  right: auto;
+  left: 2%;
+}
+
+/* ── 4 · texto de apoio ───────────────────────────────────────────────── */
+.legenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: end;
+  gap: clamp(20px, 3vw, 56px);
+  width: min(100%, 1240px);
+  margin: clamp(28px, 3.4vw, 52px) auto 0;
+}
+
+.rotulo {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.indice {
+  color: rgb(var(--cbm-gray-300));
+  font-variant-numeric: tabular-nums;
+}
+
+.nome {
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.linha {
+  margin: 0 0 8px;
+  max-width: 46ch;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: rgb(var(--cbm-gray-300));
+}
+
+.procedencia {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.ver,
+.todos {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: rgb(var(--cbm-white));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--cbm-gray-600));
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.ver:hover,
+.todos:hover {
+  text-decoration-color: rgb(var(--cbm-white));
+}
+
+.ver:focus-visible,
+.todos:focus-visible,
+.restantes a:focus-visible {
+  outline: 2px solid rgb(var(--cbm-white));
+  outline-offset: 4px;
+}
+
+.leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── saída: os outros sete ───────────────────────────────────────────── */
+.saida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px clamp(20px, 3vw, 48px);
+  width: min(100% - 2 * var(--recuo), 1240px);
+  margin: clamp(40px, 5vw, 80px) auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--borda);
+}
+
+.tambem {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.restantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  flex: 1 1 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.restantes a {
+  display: inline-block;
+  padding-block: 10px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-size: 15px;
+  color: rgb(var(--cbm-gray-200));
+  text-decoration: none;
+}
+
+.restantes a:hover {
+  color: rgb(var(--cbm-white));
+}
+
+/* ── celular ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .computador {
+    width: 88%;
+  }
+
+  .celular {
+    width: 27%;
+    bottom: -2%;
+    right: 0;
+  }
+
+  .palco[data-lado="esquerda"] .celular {
+    left: 0;
+  }
+
+  .dispositivos {
+    padding-bottom: 8%;
+  }
+
+  .legenda {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palavra,
+  .dispositivos {
+    will-change: auto;
+  }
+}

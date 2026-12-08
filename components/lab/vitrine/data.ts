@@ -39,6 +39,10 @@ export interface Peca {
   quadro: string;
   /** O mesmo quadro em 2880x1800, servido por srcSet em tela grande. */
   quadro2x?: string;
+  /** Primeira tela do celular, 780x1688. */
+  celular?: string;
+  /** Frase de apoio da curadoria (`BOBINA.line`); só os três curados têm. */
+  linha?: string;
   /** Página do case no próprio site. */
   href: string;
   /**
@@ -65,6 +69,8 @@ export const PECAS: Peca[] = cases
       conceito: c.concept === true,
       quadro: c.preview!.top!,
       quadro2x: c.preview?.top2x,
+      celular: c.preview?.mobileTop2x,
+      linha: BOBINA.find((b) => b.slug === c.slug)?.line,
       href: `/cases/${c.slug}`,
       resultado: m
         ? { valor: m.value, rotulo: m.label, periodo: m.period }

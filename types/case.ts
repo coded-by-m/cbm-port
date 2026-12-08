@@ -96,6 +96,13 @@ export interface CaseProject {
      * Entra por `srcSet`, então o celular continua baixando só o leve.
      */
     top2x?: string;
+    /**
+     * Primeira tela do celular, 780x1688 (390x844 a 2x), cortada do bruto
+     * sem reamostrar (scripts/capture-cases.py build). É o aparelho da
+     * composição do portfólio; o `mobile` é a página inteira, pesada demais
+     * para mostrar só o topo.
+     */
+    mobileTop2x?: string;
   };
   /**
    * Tipo de entrega — dirige a cor do apex do fragmento na Paisagem.

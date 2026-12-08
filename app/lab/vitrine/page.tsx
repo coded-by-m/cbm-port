@@ -9,7 +9,7 @@ export const metadata: Metadata = {
  * Creative Playground da seção 03 — as duas direções novas, vindas de pesquisa
  * em referência real. Herda o noindex de `app/lab/layout.tsx`.
  *
- *   ?v=indice|teatro|chamada   direção aberta (padrão: indice)
+ *   ?v=indice|teatro|chamada|monumental   direção aberta (padrão: indice)
  *   ?static=1                  sem motion (screenshot)
  *   ?clean=1                   sem a barra do laboratório
  */
@@ -24,7 +24,9 @@ export default function VitrineLabPage({
   };
   const pedido = um("v");
   const inicial: Versao =
-    pedido === "teatro" || pedido === "chamada" ? pedido : "indice";
+    pedido === "teatro" || pedido === "chamada" || pedido === "monumental"
+      ? pedido
+      : "indice";
 
   return (
     <VitrineLab
