@@ -1,19 +1,41 @@
 /**
- * Seção 01 — hero Monumental. A palavra, o conjunto e as molduras vêm por
- * `composes` da seção 03: um lugar só define o muro, e a abertura não tem
- * como desencontrar dos projetos. Tokens de lib/palette.ts; Panchang e
- * Satoshi.
+ * Seção 01 — hero Monumental, segunda passada (2026-12-08): menos preto
+ * chapado, hierarquia tonal e o CTA numa ilha clara.
+ *
+ * Paleta pedida pelo usuário, como tokens locais. Contrastes medidos sobre o
+ * fundo #0A0A0A: texto #F1EEE8 17,1:1 · secundário #B8B3AA 9,4:1. Na ilha
+ * #EDE9E1: texto #0A0A0A 16,4:1 · secundário #57524A 6,4:1 (6,0:1 no pé do degradê). O vermelho da
+ * identidade (--cbm-red) aparece em dois pontos só: o traço do rótulo e o
+ * preenchimento do CTA no hover.
+ *
+ * A palavra, o conjunto e as molduras vêm por `composes` da seção 03; aqui
+ * só se ajusta o tom (a palavra vira off-white em baixa opacidade) e a luz.
  */
 
 .hero {
   --recuo: clamp(16px, 4vw, 72px);
   --largura: 1240px;
-  --borda: rgb(var(--cbm-gray-800));
+  --fundo: #0a0a0a;
+  --sup: #121212;
+  --sup-2: #171717;
+  --texto: #f1eee8;
+  --texto-2: #b8b3aa;
+  --fio: #262626;
+  --claro: #ede9e1;
+  --claro-2: #e7e2d8;
+  --tinta: #0a0a0a;
+  --tinta-2: #57524a;
   --t: 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
   position: relative;
-  background: rgb(var(--cbm-base));
-  color: rgb(var(--cbm-white));
+  isolation: isolate;
+  color: var(--texto);
   overflow-x: clip;
+  /* Nada de preto chapado: uma luz quente alta à direita, atrás da ilha, e
+     a base subindo para superfície no fim do palco. */
+  background:
+    radial-gradient(ellipse 60% 42% at 78% 14%, rgb(237 233 225 / 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 36% at 10% 0%, rgb(237 233 225 / 0.035), transparent 70%),
+    linear-gradient(180deg, var(--fundo) 0%, var(--fundo) 52%, var(--sup) 100%);
 }
 
 /* ── cabeçalho ────────────────────────────────────────────────────────── */
@@ -25,7 +47,7 @@
   width: min(100% - 2 * var(--recuo), var(--largura));
   margin-inline: auto;
   min-height: clamp(60px, 6vw, 80px);
-  border-bottom: 1px solid var(--borda);
+  border-bottom: 1px solid var(--fio);
 }
 
 .marca {
@@ -33,7 +55,7 @@
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  color: rgb(var(--cbm-white));
+  color: var(--texto);
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
@@ -48,86 +70,122 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(var(--cbm-gray-400));
+  color: var(--texto-2);
   text-align: right;
 }
 
-/* ── 1 · rótulo, 2 · headline ─────────────────────────────────────────── */
+/* ── 1 · rótulo, 2 · headline, apoio | ilha ───────────────────────────── */
 .abertura {
+  display: grid;
+  /* O título tem a largura toda (duas linhas no desktop); embaixo, o apoio
+     à esquerda e a ilha à direita, alinhados pelo topo. */
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 392px);
+  grid-template-areas:
+    "cabeca cabeca"
+    "sub ilha";
+  align-items: start;
+  column-gap: clamp(32px, 6vw, 112px);
+  row-gap: clamp(28px, 2.6vw, 36px);
   width: min(100% - 2 * var(--recuo), var(--largura));
   margin-inline: auto;
-  padding-top: clamp(32px, 3.6vw, 56px);
+  padding-top: clamp(36px, 4.6vw, 72px);
+  /* Acima do palco: a palavra sobe por trás da ilha, que a corta. */
+  position: relative;
+  z-index: 1;
+}
+
+.cabeca {
+  grid-area: cabeca;
 }
 
 .rotulo {
-  margin: 0 0 clamp(16px, 1.6vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(20px, 2vw, 28px);
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(var(--cbm-gray-400));
+  color: var(--texto-2);
+}
+
+.rotulo::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  background: rgb(var(--cbm-red));
 }
 
 .titulo {
   margin: 0;
+  max-width: 14em;
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(27px, 0.95rem + 2.6vw, 50px);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-}
-
-.linha {
-  display: block;
+  font-size: clamp(32px, 1rem + 3.9vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-/* A segunda linha é a virada: mesma voz, um tom abaixo. 8,9:1 sobre a base. */
-.linha + .linha {
-  color: rgb(var(--cbm-gray-300));
-}
-
-/* Apoio e ação na mesma faixa: o texto à esquerda, a decisão à direita. */
-.faixa {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: clamp(24px, 5vw, 96px);
-  margin-top: clamp(24px, 2.6vw, 40px);
+  color: var(--texto);
 }
 
 .sub {
+  grid-area: sub;
+  align-self: center;
   margin: 0;
-  max-width: 54ch;
+  max-width: 52ch;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 400;
-  font-size: clamp(15px, 0.9rem + 0.25vw, 18px);
-  line-height: 1.6;
-  color: rgb(var(--cbm-gray-200));
+  font-size: clamp(16px, 0.92rem + 0.3vw, 19px);
+  line-height: 1.62;
+  color: var(--texto-2);
 }
 
-.acoes {
+/* A ilha: o único off-white grande da dobra. Canto reto (o sistema é de
+   canto reto), um fio claro por cima e uma sombra longa e quente que a
+   descola do fundo sem moldura. */
+.ilha {
+  grid-area: ilha;
+  position: relative;
   display: grid;
-  justify-items: start;
-  gap: 12px;
-  max-width: 340px;
+  justify-items: stretch;
+  gap: 14px;
+  padding: clamp(24px, 2.4vw, 32px);
+  background: linear-gradient(180deg, var(--claro) 0%, var(--claro-2) 100%);
+  color: var(--tinta);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 0 rgb(0 0 0 / 0.4),
+    0 40px 80px -36px rgb(0 0 0 / 0.85),
+    0 0 120px -20px rgb(237 233 225 / 0.12);
 }
 
-/* O primário da família (o mesmo da página de case): chapa off-white, texto
-   na cor da base (18:1). No hover a chapa recolhe para a direita e fica o
-   contorno; o ícone diz o canal sem alongar o rótulo. */
+.ilhaRotulo {
+  margin: 0 0 2px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+/* O primário: chapa escura sobre a ilha clara (16,4:1). No hover o vermelho
+   da identidade corre da esquerda e a seta avança; o texto segue legível
+   sobre o vermelho (tinta sobre #FB3640 = 5,4:1). */
 .primario {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 50px;
-  padding: 0 26px 0 22px;
-  border: 1px solid rgb(var(--cbm-white));
-  color: rgb(var(--cbm-base));
+  min-height: 56px;
+  padding: 0 22px;
+  background: var(--tinta);
+  color: var(--texto);
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 700;
   font-size: 12px;
@@ -143,19 +201,34 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(var(--cbm-white));
-  transform-origin: right center;
+  background: rgb(var(--cbm-red));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t);
+}
+
+.primarioTexto {
+  flex: 1;
+}
+
+.seta {
+  flex: none;
   transition: transform var(--t);
 }
 
 .primario:hover,
 .primario:focus-visible {
-  color: rgb(var(--cbm-white));
+  color: var(--tinta);
 }
 
 .primario:hover::before,
 .primario:focus-visible::before {
-  transform: scaleX(0);
+  transform: scaleX(1);
+}
+
+.primario:hover .seta,
+.primario:focus-visible .seta {
+  transform: translateX(4px);
 }
 
 .primario:active::before {
@@ -167,15 +240,16 @@
   font-family: "Satoshi", system-ui, sans-serif;
   font-size: 13px;
   line-height: 1.5;
-  color: rgb(var(--cbm-gray-400));
+  color: var(--tinta-2);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 22px;
-  margin: 2px 0 0;
-  padding: 0;
+  gap: 0 24px;
+  margin: 4px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid rgb(10 10 10 / 0.12);
   list-style: none;
 }
 
@@ -185,28 +259,33 @@
   gap: 8px;
   min-height: 44px;
   font-family: "Satoshi", system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
-  color: rgb(var(--cbm-white));
+  color: var(--tinta);
   text-decoration: underline;
-  text-decoration-color: rgb(var(--cbm-gray-600));
+  text-decoration-color: rgb(10 10 10 / 0.28);
   text-underline-offset: 6px;
   transition: text-decoration-color 0.25s ease;
 }
 
 .links a:hover {
-  text-decoration-color: rgb(var(--cbm-white));
+  text-decoration-color: var(--tinta);
 }
 
 .links svg {
-  color: rgb(var(--cbm-gray-400));
+  color: var(--tinta-2);
 }
 
-.marca:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 4px;
+}
+
+/* Dentro da ilha o anel de foco é escuro: claro sobre claro sumiria. */
 .primario:focus-visible,
 .links a:focus-visible {
-  outline: 2px solid rgb(var(--cbm-white));
-  outline-offset: 4px;
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
 }
 
 .leitor {
@@ -224,22 +303,23 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  margin-top: clamp(4px, 0.8vw, 12px);
+  /* Sobe meia palavra: o alto das letras corre por trás da faixa de apoio e
+     da ilha, e o computador volta para a primeira dobra. */
+  margin-top: calc(var(--tam, 18vw) * -0.55);
   padding: calc(var(--tam, 18vw) * 0.42 + clamp(24px, 2.6vw, 40px)) var(--recuo)
-    clamp(40px, 4.5vw, 72px);
+    clamp(48px, 5vw, 80px);
 }
 
+/* O halo: luz quente atrás do computador, mais forte que na seção 03 — é o
+   palco da abertura. */
 .palco::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: radial-gradient(
-    ellipse 64% 46% at 50% 38%,
-    rgb(var(--cbm-gray-800) / 0.55) 0%,
-    rgb(var(--cbm-gray-800) / 0.18) 45%,
-    transparent 75%
-  );
+  background:
+    radial-gradient(ellipse 46% 40% at 48% 52%, rgb(237 233 225 / 0.085) 0%, rgb(237 233 225 / 0.03) 50%, transparent 78%),
+    radial-gradient(ellipse 70% 50% at 50% 46%, rgb(23 23 23 / 0.9) 0%, transparent 72%);
   pointer-events: none;
 }
 
@@ -247,8 +327,36 @@
   composes: palavra from "../vitrine/monumental/monumental.module.css";
 }
 
+/* Off-white em baixa opacidade, apagando para baixo: a palavra entra na
+   luz do palco em vez de ser um bloco cinza sobre o preto. Pior caso
+   ~1,3:1 sobre o fundo — textura, não leitura. */
+.palco .palavra {
+  background: linear-gradient(
+    180deg,
+    rgb(241 238 232 / 0.15) 0%,
+    rgb(241 238 232 / 0.085) 48%,
+    rgb(241 238 232 / 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
 .dispositivos {
   composes: dispositivos from "../vitrine/monumental/monumental.module.css";
+}
+
+/* O reflexo: uma poça de luz no chão, sob a linha de base do conjunto. */
+.palco .dispositivos::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 6%;
+  bottom: -4%;
+  height: 14%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(237 233 225 / 0.1), transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
 }
 
 .computador {
@@ -259,6 +367,18 @@
   composes: celular from "../vitrine/monumental/monumental.module.css";
 }
 
+/* Molduras em superfície, com um fio de luz no alto: o aparelho deixa de
+   ser um recorte preto no preto. */
+.palco .computador,
+.palco .celular {
+  background: var(--sup-2);
+  box-shadow:
+    inset 0 1px 0 rgb(241 238 232 / 0.1),
+    0 0 0 1px rgb(241 238 232 / 0.08),
+    0 56px 110px -30px rgb(0 0 0 / 0.95),
+    0 20px 40px -20px rgb(0 0 0 / 0.75);
+}
+
 /* ── 4 · apoio: o que está na tela e o que ele mediu ──────────────────── */
 .legenda {
   display: grid;
@@ -266,9 +386,9 @@
   align-items: end;
   gap: clamp(20px, 4vw, 72px);
   width: min(100%, var(--largura));
-  margin: clamp(28px, 3.4vw, 52px) auto 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--borda);
+  margin: clamp(32px, 3.8vw, 56px) auto 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--fio);
 }
 
 .legRotulo,
@@ -279,16 +399,17 @@
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(var(--cbm-gray-400));
+  color: var(--texto-2);
 }
 
 .legNome {
-  margin: 8px 0 8px;
+  margin: 8px 0;
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(18px, 1.6vw, 26px);
   line-height: 1.1;
   letter-spacing: -0.015em;
+  color: var(--texto);
 }
 
 .prova {
@@ -307,6 +428,7 @@
   line-height: 0.82;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+  color: var(--texto);
 }
 
 .provaRotulo {
@@ -315,7 +437,7 @@
   font-weight: 500;
   font-size: 15px;
   line-height: 1.45;
-  color: rgb(var(--cbm-white));
+  color: var(--texto);
 }
 
 .fonte {
@@ -323,7 +445,7 @@
   font-family: "Satoshi", system-ui, sans-serif;
   font-size: 13px;
   line-height: 1.5;
-  color: rgb(var(--cbm-gray-400));
+  color: var(--texto-2);
 }
 
 /* ── entrada ──────────────────────────────────────────────────────────── */
@@ -350,14 +472,25 @@
 }
 
 /* ── telas estreitas ──────────────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .faixa {
+@media (max-width: 960px) {
+  .abertura {
     grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-areas:
+      "cabeca"
+      "sub"
+      "ilha";
+    row-gap: 28px;
   }
 
-  .acoes {
-    max-width: none;
+  .ilha {
+    max-width: 480px;
+  }
+
+  /* Em coluna única a ilha é a última coisa da abertura e ocupa a largura:
+     a palavra subindo por trás dela encostaria o palco na ilha. Aqui ele
+     respira. */
+  .palco {
+    margin-top: clamp(20px, 5vw, 40px);
   }
 
   .legenda {
@@ -372,13 +505,6 @@
 }
 
 @media (max-width: 560px) {
-
-  /* Na coluna única o primário vira barra: alvo de toque da largura toda. */
-  .primario {
-    justify-content: center;
-    width: 100%;
-  }
-
   .lugarLongo {
     display: none;
   }
@@ -403,7 +529,8 @@
   }
 
   .primario,
-  .primario::before {
+  .primario::before,
+  .seta {
     transition-duration: 0.01ms;
   }
 }

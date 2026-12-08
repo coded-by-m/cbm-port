@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useCampaignHref } from "@/components/lp/LpCta";
-import { CTA_LABEL, HERO, WA_MESSAGE } from "@/data/criacaoDeSites";
+import { HERO, WA_MESSAGE } from "@/data/criacaoDeSites";
 import { CLIENT_PROOF } from "@/data/clientProof";
 import { PECAS } from "../vitrine/data";
 import { useDeriva, useMuro } from "../vitrine/monumental/muro";
@@ -29,10 +29,27 @@ import s from "./hero-monumental.module.css";
  * primeiro quadro (LCP). A entrada só mexe na opacidade da palavra, que é
  * decorativa, e na posição dos aparelhos.
  *
- * Texto: `data/criacaoDeSites.ts` (HERO, CTA_LABEL, WA_MESSAGE), o mesmo da
- * landing no ar; nada reescrito aqui. O CTA preserva os parâmetros de
- * campanha (useCampaignHref) e leva os mesmos ids de medição da hero atual.
+ * Texto: a direção aprovada (2026-12-08) vive em `TEXTO`, aqui, e não em
+ * `data/criacaoDeSites.ts`: aquele arquivo alimenta a landing no ar, que só
+ * muda quando a landing nova subir inteira. Rótulo, cidade, nota do CTA e a
+ * mensagem do WhatsApp continuam vindo de lá. O CTA preserva os parâmetros
+ * de campanha (useCampaignHref) e leva os mesmos ids de medição da hero
+ * atual.
+ *
+ * O CTA mora numa ilha clara: é o único ponto off-white grande da dobra,
+ * então a decisão é o que mais pesa depois do título.
  */
+
+const TEXTO = {
+  titulo: "Um site à altura do que você construiu.",
+  sub: "Desenvolvo sites institucionais e landing pages sob medida para empresas que já fazem um bom trabalho no mundo real, mas ainda não mostram isso com a mesma força no digital.",
+  cta: "Solicitar orçamento",
+  ilha: "Fale direto comigo",
+  links: [
+    { href: "#projetos", label: "Ver projetos", id: "lp-hero-projetos" },
+    { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
+  ],
+} as const;
 
 const PECA = PECAS.find((p) => p.slug === HERO.figureSlug)!;
 const PROVA = CLIENT_PROOF.find((p) => p.slug === HERO.figureSlug)?.metric;
@@ -66,46 +83,45 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
       </header>
 
       <div className={s.abertura}>
-        <p className={s.rotulo}>{HERO.kicker}</p>
-        <h1 id="hero-titulo" className={s.titulo}>
-          {HERO.headline.map((linha, i) => (
-            <span key={i} className={s.linha}>
-              {linha}{" "}
-            </span>
-          ))}
-        </h1>
+        <div className={s.cabeca}>
+          <p className={s.rotulo}>{HERO.kicker}</p>
+          <h1 id="hero-titulo" className={s.titulo}>
+            {TEXTO.titulo}
+          </h1>
+        </div>
+        <p className={s.sub}>{TEXTO.sub}</p>
 
-        <div className={s.faixa}>
-          <p className={s.sub}>{HERO.sub}</p>
-
-          <div className={s.acoes}>
-            <a
-              className={s.primario}
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cm-role="whatsapp"
-              data-cm-id="lp-hero"
-              data-cm-cta="lp-hero"
-            >
-              <WhatsAppIcon size={16} />
-              <span>{CTA_LABEL}</span>
-              <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
-            </a>
-            <p className={s.nota}>{HERO.ctaNote}</p>
-            <ul className={s.links}>
-              {HERO.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} data-cm-cta={`lp-hero-${l.href.slice(1)}`}>
-                    {l.label}
-                    <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden focusable="false">
-                      <path d="M5 0v9M1 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.25" />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className={s.ilha}>
+          <p className={s.ilhaRotulo}>{TEXTO.ilha}</p>
+          <a
+            className={s.primario}
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cm-role="whatsapp"
+            data-cm-id="lp-hero"
+            data-cm-cta="lp-hero"
+          >
+            <WhatsAppIcon size={16} />
+            <span className={s.primarioTexto}>{TEXTO.cta}</span>
+            <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
+            <svg className={s.seta} viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
+              <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+            </svg>
+          </a>
+          <p className={s.nota}>{HERO.ctaNote}</p>
+          <ul className={s.links}>
+            {TEXTO.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} data-cm-cta={l.id}>
+                  {l.label}
+                  <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden focusable="false">
+                    <path d="M5 0v9M1 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
