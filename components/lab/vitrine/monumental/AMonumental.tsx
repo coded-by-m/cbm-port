@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { COPY, CURADOS, RESTANTES, procedencia, type Peca } from "../data";
+import { palavraDe, useDeriva, useMuro } from "./muro";
 import s from "./monumental.module.css";
 
 /**
@@ -25,16 +26,10 @@ import s from "./monumental.module.css";
  * Recalcula quando a fonte carrega e quando o palco muda de tamanho.
  */
 
-/** A palavra do muro: o nome inteiro se couber em 10 letras; senão, a primeira. */
-const palavraDe = (nome: string) => {
-  const n = nome.toUpperCase();
-  return n.length <= 10 ? n : n.split(" ")[0];
-};
-
 function Palco({ p, i }: { p: Peca; i: number }) {
   const id = `monumental-${p.slug}`;
   return (
-    <article className={s.palco} data-lado={i % 2 ? "esquerda" : "direita"} aria-labelledby={id}>
+    <article className={s.palco} data-muro="" data-lado={i % 2 ? "esquerda" : "direita"} aria-labelledby={id}>
       <p className={s.palavra} aria-hidden data-palavra>
         {palavraDe(p.nome)}
       </p>
@@ -95,65 +90,8 @@ function Palco({ p, i }: { p: Peca; i: number }) {
 export function AMonumental({ estatico = false }: { estatico?: boolean }) {
   const raiz = useRef<HTMLElement>(null);
 
-  // Escala da palavra: até 122% da largura do palco, teto pela altura dos aparelhos.
-  useEffect(() => {
-    const el = raiz.current;
-    if (!el) return;
-    const palavras = Array.from(el.querySelectorAll<HTMLElement>("[data-palavra]"));
-    const ajustar = () => {
-      for (const w of palavras) {
-        const palco = w.parentElement;
-        const conjunto = palco?.querySelector<HTMLElement>("[data-dispositivos]");
-        if (!palco || !conjunto) continue;
-        // O tamanho mora no palco: a palavra usa, e o respiro do topo também.
-        palco.style.setProperty("--tam", "100px");
-        const largura = w.scrollWidth;
-        if (!largura) continue;
-        const porLargura = ((palco.clientWidth * 1.22) / largura) * 100;
-        // Teto pela altura do conjunto (que não depende do tamanho da palavra,
-        // então não há laço): caixa alta até 60% da altura dos aparelhos.
-        const porAltura = (conjunto.clientHeight * 0.6) / 0.74; // 0,74 = caixa alta do Panchang
-        palco.style.setProperty("--tam", `${Math.min(porLargura, porAltura).toFixed(1)}px`);
-      }
-    };
-    ajustar();
-    document.fonts?.ready.then(ajustar).catch(() => {});
-    const ro = new ResizeObserver(ajustar);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // Deriva lenta: a palavra anda na horizontal e o conjunto sobe um pouco
-  // conforme o palco atravessa a tela. Desligada em ?static=1 e em
-  // movimento reduzido.
-  useEffect(() => {
-    const el = raiz.current;
-    if (!el || estatico) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const palcos = Array.from(el.querySelectorAll<HTMLElement>(`.${s.palco}`));
-    let quadro = 0;
-    const medir = () => {
-      quadro = 0;
-      const vh = window.innerHeight;
-      for (const palco of palcos) {
-        const r = palco.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) continue;
-        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        palco.style.setProperty("--p", p.toFixed(4));
-      }
-    };
-    const pedir = () => {
-      if (!quadro) quadro = requestAnimationFrame(medir);
-    };
-    medir();
-    window.addEventListener("scroll", pedir, { passive: true });
-    window.addEventListener("resize", pedir);
-    return () => {
-      window.removeEventListener("scroll", pedir);
-      window.removeEventListener("resize", pedir);
-      if (quadro) cancelAnimationFrame(quadro);
-    };
-  }, [estatico]);
+  useMuro(raiz);
+  useDeriva(raiz, estatico);
 
   return (
     <section ref={raiz} className={s.secao} aria-labelledby="monumental-titulo" data-estatico={estatico || undefined}>
