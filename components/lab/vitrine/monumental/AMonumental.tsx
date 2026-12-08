@@ -80,9 +80,12 @@ function Palco({ p, i }: { p: Peca; i: number }) {
           {p.linha && <p className={s.linha}>{p.linha}</p>}
           <p className={s.procedencia}>{procedencia(p)}</p>
         </div>
-        <a className={s.ver} href={p.href}>
-          Ver projeto <span aria-hidden>→</span>
+        <a className={s.ver} href={p.href} data-cm-cta={`vitrine-ver-${p.slug}`}>
+          <span className={s.verTexto}>Ver projeto</span>
           <span className={s.leitor}> {p.nome}</span>
+          <svg className={s.seta} viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
+            <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+          </svg>
         </a>
       </div>
     </article>

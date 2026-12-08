@@ -171,7 +171,9 @@
 /* ── 4 · texto de apoio ───────────────────────────────────────────────── */
 .legenda {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  /* O nome manda na própria coluna: com o botão de 186 px, uma fração fixa
+     espremia "Machado Plataformas" em duas linhas. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: end;
   gap: clamp(20px, 3vw, 56px);
   width: min(100%, 1240px);
@@ -224,7 +226,72 @@
   color: rgb(var(--cbm-gray-400));
 }
 
-.ver,
+/*
+ * "Ver projeto" — o secundário da família de CTA da landing nova (mesma
+ * altura, fonte e tracking do primário da seção 04, mas em contorno: são
+ * três por seção e é navegação, não conversão). No hover um preenchimento
+ * off-white corre da esquerda (só transform), o texto vira a cor da base e
+ * a seta avança. Contorno a 0,4 do off-white = 3,4:1 sobre a base.
+ */
+.ver {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 22px 0 26px;
+  border: 1px solid rgb(var(--cbm-white) / 0.4);
+  color: rgb(var(--cbm-white));
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.38s cubic-bezier(0.22, 0.72, 0.2, 1),
+    border-color 0.38s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.ver::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(var(--cbm-white));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.seta {
+  flex: none;
+  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.ver:hover,
+.ver:focus-visible {
+  color: rgb(var(--cbm-base));
+  border-color: rgb(var(--cbm-white));
+}
+
+.ver:hover::before,
+.ver:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.ver:hover .seta,
+.ver:focus-visible .seta {
+  transform: translateX(4px);
+}
+
+.ver:active::before {
+  transition-duration: 0.12s;
+}
+
 .todos {
   display: inline-flex;
   gap: 10px;
@@ -241,7 +308,6 @@
   white-space: nowrap;
 }
 
-.ver:hover,
 .todos:hover {
   text-decoration-color: rgb(var(--cbm-white));
 }
@@ -332,11 +398,25 @@
     align-items: start;
     gap: 14px;
   }
+
+  /* Na coluna única o botão vira barra: seta na borda direita, alvo de toque
+     da largura toda. */
+  .ver {
+    justify-content: space-between;
+    margin-top: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .palavra,
   .dispositivos {
     will-change: auto;
+  }
+
+  /* Sem a cortina correndo: o estado de hover entra de uma vez. */
+  .ver,
+  .ver::before,
+  .seta {
+    transition-duration: 0.01ms;
   }
 }
