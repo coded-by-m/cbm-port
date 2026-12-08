@@ -1,0 +1,409 @@
+/**
+ * Seção 01 — hero Monumental. A palavra, o conjunto e as molduras vêm por
+ * `composes` da seção 03: um lugar só define o muro, e a abertura não tem
+ * como desencontrar dos projetos. Tokens de lib/palette.ts; Panchang e
+ * Satoshi.
+ */
+
+.hero {
+  --recuo: clamp(16px, 4vw, 72px);
+  --largura: 1240px;
+  --borda: rgb(var(--cbm-gray-800));
+  --t: 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: rgb(var(--cbm-white));
+  overflow-x: clip;
+}
+
+/* ── cabeçalho ────────────────────────────────────────────────────────── */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100% - 2 * var(--recuo), var(--largura));
+  margin-inline: auto;
+  min-height: clamp(60px, 6vw, 80px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: rgb(var(--cbm-white));
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.lugar {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+  text-align: right;
+}
+
+/* ── 1 · rótulo, 2 · headline ─────────────────────────────────────────── */
+.abertura {
+  width: min(100% - 2 * var(--recuo), var(--largura));
+  margin-inline: auto;
+  padding-top: clamp(32px, 3.6vw, 56px);
+}
+
+.rotulo {
+  margin: 0 0 clamp(16px, 1.6vw, 24px);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.titulo {
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(27px, 0.95rem + 2.6vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.linha {
+  display: block;
+  text-wrap: balance;
+}
+
+/* A segunda linha é a virada: mesma voz, um tom abaixo. 8,9:1 sobre a base. */
+.linha + .linha {
+  color: rgb(var(--cbm-gray-300));
+}
+
+/* Apoio e ação na mesma faixa: o texto à esquerda, a decisão à direita. */
+.faixa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(24px, 5vw, 96px);
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+
+.sub {
+  margin: 0;
+  max-width: 54ch;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(15px, 0.9rem + 0.25vw, 18px);
+  line-height: 1.6;
+  color: rgb(var(--cbm-gray-200));
+}
+
+.acoes {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 340px;
+}
+
+/* O primário da família (o mesmo da página de case): chapa off-white, texto
+   na cor da base (18:1). No hover a chapa recolhe para a direita e fica o
+   contorno; o ícone diz o canal sem alongar o rótulo. */
+.primario {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 26px 0 22px;
+  border: 1px solid rgb(var(--cbm-white));
+  color: rgb(var(--cbm-base));
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--t);
+}
+
+.primario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(var(--cbm-white));
+  transform-origin: right center;
+  transition: transform var(--t);
+}
+
+.primario:hover,
+.primario:focus-visible {
+  color: rgb(var(--cbm-white));
+}
+
+.primario:hover::before,
+.primario:focus-visible::before {
+  transform: scaleX(0);
+}
+
+.primario:active::before {
+  transition-duration: 0.12s;
+}
+
+.nota {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: rgb(var(--cbm-white));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--cbm-gray-600));
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.links a:hover {
+  text-decoration-color: rgb(var(--cbm-white));
+}
+
+.links svg {
+  color: rgb(var(--cbm-gray-400));
+}
+
+.marca:focus-visible,
+.primario:focus-visible,
+.links a:focus-visible {
+  outline: 2px solid rgb(var(--cbm-white));
+  outline-offset: 4px;
+}
+
+.leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── 5 · a palavra, 3 · o conjunto ────────────────────────────────────── */
+.palco {
+  --p: 0.5;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-top: clamp(4px, 0.8vw, 12px);
+  padding: calc(var(--tam, 18vw) * 0.42 + clamp(24px, 2.6vw, 40px)) var(--recuo)
+    clamp(40px, 4.5vw, 72px);
+}
+
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 64% 46% at 50% 38%,
+    rgb(var(--cbm-gray-800) / 0.55) 0%,
+    rgb(var(--cbm-gray-800) / 0.18) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.palavra {
+  composes: palavra from "../vitrine/monumental/monumental.module.css";
+}
+
+.dispositivos {
+  composes: dispositivos from "../vitrine/monumental/monumental.module.css";
+}
+
+.computador {
+  composes: computador from "../vitrine/monumental/monumental.module.css";
+}
+
+.celular {
+  composes: celular from "../vitrine/monumental/monumental.module.css";
+}
+
+/* ── 4 · apoio: o que está na tela e o que ele mediu ──────────────────── */
+.legenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 72px);
+  width: min(100%, var(--largura));
+  margin: clamp(28px, 3.4vw, 52px) auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--borda);
+}
+
+.legRotulo,
+.legMeta {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--cbm-gray-400));
+}
+
+.legNome {
+  margin: 8px 0 8px;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.prova {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2vw, 28px);
+  justify-self: end;
+  max-width: 560px;
+}
+
+.numero {
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(44px, 4.6vw, 76px);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.provaRotulo {
+  margin: 0 0 6px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgb(var(--cbm-white));
+}
+
+.fonte {
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(var(--cbm-gray-400));
+}
+
+/* ── entrada ──────────────────────────────────────────────────────────── */
+/* Só a palavra (decorativa) acende; os aparelhos sobem sem sumir, para o
+   LCP pintar no primeiro quadro. */
+@keyframes acender {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    translate: 0 32px;
+  }
+}
+
+.hero:not([data-estatico]) .palavra {
+  animation: acender 1.6s cubic-bezier(0.22, 0.72, 0.2, 1) 0.15s both;
+}
+
+.hero:not([data-estatico]) .dispositivos {
+  animation: subir 1.2s cubic-bezier(0.22, 0.72, 0.2, 1) both;
+}
+
+/* ── telas estreitas ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .faixa {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .acoes {
+    max-width: none;
+  }
+
+  .legenda {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 20px;
+  }
+
+  .prova {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+
+  /* Na coluna única o primário vira barra: alvo de toque da largura toda. */
+  .primario {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .lugarLongo {
+    display: none;
+  }
+
+  .prova {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 561px) {
+  .lugarCurto {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .palavra,
+  .hero .dispositivos {
+    animation: none;
+  }
+
+  .primario,
+  .primario::before {
+    transition-duration: 0.01ms;
+  }
+}
