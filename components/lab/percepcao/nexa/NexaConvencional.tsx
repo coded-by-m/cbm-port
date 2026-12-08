@@ -63,7 +63,8 @@ export function NexaConvencional() {
         <div className={s.heroVeu} />
         <div className={s.heroConteudo} data-marca="hierarquia">
           <p className={s.heroEyebrow}>{NEXA.heroEyebrow}</p>
-          <h1 className={s.heroTitulo}>{NEXA.heroTitulo}</h1>
+          {/* p, não h1: é a manchete de um site ilustrado (role="img"), não da landing. */}
+          <p className={s.heroTitulo}>{NEXA.heroTitulo}</p>
           <p className={s.heroTexto}>{NEXA.heroTexto}</p>
           <div className={s.heroBotoes}>
             <span className={s.botaoPrimario}>{NEXA.heroBotao}</span>

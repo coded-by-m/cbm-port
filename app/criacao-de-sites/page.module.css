@@ -1,0 +1,33 @@
+.pagina {
+  background: rgb(var(--cbm-base));
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Some até receber foco; aí aparece no canto, por cima da hero. */
+.pular {
+  position: absolute;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  background: #ede9e1;
+  color: #0a0a0a;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.pular:focus-visible {
+  transform: none;
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 2px;
+}
+
+.ancora {
+  scroll-margin-top: 0;
+}

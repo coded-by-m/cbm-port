@@ -87,14 +87,21 @@ function Palco({ p, i }: { p: Peca; i: number }) {
   );
 }
 
-export function AMonumental({ estatico = false }: { estatico?: boolean }) {
+export function AMonumental({
+  estatico = false,
+  secao = "vitrine-monumental",
+}: {
+  estatico?: boolean;
+  /** O nome da seção na medição. */
+  secao?: string;
+}) {
   const raiz = useRef<HTMLElement>(null);
 
   useMuro(raiz);
   useDeriva(raiz, estatico);
 
   return (
-    <section ref={raiz} className={s.secao} aria-labelledby="monumental-titulo" data-estatico={estatico || undefined}>
+    <section ref={raiz} className={s.secao} aria-labelledby="monumental-titulo" data-cm-section={secao} data-estatico={estatico || undefined}>
       <header className={s.abertura}>
         <p className={s.eyebrow}>{COPY.eyebrow}</p>
         <h2 id="monumental-titulo" className={s.headline}>

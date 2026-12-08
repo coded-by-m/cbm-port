@@ -31,7 +31,14 @@ gsap.registerPlugin(ScrollTrigger);
  * prancha com três termos — Hierarquia, Enquadramento, Respiro. Só os
  * termos. Três, não dez, e sem glosa: a seção vende percepção, não dá aula.
  */
-export function ArchitecturalContrast({ estatico = false }: { estatico?: boolean }) {
+export function ArchitecturalContrast({
+  estatico = false,
+  /* O nome da seção na medição: "percepcao-a2" no laboratório, o nome curto na landing. */
+  secao = "percepcao-a2",
+}: {
+  estatico?: boolean;
+  secao?: string;
+}) {
   const raiz = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -110,7 +117,7 @@ export function ArchitecturalContrast({ estatico = false }: { estatico?: boolean
   }, [estatico]);
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section="percepcao-a2">
+    <section className={s.secao} ref={raiz} data-cm-section={secao}>
       {/* A grade do projeto, à vista. Doze fios, o do meio um pouco mais
           forte: é nele que a lâmina encosta. */}
       <div className={s.grade} aria-hidden>

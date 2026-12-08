@@ -63,7 +63,8 @@ export function NexaEstrategico() {
             <span className={s.indiceFio} />
             {NEXA.heroEyebrow}
           </p>
-          <h1 className={s.heroTitulo}>{NEXA.heroTitulo}</h1>
+          {/* p, não h1: é a manchete de um site ilustrado (role="img"), não da landing. */}
+          <p className={s.heroTitulo}>{NEXA.heroTitulo}</p>
           <p className={s.heroTexto}>{NEXA.heroTexto}</p>
           <p className={s.heroAcoes}>
             <span className={s.acaoForte}>{NEXA.heroBotao}</span>

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import "./landing.css";
-import { Contact, Footer } from "@/components/landing/Contact";
-import { Header } from "@/components/landing/Header";
-import { Hero } from "@/components/landing/Hero";
-import { Projects } from "@/components/landing/Projects";
-import {
-  About,
-  Deliverables,
-  Faq,
-  Investment,
-  Process,
-  Situations,
-} from "@/components/landing/Sections";
+import { HeroMonumental } from "@/components/lab/hero/HeroMonumental";
+import { EditorialVoices } from "@/components/lab/editorial-voices/EditorialVoices";
+import { AMonumental } from "@/components/lab/vitrine/monumental/AMonumental";
+import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/ArchitecturalContrast";
+import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechnology";
+import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
+import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
+import { FinalStatementV2 } from "@/components/lab/contato/v2/FinalStatementV2";
+import s from "./page.module.css";
 import { LANDING_PATH, META } from "@/data/criacaoDeSites";
 import { OG, OG_SIZE } from "@/lib/seo";
 
@@ -43,44 +39,60 @@ export const metadata: Metadata = {
 };
 
 /**
- * Landing comercial de sites institucionais e landing pages.
+ * Landing comercial de sites institucionais e landing pages — a landing
+ * nova, montada em 2026-12-08 com as oito seções aprovadas uma a uma no
+ * /lab (cada uma tem a sua rota lá, para comparação e ajuste):
  *
- * A ordem segue as perguntas de quem compara fornecedores: é para mim? (abertura),
- * tem cliente de verdade? (projetos), resolve o meu caso? (situações), o que
- * eu recebo? (entregas), como funciona e onde eu aprovo? (processo), quem
- * faz? (quem faz), quanto custa no total? (investimento), e as objeções que
- * sobraram (dúvidas). A única ação é pedir orçamento no WhatsApp.
+ *   01 Hero Monumental ............ /lab/hero
+ *   02 Depoimentos (V5, lâmina) ... /lab/depoimentos
+ *   03 Projetos (Monumental) ...... /lab/vitrine?v=monumental
+ *   04 Percepção (A2) ............. /lab/percepcao
+ *   05 Anatomia (C2) .............. /lab/anatomia
+ *   06 Processo (Masonry) ......... /lab/processo
+ *   07 Perguntas .................. /lab/perguntas
+ *   08 Contato e rodapé (V2) ...... /lab/contato
  *
- * Sem `three` e sem WebGL: é a página que recebe gente no 4G, e o 3D do
- * estúdio já aparece onde cumpre função, nos projetos conceituais que a
- * pessoa pode abrir.
+ * Só as direções definidas entram; as alternativas ficam no /lab. As
+ * âncoras dos links internos: #top (rodapé), #projetos e #investimento
+ * (hero; a 01 das perguntas é o investimento e abre sozinha) e #orcamento
+ * (CTA da seção 04 → formulário).
  *
- * Copy em `data/criacaoDeSites.ts`. Estratégia, medição e pendências em
- * `docs/lp/criacao-de-sites.md`.
+ * A única ação continua sendo o orçamento: WhatsApp (com a origem da
+ * campanha anexada) ou o formulário, que sem backend de leads leva ao
+ * WhatsApp com o resumo pronto.
+ *
+ * Os componentes ainda moram em components/lab/: promovê-los para fora do
+ * laboratório é uma mudança de pasta, não de visual.
  */
 export default function LandingPage() {
   return (
-    /* `site-home` mantém o fundo do <body> na base da paleta (globals.css).
-       Sem `overflow` aqui: overflow em ancestral mata o `position: sticky`
-       do cabeçalho. */
-    <div className="site-home cs-page">
-      <a href="#conteudo" className="cs-skip">
+    /* `site-home` mantém o fundo do <body> na base da paleta (globals.css). */
+    <div className={`site-home ${s.pagina}`}>
+      <a href="#conteudo" className={s.pular}>
         Pular para o conteúdo
       </a>
-      <Header />
-      {/* `tabIndex={-1}`: o link "Pular para o conteúdo" leva o foco, não só a rolagem. */}
-      <main id="conteudo" tabIndex={-1} className="cs-main">
-        <Hero />
-        <Projects />
-        <Situations />
-        <Deliverables />
-        <Process />
-        <About />
-        <Investment />
-        <Faq />
-        <Contact />
+      {/* `tabIndex={-1}`: o link "Pular para o conteúdo" leva o foco, não só a rolagem.
+          A hero fica dentro do <main>: é ela que tem o h1. */}
+      <main id="conteudo" tabIndex={-1} className={s.main}>
+        <div id="top">
+          <HeroMonumental />
+        </div>
+        <EditorialVoices lightHead />
+        <div id="projetos" className={s.ancora}>
+          <AMonumental secao="projetos" />
+        </div>
+        <ArchitecturalContrast secao="percepcao" />
+        <EditorialTechnology secao="anatomia" />
+        <div id="processo" className={s.ancora}>
+          <EditorialMasonry secao="processo" />
+        </div>
+        <div id="investimento" className={s.ancora}>
+          <EssentialClarity secao="perguntas" />
+        </div>
+        <div id="orcamento" className={s.ancora}>
+          <FinalStatementV2 secao="contato" />
+        </div>
       </main>
-      <Footer />
     </div>
   );
 }

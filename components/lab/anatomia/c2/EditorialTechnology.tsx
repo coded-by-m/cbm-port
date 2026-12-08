@@ -52,7 +52,14 @@ gsap.registerPlugin(ScrollTrigger);
  *    briefing veda glassmorphism, glow e partículas, e a Linear consegue o
  *    efeito sem nenhum dos três.
  */
-export function EditorialTechnology({ estatico = false }: { estatico?: boolean }) {
+export function EditorialTechnology({
+  estatico = false,
+  /* O nome da seção na medição: "anatomia-c2" no laboratório, o nome curto na landing. */
+  secao = "anatomia-c2",
+}: {
+  estatico?: boolean;
+  secao?: string;
+}) {
   const raiz = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -171,7 +178,7 @@ export function EditorialTechnology({ estatico = false }: { estatico?: boolean }
   }, [estatico]);
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section="anatomia-c2">
+    <section className={s.secao} ref={raiz} data-cm-section={secao}>
       {/* A grade técnica, à vista e atrás de tudo. */}
       <div className={s.grade} aria-hidden>
         {Array.from({ length: 11 }, (_, i) => (

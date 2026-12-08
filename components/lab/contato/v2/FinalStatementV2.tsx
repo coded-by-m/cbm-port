@@ -2,6 +2,7 @@
 
 import {
   Fragment,
+  useEffect,
   useId,
   useLayoutEffect,
   useMemo,
@@ -13,6 +14,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { trackEvent } from "@/lib/analytics";
+import { messageWithCampaign, readCampaign } from "@/lib/campaign";
+import { waLink } from "@/lib/contact";
 import { LEGAL, SITE_NAME } from "@/lib/site";
 import {
   BLOCO,
@@ -26,6 +29,7 @@ import {
   REDES,
   SERVICOS,
   SUCESSO,
+  WA_MENSAGEM,
   WHATSAPP,
   type CampoId,
 } from "../dados";
@@ -109,7 +113,12 @@ export function FinalStatementV2({
   const mostraSite = servico === "redesign";
   const aviso = servico ? CONDICIONAIS[servico] : undefined;
   const enviando = estado === "enviando";
-  const resumo = useMemo(() => resumoWhatsapp(dados), [dados]);
+  /* A landing recebe clique pago: a origem (utm/gclid) vai anexada à
+     mensagem do WhatsApp, como no CTA da hero. Lida só no cliente. */
+  const [campanha, setCampanha] = useState<string | null>(null);
+  useEffect(() => setCampanha(readCampaign(window.location.search)), []);
+  const waDireto = campanha ? waLink(messageWithCampaign(WA_MENSAGEM, campanha)) : WHATSAPP.href;
+  const resumo = useMemo(() => messageWithCampaign(resumoWhatsapp(dados), campanha), [dados, campanha]);
 
   useLayoutEffect(() => {
     const el = raiz.current;
@@ -236,7 +245,7 @@ export function FinalStatementV2({
             <p className={s.sucessoCorpo}>{SUCESSO.corpo}</p>
           </div>
         </div>
-        <Rodape />
+        <Rodape waHref={waDireto} />
       </section>
     );
   }
@@ -406,7 +415,7 @@ export function FinalStatementV2({
               <p className={s.altTexto}>{BLOCO.whatsapp}</p>
               <a
                 className={s.altLink}
-                href={WHATSAPP.href}
+                href={waDireto}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cm-id="lp-contato-wa"
@@ -668,7 +677,7 @@ export function FinalStatementV2({
         </form>
       </div>
 
-      <Rodape />
+      <Rodape waHref={waDireto} />
     </section>
   );
 }
@@ -743,7 +752,7 @@ function Celula({
  * colunas das células, então a marca cai na coluna da direita, alinhada
  * com "Empresa" e com o canal alternativo lá em cima.
  */
-function Rodape() {
+function Rodape({ waHref }: { waHref: string }) {
   const linhaLegal = [
     LEGAL.razaoSocial,
     LEGAL.cnpj ? `CNPJ ${LEGAL.cnpj}` : null,
@@ -779,7 +788,7 @@ function Rodape() {
               <a
                 key={r.id}
                 className={s.rodapeLink}
-                href={r.href}
+                href={r.id === "whatsapp" ? waHref : r.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cm-id={`lp-rodape-${r.id}`}
