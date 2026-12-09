@@ -292,28 +292,14 @@
   transition-duration: 0.12s;
 }
 
+/* "Ver todos os projetos" é a secundária do sistema de ações
+   (components/lp/acoes); aqui só o lugar dela na linha de saída. */
 .todos {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  color: rgb(var(--cbm-white));
-  text-decoration: underline;
-  text-decoration-color: rgb(var(--cbm-gray-600));
-  text-underline-offset: 6px;
-  transition: text-decoration-color 0.25s ease;
-  white-space: nowrap;
-}
-
-.todos:hover {
-  text-decoration-color: rgb(var(--cbm-white));
+  flex: none;
+  align-self: center;
 }
 
 .ver:focus-visible,
-.todos:focus-visible,
 .restantes a:focus-visible {
   outline: 2px solid rgb(var(--cbm-white));
   outline-offset: 4px;

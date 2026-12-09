@@ -1,5 +1,38 @@
 # Landing comercial `/criacao-de-sites`
 
+> **2026-12-09 — rodada de refino e conversão** (branch `refactor/landing-conversion-refinement`,
+> **não publicada**: aguarda aprovação para merge e deploy). Sete decisões aplicadas:
+>
+> 1. **WhatsApp-first.** Toda ação comercial primária abre o WhatsApp oficial, sem etapa antes.
+>    Mensagens centralizadas em `WA_LANDING` (`lib/contact.ts`): uma de orçamento, uma de redesign.
+> 2. **Encerramento conversacional** (`components/lab/contato/v3`). Superfície off-white, manchete
+>    "O que você construiu merece ser visto.", bloco grafite "Vamos conversar." com a seta na
+>    célula vermelha. O rodapé manteve identidade, manifesto e links.
+> 3. **Formulário secundário, recolhido.** Abre dentro da própria seção. Nome, Empresa, WhatsApp e
+>    Tipo de projeto obrigatórios; descrição e site atual (só em Redesign) opcionais. Sucesso só
+>    com confirmação do servidor (`app/api/lead/route.ts`). **Sem destino configurado, o envio abre
+>    o WhatsApp com o resumo e nenhuma tela de sucesso aparece.**
+> 4. **Sistema de CTAs em três níveis** (`components/lp/acoes`): primária vermelha com glifo do
+>    canal e seta diagonal; secundária em contorno; terciária tipográfica. Um só lugar para altura,
+>    foco, hover, ativo e desabilitado.
+> 5. **Barra de conversão no celular** (`components/lp/barra`). Aparece depois do CTA do hero, some
+>    no encerramento, com o formulário aberto, com o teclado e enquanto o aviso de cookies está na
+>    tela. Não existe no desktop.
+> 6. **Medição** reescrita em `docs/lp/medicao.md` (taxonomia, consentimento, pendências do Google
+>    Ads, diagnóstico do Coded Insights).
+> 7. **Acabamento.** Cabeçalho que não quebra em 320–480px, CTAs que não estouram em telas
+>    estreitas, foco visível, âncora de preferências de cookies.
+>
+> **Divergência registrada, não resolvida:** o briefing desta rodada lista como "copy original" do
+> hero o eyebrow "CRIAÇÃO DE SITES PROFISSIONAIS", o subtítulo "Desenvolvemos sites
+> personalizados…" e a microcopy "Design sob medida. Sem templates. Atendimento direto.". A página
+> usa a copy aprovada depois, em 2026-12-08 (`data/criacaoDeSites.ts`, `HERO`). O título é o mesmo
+> nas duas. **A copy em vigor foi mantida**; trocar é decisão do Matheus.
+>
+> **Fora da hierarquia do briefing, mantido:** o atalho "Ver investimento" no hero (terciário). Foi
+> uma decisão aprovada antes ("preço fora da primeira tela, com um atalho"); removê-lo é decisão
+> comercial.
+
 > **2026-12-08 — landing nova no ar nesta rota.** A página foi remontada com as oito seções
 > aprovadas no `/lab` (ordem e âncoras em `app/criacao-de-sites/page.tsx`). As decisões de
 > copy e de estrutura descritas abaixo são da landing anterior e ficam como histórico; o que
@@ -102,7 +135,12 @@ direção visual saiu da identidade da marca (`DESIGN-LANGUAGE.md`), não de ref
 | `data/criacaoDeSites.ts` | Endereço, metadados, mensagem do WhatsApp e a copy da abertura |
 | `components/lab/hero`, `editorial-voices`, `vitrine/monumental`, `percepcao/a2`, `anatomia/c2`, `processo`, `perguntas`, `contato/v2` | As oito seções, na ordem. Cada uma guarda a própria copy em `dados.ts` e tem rota de comparação no `/lab` |
 | `public/cases/machado/reel-hero-*` | Vídeo e pôster do palco da abertura (Machado local) |
-| `lib/analytics.ts`, `components/analytics/Analytics.tsx` | Eventos `cta_click` e `project_open` |
+| `lib/analytics.ts`, `components/analytics/Analytics.tsx` | Taxonomia de eventos e consentimento (`docs/lp/medicao.md`) |
+| `components/lp/acoes` | Os três níveis de CTA (`AcaoWhatsApp`, `AcaoExplorar`, `AcaoTexto`) |
+| `components/lp/barra` | Barra de conversão do celular |
+| `components/lab/contato/v3` | Encerramento conversacional, formulário recolhível e rodapé (substitui `contato/v2` na rota; a V2 segue em `/lab/contato?v=v2`) |
+| `components/lab/contato/lead.ts`, `app/api/lead/route.ts` | Envio do lead ao destino configurado em `LEAD_WEBHOOK_URL` |
+| `lib/contact.ts` (`WA_LANDING`) | Número oficial e as duas mensagens de WhatsApp |
 | `lib/campaign.ts` | Origem da campanha anexada às mensagens de WhatsApp |
 | `lib/site.ts` (`LEGAL`) | Razão social e CNPJ do rodapé, quando informados |
 
@@ -114,6 +152,9 @@ Removidos em 2026-12-08 com a landing anterior: `components/landing/*`,
 ainda são usados pelo `/lab/revisao` e pelo design-sync. Podem sair depois do envio ao Claude Design.
 
 ## Medição
+
+> **Substituída em 2026-12-09 por `docs/lp/medicao.md`.** O texto abaixo descreve a landing anterior
+> (sem formulário) e fica como histórico.
 
 O funil tem seis etapas. O site mede as duas primeiras. As outras quatro acontecem na conversa e
 precisam de registro comercial.
@@ -172,6 +213,66 @@ cookie.
   `whatsapp_click` como evento-chave, sabendo que ele é clique.
 - **Consentimento:** quem recusa ou ignora o banner não aparece no GA4, na Meta nem no Ads. A
   diferença para o Coded Insights mostra o tamanho dessa perda.
+
+## Verificações (2026-12-09)
+
+Feitas em build de produção local da branch, com os rastreadores bloqueados (cliques de teste não
+viram dado real). Scripts em Playwright; nada foi testado em aparelho físico.
+
+**Funcional — 70/70 na página, 27/27 no formulário com servidor, 15/15 no WebKit.**
+Todos os CTAs primários abrem o WhatsApp oficial; "Conhecer projetos" rola até a seção; a barra do
+celular obedece às seis regras de visibilidade e não desloca o layout; o formulário começa
+recolhido, abre por teclado, preserva dados ao recolher e no erro, e só mostra sucesso quando o
+destino confirma (testado com destino falso local: sucesso, pedido repetido, erro 500, resposta em
+HTML, limite de envios). Sem rolagem horizontal e sem erro de console em 320, 390, 768, 1024,
+1366, 1440, 1920 e 2560 px. Um único `h1`.
+
+**Lighthouse (laboratório, build local; não é dado de campo).** Antes = landing publicada em 08/12.
+
+| | Antes | Depois | Meta |
+|---|---|---|---|
+| Desktop — desempenho | 98 | 99 | 95+ ✔ |
+| Desktop — LCP | 1,05 s | 0,94 s | ≤ 2,5 s ✔ |
+| Celular — desempenho, limitação simulada (padrão) | 77 | 71 (70–78 em 5 execuções) | 90+ ✘ |
+| Celular — desempenho, limitação aplicada (CPU 4×, 4G lento) | 70 | 74 | 90+ ✘ |
+| Celular — LCP, limitação aplicada | 3,06 s | 2,49 s | ≤ 2,5 s (no limite) |
+| Celular — bloqueio da thread (TBT), limitação aplicada | 0,74 s | 0,85 s | — (INP não se mede em laboratório) |
+| Celular — tempo até interativo, limitação aplicada | 8,4 s | 7,2 s | — |
+| CLS | 0,029 | 0,029 | ≤ 0,1 ✔ |
+| Acessibilidade | 97 | 100 | 95+ ✔ |
+| SEO | 69 | 69 | 95+ — só falha `is-crawlable`, que é o `noindex` deliberado |
+| Boas práticas | 100 | 100 | — |
+
+Leitura honesta: **a meta de 90 no celular não foi atingida, nem antes nem depois.** A limitação
+simulada do Lighthouse oscila nesta página (a mesma build deu de 69 a 82); a limitação aplicada é
+estável e é a que vale para comparar. O ganho real foi no LCP e no tempo até interativo; o custo
+foi +0,11 s de bloqueio, do código novo (formulário, barra, medição).
+
+**De onde vem o peso no celular** (medido com a API de quadros longos, CPU 4×): ≈ 0,4 s é o
+primeiro cálculo de estilo e layout de uma página de ~16.000 px; ≈ 0,2 s é a hidratação; os dois
+vídeos do hero somam 2,4 MB. Nada disso nasceu nesta rodada. As saídas estão em "Propostas".
+
+**Acessibilidade (auditoria independente, WCAG 2.2 AA).** Nenhum bloqueio. Corrigido nesta rodada:
+foco de teclado coberto pela barra do celular, entrada do hero que ignorava "movimento reduzido",
+papéis de cabeçalho e rodapé, aviso de nova aba nos links do rodapé, anel de foco nos campos,
+quatro alertas simultâneos no envio vazio. Em aberto: o aviso de cookies (componente global) cobre
+o foco em 390 px enquanto não há decisão e não fecha com Esc; o painel rolável da seção de anatomia
+não tem nome para leitor de tela. **Não testado:** leitor de tela real, Safari, Firefox, aparelho
+físico. O WebKit do Playwright no Windows não decodifica os vídeos (o evento de carga não dispara,
+na build antiga também) — conferir em um iPhone de verdade.
+
+**Propostas que pedem aprovação** (mudam estrutura ou adicionam dependência):
+
+1. `content-visibility: auto` nas seções abaixo da dobra, para o navegador não calcular o layout
+   da página inteira na carga. É o que mais mexe na nota do celular. Pede teste com as entradas
+   animadas e com as âncoras.
+2. Carregar o código do formulário só quando ele for aberto.
+3. Um vídeo só no hero do celular, ou uma codificação mais leve (hoje 1,4 MB + 1,0 MB).
+4. Variante de 720 px das primeiras telas dos projetos (hoje o celular baixa a de 1440 px).
+5. Aviso de cookies: reservar o espaço na rolagem e fechar com Esc.
+6. Limite de envios em armazenamento compartilhado; `lead_ref` e estágios no Coded Insights
+   (`docs/lp/medicao.md`, §3 e §5).
+7. Tirar as seções da landing de `components/lab/` agora que estão em produção.
 
 ## Verificações (2026-11-17)
 

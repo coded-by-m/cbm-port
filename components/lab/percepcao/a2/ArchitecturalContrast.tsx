@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { NexaQuadro } from "../nexa/NexaQuadro";
 import { NexaConvencional } from "../nexa/NexaConvencional";
 import { NexaEstrategico } from "../nexa/NexaEstrategico";
@@ -191,9 +192,11 @@ export function ArchitecturalContrast({
             ))}
           </p>
           <div className={s.acao} data-sobe>
-            <a className={s.cta} href="#orcamento" data-cm-cta="percepcao-a2-orcamento">
+            {/* Primária do sistema de ações: abre o WhatsApp com a mensagem de
+                quem já tem site e quer melhorar (WA_LANDING.redesign). */}
+            <AcaoWhatsApp id="lp-percepcao" mensagem="redesign" servico="redesign">
               {COPY.cta}
-            </a>
+            </AcaoWhatsApp>
             <p className={s.nota}>{NOTA_CONCEITUAL}</p>
           </div>
         </footer>

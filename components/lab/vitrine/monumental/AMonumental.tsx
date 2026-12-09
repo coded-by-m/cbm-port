@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { AcaoExplorar } from "@/components/lp/acoes/Acoes";
 import { COPY, CURADOS, RESTANTES, procedencia, type Peca } from "../data";
 import { palavraDe, useDeriva, useMuro } from "./muro";
 import s from "./monumental.module.css";
@@ -44,6 +45,10 @@ function Palco({ p, i }: { p: Peca; i: number }) {
             height={900}
             alt={`Primeira tela do site ${p.nome} no computador`}
             loading={i === 0 ? "eager" : "lazy"}
+            /* O primeiro palco carrega cedo para já estar pronto quando o
+               "Conhecer projetos" do hero rola até aqui, mas fica abaixo da
+               dobra: prioridade baixa para não disputar a rede com o hero. */
+            fetchPriority={i === 0 ? "low" : undefined}
             decoding="async"
           />
         </figure>
@@ -122,9 +127,10 @@ export function AMonumental({
             </li>
           ))}
         </ul>
-        <a className={s.todos} href="/projetos">
-          {COPY.todos} <span aria-hidden>→</span>
-        </a>
+        {/* Secundária do sistema de ações: leva ao portfólio completo. */}
+        <AcaoExplorar id="lp-projetos-todos" href="/projetos" className={s.todos}>
+          {COPY.todos}
+        </AcaoExplorar>
       </footer>
     </section>
   );

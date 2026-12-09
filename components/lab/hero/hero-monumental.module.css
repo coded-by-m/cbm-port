@@ -64,7 +64,7 @@
 }
 
 .lugar {
-  margin: 0;
+  margin: 0 0 0 auto;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
   font-size: 12px;
@@ -172,67 +172,11 @@
   color: var(--tinta-2);
 }
 
-/* O primário: chapa escura sobre a ilha clara (16,4:1). No hover o vermelho
-   da identidade corre da esquerda e a seta avança; o texto segue legível
-   sobre o vermelho (tinta sobre #FB3640 = 5,4:1). */
+/* O primário é o do sistema de ações (components/lp/acoes): vermelho
+   oficial, tinta grafite (5,2:1), glifo do WhatsApp e seta diagonal. Aqui
+   só a largura: ele ocupa a ilha de ponta a ponta. */
 .primario {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 0 22px;
-  background: var(--tinta);
-  color: var(--texto);
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color var(--t);
-}
-
-.primario::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(var(--cbm-red));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--t);
-}
-
-.primarioTexto {
-  flex: 1;
-}
-
-.seta {
-  flex: none;
-  transition: transform var(--t);
-}
-
-.primario:hover,
-.primario:focus-visible {
-  color: var(--tinta);
-}
-
-.primario:hover::before,
-.primario:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.primario:hover .seta,
-.primario:focus-visible .seta {
-  transform: translateX(4px);
-}
-
-.primario:active::before {
-  transition-duration: 0.12s;
 }
 
 .nota {
@@ -243,58 +187,24 @@
   color: var(--tinta-2);
 }
 
+/* Secundária (contorno) e terciária (link), nesta ordem de peso. */
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
-  margin: 4px 0 0;
-  padding: 6px 0 0;
-  border-top: 1px solid rgb(10 10 10 / 0.12);
-  list-style: none;
-}
-
-.links a {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--tinta);
-  text-decoration: underline;
-  text-decoration-color: rgb(10 10 10 / 0.28);
-  text-underline-offset: 6px;
-  transition: text-decoration-color 0.25s ease;
+  gap: 2px 24px;
+  margin: 2px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgb(10 10 10 / 0.12);
 }
 
-.links a:hover {
-  text-decoration-color: var(--tinta);
-}
-
-.links svg {
-  color: var(--tinta-2);
+.secundario {
+  flex: 1 1 auto;
 }
 
 .marca:focus-visible {
   outline: 2px solid var(--texto);
   outline-offset: 4px;
-}
-
-/* Dentro da ilha o anel de foco é escuro: claro sobre claro sumiria. */
-.primario:focus-visible,
-.links a:focus-visible {
-  outline: 2px solid var(--tinta);
-  outline-offset: 3px;
-}
-
-.leitor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 /* ── 5 · a palavra, 3 · o conjunto ────────────────────────────────────── */
@@ -553,6 +463,52 @@
   }
 }
 
+/* Cabeçalho estreito: o lugar sai (o rótulo da hero já diz onde), fica a
+   marca e a ação. Abaixo de 380px a marca é só o símbolo — o nome inteiro
+   está no `aria-label` do link e, em escala de muro, no palco. */
+@media (max-width: 720px) {
+  .lugar {
+    display: none;
+  }
+}
+
+.marca {
+  flex: none;
+  white-space: nowrap;
+}
+
+.topoAcao {
+  flex: none;
+}
+
+/* Entre 420 e 480px a ação do cabeçalho fica compacta (sem a seta: o glifo
+   já diz o canal) para a marca caber inteira ao lado dela. Abaixo de 420px
+   não cabem os dois: a marca fica só no símbolo — o nome inteiro está no
+   `aria-label` do link e, em escala de muro, no palco — e a ação volta ao
+   tamanho normal. Medido: marca 144px + ação 206px + calha. */
+@media (min-width: 420px) and (max-width: 480px) {
+  .topoAcao {
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .topoAcao > svg:last-child {
+    display: none;
+  }
+
+  .marca {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 419px) {
+  .marcaNome {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .lugarLongo {
     display: none;
@@ -572,14 +528,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Mesma especificidade da regra que liga a entrada, e depois dela. */
+  .hero:not([data-estatico]) .palavra,
+  .hero:not([data-estatico]) .dispositivos,
   .hero .palavra,
   .hero .dispositivos {
     animation: none;
   }
 
-  .primario,
-  .primario::before,
-  .seta {
-    transition-duration: 0.01ms;
-  }
 }

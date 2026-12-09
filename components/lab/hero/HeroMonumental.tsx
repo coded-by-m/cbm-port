@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { useCampaignHref } from "@/components/lp/LpCta";
-import { HERO, WA_MESSAGE } from "@/data/criacaoDeSites";
+import { AcaoExplorar, AcaoTexto, AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
+import { HERO } from "@/data/criacaoDeSites";
 import { CLIENT_PROOF } from "@/data/clientProof";
 import { PECAS } from "../vitrine/data";
 import { useDeriva, useMuro } from "../vitrine/monumental/muro";
@@ -29,9 +28,12 @@ import s from "./hero-monumental.module.css";
  * primeiro quadro (LCP). A entrada só mexe na opacidade da palavra, que é
  * decorativa, e na posição dos aparelhos.
  *
- * Texto: `data/criacaoDeSites.ts` (HERO, WA_MESSAGE), a direção aprovada
- * em 2026-12-08. O CTA preserva os parâmetros de campanha (useCampaignHref)
- * e leva os ids de medição `lp-hero*`.
+ * Texto: `data/criacaoDeSites.ts` (HERO), a direção aprovada em 2026-12-08.
+ *
+ * Ações (sistema de 2026-12-09, `components/lp/acoes`): a primária vermelha
+ * abre o WhatsApp direto, no cabeçalho (`lp-header`) e na ilha (`lp-hero`);
+ * a secundária leva ao portfólio; a terciária, ao investimento. As três
+ * preservam a origem da campanha e os ids de medição `lp-hero*`.
  *
  * O CTA mora numa ilha clara: é o único ponto off-white grande da dobra,
  * então a decisão é o que mais pesa depois do título.
@@ -110,8 +112,6 @@ const PROVA = CLIENT_PROOF.find((p) => p.slug === HERO.figureSlug)?.metric;
 
 export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
   const raiz = useRef<HTMLElement>(null);
-  const wa = useCampaignHref(WA_MESSAGE);
-
   useMuro(raiz);
   useDeriva(raiz, estatico);
   const reel = useReel(raiz, estatico);
@@ -124,10 +124,12 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
       data-cm-section="hero"
       data-estatico={estatico || undefined}
     >
-      <header className={s.topo}>
+      {/* `role` explícito: dentro de <main>/<section> o <header> perde o
+          papel de cabeçalho da página para leitor de tela. */}
+      <header className={s.topo} role="banner">
         <a className={s.marca} href="/" aria-label="Coded by M, página inicial">
           <LogoMark size={22} />
-          <span aria-hidden>Coded by M</span>
+          <span className={s.marcaNome} aria-hidden>Coded by M</span>
         </a>
         {/* Em 390px a frase inteira quebrava em três linhas no cabeçalho: lá
             fica só a cidade, que é a parte que ancora. */}
@@ -135,6 +137,9 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
           <span className={s.lugarLongo}>{HERO.place}</span>
           <span className={s.lugarCurto}>{HERO.place.split(",")[0]}</span>
         </p>
+        <AcaoWhatsApp id="lp-header" lugar="header" tamanho="sm" className={s.topoAcao}>
+          {HERO.cta}
+        </AcaoWhatsApp>
       </header>
 
       <div className={s.abertura}>
@@ -148,35 +153,18 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
 
         <div className={s.ilha}>
           <p className={s.ilhaRotulo}>{HERO.ctaEyebrow}</p>
-          <a
-            className={s.primario}
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cm-role="whatsapp"
-            data-cm-id="lp-hero"
-            data-cm-cta="lp-hero"
-          >
-            <WhatsAppIcon size={16} />
-            <span className={s.primarioTexto}>{HERO.cta}</span>
-            <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
-            <svg className={s.seta} viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
-              <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
-            </svg>
-          </a>
+          <AcaoWhatsApp id="lp-hero" lugar="hero" sobre="claro" className={s.primario}>
+            {HERO.cta}
+          </AcaoWhatsApp>
           <p className={s.nota}>{HERO.ctaNote}</p>
-          <ul className={s.links}>
-            {HERO.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} data-cm-cta={l.id}>
-                  {l.label}
-                  <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden focusable="false">
-                    <path d="M5 0v9M1 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.25" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className={s.links}>
+            <AcaoExplorar id={HERO.secundario.id} href={HERO.secundario.href} seta="baixo" sobre="claro" className={s.secundario}>
+              {HERO.secundario.label}
+            </AcaoExplorar>
+            <AcaoTexto id={HERO.terciario.id} href={HERO.terciario.href} seta="baixo" sobre="claro">
+              {HERO.terciario.label}
+            </AcaoTexto>
+          </div>
         </div>
       </div>
 

@@ -25,7 +25,9 @@ export const COPY = {
   subheadline:
     "Sua empresa pode oferecer um trabalho excelente. Mas será que sua presença digital transmite essa mesma qualidade?",
   conclusao: "A mesma empresa. Duas percepções completamente diferentes.",
-  cta: "Solicitar orçamento",
+  /* Era "Solicitar orçamento" → formulário. Desde 2026-12-09 a seção fala com
+     quem já tem site: o CTA abre o WhatsApp com a mensagem de redesign. */
+  cta: "Quero melhorar meu site",
 } as const;
 
 /**

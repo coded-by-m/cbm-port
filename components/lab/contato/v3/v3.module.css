@@ -1,0 +1,1233 @@
+/*
+ * Seção 08 — "The Final Statement", Conversational Edition (V3).
+ *
+ * Duas superfícies, uma virada:
+ *
+ *   OFF-WHITE  o encerramento. Manchete em grafite, a conversa numa grade de
+ *              5 + 7, o caminho secundário e, recolhido, o formulário.
+ *   GRAFITE    o rodapé, e — dentro do off-white — o bloco do CTA. O bloco é
+ *              a mesma matéria do rodapé trazida para cima: o olho encontra
+ *              o grafite duas vezes, primeiro como ação, depois como fim.
+ *
+ * O off-white é o #efede8 das seções 05, 06 e das chapas do FAQ. O vermelho
+ * oficial aparece em quatro pontos: "visto", o losango do eyebrow, a célula
+ * da seta e a régua de foco/erro do formulário. Texto vermelho pequeno sobre
+ * o papel usa `--sinal-papel` (5,3:1); o oficial dá 3,4:1 e só escreve em
+ * corpo de display.
+ *
+ * Fora, por ordem do briefing: glow, gradiente, vidro, canto arredondado,
+ * cartão. O que separa é fio de 1px ou troca de superfície.
+ */
+
+.secao {
+  --papel: #efede8;
+  --papel-2: #e6e3dc;
+  --tinta: #141414;
+  /* Secundário 8,3:1 e terciário 5,8:1 sobre o papel, medidos. */
+  --tinta-2: #474440;
+  --tinta-3: #5f5b55;
+  --fio: rgb(20 20 20 / 0.16);
+  --fio-forte: rgb(20 20 20 / 0.34);
+  --sinal: rgb(var(--cbm-red));
+  --sinal-alto: #ff4b54;
+  --sinal-papel: #bd1f28;
+  --sinal-tinta: #0e0e0e;
+  --grafite: rgb(var(--cbm-base));
+  --claro: #f1eee8;
+  --claro-2: #d0cbc1;
+  --claro-3: #bdb8af;
+  --claro-manifesto: #a8a39a;
+  --fio-escuro: rgb(245 242 237 / 0.14);
+  --fio-escuro-forte: rgb(245 242 237 / 0.26);
+
+  --pad: clamp(24px, 5vw, 48px);
+  --medida: 1240px;
+  --gutter: clamp(20px, 2.4vw, 32px);
+  --celula-pad-y: clamp(16px, 1.5vw, 21px);
+  --celula-pad-x: clamp(16px, 1.7vw, 24px);
+  --celula-gap: clamp(10px, 1vw, 13px);
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  overflow-x: clip;
+}
+
+.claro {
+  background: var(--papel);
+  color: var(--tinta);
+  padding-top: clamp(64px, 7.4vw, 116px);
+  padding-bottom: clamp(40px, 4.6vw, 72px);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--medida);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.fio {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--fio);
+}
+.fioEscuro {
+  background: var(--fio-escuro);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ──────────────────────── Manchete ──────────────────────── */
+
+.abertura {
+  padding-bottom: clamp(36px, 4.6vw, 72px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(18px, 1.8vw, 26px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--sinal);
+  transform: rotate(45deg);
+}
+
+/* A mesma manchete da V2 — mesmo corpo, mesma quebra guiada em três grupos —
+   com a tinta invertida. É a protagonista da seção. */
+.headline {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 6.2vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+.hGrupo {
+  display: inline-block;
+}
+/* Panchang não tem itálico: o `em` vira cor, não inclinação. 3,4:1 sobre o
+   papel, suficiente no corpo de display (a partir de 34px). */
+.destaque {
+  font-style: normal;
+  color: var(--sinal);
+}
+
+/* ──────────────────────── A conversa: 5 + 7 ──────────────────────── */
+
+.conversa {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+  padding-block: clamp(28px, 3.4vw, 52px);
+}
+
+.apoio {
+  grid-column: 1 / span 5;
+  /* O texto fecha na mesma linha de base do bloco, não no meio dele. */
+  padding-bottom: clamp(28px, 2.8vw, 40px);
+}
+
+.apoioFrase {
+  margin: 0;
+  max-width: 15em;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(19px, 1.95vw, 28px);
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  color: var(--tinta);
+}
+
+.apoioTexto {
+  margin: clamp(14px, 1.5vw, 20px) 0 0;
+  max-width: 40ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+.acao {
+  grid-column: 6 / -1;
+  display: grid;
+  gap: clamp(12px, 1.2vw, 16px);
+}
+
+/*
+ * O CTA monumental: um bloco grafite inteiro que é o link. Variante
+ * específica da primária — forma própria, mesmas regras: canal dito, seta
+ * diagonal, vermelho oficial, anel de foco de 2px.
+ */
+.bloco {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  min-height: clamp(148px, 15.4vw, 212px);
+  background: var(--grafite);
+  color: var(--claro);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blocoCanal {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(18px, 1.9vw, 26px) clamp(20px, 2.2vw, 32px) 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1.2;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--claro-2);
+}
+
+.blocoTexto {
+  grid-area: 2 / 1;
+  align-self: end;
+  padding: 0 clamp(20px, 2.2vw, 32px) clamp(20px, 2.2vw, 30px);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(27px, 3.9vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* O detalhe vermelho: a seta mora numa célula que ocupa a altura do bloco. */
+.blocoSeta {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 10.4vw, 148px);
+  background: var(--sinal);
+  color: var(--sinal-tinta);
+  transition: background-color 180ms ease;
+}
+
+.blocoSetaIcone {
+  width: clamp(30px, 3.4vw, 48px);
+  height: clamp(30px, 3.4vw, 48px);
+  transition: transform 260ms var(--curva);
+}
+
+.bloco:hover .blocoSeta,
+.bloco:focus-visible .blocoSeta {
+  background: var(--sinal-alto);
+}
+
+.bloco:hover .blocoSetaIcone,
+.bloco:focus-visible .blocoSetaIcone {
+  transform: translate(5px, -5px);
+}
+
+.bloco:active .blocoSeta {
+  background: #ee303a;
+}
+
+.bloco:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+.micro {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+/* ──────────────────────── O caminho secundário ──────────────────────── */
+
+.secundario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px clamp(16px, 2vw, 32px);
+  padding-block: clamp(10px, 1.1vw, 16px);
+}
+
+.secundarioPergunta {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+/* Terciária do sistema: link tipográfico. O mais/menos é o mesmo do FAQ. */
+.gatilho {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--tinta);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 600;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gatilhoTexto {
+  text-decoration: underline;
+  text-decoration-color: var(--fio-forte);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.gatilho:hover .gatilhoTexto {
+  text-decoration-color: var(--tinta);
+}
+
+.gatilho:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+.sinal {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--fio-forte);
+  transition: border-color 0.2s ease;
+}
+
+.gatilho:hover .sinal {
+  border-color: var(--tinta);
+}
+
+.sinalBarra {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1.5px;
+  background: var(--sinal-papel);
+  transform: translate(-50%, -50%);
+  transition: transform 260ms var(--curva);
+}
+
+.sinalBarraV {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.gatilho[aria-expanded="true"] .sinalBarraV {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+}
+
+/* ──────────────────────── A região recolhível ──────────────────────── */
+
+/*
+ * A altura é CSS, como no FAQ: `grid-template-rows: 0fr → 1fr`. Fechada, a
+ * região some de verdade (`visibility: hidden`): fora da tabulação e do
+ * leitor de tela. O formulário continua montado, então os dados ficam.
+ */
+.caixa {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 420ms var(--curva),
+    visibility 0s linear 420ms;
+}
+
+.caixa[data-aberto] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 420ms var(--curva),
+    visibility 0s;
+}
+
+.caixaInterna {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ──────────────────────── O formulário ──────────────────────── */
+
+.grade {
+  display: grid;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.linha[data-colunas="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.linha[data-colunas="1-2"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.linha > .celula + .celula {
+  border-left: 1px solid var(--fio);
+}
+
+.celula {
+  position: relative;
+  min-width: 0;
+  padding: var(--celula-pad-y) var(--celula-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--celula-gap);
+  transition: background-color 180ms ease;
+}
+
+/* A régua de estado: zero fechada, 2px no foco e no erro. Engrossar é o
+   sinal que não depende de enxergar o vermelho. */
+.celula::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  background: var(--sinal);
+  transition: height 180ms var(--curva);
+}
+
+/* O campo de texto não tem contorno próprio (`.input { outline: none }`):
+   quem mostra o foco é a célula, com o mesmo anel de 2px dos rádios. */
+.celula:focus-within {
+  background: rgb(20 20 20 / 0.035);
+  outline: 2px solid var(--tinta);
+  outline-offset: -2px;
+}
+
+.celula:focus-within::after,
+.celula[data-erro]::after {
+  height: 2px;
+}
+
+.rotulo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  cursor: text;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1.2;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+  transition: color 160ms ease;
+}
+
+.celula:focus-within .rotulo {
+  color: var(--tinta);
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+/* Vazio, contorno; preenchido, chapa cheia. Forma, não só cor. */
+.num::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.celula[data-preenchido] .num::before,
+.tipo[data-preenchido] .num::before {
+  background: var(--sinal);
+  border-color: var(--sinal);
+}
+
+.celula[data-erro] .num::before {
+  background: none;
+  border-color: var(--sinal-papel);
+}
+
+.nome {
+  min-width: 0;
+}
+
+.obrigatorio {
+  color: var(--sinal-papel);
+  flex: none;
+}
+
+.opcional {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--tinta-3);
+}
+
+/*
+ * O valor é a tipografia da linha, em escala compacta. A conta é a mesma da
+ * V2: o placeholder mais longo ("Como podemos te chamar") ocupa 12,05 × o
+ * corpo. Um terço da medida de 1144px menos os recuos dá 333px úteis:
+ * 333 / 12,05 = 27,6px de teto. 25px deixa a folga da fonte substituta.
+ */
+.input {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  outline: none;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(18px, 1.72vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: var(--tinta);
+  caret-color: var(--sinal);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.input::placeholder {
+  color: var(--tinta-3);
+  opacity: 1;
+}
+
+.input:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--tinta);
+  -webkit-box-shadow: 0 0 0 1000px var(--papel) inset;
+  caret-color: var(--sinal);
+}
+
+.area {
+  resize: vertical;
+  min-height: calc(1.45em * 2);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* ─────────── Erro e aviso ─────────── */
+
+.erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sinal-papel);
+}
+
+.erroMarca {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 1px;
+  background: var(--sinal-papel);
+  color: var(--papel);
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  max-width: 72ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.avisoMarca {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 7px;
+  background: var(--sinal);
+  transform: rotate(45deg);
+}
+
+/* ─────────── Tipo de projeto ─────────── */
+
+/* Sem recuo embaixo: a última linha das opções É o fio que fecha a faixa
+   (o `.fio` seguinte). Erro e aviso, quando existem, entram como uma linha
+   própria entre as opções e esse fio. */
+.tipo {
+  position: relative;
+  display: grid;
+  gap: var(--celula-gap);
+  padding: var(--celula-pad-y) var(--celula-pad-x) 0;
+}
+
+.tipo > .erro,
+.tipo > .aviso {
+  margin-top: calc(var(--celula-gap) * -1);
+  padding-block: 14px;
+  border-top: 1px solid var(--fio);
+  margin-inline: calc(var(--celula-pad-x) * -1);
+  padding-inline: var(--celula-pad-x);
+  max-width: none;
+}
+
+.tipo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  background: var(--sinal);
+  transition: height 180ms var(--curva);
+}
+
+.tipo[data-erro]::after {
+  height: 2px;
+}
+
+.tipo .rotulo {
+  cursor: default;
+}
+
+/* Quatro opções de borda a borda; os fios entre elas continuam a grade. */
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-inline: calc(var(--celula-pad-x) * -1);
+  background: var(--fio);
+  border-top: 1px solid var(--fio);
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px var(--celula-pad-x);
+  background: var(--papel);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opcao:hover {
+  background: var(--papel-2);
+}
+
+.opcaoMarca {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border: 1px solid var(--tinta-2);
+  transform: rotate(45deg);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.opcaoTexto {
+  font-family: "Panchang", sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.22vw, 17px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.opcao[data-escolhido] {
+  background: var(--papel-2);
+}
+
+.opcao[data-escolhido] .opcaoMarca {
+  background: var(--sinal);
+  border-color: var(--sinal);
+}
+
+.opcao[data-escolhido] .opcaoTexto {
+  font-weight: 700;
+}
+
+.opcao::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: var(--sinal);
+  transition: height 180ms var(--curva);
+}
+
+.opcao[data-escolhido]::after {
+  height: 3px;
+}
+
+.opcao:focus-within {
+  outline: 2px solid var(--tinta);
+  outline-offset: -2px;
+}
+
+@supports selector(:has(*)) {
+  .opcao:focus-within {
+    outline: 0;
+  }
+  .opcao:has(:focus-visible) {
+    outline: 2px solid var(--tinta);
+    outline-offset: -2px;
+  }
+}
+
+/* ─────────── Pé: privacidade | envio ─────────── */
+
+.pe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 40px);
+  padding: clamp(18px, 1.9vw, 26px) 0 0 var(--celula-pad-x);
+}
+
+.peTexto {
+  display: grid;
+  gap: 6px;
+  max-width: 62ch;
+}
+
+.peNota,
+.privacidade {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.peNota {
+  color: var(--tinta);
+}
+
+/* Sublinhado: o link não depende de cor para se distinguir do texto. */
+.privacidadeLink,
+/* É um <button> com cara de link: abre o WhatsApp por script, para o
+   resumo (nome, empresa) nunca ficar no endereço de um link. */
+.statusLink {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sucesso:focus {
+  outline: none;
+}
+
+.privacidadeLink:hover,
+.statusLink:hover {
+  color: var(--sinal-papel);
+}
+
+.privacidadeLink:focus-visible,
+.statusLink:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* O envio é a primária do sistema, um degrau acima em altura. */
+.enviar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  min-width: min(100%, 320px);
+  margin: 0;
+  padding: 0 24px 0 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sinal);
+  color: var(--sinal-tinta);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.enviarTexto {
+  flex: 1;
+  text-align: left;
+}
+
+.enviarSeta {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform 220ms var(--curva);
+}
+
+.enviar:hover {
+  background: var(--sinal-alto);
+}
+
+.enviar:active {
+  background: #ee303a;
+}
+
+.enviar:hover .enviarSeta,
+.enviar:focus-visible .enviarSeta {
+  transform: translate(2px, -2px);
+}
+
+.enviar:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status:empty {
+  display: none;
+}
+
+.statusMsg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: clamp(14px, 1.4vw, 18px) var(--celula-pad-x) 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+.armadilha {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ──────────────────────── Sucesso ──────────────────────── */
+
+.sucesso {
+  padding: clamp(28px, 3.4vw, 52px) var(--celula-pad-x) clamp(8px, 1vw, 16px);
+  border-top: 1px solid var(--fio);
+}
+
+.sucesso .losango {
+  display: block;
+  margin-bottom: clamp(16px, 1.6vw, 22px);
+}
+
+.sucessoTitulo {
+  margin: 0;
+  max-width: 16em;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3.6vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+
+.sucessoCorpo {
+  margin: clamp(14px, 1.5vw, 20px) 0 0;
+  max-width: 48ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+/* ──────────────────────── Rodapé ──────────────────────── */
+
+/* A virada de superfície É a divisória: sem fio no alto. */
+.rodape {
+  background: var(--grafite);
+  color: var(--claro);
+}
+
+.manifesto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(48px, 5.4vw, 84px) 0 clamp(36px, 4.2vw, 62px);
+}
+
+.manifestoTexto p {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: rgb(var(--cbm-white));
+}
+
+.manifestoTexto p + p {
+  color: var(--claro-manifesto);
+}
+
+.assinatura {
+  flex: none;
+  opacity: 0.92;
+}
+
+.rodapeGrade {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(18px, 2vw, 28px) 0;
+}
+
+.marca {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: rgb(var(--cbm-white));
+  white-space: nowrap;
+}
+
+.marcaBy {
+  color: var(--sinal);
+}
+
+.redes,
+.legais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(14px, 1.8vw, 26px);
+}
+
+.redes {
+  justify-content: center;
+}
+
+/* 44px de alvo: a linha do link tem 16px, o resto é área de toque. */
+.rodapeLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--claro-3);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.rodapeLink:hover {
+  color: rgb(var(--cbm-white));
+}
+
+.rodapeLink:focus-visible,
+.topo:focus-visible {
+  outline: 2px solid var(--sinal);
+  outline-offset: 4px;
+}
+
+.rodapeFim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: clamp(14px, 1.6vw, 22px) 0 clamp(30px, 3vw, 44px);
+}
+
+.copyright {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--claro-3);
+}
+
+.topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: "Satoshi", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--claro-3);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.topo:hover {
+  color: rgb(var(--cbm-white));
+}
+
+.topoSeta {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--fio-escuro-forte);
+  padding: 5px;
+  transition:
+    transform 220ms var(--curva),
+    border-color 160ms ease;
+}
+
+.topo:hover .topoSeta {
+  transform: translateY(-3px);
+  border-color: var(--claro-3);
+}
+
+/* ──────────────────────── Tablet ──────────────────────── */
+
+@media (max-width: 1080px) {
+  .headline {
+    font-size: clamp(32px, 6.6vw, 62px);
+    max-width: 14ch;
+  }
+
+  /* Duas colunas estreitas não seguram o 5 + 7: o apoio sobe e o bloco
+     ocupa a largura. A assimetria fica por conta da manchete. */
+  .apoio {
+    grid-column: 1 / -1;
+    padding-bottom: clamp(22px, 3vw, 32px);
+  }
+  .apoioFrase {
+    max-width: 20em;
+  }
+  .acao {
+    grid-column: 1 / -1;
+  }
+  .blocoTexto {
+    font-size: clamp(27px, 5.4vw, 48px);
+  }
+
+  .linha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* O terceiro campo (WhatsApp) desce e ocupa a linha: fio em cima, não ao lado. */
+  .linha:not([data-colunas]) > .celula:nth-child(3) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--fio);
+  }
+  .input {
+    font-size: clamp(19px, 2.7vw, 25px);
+  }
+  .opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rodapeGrade {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 10px;
+  }
+  .redes {
+    justify-content: flex-start;
+  }
+}
+
+/* ──────────────────────── Celular ──────────────────────── */
+
+@media (max-width: 760px) {
+  .secao {
+    --celula-pad-x: 16px;
+    --celula-pad-y: 16px;
+  }
+
+  .linha,
+  .linha[data-colunas="1-2"] {
+    grid-template-columns: 1fr;
+  }
+  .linha > .celula + .celula,
+  .linha:not([data-colunas]) > .celula:nth-child(3) {
+    grid-column: auto;
+    border-left: 0;
+    border-top: 1px solid var(--fio);
+  }
+  .input {
+    font-size: clamp(19px, 5.4vw, 24px);
+  }
+  .area {
+    font-size: 17px;
+  }
+
+  .secundario {
+    padding-block: 12px;
+  }
+
+  .pe {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-left: 0;
+  }
+  .enviar {
+    width: 100%;
+  }
+
+  .manifesto {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 32px;
+  }
+  .assinatura {
+    justify-self: start;
+  }
+  .rodapeFim {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .opcoes {
+    grid-template-columns: 1fr;
+  }
+  .opcao {
+    min-height: 52px;
+  }
+  /* A célula da seta estreita, e o texto do bloco ganha a largura. */
+  .blocoSeta {
+    width: 76px;
+  }
+}
+
+/* ──────────────────────── Movimento reduzido ──────────────────────── */
+
+/* Telas estreitas: "conversar." precisa caber ao lado da célula da seta.
+   Medido em 320px: 272px de bloco − 72px de seta − 40px de recuo = 160px
+   para uma palavra que mede 146px a 23px. */
+@media (max-width: 400px) {
+  .blocoTexto {
+    padding-inline: 20px;
+    font-size: clamp(22px, 7.2vw, 27px);
+  }
+  .blocoCanal {
+    padding-inline: 20px;
+  }
+  .blocoSeta {
+    width: 72px;
+  }
+  .enviar {
+    gap: 10px;
+    padding: 0 20px 0 22px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caixa,
+  .caixa[data-aberto],
+  .celula,
+  .celula::after,
+  .tipo::after,
+  .num::before,
+  .rotulo,
+  .opcao,
+  .opcao::after,
+  .opcaoMarca,
+  .blocoSeta,
+  .blocoSetaIcone,
+  .sinalBarra,
+  .enviar,
+  .enviarSeta,
+  .topoSeta {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
+  .bloco:hover .blocoSetaIcone,
+  .bloco:focus-visible .blocoSetaIcone,
+  .enviar:hover .enviarSeta,
+  .enviar:focus-visible .enviarSeta,
+  .topo:hover .topoSeta {
+    transform: none;
+  }
+}

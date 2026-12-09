@@ -30,3 +30,24 @@ const DEFAULT_MESSAGE =
 export function waLink(message: string = DEFAULT_MESSAGE) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Mensagens de abertura da landing `/criacao-de-sites`, num lugar só.
+ *
+ * WhatsApp é o canal principal (decisão de 2026-12-09): todo CTA comercial
+ * da landing abre a conversa direto, sem formulário, sem escolha de serviço
+ * e sem etapa intermediária. A mensagem é curta e diz só de onde a pessoa
+ * veio e o que quer — o resto acontece na conversa.
+ *
+ * Um CTA novo NÃO escreve a própria mensagem: escolhe uma chave daqui.
+ */
+export const WA_LANDING = {
+  /** Padrão: cabeçalho, hero, barra do celular, encerramento e rodapé. */
+  orcamento:
+    "Olá! Conheci a Coded by M pelo site e gostaria de conversar sobre a criação de um website para minha empresa.",
+  /** Seção 04 (percepção de valor): quem já tem site e quer melhorar. */
+  redesign:
+    "Olá! Conheci a Coded by M pelo site e quero melhorar o site da minha empresa.",
+} as const;
+
+export type WaLandingKey = keyof typeof WA_LANDING;

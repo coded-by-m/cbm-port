@@ -1,5 +1,5 @@
 import { PRIVACY_PATH } from "@/data/privacidade";
-import { GITHUB_URL, INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, waLink } from "@/lib/contact";
+import { GITHUB_URL, INSTAGRAM_URL, WA_LANDING, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, waLink } from "@/lib/contact";
 
 /**
  * Seção 08 — "The Final Statement". Conversão + rodapé.
@@ -44,6 +44,30 @@ export const BLOCO = {
   cta: "Solicitar meu orçamento",
   microcopy: "Sem compromisso. Atendimento direto com quem desenvolve seu projeto.",
   whatsapp: "Prefere conversar pelo WhatsApp?",
+} as const;
+
+/**
+ * Seção 08, "Conversational Edition" (V3, 2026-12-09). O WhatsApp é o canal
+ * principal; o formulário fica recolhido como alternativa. Copy aprovada no
+ * briefing de refinamento final, ao pé da letra. A manchete é a mesma da V2
+ * (`BLOCO.headlineGrupos`), com o mesmo destaque em "visto".
+ */
+export const CONVERSA = {
+  eyebrow: BLOCO.eyebrow,
+  apoio: "Seu próximo projeto começa com uma conversa.",
+  complementar: "Conte um pouco sobre sua empresa. Vamos entender o que podemos construir juntos.",
+  cta: "Vamos conversar.",
+  canal: "Pelo WhatsApp",
+  microcopy: BLOCO.microcopy,
+  secundarioPergunta: "Prefere enviar uma solicitação?",
+  secundarioAcao: "Preencher formulário",
+  secundarioFechar: "Fechar formulário",
+  /** O botão de envio diz a verdade sobre o que acontece em cada modo. */
+  enviarApi: "Enviar solicitação",
+  enviarWhatsapp: "Enviar pelo WhatsApp",
+  /** Sem backend ligado: explica o caminho antes do clique, não depois. */
+  notaWhatsapp: "O envio abre o WhatsApp com tudo o que você escreveu, já pronto para mandar.",
+  encaminhado: "Abrimos o WhatsApp com a sua mensagem pronta. Falta só enviar por lá.",
 } as const;
 
 export const PRIVACIDADE = {
@@ -175,8 +199,8 @@ export const DESCRICAO_NUM_SEM_SITE = "05";
 
 /* ─────────────────────────── Rodapé ─────────────────────────── */
 
-export const WA_MENSAGEM =
-  "Olá! Vim pelo site da Coded by M e quero um orçamento para o site da minha empresa.";
+/** A mesma mensagem de todos os CTAs de orçamento da landing (lib/contact.ts). */
+export const WA_MENSAGEM = WA_LANDING.orcamento;
 
 export const WA_HREF = waLink(WA_MENSAGEM);
 

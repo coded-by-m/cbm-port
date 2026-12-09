@@ -6,10 +6,12 @@ import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/Architectur
 import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechnology";
 import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
 import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
-import { FinalStatementV2 } from "@/components/lab/contato/v2/FinalStatementV2";
+import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
+import { BarraMobile } from "@/components/lp/barra/BarraMobile";
 import s from "./page.module.css";
 import { LANDING_PATH, META } from "@/data/criacaoDeSites";
 import { OG, OG_SIZE } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: META.title,
@@ -24,6 +26,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   openGraph: {
     type: "website",
+    siteName: SITE_NAME,
     locale: "pt_BR",
     url: LANDING_PATH,
     title: META.title,
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: META.title,
     description: META.description,
-    images: [OG.home],
+    images: [{ url: OG.home, alt: "Coded by M: criação de sites para empresas" }],
   },
 };
 
@@ -50,20 +53,29 @@ export const metadata: Metadata = {
  *   05 Anatomia (C2) .............. /lab/anatomia
  *   06 Processo (Masonry) ......... /lab/processo
  *   07 Perguntas .................. /lab/perguntas
- *   08 Contato e rodapé (V2) ...... /lab/contato
+ *   08 Encerramento e rodapé (V3) . /lab/contato
  *
  * Só as direções definidas entram; as alternativas ficam no /lab. As
  * âncoras dos links internos: #top (rodapé), #projetos e #investimento
  * (hero; a 01 das perguntas é o investimento e abre sozinha) e #orcamento
- * (CTA da seção 04 → formulário).
+ * (o encerramento; é também o que a barra do celular observa para sumir).
  *
- * A única ação continua sendo o orçamento: WhatsApp (com a origem da
- * campanha anexada) ou o formulário, que sem backend de leads leva ao
- * WhatsApp com o resumo pronto.
+ * WHATSAPP PRIMEIRO (2026-12-09). Todo CTA comercial abre a conversa direto:
+ * cabeçalho, hero, percepção, barra do celular, encerramento e rodapé, com
+ * as mensagens de `WA_LANDING` (lib/contact.ts) e a origem da campanha
+ * anexada. O formulário é a alternativa, recolhido dentro do encerramento.
+ * Ações: `components/lp/acoes` (primária, secundária, terciária).
  *
  * Os componentes ainda moram em components/lab/: promovê-los para fora do
  * laboratório é uma mudança de pasta, não de visual.
  */
+/**
+ * O formulário só envia para o servidor quando existe destino de leads
+ * (`LEAD_WEBHOOK_URL`, ver app/api/lead/route.ts). Sem ele, o envio do
+ * formulário abre o WhatsApp com o resumo — e o botão diz isso.
+ */
+const FORMULARIO = process.env.LEAD_WEBHOOK_URL ? "api" : "whatsapp";
+
 export default function LandingPage() {
   return (
     /* `site-home` mantém o fundo do <body> na base da paleta (globals.css). */
@@ -90,9 +102,10 @@ export default function LandingPage() {
           <EssentialClarity secao="perguntas" />
         </div>
         <div id="orcamento" className={s.ancora}>
-          <FinalStatementV2 secao="contato" />
+          <FinalStatementV3 secao="contato" modo={FORMULARIO} />
         </div>
       </main>
+      <BarraMobile />
     </div>
   );
 }

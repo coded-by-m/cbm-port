@@ -1,0 +1,261 @@
+/*
+ * Sistema de ações da landing `/criacao-de-sites` (2026-12-09).
+ *
+ * Três níveis, e só três:
+ *
+ *   PRIMÁRIA    conversão. Vermelho oficial, tinta grafite (5,2:1), glifo do
+ *               canal à esquerda e seta diagonal à direita. Sempre WhatsApp.
+ *   SECUNDÁRIA  exploração. Contorno de 1px, preenchimento que corre da
+ *               esquerda no hover, seta de navegação (↓ âncora, → rota).
+ *   TERCIÁRIA   complementar. Link tipográfico sublinhado, mais nada.
+ *
+ * O que é igual nas três: canto reto, Satoshi, anel de foco de 2px a 3px de
+ * distância, alvo de toque de 44px no mínimo, nenhuma animação que se repete.
+ * O verde do WhatsApp não aparece: o canal é dito pelo glifo e pelo texto, a
+ * cor é da Coded by M.
+ *
+ * `data-sobre` diz a superfície em que a ação está pousada ("escuro" é o
+ * padrão; "claro" inverte tinta, contorno e anel de foco).
+ *
+ * A variante monumental do encerramento (bloco grafite, seção 08) é a única
+ * exceção de forma, e segue as mesmas regras de foco, seta e canal.
+ */
+
+.acao {
+  --a-sinal: rgb(var(--cbm-red));
+  /* Hover e active do vermelho. A tinta sobre os três passa de 4,5:1
+     (medido: 5,2 · 6,1 · 4,7). */
+  --a-sinal-alto: #ff4b54;
+  --a-sinal-baixo: #ee303a;
+  --a-sinal-tinta: #0e0e0e;
+  --a-texto: #f1eee8;
+  --a-borda: rgb(241 238 232 / 0.4);
+  --a-inverso: #0a0a0a;
+  --a-foco: #f1eee8;
+  --a-curva: cubic-bezier(0.22, 0.72, 0.2, 1);
+  font-family: "Satoshi", system-ui, sans-serif;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.acao[data-sobre="claro"] {
+  --a-texto: #0a0a0a;
+  /* 0,5 e não 0,4: o contorno sobre o off-white precisa de 3:1 para ser
+     lido como limite do botão. */
+  --a-borda: rgb(10 10 10 / 0.5);
+  --a-inverso: #ede9e1;
+  --a-foco: #0a0a0a;
+}
+
+.acao:focus-visible {
+  outline: 2px solid var(--a-foco);
+  outline-offset: 3px;
+}
+
+.acao[aria-disabled="true"],
+.acao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── primária ─────────────────────────────────────────────────────────── */
+
+.primaria {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 20px 0 22px;
+  border: 0;
+  background: var(--a-sinal);
+  color: var(--a-sinal-tinta);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.primaria[data-tamanho="sm"] {
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px 0 15px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.primaria:hover {
+  background: var(--a-sinal-alto);
+}
+
+.primaria:active {
+  background: var(--a-sinal-baixo);
+}
+
+.texto {
+  flex: 1;
+}
+
+/* O canal por extenso, em peso menor que o rótulo: informa, não compete. */
+.canal {
+  flex: none;
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+
+.setaDiagonal {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.22s var(--a-curva);
+}
+
+.primaria[data-tamanho="sm"] .setaDiagonal {
+  width: 12px;
+  height: 12px;
+}
+
+.primaria:hover .setaDiagonal,
+.primaria:focus-visible .setaDiagonal {
+  transform: translate(2px, -2px);
+}
+
+/* Telas de até 350px (320 e 344): a primária aperta espaçamento e corpo
+   para o rótulo mais longo ("Quero melhorar meu site", 305px no tamanho
+   cheio) caber nos 272px úteis sem cortar. Medido: 260px. */
+@media (max-width: 350px) {
+  .primaria:not([data-tamanho="sm"]) {
+    gap: 10px;
+    padding: 0 16px 0 18px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ── secundária ───────────────────────────────────────────────────────── */
+
+/* As medidas são as do "Ver projeto" da seção 03, que já era o contorno
+   aprovado: o sistema adota o que existia em vez de inventar outro. */
+.secundaria {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 22px 0 26px;
+  border: 1px solid var(--a-borda);
+  background: none;
+  color: var(--a-texto);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 0.38s var(--a-curva),
+    border-color 0.38s var(--a-curva);
+}
+
+.secundaria::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--a-texto);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.46s var(--a-curva);
+}
+
+.secundaria:hover,
+.secundaria:focus-visible {
+  color: var(--a-inverso);
+  border-color: var(--a-texto);
+}
+
+.secundaria:hover::before,
+.secundaria:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.secundaria:active::before {
+  transition-duration: 0.12s;
+}
+
+.seta {
+  flex: none;
+  transition: transform 0.46s var(--a-curva);
+}
+
+.secundaria:hover .seta[data-seta="direita"],
+.secundaria:focus-visible .seta[data-seta="direita"],
+.terciaria:hover .seta[data-seta="direita"] {
+  transform: translateX(4px);
+}
+
+.secundaria:hover .seta[data-seta="baixo"],
+.secundaria:focus-visible .seta[data-seta="baixo"],
+.terciaria:hover .seta[data-seta="baixo"] {
+  transform: translateY(3px);
+}
+
+/* ── terciária ────────────────────────────────────────────────────────── */
+
+.terciaria {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--a-texto);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--a-borda);
+  text-underline-offset: 6px;
+  white-space: nowrap;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.terciaria:hover {
+  text-decoration-color: var(--a-texto);
+}
+
+/* ── comum ────────────────────────────────────────────────────────────── */
+
+.leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaria,
+  .secundaria,
+  .secundaria::before,
+  .terciaria,
+  .seta,
+  .setaDiagonal {
+    transition-duration: 0.01ms;
+  }
+
+  .primaria:hover .setaDiagonal,
+  .primaria:focus-visible .setaDiagonal,
+  .secundaria:hover .seta,
+  .secundaria:focus-visible .seta,
+  .terciaria:hover .seta {
+    transform: none;
+  }
+}

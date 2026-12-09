@@ -14,12 +14,17 @@
  * - Sem jargão: o comprador é dono de empresa, não desenvolvedor.
  */
 
+import { WA_LANDING } from "@/lib/contact";
+
 /** Endereço da landing. Os antigos `/lp/*` redirecionam para cá (next.config.js). */
 export const LANDING_PATH = "/criacao-de-sites";
 
-/** Mensagem do CTA da abertura. A origem da campanha é anexada no clique. */
-export const WA_MESSAGE =
-  "Olá, Matheus! Vim pela página de criação de sites da Coded by M e quero um orçamento.";
+/**
+ * Mensagem dos CTAs de orçamento. A fonte é `WA_LANDING` (lib/contact.ts):
+ * todas as mensagens da landing moram lá. A origem da campanha, quando
+ * existe, é anexada no clique (lib/campaign.ts).
+ */
+export const WA_MESSAGE = WA_LANDING.orcamento;
 
 /* ── Metadados ───────────────────────────────────────────────────────────── */
 
@@ -47,11 +52,13 @@ export const HERO = {
   ctaEyebrow: "Fale direto comigo",
   cta: "Solicitar orçamento",
   ctaNote: "Abre o WhatsApp com a mensagem pronta. Valor e prazo fechados antes de começar.",
-  /** `id` = `data-cm-cta` do link (medição). */
-  links: [
-    { href: "#projetos", label: "Ver projetos", id: "lp-hero-projetos" },
-    { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
-  ],
+  /**
+   * Hierarquia de ações (2026-12-09): o secundário explora o portfólio; o
+   * terciário é o atalho para o investimento. `id` = `data-cm-cta` (medição;
+   * os ids não mudaram, para a série histórica continuar).
+   */
+  secundario: { href: "#projetos", label: "Conhecer projetos", id: "lp-hero-projetos" },
+  terciario: { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
   /** Cliente do palco: o único com resultado medido. */
   figureSlug: "machado-plataformas",
 } as const;

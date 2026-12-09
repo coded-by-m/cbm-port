@@ -82,6 +82,16 @@ não estão aprovados em lugar nenhum — e por isso não aparecem na seção.
 
 ## 4. O formulário da seção 08 não tem backend
 
+> **Atualização de 2026-12-09.** A rota existe (`app/api/lead/route.ts`), com validação no
+> servidor, verificação de origem, campo-armadilha, tempo mínimo, limite por IP e deduplicação.
+> **O que continua faltando é o DESTINO**: para onde o lead vai (e-mail, planilha, automação, o
+> próprio Coded Insights no futuro). Definir `LEAD_WEBHOOK_URL` (e, se o destino conferir,
+> `LEAD_WEBHOOK_SECRET`) na Vercel liga o modo `api` no build seguinte. Até lá o formulário abre o
+> WhatsApp com o resumo — o botão diz "Enviar pelo WhatsApp" e **não existe tela de sucesso**. O
+> evento `generate_lead` entrou em `lib/analytics.ts` e só dispara com a confirmação do servidor.
+> Limites conhecidos (limite por IP em memória, destino lento) estão em `docs/lp/medicao.md`, §3.
+> O texto abaixo é o registro original, de 2026-12-07.
+
 A seção 08 (The Final Statement, em `/lab/contato`) é o **primeiro formulário do
 repositório**. Até ela, a landing não tinha nenhum — e isso era deliberado: o comentário de
 `components/landing/Contact.tsx` (removido com a landing anterior em 08/12/2026) dizia que
@@ -142,3 +152,26 @@ os copia.
 A microcopy aprovada acompanha os dois, obrigatoriamente: *"Esses valores correspondem a projetos
 de escopo essencial. Cada proposta é personalizada de acordo com a complexidade, os objetivos e os
 recursos necessários para sua empresa."*
+
+---
+
+## 7. Rodada de refino e conversão (2026-12-09): o que depende de decisão
+
+| Pendência | Quem decide | Estado |
+|---|---|---|
+| **Destino do lead do formulário** (`LEAD_WEBHOOK_URL`) | Matheus | Sem destino, o formulário leva ao WhatsApp. Nada é simulado. |
+| **Copy do hero** — o briefing cita uma versão "original"; a página usa a aprovada em 08/12 | Matheus | Mantida a de 08/12. Divergência em `docs/lp/criacao-de-sites.md`. |
+| **"Ver investimento" no hero** — não está na hierarquia de CTAs do briefing | Matheus | Mantido como terciário. |
+| **`(origem: utm)` no fim da mensagem do WhatsApp** — o briefing pede mensagem sem identificadores "sem necessidade" | Matheus | Mantido: aparece só em visita vinda de anúncio e é a única ponte entre a campanha e a conversa. Sem ele, a planilha de leads não tem origem. |
+| **Barra do celular enquanto o aviso de cookies está aberto** | Matheus | A barra espera a decisão para não cobrir o aviso. Alternativa: empilhar a barra acima do aviso. |
+| **Configuração no Google Ads e no GA4** | Matheus (conta real) | **Bloqueia tráfego pago:** o projeto na Vercel não tem nenhuma variável de ambiente, então hoje nenhuma conversão chega ao Google Ads. Lista em `docs/lp/medicao.md`, §4. Nada foi alterado em conta. |
+| **Integração mínima no Coded Insights** (`lead_ref`, estágios, exportação) | Matheus | Proposta em `docs/lp/medicao.md`, §5. Não implementada. |
+| **Limite de envios compartilhado** (KV/Redis) | Matheus | Dependência nova; hoje é melhor esforço em memória. |
+| **Prazo 10/20 × 5/15 dias úteis** (item 2 deste documento) | Matheus | Continua aberto. Bloqueia anúncio que cite prazo. |
+| **6 das 11 respostas do FAQ** aguardam o Master estratégico (item 1) | Matheus | Continua aberto. |
+| **Termos do parcelamento** (item 3) | Matheus | Continua aberto. |
+| **Fotos da seção de processo** são provisórias | Matheus | Continua aberto. |
+| **Razão social e CNPJ** no rodapé (`LEGAL` em `lib/site.ts`) | Matheus | Sem os dois, a linha legal não aparece. Nada foi inventado. |
+
+Preços conferidos nesta rodada na landing: "a partir de R$ 800" (landing page) e "a partir de
+R$ 1.500" (site institucional). Nenhum valor foi alterado.

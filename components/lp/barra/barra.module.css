@@ -1,0 +1,70 @@
+/*
+ * Barra de conversão do celular. Regras de visibilidade em BarraMobile.tsx.
+ *
+ * z-index 150: acima das seções, abaixo da faixa de cookies (200) e do link
+ * "Pular para o conteúdo". Altura: 52px do botão + 8px em cima e embaixo, mais
+ * a área segura do aparelho. Sem vidro, sem sombra colorida, sem pulso.
+ */
+
+.barra {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .barra {
+    position: fixed;
+    z-index: 150;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    padding: 8px max(12px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-right));
+    background: rgb(var(--cbm-base));
+    border-top: 1px solid rgb(245 242 237 / 0.16);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 280ms;
+  }
+
+  .barra[data-visivel] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .botao {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+/* Rótulo + canal por extenso + seta medem 332px no tamanho cheio. Até
+   374px de tela o botão aperta o espaçamento; até 350px o canal por extenso
+   sai — o glifo do WhatsApp continua, e o nome do canal segue no texto para
+   leitor de tela. */
+@media (max-width: 374px) {
+  .botao {
+    gap: 10px;
+    padding: 0 18px;
+    letter-spacing: 0.09em;
+  }
+}
+
+@media (max-width: 350px) {
+  .botao > span[data-canal] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .barra[data-visivel] {
+    transition: none;
+  }
+}

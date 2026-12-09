@@ -18,6 +18,8 @@ export const META_PIXEL_ID =
  */
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined;
 export const GOOGLE_ADS_WA_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL || undefined;
+/** Rótulo da conversão "formulário recebido" (lead confirmado pelo servidor). */
+export const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || undefined;
 
 /** Chave do consentimento no localStorage e evento de mudança. */
 export const CONSENT_KEY = "cbm-cookie-consent";
@@ -28,14 +30,24 @@ export type ConsentValue = "granted" | "denied";
 /** Lê o consentimento salvo (só no client). */
 export function getConsent(): ConsentValue | null {
   if (typeof window === "undefined") return null;
-  const v = window.localStorage.getItem(CONSENT_KEY);
-  return v === "granted" || v === "denied" ? v : null;
+  try {
+    const v = window.localStorage.getItem(CONSENT_KEY);
+    return v === "granted" || v === "denied" ? v : null;
+  } catch {
+    // Armazenamento bloqueado (modo restrito, política do navegador): sem
+    // decisão registrada, nada de terceiros carrega.
+    return null;
+  }
 }
 
 /** Salva o consentimento e notifica os listeners (Analytics reage sem reload). */
 export function setConsent(value: ConsentValue) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(CONSENT_KEY, value);
+  try {
+    window.localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* sem armazenamento a decisão vale só para esta visita */
+  }
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 }
 
@@ -64,7 +76,38 @@ export type TrackName =
   /** Clique num botão de ação, vá ele para o WhatsApp, uma âncora ou outro lugar. */
   | "cta_click"
   /** Abertura do site no ar de um projeto (link que sai da página). */
-  | "project_open";
+  | "project_open"
+  /** Uma seção (`data-cm-section`) entrou na tela. Uma vez por página. */
+  | "section_view"
+  /** Uma pergunta do FAQ foi aberta. */
+  | "faq_expand"
+  /** O formulário secundário foi aberto ("Preencher formulário"). */
+  | "form_open"
+  /** Primeira interação com um campo do formulário. Uma vez por abertura. */
+  | "form_start"
+  /** O envio foi barrado pela validação, ou o servidor recusou. */
+  | "form_error"
+  /**
+   * O SERVIDOR confirmou o recebimento do formulário. Nunca no clique, nunca
+   * no envio: só depois da resposta de sucesso de `/api/lead`.
+   */
+  | "generate_lead";
+
+/**
+ * O que o site NÃO dispara, de propósito. São etapas que acontecem na
+ * conversa e no comercial, fora do navegador:
+ *
+ *   whatsapp_lead        conversa efetivamente iniciada e confirmada
+ *   qualify_lead         contato qualificado
+ *   proposal_sent        proposta enviada
+ *   close_convert_lead   projeto contratado
+ *   disqualify_lead      contato descartado
+ *
+ * Um clique no WhatsApp (`whatsapp_click`) não é uma conversa: a pessoa pode
+ * fechar o aplicativo sem enviar. Esses cinco entram por registro comercial
+ * (planilha/CRM) e, quando houver `gclid`, por importação de conversão
+ * offline. Ver docs/lp/medicao.md.
+ */
 
 export interface TrackParams {
   /** `data-cm-id` do link (hero, footer, floating…). Não é dado pessoal. */
@@ -79,6 +122,29 @@ export interface TrackParams {
   cta_id?: string;
   /** Para onde o botão leva: `whatsapp`, `anchor`, `internal` ou `external`. */
   cta_dest?: string;
+  /** O texto do botão, como o visitante leu. Nunca texto digitado por ele. */
+  cta_text?: string;
+  /** Onde o botão fica no layout: `header`, `hero`, `section`, `sticky-bar`, `closing`, `form`, `footer`. */
+  cta_location?: string;
+  /** `whatsapp` ou `form`. */
+  contact_channel?: string;
+  /** Só quando o próprio CTA já diz o serviço (ex.: `redesign`). */
+  service_type?: string;
+  /** Id da pergunta do FAQ (`01`…`11`). */
+  faq_id?: string;
+  /** Ids dos campos que falharam (`nome`, `whatsapp`…). Nunca o conteúdo. */
+  error_fields?: string;
+}
+
+/**
+ * Texto de botão seguro para a medição: uma linha, até 60 caracteres, e
+ * nada que pareça telefone ou e-mail (o link do rodapé mostra o número).
+ */
+export function safeLabel(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  const v = value.replace(/\s+/g, " ").trim().slice(0, 60);
+  if (!v || v.includes("@") || /\d{6,}/.test(v.replace(/[\s().+-]/g, ""))) return undefined;
+  return v;
 }
 
 /** Token do protocolo v1. Fora disto o coletor recusa o lote. */
@@ -131,6 +197,33 @@ export function insightsEventFor(
     if (section) properties.section_role = section;
     return { name: "custom_event", properties, urgency: "urgent" };
   }
+  // O tracker já mede as seções vistas por conta própria (`data-cm-section`).
+  if (name === "section_view") return null;
+  if (name === "generate_lead") {
+    // No protocolo do Insights o lead confirmado é o `form_submit` — que
+    // aqui só sai depois da confirmação do servidor.
+    const properties: Record<string, string> = { form_role: "lead" };
+    const formId = insightToken(params.form_id);
+    if (formId) properties.form_id = formId;
+    if (section) properties.section_role = section;
+    return { name: "form_submit", properties, urgency: "urgent" };
+  }
+  if (name === "form_start") {
+    // Evento canônico do Insights: entra em "intenção de contato". O tracker
+    // não o captura sozinho neste formulário (`data-cm-ignore`).
+    const properties: Record<string, string> = {};
+    const formId = insightToken(params.form_id);
+    if (formId) properties.form_id = formId;
+    if (section) properties.section_role = section;
+    return { name: "form_start", properties, urgency: "normal" };
+  }
+  if (name === "faq_expand" || name === "form_open" || name === "form_error") {
+    const properties: Record<string, string> = { name: name.replace("_", ".") };
+    const id = insightToken(name === "faq_expand" ? params.faq_id : params.form_id);
+    if (id) properties.element_id = id;
+    if (section) properties.section_role = section;
+    return { name: "custom_event", properties, urgency: "normal" };
+  }
   const project = insightToken(params.project);
   if (!project) return null;
   const properties: Record<string, string> = {
@@ -182,6 +275,13 @@ function emitInsights(event: InsightsEvent) {
   emit(event.name, event.properties, { urgency: event.urgency });
 }
 
+/** Só os parâmetros que existem: o GA4 não recebe chave com `undefined`. */
+function compact(params: Record<string, string | undefined>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(params)) if (v) out[k] = v;
+  return out;
+}
+
 function gtagEvent(name: string, params: Record<string, string>) {
   if (typeof window === "undefined") return;
   if (getConsent() !== "granted") return;
@@ -199,7 +299,17 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
   if (typeof window === "undefined") return;
   if (name === "whatsapp_click" || name === "email_click") {
     const location = event?.properties.element_id ?? "unknown";
-    gtagEvent(name, { location });
+    gtagEvent(
+      name,
+      compact({
+        location,
+        cta_id: insightToken(params.cta_id),
+        cta_location: insightToken(params.cta_location),
+        section_id: insightToken(params.section),
+        contact_channel: name === "whatsapp_click" ? "whatsapp" : "email",
+        service_type: insightToken(params.service_type),
+      }),
+    );
     if (name === "whatsapp_click" && getConsent() === "granted") {
       // Um clique no WhatsApp não é um lead: a pessoa pode não enviar a
       // mensagem. Por isso o GA4 recebe só `whatsapp_click` (acima) e a Meta
@@ -223,17 +333,82 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
   if (name === "cta_click") {
     const cta = event?.properties.element_id;
     if (!cta) return;
-    const dest = insightToken(params.cta_dest);
-    gtagEvent("cta_click", dest ? { cta_id: cta, cta_dest: dest } : { cta_id: cta });
+    gtagEvent(
+      "cta_click",
+      compact({
+        cta_id: cta,
+        cta_dest: insightToken(params.cta_dest),
+        cta_text: safeLabel(params.cta_text),
+        cta_location: insightToken(params.cta_location),
+        section_id: insightToken(params.section),
+        contact_channel: insightToken(params.contact_channel),
+        service_type: insightToken(params.service_type),
+      }),
+    );
+    return;
+  }
+  if (name === "section_view") {
+    const id = insightToken(params.section);
+    if (id) gtagEvent("section_view", { section_id: id });
+    return;
+  }
+  if (name === "faq_expand") {
+    gtagEvent("faq_expand", compact({ faq_id: insightToken(params.faq_id), section_id: insightToken(params.section) }));
+    return;
+  }
+  if (name === "form_open" || name === "form_start" || name === "form_error") {
+    gtagEvent(
+      name,
+      compact({
+        form_id: insightToken(params.form_id),
+        section_id: insightToken(params.section),
+        error_fields: insightToken(params.error_fields),
+      }),
+    );
+    return;
+  }
+  if (name === "generate_lead") {
+    gtagEvent(
+      "generate_lead",
+      compact({
+        form_id: insightToken(params.form_id),
+        section_id: insightToken(params.section),
+        contact_channel: "form",
+        service_type: insightToken(params.service_type),
+      }),
+    );
+    if (getConsent() === "granted") {
+      // Aqui sim é `Lead`: o servidor confirmou o recebimento.
+      window.fbq?.("track", "Lead", { content_name: "form" });
+      if (GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
+        window.gtag?.("event", "conversion", {
+          send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`,
+          transport_type: "beacon",
+        });
+      }
+    }
     return;
   }
   const project = event?.properties.element_id;
   if (project) gtagEvent(name === "project_open" ? "project_open" : "project_view", { project });
 }
 
+/** Contexto opcional de um clique: de onde ele veio no layout e o que dizia. */
+export interface ClickContext {
+  cta_id?: string;
+  cta_text?: string;
+  cta_location?: string;
+  service_type?: string;
+}
+
 /** Clique de contato. `location` é o `data-cm-id`, nunca o número ou o e-mail. */
-export function trackContact(kind: "whatsapp" | "email", location: string, section?: string) {
-  trackEvent(kind === "email" ? "email_click" : "whatsapp_click", { location, section });
+export function trackContact(
+  kind: "whatsapp" | "email",
+  location: string,
+  section?: string,
+  context: ClickContext = {},
+) {
+  trackEvent(kind === "email" ? "email_click" : "whatsapp_click", { location, section, ...context });
 }
 
 /** O tipo de contato de um link, ou null se não for contato. */
@@ -250,8 +425,14 @@ export function contactKind(href: string): "whatsapp" | "email" | null {
 }
 
 /** Clique num botão de ação. `id` é o `data-cm-cta`; `dest`, o tipo de destino. */
-export function trackCta(id: string, dest: string, section?: string) {
-  trackEvent("cta_click", { cta_id: id, cta_dest: dest, section });
+export function trackCta(id: string, dest: string, section?: string, context: ClickContext = {}) {
+  trackEvent("cta_click", {
+    ...context,
+    cta_id: id,
+    cta_dest: dest,
+    section,
+    contact_channel: dest === "whatsapp" ? "whatsapp" : undefined,
+  });
 }
 
 /** Abertura do site no ar de um projeto, a partir de um link da página. */

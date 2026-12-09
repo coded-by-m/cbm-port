@@ -312,28 +312,6 @@
   align-items: flex-start;
   gap: clamp(16px, 1.6vw, 22px);
 }
-.cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 50px;
-  padding: 0 28px;
-  background: var(--pc-warm);
-  color: rgb(var(--cbm-raised));
-  font-family: "Satoshi", sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background-color 0.25s ease;
-}
-.cta:hover {
-  background: var(--pc-white);
-}
-.cta:focus-visible {
-  outline: 2px solid var(--pc-sinal);
-  outline-offset: 3px;
-}
 .nota {
   margin: 0;
   max-width: 46ch;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalStatement, type Estado } from "@/components/lab/contato/FinalStatement";
 import { FinalStatementV2 } from "@/components/lab/contato/v2/FinalStatementV2";
+import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { DEPENDENCIAS } from "@/components/lab/contato/dados";
 import s from "./page.module.css";
 
@@ -21,6 +22,11 @@ const ESTADOS: { id: Estado; rotulo: string; nota: string }[] = [
  */
 const VERSOES = [
   {
+    id: "v3",
+    rotulo: "V3 · Conversational Edition",
+    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário recolhido (?aberto=1 abre, ?modo=api simula destino ligado)",
+  },
+  {
     id: "v2",
     rotulo: "V2 · Refinamento premium",
     nota: "campo em escala de manchete, chapa off-white no tipo de projeto, WhatsApp dentro da grade",
@@ -38,7 +44,8 @@ type VersaoId = (typeof VERSOES)[number]["id"];
  * Creative Playground da seção 08 (The Final Statement). Herda o noindex
  * de `app/lab/layout.tsx`.
  *
- *   ?v=v2|v1                                    troca de composição (V2 é o padrão)
+ *   ?v=v3|v2|v1                                 troca de composição (V3 é o padrão)
+ *   ?aberto=1 · ?modo=api                       só na V3: formulário aberto; destino de leads ligado
  *   ?estado=erro|sem-backend|enviando|sucesso   força um estado
  *   ?static=1                                   sem a revelação de entrada
  *   ?clean=1                                    sem o dossiê e sem as barras
@@ -55,7 +62,7 @@ export default function ContatoLabPage({
   const limpo = um("clean") === "1";
   const estatico = um("static") === "1";
   const estado: Estado = ESTADOS.find((e) => e.id === um("estado"))?.id ?? "inicial";
-  const versao: VersaoId = VERSOES.find((v) => v.id === um("v"))?.id ?? "v2";
+  const versao: VersaoId = VERSOES.find((v) => v.id === um("v"))?.id ?? "v3";
 
   const link = (p: Partial<{ v: string; estado: string }>) => {
     const q = new URLSearchParams();
@@ -108,7 +115,16 @@ export default function ContatoLabPage({
       {/* `onEnviar` NÃO é passada: sem backend, o componente nunca mostra
           sucesso por conta própria. O estado forçado acima serve só para
           inspeção visual aqui no playground. */}
-      <Secao estatico={estatico} estadoInicial={estado} />
+      {versao === "v3" ? (
+        <FinalStatementV3
+          estatico={estatico}
+          abertoInicial={um("aberto") === "1" || estado !== "inicial"}
+          modo={um("modo") === "api" ? "api" : "whatsapp"}
+          estadoInicial={estado === "sem-backend" ? "encaminhado" : estado}
+        />
+      ) : (
+        <Secao estatico={estatico} estadoInicial={estado} />
+      )}
 
       {!limpo && (
         <section className={s.dossie}>

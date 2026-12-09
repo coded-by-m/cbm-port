@@ -71,7 +71,13 @@ test("o clique no CTA sai separado do clique no WhatsApp", () => {
   withAds.trackCta("lp-hero", "whatsapp");
   assert.deepEqual(
     calls.filter((c) => c[0] === "event"),
-    [["event", "cta_click", { cta_id: "lp-hero", cta_dest: "whatsapp", transport_type: "beacon" }]],
+    [
+      [
+        "event",
+        "cta_click",
+        { cta_id: "lp-hero", cta_dest: "whatsapp", contact_channel: "whatsapp", transport_type: "beacon" },
+      ],
+    ],
   );
 });
 
@@ -103,4 +109,141 @@ test("outro evento não vira conversão", () => {
   const calls = stubWindow("granted");
   withAds.trackEvent("email_click", { location: "footer" });
   assert.equal(conversions(calls).length, 0);
+});
+
+// ── Taxonomia de 2026-12-09: CTAs com contexto, FAQ, formulário e lead ──────
+
+test("o clique no CTA leva texto, lugar, seção e serviço, sem dado pessoal", () => {
+  const calls = stubWindow("granted");
+  withAds.trackCta("lp-percepcao", "whatsapp", "percepcao", {
+    cta_text: "Quero melhorar meu site",
+    cta_location: "section",
+    service_type: "redesign",
+  });
+  assert.deepEqual(calls.filter((c) => c[0] === "event"), [
+    [
+      "event",
+      "cta_click",
+      {
+        cta_id: "lp-percepcao",
+        cta_dest: "whatsapp",
+        cta_text: "Quero melhorar meu site",
+        cta_location: "section",
+        section_id: "percepcao",
+        contact_channel: "whatsapp",
+        service_type: "redesign",
+        transport_type: "beacon",
+      },
+    ],
+  ]);
+});
+
+test("o texto de um botão que mostra telefone ou e-mail não vai para a medição", () => {
+  assert.equal(withAds.safeLabel("+55 48 99991-6638"), undefined);
+  assert.equal(withAds.safeLabel("fale@exemplo.com"), undefined);
+  assert.equal(withAds.safeLabel("  Solicitar   orçamento 	 pelo WhatsApp "), "Solicitar orçamento pelo WhatsApp");
+});
+
+test("o lead só existe quando generate_lead é chamado: clique e abertura não geram", () => {
+  const calls = stubWindow("granted");
+  const meta = [];
+  globalThis.window.fbq = (...args) => meta.push(args);
+  withAds.trackEvent("whatsapp_click", { location: "lp-final" });
+  withAds.trackEvent("form_open", { form_id: "orcamento", section: "contato" });
+  withAds.trackEvent("form_start", { form_id: "orcamento", section: "contato" });
+  withAds.trackEvent("form_error", { form_id: "orcamento", section: "contato", error_fields: "nome.whatsapp" });
+  assert.equal(calls.filter((c) => c[1] === "generate_lead").length, 0);
+  assert.equal(meta.filter((m) => m[1] === "Lead").length, 0);
+  withAds.trackEvent("generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" });
+  assert.deepEqual(
+    calls.filter((c) => c[1] === "generate_lead"),
+    [
+      [
+        "event",
+        "generate_lead",
+        {
+          form_id: "orcamento",
+          section_id: "contato",
+          contact_channel: "form",
+          service_type: "landing",
+          transport_type: "beacon",
+        },
+      ],
+    ],
+  );
+  assert.equal(meta.filter((m) => m[1] === "Lead").length, 1);
+});
+
+test("sem consentimento, formulário e FAQ não chegam ao GA4", () => {
+  const calls = stubWindow("denied");
+  withAds.trackEvent("form_open", { form_id: "orcamento" });
+  withAds.trackEvent("faq_expand", { faq_id: "03", section: "perguntas" });
+  withAds.trackEvent("generate_lead", { form_id: "orcamento" });
+  withAds.trackEvent("section_view", { section: "hero" });
+  assert.equal(calls.length, 0);
+});
+
+test("o Insights recebe FAQ e formulário como eventos nomeados, e o lead como form_submit", () => {
+  assert.deepEqual(withAds.insightsEventFor("faq_expand", { faq_id: "03", section: "perguntas" }), {
+    name: "custom_event",
+    properties: { name: "faq.expand", element_id: "03", section_role: "perguntas" },
+    urgency: "normal",
+  });
+  assert.deepEqual(withAds.insightsEventFor("form_open", { form_id: "orcamento", section: "contato" }), {
+    name: "custom_event",
+    properties: { name: "form.open", element_id: "orcamento", section_role: "contato" },
+    urgency: "normal",
+  });
+  assert.deepEqual(withAds.insightsEventFor("generate_lead", { form_id: "orcamento", section: "contato" }), {
+    name: "form_submit",
+    properties: { form_role: "lead", form_id: "orcamento", section_role: "contato" },
+    urgency: "urgent",
+  });
+  // As seções o tracker mede sozinho: o site não duplica.
+  assert.equal(withAds.insightsEventFor("section_view", { section: "hero" }), null);
+});
+
+test("form_start vai ao Insights como evento canônico, com o id do formulário", () => {
+  assert.deepEqual(withAds.insightsEventFor("form_start", { form_id: "orcamento", section: "contato" }), {
+    name: "form_start",
+    properties: { form_id: "orcamento", section_role: "contato" },
+    urgency: "normal",
+  });
+});
+
+test("tudo que vai ao Insights usa só nomes e propriedades que o coletor aceita", () => {
+  // O coletor recusa o LOTE inteiro por uma propriedade fora da lista.
+  const porEvento = {
+    whatsapp_click: ["element_id", "element_role", "section_role", "section_id"],
+    email_click: ["element_id", "element_role", "section_role", "section_id"],
+    custom_event: ["name", "element_id", "section_role", "section_id"],
+    form_start: ["form_id", "form_role", "section_role", "section_id"],
+    form_submit: ["form_id", "form_role", "section_role", "section_id"],
+  };
+  const token = /^[A-Za-z0-9_.:-]{1,120}$/;
+  const nomeCustom = /^[a-z0-9]+([.:-][a-z0-9_]+)+$/;
+  const amostras = [
+    ["whatsapp_click", { location: "lp-hero", section: "hero", cta_text: "Solicitar orçamento", service_type: "redesign" }],
+    ["cta_click", { cta_id: "lp-hero-projetos", cta_dest: "anchor", section: "hero", cta_text: "Conhecer projetos" }],
+    ["faq_expand", { faq_id: "03", section: "perguntas" }],
+    ["form_open", { form_id: "orcamento", section: "contato" }],
+    ["form_start", { form_id: "orcamento", section: "contato" }],
+    ["form_error", { form_id: "orcamento", section: "contato", error_fields: "nome.whatsapp" }],
+    ["generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" }],
+    ["project_open", { project: "machado-plataformas", section: "projetos" }],
+  ];
+  for (const [nome, params] of amostras) {
+    const ev = withAds.insightsEventFor(nome, params);
+    assert.ok(ev, nome);
+    const permitidas = porEvento[ev.name];
+    assert.ok(permitidas, `${nome} virou ${ev.name}, que o coletor não conhece`);
+    for (const [k, v] of Object.entries(ev.properties)) {
+      assert.ok(permitidas.includes(k), `${nome}: propriedade ${k} não é aceita em ${ev.name}`);
+      assert.match(v, token, `${nome}: valor de ${k}`);
+    }
+    if (ev.name === "custom_event") {
+      assert.match(ev.properties.name, nomeCustom, nome);
+      assert.ok(ev.properties.name.length >= 3 && ev.properties.name.length <= 64);
+    }
+  }
 });

@@ -313,7 +313,10 @@ export function EditorialTechnology({
           <div className={s.chapas}>
             {[INSIGHTS_TELAS[0], INSIGHTS_TELAS[2], INSIGHTS_TELAS[1]].map((tela, i) => (
               <div className={s.chapa} key={tela.id} data-chapa data-plano={i}>
-                <TelaInsights tela={tela} prioritaria={i === 1} />
+                {/* Sem `prioritaria`: na landing esta seção fica a milhares de
+                    pixels da primeira tela. O carregamento tardio do navegador
+                    busca a imagem antes de ela entrar na tela. */}
+                <TelaInsights tela={tela} />
               </div>
             ))}
           </div>

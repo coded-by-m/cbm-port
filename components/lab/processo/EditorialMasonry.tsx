@@ -166,7 +166,10 @@ export function EditorialMasonry({
                   width={etapa.width}
                   height={etapa.height}
                   alt={etapa.alt}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  /* Todas tardias, inclusive a primeira: na landing a seção
+                     fica muito abaixo da primeira tela e não deve disputar a
+                     rede com o hero. O navegador busca antes de entrar na tela. */
+                  loading="lazy"
                   decoding="async"
                 />
               </figure>

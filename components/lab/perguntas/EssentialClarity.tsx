@@ -3,6 +3,7 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { trackEvent } from "@/lib/analytics";
 import { BLOCO, PERGUNTAS, VALORES } from "./dados";
 import s from "./perguntas.module.css";
 
@@ -132,7 +133,11 @@ export function EssentialClarity({
                       id={`p07-botao-${p.id}`}
                       aria-expanded={abertaAqui}
                       aria-controls={`p07-resposta-${p.id}`}
-                      onClick={() => setAberta(abertaAqui ? null : p.id)}
+                      onClick={() => {
+                        setAberta(abertaAqui ? null : p.id);
+                        // Só a abertura conta; fechar não é interesse novo.
+                        if (!abertaAqui) trackEvent("faq_expand", { faq_id: p.index, section: secao });
+                      }}
                       onKeyDown={navegar}
                     >
                       <span className={s.index} aria-hidden>

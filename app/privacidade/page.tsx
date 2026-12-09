@@ -48,7 +48,8 @@ export default function PrivacidadePage() {
         </section>
       ))}
 
-      <section>
+      {/* `#cookies`: alvo de "Preferências de cookies" nos rodapés. */}
+      <section id="cookies" style={{ scrollMarginTop: 96 }}>
         <h2 style={PROSE_H2}>{PRIVACY_CHOICE_HEADING}</h2>
         <p style={PROSE_P}>{PRIVACY_CHOICE_TEXT}</p>
         <ConsentChoice />

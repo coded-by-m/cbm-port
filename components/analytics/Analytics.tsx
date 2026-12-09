@@ -10,6 +10,7 @@ import {
   CONSENT_EVENT,
   getConsent,
   contactKind,
+  safeLabel,
   trackContact,
   trackCta,
   trackEvent,
@@ -82,15 +83,23 @@ export function Analytics() {
       last = { key, at: now };
       const section =
         link.closest("[data-cm-section]")?.getAttribute("data-cm-section") ?? undefined;
+      // Contexto do clique, todo vindo de atributos e do texto do próprio
+      // botão — nunca de algo que o visitante digitou.
+      const context = {
+        cta_id: cta ?? undefined,
+        cta_text: safeLabel(link.getAttribute("data-cm-label") ?? link.textContent),
+        cta_location: link.getAttribute("data-cm-place") ?? "section",
+        service_type: link.getAttribute("data-cm-service") ?? undefined,
+      };
       if (cta) {
         const dest =
           kind ?? (href.startsWith("#") ? "anchor" : /^https?:/.test(href) ? "external" : "internal");
-        trackCta(cta, dest, section);
+        trackCta(cta, dest, section, context);
       }
       if (project) trackProjectOpen(project, section);
       if (!kind) return;
       const location = link.getAttribute("data-cm-id") ?? section ?? "unknown";
-      trackContact(kind, location, section);
+      trackContact(kind, location, section, context);
       if (tracked) e.stopPropagation();
     };
     const onSubmit = (e: Event) => {
@@ -99,6 +108,11 @@ export function Analytics() {
       if (form.getAttribute("role") === "search" || form.querySelector('input[type="password"]')) {
         return;
       }
+      // `data-cm-manual`: o formulário relata os próprios eventos (abriu,
+      // começou, errou, lead confirmado). Sem isto, toda tentativa de envio
+      // — inclusive a barrada pela validação — contava como `form_submit`,
+      // e um envio inválido passava por lead.
+      if (form.hasAttribute("data-cm-manual")) return;
       trackEvent("form_submit", {
         form_id: form.getAttribute("data-cm-id") || form.id || form.getAttribute("name") || undefined,
         form_role: form.getAttribute("data-cm-role") || undefined,
@@ -128,6 +142,34 @@ export function Analytics() {
       window.removeEventListener("submit", onSubmit, true);
     };
   }, []);
+
+  // `section_view` para o GA4: cada seção marcada conta uma vez por página,
+  // quando cruza a linha do meio da tela (o `rootMargin` encolhe a área de
+  // observação até essa linha — vale igual para seção curta e para seção de
+  // 3.000px). Um observador só, sem listener de rolagem. O Coded Insights já
+  // mede seções por conta própria; aqui é só o GA4, e só com consentimento
+  // (o `trackEvent` barra sem ele).
+  useEffect(() => {
+    if (consent !== "granted") return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-cm-section]"));
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+    const seen = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.getAttribute("data-cm-section");
+          io.unobserve(entry.target);
+          if (!id || seen.has(id)) continue;
+          seen.add(id);
+          trackEvent("section_view", { section: id });
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [consent, pathname]);
 
   // `?debug_mode=true` liga o DebugView do GA4 depois do consentimento,
   // sem mudar o HTML do servidor. O gtag chega depois do script, então
