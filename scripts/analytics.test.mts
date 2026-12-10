@@ -293,3 +293,51 @@ test("generate_lead leva canal e serviço, e nunca um dado do visitante", () => 
     transport_type: "beacon",
   });
 });
+
+/** Pote de cookies mínimo: nome + domínio, apaga quando expira no passado. */
+function stubCookies(hostname, inicial) {
+  const pote = new Map(inicial.map(([nome, dominio]) => [`${nome}|${dominio}`, nome]));
+  globalThis.document = {
+    get cookie() {
+      return [...pote.values()].map((n) => `${n}=1`).join("; ");
+    },
+    set cookie(linha) {
+      const [par, ...attrs] = linha.split(";").map((s) => s.trim());
+      const nome = par.split("=")[0];
+      const dominio = attrs.find((a) => a.startsWith("domain="))?.slice(7) ?? hostname;
+      if (attrs.some((a) => a.startsWith("expires=") && a.includes("1970"))) pote.delete(`${nome}|${dominio}`);
+      else pote.set(`${nome}|${dominio}`, nome);
+    },
+  };
+  globalThis.window = {
+    location: { hostname },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    dispatchEvent: () => {},
+  };
+  globalThis.CustomEvent ??= class extends Event {
+    constructor(type, init) {
+      super(type);
+      this.detail = init?.detail;
+    }
+  };
+  return pote;
+}
+
+test("revogar apaga os cookies do GA4, do Google Ads e da Meta, inclusive no domínio-raiz", () => {
+  const pote = stubCookies("www.codedbym.com", [
+    ["_ga", ".codedbym.com"],
+    ["_ga_Q83X8CQL3X", ".codedbym.com"],
+    ["_gcl_au", ".codedbym.com"],
+    ["_fbp", ".codedbym.com"],
+    ["_gid", "www.codedbym.com"],
+    ["preferencia-propria", "www.codedbym.com"],
+  ]);
+  withAds.setConsent("denied");
+  assert.deepEqual([...pote.values()], ["preferencia-propria"]);
+});
+
+test("aceitar não apaga cookie nenhum", () => {
+  const pote = stubCookies("www.codedbym.com", [["_ga", ".codedbym.com"], ["_fbp", ".codedbym.com"]]);
+  withAds.setConsent("granted");
+  assert.equal(pote.size, 2);
+});

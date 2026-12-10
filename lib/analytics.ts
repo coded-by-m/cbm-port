@@ -40,6 +40,45 @@ export function getConsent(): ConsentValue | null {
   }
 }
 
+/**
+ * Cookies de medição de terceiros: GA4 (`_ga`, `_ga_<ID>`, `_gid`, `_gat`),
+ * vinculador de conversões do Google Ads (`_gcl_*`) e pixel da Meta
+ * (`_fbp`, `_fbc`). O Coded Insights é primeira parte e não grava cookie.
+ */
+const COOKIE_DE_TERCEIRO = /^(_ga|_gid|_gat|_gcl_|_fbp$|_fbc$)/;
+
+/**
+ * Revogar tem de apagar o que o aceite gravou. Medido em 2026-12-10: depois
+ * de "Recusar cookies" na /privacidade, `_ga`, `_ga_<ID>` e `_fbp` seguiam
+ * no navegador. O gtag grava no domínio-raiz (`.codedbym.com`), então a
+ * expiração vai para o host e para cada domínio-pai.
+ */
+function apagarCookiesDeTerceiros() {
+  // O gtag já carregado regravava `_ga_<ID>` no descarregamento do reload
+  // (medido em 2026-12-10). A flag oficial de opt-out corta envio e escrita
+  // de cookie nesta página; o `consent update` cobre o armazenamento do Ads.
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
+  window.gtag?.("consent", "update", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  const nomes = document.cookie
+    .split(";")
+    .map((par) => par.split("=")[0]?.trim())
+    .filter((nome): nome is string => Boolean(nome && COOKIE_DE_TERCEIRO.test(nome)));
+  if (!nomes.length) return;
+  const partes = window.location.hostname.split(".");
+  const dominios = [""];
+  for (let i = 0; i < partes.length - 1; i++) dominios.push(`; domain=.${partes.slice(i).join(".")}`);
+  for (const nome of nomes) {
+    for (const dominio of dominios) {
+      document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio}`;
+    }
+  }
+}
+
 /** Salva o consentimento e notifica os listeners (Analytics reage sem reload). */
 export function setConsent(value: ConsentValue) {
   if (typeof window === "undefined") return;
@@ -48,6 +87,7 @@ export function setConsent(value: ConsentValue) {
   } catch {
     /* sem armazenamento a decisão vale só para esta visita */
   }
+  if (value === "denied") apagarCookiesDeTerceiros();
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 }
 
