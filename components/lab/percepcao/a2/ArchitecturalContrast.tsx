@@ -3,6 +3,7 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { NexaQuadro } from "../nexa/NexaQuadro";
 import { NexaConvencional } from "../nexa/NexaConvencional";
@@ -54,7 +55,7 @@ export function ArchitecturalContrast({
         duration: 1.2,
         ease: "power3.inOut",
         stagger: 0.035,
-        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        scrollTrigger: entrada(el, "top 85%"),
       });
 
       gsap.from(el.querySelectorAll("[data-linha] > span"), {
@@ -62,7 +63,7 @@ export function ArchitecturalContrast({
         duration: 1.05,
         ease: "power3.out",
         stagger: 0.08,
-        scrollTrigger: { trigger: el, start: "top 78%", once: true },
+        scrollTrigger: entrada(el, "top 78%"),
       });
 
       gsap.from(el.querySelectorAll("[data-sobe]"), {
@@ -71,7 +72,7 @@ export function ArchitecturalContrast({
         duration: 0.8,
         ease: "power2.out",
         stagger: 0.07,
-        scrollTrigger: { trigger: el, start: "top 72%", once: true },
+        scrollTrigger: entrada(el, "top 72%"),
       });
 
       /* A lâmina NÃO entra animada, de propósito. Ela é a superfície de onde
@@ -85,7 +86,7 @@ export function ArchitecturalContrast({
           duration: 1.15,
           delay: 0.18 + i * 0.12,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: el.querySelector("[data-comparacao]"), start: "top 84%", once: true },
+          scrollTrigger: entrada(el.querySelector("[data-comparacao]"), "top 84%"),
         });
       });
 
@@ -110,7 +111,7 @@ export function ArchitecturalContrast({
         duration: 0.7,
         ease: "power2.out",
         stagger: 0.09,
-        scrollTrigger: { trigger: el.querySelector("[data-carimbo]"), start: "top 92%", once: true },
+        scrollTrigger: entrada(el.querySelector("[data-carimbo]"), "top 92%"),
       });
     }, el);
 

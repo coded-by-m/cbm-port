@@ -4,6 +4,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "r
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SetaDiagonal, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
@@ -134,7 +135,7 @@ export function FinalStatementV3({
         duration: 0.9,
         ease: "power3.out",
         stagger: 0.06,
-        scrollTrigger: { trigger: el, start: "top 72%", once: true },
+        scrollTrigger: entrada(el, "top 72%"),
       });
       gsap.from(el.querySelectorAll("[data-entra]"), {
         y: 18,
@@ -142,14 +143,14 @@ export function FinalStatementV3({
         duration: 0.8,
         ease: "power3.out",
         stagger: 0.09,
-        scrollTrigger: { trigger: el, start: "top 72%", once: true },
+        scrollTrigger: entrada(el, "top 72%"),
       });
       gsap.from(el.querySelectorAll("[data-assina]"), {
         opacity: 0,
         y: 24,
         duration: 1,
         ease: "power3.out",
-        scrollTrigger: { trigger: el.querySelector("[data-rodape]"), start: "top 88%", once: true },
+        scrollTrigger: entrada(el.querySelector("[data-rodape]"), "top 88%"),
       });
     }, el);
 

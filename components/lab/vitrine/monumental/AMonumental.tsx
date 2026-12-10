@@ -27,8 +27,24 @@ import s from "./monumental.module.css";
  * Recalcula quando a fonte carrega e quando o palco muda de tamanho.
  */
 
+/**
+ * Pastas de `public/cases/` que têm as variantes leves das capturas
+ * (`desktop-top-720.webp` e `mobile-top.webp`), geradas por
+ * `scripts/variantes-vitrine.py`. Sem elas o celular baixava a captura de
+ * 1440px para mostrar em ~330px. Projeto novo na vitrine: rodar o script e
+ * acrescentar a pasta aqui — fora da lista ele só usa as capturas inteiras.
+ */
+const COM_LEVES = new Set(["nord-arch", "machado", "stige"]);
+const pastaDe = (caminho: string) => caminho.split("/").slice(-2, -1)[0];
+
 function Palco({ p, i }: { p: Peca; i: number }) {
   const id = `monumental-${p.slug}`;
+  const leve = COM_LEVES.has(pastaDe(p.quadro));
+  const quadros = [
+    leve && `${p.quadro.replace(/\.webp$/, "-720.webp")} 720w`,
+    (leve || p.quadro2x) && `${p.quadro} 1440w`,
+    p.quadro2x && `${p.quadro2x} 2880w`,
+  ].filter(Boolean);
   return (
     <article className={s.palco} data-muro="" data-lado={i % 2 ? "esquerda" : "direita"} aria-labelledby={id}>
       <p className={s.palavra} aria-hidden data-palavra>
@@ -39,16 +55,16 @@ function Palco({ p, i }: { p: Peca; i: number }) {
         <figure className={s.computador}>
           <img
             src={p.quadro}
-            srcSet={p.quadro2x ? `${p.quadro} 1440w, ${p.quadro2x} 2880w` : undefined}
+            srcSet={quadros.length ? quadros.join(", ") : undefined}
             sizes="(max-width: 900px) 84vw, 58vw"
             width={1440}
             height={900}
             alt={`Primeira tela do site ${p.nome} no computador`}
-            loading={i === 0 ? "eager" : "lazy"}
-            /* O primeiro palco carrega cedo para já estar pronto quando o
-               "Conhecer projetos" do hero rola até aqui, mas fica abaixo da
-               dobra: prioridade baixa para não disputar a rede com o hero. */
-            fetchPriority={i === 0 ? "low" : undefined}
+            /* Todos preguiçosos, inclusive o primeiro: ele fica a mais de
+               uma tela do alto e, carregado cedo, disputava a rede com o
+               hero (150 KB antes do título aparecer, medido no celular). O
+               navegador começa a baixar bem antes de a seção entrar. */
+            loading="lazy"
             decoding="async"
           />
         </figure>
@@ -56,6 +72,8 @@ function Palco({ p, i }: { p: Peca; i: number }) {
           <figure className={s.celular}>
             <img
               src={p.celular}
+              srcSet={leve ? `${p.celular.replace("@2x", "")} 390w, ${p.celular} 780w` : undefined}
+              sizes={leve ? "(max-width: 900px) 23vw, 14vw" : undefined}
               width={780}
               height={1688}
               alt={`Primeira tela do site ${p.nome} no celular`}

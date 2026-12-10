@@ -305,6 +305,12 @@ export const DEPENDENCIAS = [
  * legenda na página diz isso em voz alta — captura sem procedência não é
  * demonstração, é enfeite.
  *
+ * Em 10/12/2026 a tela de origem do tráfego ganhou uma segunda tarja: os
+ * rótulos das duas páginas de entrada no pé do diagrama (caminhos que só
+ * existem no site desse cliente e o identificavam) foram apagados no
+ * arquivo. Nenhum número mudou. Numa captura nova, mascarar também os
+ * caminhos das páginas, não só o nome e o domínio.
+ *
  * As três são a mesma moldura, porque são a mesma janela do mesmo painel.
  * A proporção da composição saiu daqui, e não o contrário.
  *

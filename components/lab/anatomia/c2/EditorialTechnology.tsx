@@ -3,6 +3,7 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import {
   ATENDIMENTO,
   BLOCO_1,
@@ -68,11 +69,7 @@ export function EditorialTechnology({
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      const quando = (alvo: Element | null, start = "top 80%") => ({
-        trigger: alvo ?? el,
-        start,
-        once: true,
-      });
+      const quando = (alvo: Element | null, start = "top 80%") => entrada(alvo ?? el, start);
 
       gsap.from(el.querySelectorAll("[data-linha] > span"), {
         yPercent: 110,

@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import { FEATURED, SECONDARY, type Voice } from "./voices";
 import s from "./editorial-voices.module.css";
 
@@ -54,7 +55,7 @@ export function EditorialVoices({
         const blocks = group.querySelectorAll("[data-ev-block]");
         const stars = group.querySelectorAll("[data-ev-star]");
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: group, start: "top 86%", once: true },
+          scrollTrigger: entrada(group, "top 86%"),
           defaults: { clearProps: "transform,opacity" },
         });
         // Régua desenha da esquerda, a aspa sobe, o texto chega atrás, e as

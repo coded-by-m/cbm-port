@@ -57,6 +57,19 @@
   padding-inline: var(--pad);
 }
 
+/* A seção anterior termina num bloco do mesmo papel: sem este fio as duas
+   se fundiam e o "Nosso processo" parecia continuação do pilar 05. O fio
+   tem a largura da coluna desta seção. */
+.wrap:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: max(var(--pad), calc((100% - var(--medida)) / 2 + var(--pad)));
+  right: max(var(--pad), calc((100% - var(--medida)) / 2 + var(--pad)));
+  height: 1px;
+  background: var(--fio);
+}
+
 /* ---------------- Cabeçalho ---------------- */
 
 /*

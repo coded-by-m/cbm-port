@@ -229,7 +229,10 @@ export function TelaInsights({
         { "--foco-x": `${tela.foco.x}px`, "--foco-y": `${tela.foco.y}px` } as React.CSSProperties
       }
     >
-      <div className={s.telaQuadro}>
+      {/* No celular este quadro rola para o lado e o navegador o põe na
+          ordem do teclado: sem papel e nome, o leitor de tela parava num
+          elemento mudo. */}
+      <div className={s.telaQuadro} role="group" aria-label="Captura do painel Coded Insights. No celular, rola para o lado.">
         {["tl", "tr", "bl", "br"].map((c) => (
           <span key={c} className={s.marca} data-canto={c} aria-hidden />
         ))}

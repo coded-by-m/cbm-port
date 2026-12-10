@@ -3,6 +3,7 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import { trackEvent } from "@/lib/analytics";
 import { BLOCO, PERGUNTAS, VALORES } from "./dados";
 import s from "./perguntas.module.css";
@@ -64,7 +65,7 @@ export function EssentialClarity({
         duration: 0.7,
         ease: "power3.out",
         stagger: 0.1,
-        scrollTrigger: { trigger: el, start: "top 76%", once: true },
+        scrollTrigger: entrada(el, "top 76%"),
       });
     }, el);
 
@@ -140,9 +141,10 @@ export function EssentialClarity({
                       }}
                       onKeyDown={navegar}
                     >
-                      <span className={s.index} aria-hidden>
-                        {p.index}
-                      </span>
+                      {/* O número vem pelo CSS (`content`): no texto do
+                          título ele grudava na pergunta ("01Quanto custa…")
+                          para buscador e para quem copia o título. */}
+                      <span className={s.index} data-n={p.index} aria-hidden />
                       <span className={s.pergunta}>{p.q}</span>
                       {/* Mais e menos desenhados com dois traços: a barra
                           vertical encolhe a zero quando abre. Sem ícone de

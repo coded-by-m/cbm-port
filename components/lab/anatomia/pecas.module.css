@@ -190,6 +190,14 @@
   letter-spacing: -0.03em;
   color: var(--ev-tinta);
 }
+/* Lado a lado, cada coluna tem ~10,9vw úteis e "94/100" mede 5,66 corpos:
+   no corpo de cima o número passava da coluna e saía da seção (55px a
+   1440). Este corpo é o maior que cabe, de 901 a 2560. */
+@media (min-width: 901px) {
+  .indicadorValor {
+    font-size: clamp(17px, 1.85vw, 35px);
+  }
+}
 .indicadorNota {
   margin: 0;
   font-family: "Satoshi", sans-serif;

@@ -196,7 +196,10 @@
   color: var(--tinta-index);
   font-variant-numeric: tabular-nums;
   transition: color 160ms ease;
+  /* A largura que a resposta usa como recuo (ver `.resposta`). */
+  min-width: 17px;
 }
+.index::before { content: attr(data-n); }
 .item[data-aberta] .index { color: var(--sinal); }
 
 .pergunta {
@@ -289,7 +292,10 @@
    numeração: é o recuo que diz "isto pertence àquela linha". */
 .resposta {
   margin: 0 0 clamp(14px, 1.4vw, 18px);
-  padding-left: calc(2ch + clamp(14px, 1.6vw, 24px));
+  /* A numeração tem 17px (dois algarismos de 11px espaçados) e a calha do
+     gatilho vem depois. Antes o recuo era `2ch` medido na letra da resposta,
+     maior que a da numeração: a resposta nascia 4px à direita da pergunta. */
+  padding-left: calc(17px + clamp(14px, 1.6vw, 24px));
   max-width: 62ch;
   font-family: "Satoshi", sans-serif;
   font-size: clamp(14px, 1.05vw, 15.5px);
@@ -316,7 +322,7 @@
  */
 .valores {
   margin: 0 0 clamp(16px, 1.6vw, 22px);
-  margin-left: calc(2ch + clamp(14px, 1.6vw, 24px));
+  margin-left: calc(17px + clamp(14px, 1.6vw, 24px));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;

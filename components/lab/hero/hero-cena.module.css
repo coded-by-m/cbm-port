@@ -103,8 +103,15 @@
   color: #fff;
 }
 
+/* Cada parte fica inteira numa linha, mas não é obrigada a isso: se o
+   leitor aumentar o espaçamento do texto (WCAG 1.4.12) e a parte passar da
+   coluna, ela quebra em vez de ser cortada pela borda da seção. */
 .parte {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  /* Último recurso: uma palavra sozinha maior que a coluna ("construiu."
+     com o espaçamento aumentado, no celular) parte em vez de sair da tela. */
+  overflow-wrap: anywhere;
 }
 
 /* O subtítulo sobe para o alto da cena, alinhado à quina do bloco. */
@@ -116,7 +123,7 @@
   bottom: calc(var(--ph) * 0.754);
   /* Em "em": a quebra é a mesma em qualquer tela. Três linhas equilibradas,
      que terminam antes da chapa de metal (duas encostariam nela). */
-  width: 24.5em;
+  width: min(24.5em, calc(var(--pw) * 0.3));
   text-wrap: balance;
   margin: 0;
   font-family: "Satoshi", system-ui, sans-serif;
@@ -201,7 +208,8 @@
 }
 
 .atalho:focus-visible,
-.marca:focus-visible {
+.marca:focus-visible,
+.pausa:focus-visible {
   outline: 2px solid var(--texto);
   outline-offset: 4px;
 }
@@ -332,6 +340,36 @@
   color: var(--texto-3);
 }
 
+/* A pausa da troca, no mesmo piso, sob a borda direita do monitor. Sem
+   caixa: só o sinal, na cor dos rótulos. A área de toque tem 44px. */
+.pausa {
+  position: absolute;
+  right: 12.35%;
+  /* O meio do piso (de y 0,911 ao pé). */
+  top: 95.55%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-3);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pausa svg {
+  display: block;
+  fill: currentColor;
+}
+
+.pausa:hover,
+.pausa[aria-pressed="true"] {
+  color: var(--texto);
+}
+
 .contador {
   position: absolute;
   z-index: 1;
@@ -387,7 +425,14 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgb(245 242 237 / 0.78);
+  color: var(--texto);
+  /* A calha passa em frente ao clarão vermelho e à chapa de metal: uma
+     sombra da cor do fundo, rente à letra, segura a leitura ali (medido:
+     3,2:1 sem ela) e não aparece sobre o grafite. */
+  text-shadow:
+    0 0 2px var(--fundo),
+    0 0 5px var(--fundo),
+    0 0 10px var(--fundo);
 }
 
 /* O fio em pé, de cima a baixo. */
@@ -536,6 +581,17 @@
     left: calc(var(--vx0) * 100% + var(--recuo));
   }
 
+  /* A pausa encosta na borda direita do que aparece da cena. */
+  .pausa {
+    right: calc((1 - var(--vx1)) * 100% + var(--recuo) - 14px);
+  }
+
+  /* O alto da cena já some no grafite: ela sobe para baixo do atalho e o
+     site aparece mais cedo na primeira tela. */
+  .cena {
+    margin-top: -20px;
+  }
+
   /* Uma parte do título por linha: quatro linhas, bem maiores. */
   .titulo {
     font-size: clamp(34px, calc((100vw - var(--recuo) * 2) / 7.5), 72px);
@@ -597,7 +653,8 @@
   }
 
   .cor,
-  .atalho {
+  .atalho,
+  .pausa {
     transition: none;
   }
 }

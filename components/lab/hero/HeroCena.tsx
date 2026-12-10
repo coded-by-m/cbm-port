@@ -35,7 +35,9 @@ import s from "./hero-cena.module.css";
  * A TROCA. A cada `TROCA_MS` o projeto seguinte sobe por cima do anterior,
  * numa cortina, nas duas telas (a do celular um instante depois). Para com o
  * ponteiro em cima, fora da tela, com a aba escondida, com movimento
- * reduzido e em `estatico`.
+ * reduzido e em `estatico`. E para quando a pessoa pede: o botão de pausa no
+ * piso da cena (WCAG 2.2.2 — o que se move sozinho por mais de cinco segundos
+ * precisa de um jeito de parar que sirva a teclado e a toque).
  *
  * Texto e ações: `data/criacaoDeSites.ts` (HERO), com os ids de medição
  * `lp-header` e `lp-hero*` de sempre. A hero anterior (`HeroMonumental`)
@@ -63,7 +65,12 @@ const TOTAL = dois(NA_TELA.length);
 const PARTES = HERO.headline.match(/^(Um site) (à altura do) (que você) (construiu\.)$/)?.slice(1) ?? [HERO.headline];
 
 const CENA = "/lab/hero/cena";
-const CENA_SIZES = "(max-width: 599px) 221vw, (max-width: 1099px) 159vw, 100vw";
+/* No celular a cena é desenhada com 221vw, mas só 45% dela aparece: pedir
+   150vw faz o aparelho de densidade média baixar a de 1360 (55 KB) em vez
+   da de 2040 (113 KB), e o de densidade 3 a de 2040 em vez da de 2720. A
+   cena é luz e metal, sem letra: a diferença não se vê; as telas dos
+   aparelhos são imagens à parte e continuam na resolução cheia. */
+const CENA_SIZES = "(max-width: 599px) 150vw, (max-width: 1099px) 159vw, 100vw";
 
 /** As duas telas da cena. Larguras e proporções: as que `telas.py` imprime. */
 type Aparelho = { nome: string; larguras: [number, number]; w: number; h: number; sizes: string };
@@ -155,25 +162,37 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
   /* O ponteiro em cima de um dos aparelhos: segura a troca e pede a cor. */
   const [sobre, setSobre] = useState(false);
   const sobreRef = useRef(false);
+  /* A troca existe nesta visita (não é `estatico` nem movimento reduzido):
+     só então há o que pausar, e o botão aparece. */
+  const [gira, setGira] = useState(false);
+  const [pausado, setPausado] = useState(false);
+  const pausadoRef = useRef(false);
 
   useEffect(() => {
     const el = raiz.current;
     if (!el || estatico) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setGira(true);
     let visivel = true;
     const io = new IntersectionObserver(([e]) => {
       visivel = e.isIntersecting;
     });
     io.observe(el);
     const id = window.setInterval(() => {
-      if (sobreRef.current || !visivel || document.hidden) return;
+      if (pausadoRef.current || sobreRef.current || !visivel || document.hidden) return;
       setVez((v) => ({ atual: (v.atual + 1) % NA_TELA.length, anterior: v.atual }));
     }, TROCA_MS);
     return () => {
       io.disconnect();
       window.clearInterval(id);
+      setGira(false);
     };
   }, [estatico]);
+
+  const alternarPausa = () => {
+    pausadoRef.current = !pausadoRef.current;
+    setPausado(pausadoRef.current);
+  };
 
   /* As telas seguintes já vêm a caminho: a cortina não espera a rede. */
   useEffect(() => {
@@ -281,6 +300,20 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
               </span>
             </p>
           </div>
+
+          {gira && (
+            <button
+              type="button"
+              className={s.pausa}
+              aria-pressed={pausado}
+              aria-label="Pausar a troca automática de projetos"
+              onClick={alternarPausa}
+            >
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden focusable="false">
+                {pausado ? <path d="M2.5 1.2v9.6L10.6 6z" /> : <path d="M2 1.5h2.8v9H2zM7.2 1.5H10v9H7.2z" />}
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 

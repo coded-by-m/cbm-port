@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { entrada } from "@/lib/entrada";
 import { BLOCO, ETAPAS, NOTA_FOTOGRAFIA, PRAZOS } from "./dados";
 import s from "./processo.module.css";
 
@@ -65,7 +66,7 @@ export function EditorialMasonry({
         duration: 0.9,
         ease: "power3.out",
         stagger: 0.08,
-        scrollTrigger: { trigger: el, start: "top 78%", once: true },
+        scrollTrigger: entrada(el, "top 78%"),
       });
 
       el.querySelectorAll<HTMLElement>("[data-peca]").forEach((peca) => {
@@ -80,7 +81,7 @@ export function EditorialMasonry({
             clipPath: "inset(0% 0% 100% 0%)",
             duration: 1.15,
             ease: "power3.inOut",
-            scrollTrigger: { trigger: peca, start: "top 85%", once: true },
+            scrollTrigger: entrada(peca, "top 85%"),
           });
         }
 
@@ -111,7 +112,7 @@ export function EditorialMasonry({
             duration: 0.8,
             ease: "power3.out",
             delay: 0.12,
-            scrollTrigger: { trigger: peca, start: "top 82%", once: true },
+            scrollTrigger: entrada(peca, "top 82%"),
           });
         }
       });
@@ -122,7 +123,7 @@ export function EditorialMasonry({
         duration: 0.7,
         ease: "power3.out",
         stagger: 0.07,
-        scrollTrigger: { trigger: el.querySelector("[data-faixa]"), start: "top 90%", once: true },
+        scrollTrigger: entrada(el.querySelector("[data-faixa]"), "top 90%"),
       });
     }, el);
 
