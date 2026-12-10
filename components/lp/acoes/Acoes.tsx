@@ -139,7 +139,6 @@ export function AcaoTexto({
   href,
   seta,
   sobre = "escuro",
-  projeto,
   className,
   children,
 }: {
@@ -147,8 +146,6 @@ export function AcaoTexto({
   href: string;
   seta?: "baixo" | "direita";
   sobre?: Sobre;
-  /** Slug do projeto, quando o link leva a um case (`portfolio_click`). */
-  projeto?: string;
   className?: string;
   children: ReactNode;
 }) {
@@ -158,7 +155,6 @@ export function AcaoTexto({
       href={href}
       data-sobre={sobre}
       data-cm-cta={id}
-      data-cm-portfolio={projeto}
     >
       {children}
       {seta && <SetaNavegacao seta={seta} />}

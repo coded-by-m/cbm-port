@@ -227,14 +227,31 @@
 }
 
 /*
- * "Ver projeto" — terciária do sistema de ações (components/lp/acoes) desde
- * 2026-12-09: link tipográfico sublinhado, com a seta de navegação. Era um
- * botão de contorno; três botões por seção disputavam a atenção com as
- * mídias e com o "Ver todos os projetos". Aqui fica só o lugar dele na
- * legenda; forma, foco e hover vêm de `.terciaria`.
+ * "Ver projeto" — navegação complementar, no nível mais baixo da hierarquia.
+ * Era um botão de contorno (três por seção, disputando com as mídias e com o
+ * "Ver todos os projetos"). Agora é um rótulo: a mesma caixa alta espaçada de
+ * `.procedencia`, em branco e mais pesada, apoiada na mesma linha de base.
+ * Sem contorno, sem sublinhado, sem seta. Alvo de toque de 44px.
  */
 .ver {
   justify-self: end;
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 44px;
+  color: rgb(var(--cbm-white) / 0.8);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.ver:hover,
+.ver:focus-visible {
+  color: rgb(var(--cbm-white));
 }
 
 /* "Ver todos os projetos" é a secundária do sistema de ações
@@ -244,6 +261,7 @@
   align-self: center;
 }
 
+.ver:focus-visible,
 .restantes a:focus-visible {
   outline: 2px solid rgb(var(--cbm-white));
   outline-offset: 4px;
@@ -331,6 +349,7 @@
 
   .ver {
     justify-self: start;
+    align-items: center;
   }
 }
 
