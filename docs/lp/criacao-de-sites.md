@@ -1,5 +1,32 @@
 # Landing comercial `/criacao-de-sites`
 
+> **2026-12-10 — Final Refinement V3** (branch `refinement/final-commercial-audit`, **não
+> publicada**: merge e deploy aguardam aprovação). Não é redesign: onze decisões aprovadas, o resto
+> preservado.
+>
+> | # | Decisão | Estado |
+> |---|---|---|
+> | 01 | Hero: só o subtítulo trocado ("Desenvolvemos sites personalizados…") | Aplicada |
+> | 02 | Depoimentos: preservação integral | Conferida; nenhuma alteração |
+> | 03 | Portfólio: link de case em hierarquia terciária | Aplicada |
+> | 04 | Percepção: demonstração Nexa inerte, sem contato clicável nem evento; nota conceitual discreta | Aplicada |
+> | 05 | Soluções: indicadores explicados para dono de empresa, com origem e período | Aplicada; números não alterados |
+> | 06 | Processo: "Imagens ilustrativas."; prazos 10 / 20 dias úteis | Aplicada; autorização de uso das imagens a confirmar |
+> | 07 | FAQ: onze perguntas e respostas aprovadas, ao pé da letra; primeira aberta | Aplicada |
+> | 08 | Formulário independente do WhatsApp, com backend próprio | Implementada e testada localmente; **depende de banco e de canal de aviso para aparecer em produção** |
+> | 09 | SEO e indexação | Implementada; indexação real só se comprova depois do deploy |
+> | 10 | Analytics e Google Ads | Implementada no site; configuração das contas pendente |
+> | 11 | Performance e responsividade | Medida; metas de celular não atingidas em laboratório, exceções documentadas |
+>
+> Documentos desta rodada: `docs/lp/leads.md` (formulário), `docs/lp/medicao.md` (eventos e
+> anúncios), `docs/lp/search-console.md` (indexação), `docs/lp/pendencias-comerciais.md` §8
+> (o que ficou resolvido, dependências externas e divergências em outras rotas). As verificações
+> estão em "Verificações (2026-12-10)", abaixo.
+>
+> **O formulário deixou de abrir o WhatsApp.** Sem as variáveis de `docs/lp/leads.md` §3, a linha
+> "Prefere enviar uma solicitação?" não é exibida e `/api/lead` responde 503. `LEAD_WEBHOOK_URL`
+> não existe mais.
+
 > **2026-12-09 — rodada de refino e conversão** (branch `refactor/landing-conversion-refinement`,
 > **não publicada**: aguarda aprovação para merge e deploy). Sete decisões aplicadas:
 >
@@ -139,7 +166,7 @@ direção visual saiu da identidade da marca (`DESIGN-LANGUAGE.md`), não de ref
 | `components/lp/acoes` | Os três níveis de CTA (`AcaoWhatsApp`, `AcaoExplorar`, `AcaoTexto`) |
 | `components/lp/barra` | Barra de conversão do celular |
 | `components/lab/contato/v3` | Encerramento conversacional, formulário recolhível e rodapé (substitui `contato/v2` na rota; a V2 segue em `/lab/contato?v=v2`) |
-| `components/lab/contato/lead.ts`, `app/api/lead/route.ts` | Envio do lead ao destino configurado em `LEAD_WEBHOOK_URL` |
+| `components/lab/contato/lead.ts`, `app/api/lead/route.ts`, `lib/leads/*` | Recebimento do lead: gravação em Postgres e aviso ao responsável (`docs/lp/leads.md`) |
 | `lib/contact.ts` (`WA_LANDING`) | Número oficial e as duas mensagens de WhatsApp |
 | `lib/campaign.ts` | Origem da campanha anexada às mensagens de WhatsApp |
 | `lib/site.ts` (`LEGAL`) | Razão social e CNPJ do rodapé, quando informados |
@@ -213,6 +240,92 @@ cookie.
   `whatsapp_click` como evento-chave, sabendo que ele é clique.
 - **Consentimento:** quem recusa ou ignora o banner não aparece no GA4, na Meta nem no Ads. A
   diferença para o Coded Insights mostra o tamanho dessa perda.
+
+## Verificações (2026-12-10)
+
+Feitas em build de produção **local** da branch (`VERCEL_ENV=production`), com os rastreadores e o
+WhatsApp bloqueados, contra um PostgreSQL 17.5 local e um servidor falso no lugar do e-mail e do
+webhook. Todo envio de teste foi identificado (`[TESTE]`) e apagado; nenhum dado chegou a GA4,
+Google Ads, Coded Insights ou a uma caixa de entrada real. **Nada foi testado em aparelho físico,
+em Safari, Firefox ou Edge reais, nem em produção.**
+
+**Automático.** `tsc` sem erros; `lint` com 0 erros (17 avisos antigos); 67/67 testes unitários;
+build de produção concluído.
+
+**Navegador (Chromium, 1440 e 390 px) — 91/91** (`qa3.py`): barra do celular, consentimento
+(sem decisão, recusado, aceito), um só carregamento de GA4 e do Insights, parâmetros dos eventos,
+formulário do começo ao fim, linha conferida no banco, duplicado e teste sem `generate_lead`,
+nenhum dado pessoal em evento, nenhum erro de console.
+
+**Complementar — 35/35** (`qa4.py`): quatro âncoras e treze links internos respondem; seis CTAs de
+WhatsApp para o número oficial, em nova aba; demonstração Nexa sem nada clicável; conclusão
+"A mesma empresa. Duas percepções completamente diferentes." lida palavra por palavra; depoimentos
+sem link, botão ou carrossel; ordem de Tab com foco visível; FAQ por Enter e Espaço; movimento
+reduzido sem vídeo tocando e sem texto preso; **WebKit emulado no Windows** (página, FAQ e envio do
+formulário em 1440 e 390 px).
+
+**Falhas reais.** Banco parado: a página mostra o erro, mantém os dados, não abre aba e não mede
+lead (5/5). Build sem configuração: a linha do formulário some, `/api/lead` responde 503 e a
+página sai `noindex` fora de produção (7/7). Rota: 35/35 (`docs/lp/leads.md`, §7).
+
+**Responsividade.** Capturas de página inteira em 320, 360, 390, 430, 768, 1024, 1366, 1440,
+1920, 2560 e 3840 px, antes e depois: sem rolagem horizontal, um `h1`, nenhum erro de console, os
+mesmos elementos de sempre passando da largura (a faixa arrastável do painel). **Depoimentos:**
+mesma altura nas onze larguras e 0,0 % de pixels diferentes em oito delas; em 430 e 768 px a
+diferença (0,4 % e 1,8 %) é o antialiasing do texto, porque a seção passou a começar em outra
+fração de pixel depois que o subtítulo do hero ficou uma linha menor — conferido lado a lado.
+As demais seções mudaram só onde havia decisão.
+
+**Lighthouse 13 (laboratório, build local, mediana de 3; não é dado de campo).**
+
+| | Antes | Depois | Meta |
+|---|---|---|---|
+| Computador — desempenho | 99 | 99 | 95+ ✔ |
+| Computador — LCP | 0,94 s | 0,91 s | ≤ 2,5 s ✔ |
+| Computador — CLS | 0,011 | 0,011 | ≤ 0,1 ✔ |
+| Celular — desempenho, limitação simulada | 71 (68–81 em 6 execuções) | 81 (80–82 em 6) | 90+ ✘ |
+| Celular — desempenho, limitação aplicada (CPU 4×, 4G lento) | 72 | 74 | 90+ ✘ |
+| Celular — LCP, limitação simulada / aplicada | 4,65 s / 2,55 s | 4,70 s / 2,53 s | ≤ 2,5 s ✘ / no limite |
+| Celular — CLS | 0,001 | 0,001 | ≤ 0,1 ✔ |
+| Acessibilidade | 100 | 100 | 95+ ✔ |
+| SEO | 69 | 100 | 95+ ✔ |
+| Boas práticas | 100 | 100 | — |
+
+Leitura honesta: **o único ganho real é o de SEO** (a página deixou de ser `noindex` em produção).
+**Nenhuma otimização de desempenho foi feita nesta rodada**, e a diferença de 71 para 81 no celular
+não é melhora: a versão anterior, medida de novo, deu 81 / 68 / 80. As metas de celular (90 e
+LCP ≤ 2,5 s) **não foram atingidas em laboratório**. INP não se mede em laboratório; não há dado
+de campo (CrUX) para uma página que estava fora do índice.
+
+**Onde está o gargalo** (perfil de CPU com limitação 4×): 1,1 s de trabalho do próprio navegador
+(estilo, layout e pintura de uma página de 1.133 elementos e ~16.000 px) contra ~0,6 s de
+JavaScript. Não há um erro para corrigir; reduzir esse custo pede mudança estrutural
+(`content-visibility` nas seções abaixo da dobra), que interfere nas entradas animadas aprovadas e
+por isso ficou como proposta.
+
+**Orçamentos (celular, primeira carga, comprimido).**
+
+| Orçamento | Medido | |
+|---|---|---|
+| CSS ≤ 50 KB | 41 KB | ✔ |
+| JavaScript ≤ 200 KB | 241 KB | ✘ +41 KB |
+| Fontes prioritárias ≤ 120 KB | 64 KB pré-carregadas (154 KB somando as sete usadas na página) | ✔ nas prioritárias |
+| Imagem prioritária ≤ 250 KB (celular) / ≤ 500 KB (computador) | 38 KB / 51 KB | ✔ |
+| Transferência inicial ≤ 700 KB | 910 KB sem os vídeos; 3.329 KB com eles | ✘ |
+| Nenhum vídeo pesado necessário para a primeira renderização | a primeira tela usa imagens; os dois vídeos do hero (1,39 MB + 1,03 MB) carregam depois, em baixa prioridade | ✔ |
+
+**Exceções, com justificativa.** Os dois vídeos do hero são a animação aprovada ("Machado em
+movimento nas duas telas") e não bloqueiam a primeira renderização; tirá-los ou degradá-los seria
+trocar direção de arte por nota. O JavaScript passa do orçamento por causa de GSAP, Lenis e das
+oito seções animadas, mais ~11 KB de compatibilidade com navegadores antigos. Nenhum dos dois foi
+alterado sem aprovação.
+
+**Propostas que pedem aprovação** (nenhuma aplicada): `content-visibility` abaixo da dobra;
+versão mais leve dos vídeos só para celular; remover a compatibilidade com navegadores antigos
+(−11 KB); carregar o código do formulário só ao abrir; nível dos títulos das pranchas na seção de
+abordagem; voz do hero ("Fale direto comigo") alinhada ao plural; texto da política de privacidade
+para o formulário; código de referência na mensagem do WhatsApp; `lead_ref` no Coded Insights;
+Turnstile no formulário se aparecer spam.
 
 ## Verificações (2026-12-09)
 

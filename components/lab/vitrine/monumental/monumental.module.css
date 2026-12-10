@@ -227,69 +227,14 @@
 }
 
 /*
- * "Ver projeto" — o secundário da família de CTA da landing nova (mesma
- * altura, fonte e tracking do primário da seção 04, mas em contorno: são
- * três por seção e é navegação, não conversão). No hover um preenchimento
- * off-white corre da esquerda (só transform), o texto vira a cor da base e
- * a seta avança. Contorno a 0,4 do off-white = 3,4:1 sobre a base.
+ * "Ver projeto" — terciária do sistema de ações (components/lp/acoes) desde
+ * 2026-12-09: link tipográfico sublinhado, com a seta de navegação. Era um
+ * botão de contorno; três botões por seção disputavam a atenção com as
+ * mídias e com o "Ver todos os projetos". Aqui fica só o lugar dele na
+ * legenda; forma, foco e hover vêm de `.terciaria`.
  */
 .ver {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 50px;
-  padding: 0 22px 0 26px;
-  border: 1px solid rgb(var(--cbm-white) / 0.4);
-  color: rgb(var(--cbm-white));
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    color 0.38s cubic-bezier(0.22, 0.72, 0.2, 1),
-    border-color 0.38s cubic-bezier(0.22, 0.72, 0.2, 1);
-}
-
-.ver::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(var(--cbm-white));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
-}
-
-.seta {
-  flex: none;
-  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
-}
-
-.ver:hover,
-.ver:focus-visible {
-  color: rgb(var(--cbm-base));
-  border-color: rgb(var(--cbm-white));
-}
-
-.ver:hover::before,
-.ver:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.ver:hover .seta,
-.ver:focus-visible .seta {
-  transform: translateX(4px);
-}
-
-.ver:active::before {
-  transition-duration: 0.12s;
+  justify-self: end;
 }
 
 /* "Ver todos os projetos" é a secundária do sistema de ações
@@ -299,7 +244,6 @@
   align-self: center;
 }
 
-.ver:focus-visible,
 .restantes a:focus-visible {
   outline: 2px solid rgb(var(--cbm-white));
   outline-offset: 4px;
@@ -385,11 +329,8 @@
     gap: 14px;
   }
 
-  /* Na coluna única o botão vira barra: seta na borda direita, alvo de toque
-     da largura toda. */
   .ver {
-    justify-content: space-between;
-    margin-top: 6px;
+    justify-self: start;
   }
 }
 
@@ -399,10 +340,4 @@
     will-change: auto;
   }
 
-  /* Sem a cortina correndo: o estado de hover entra de uma vez. */
-  .ver,
-  .ver::before,
-  .seta {
-    transition-duration: 0.01ms;
-  }
 }

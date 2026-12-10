@@ -7,14 +7,11 @@ import { GITHUB_URL, INSTAGRAM_URL, WA_LANDING, WHATSAPP_DISPLAY, WHATSAPP_NUMBE
  * ────────────────────────────────────────────────────────────────────────
  * LEIA ISTO ANTES DE MEXER
  *
- * 1. NÃO EXISTE BACKEND DE LEADS NESTE REPOSITÓRIO. Não há rota de API
- *    para formulário — as duas rotas que existem em `app/` servem o vCard
- *    e um SVG. E a seção de contato da landing atual diz, no próprio
- *    comentário, que não tem formulário de propósito: "um formulário
- *    sem backend seria um
- *    retorno falso". Por isso esta seção implementa os sete estados e
- *    NUNCA mostra sucesso sem confirmação real — ver `onEnviar` no
- *    componente. A dependência está em `docs/lp/pendencias-comerciais.md`.
+ * 1. O FORMULÁRIO TEM RECEBIMENTO PRÓPRIO (2026-12-09). `/api/lead` grava o
+ *    pedido no Postgres e avisa o responsável (`lib/leads`, docs/lp/leads.md).
+ *    A mensagem de sucesso só aparece depois dessa confirmação, e o
+ *    formulário só é exibido quando banco e aviso estão configurados. As
+ *    composições V1 e V2 do playground continuam sem envio: são históricas.
  *
  * 2. TODO CONTATO VEM DE `lib/contact.ts`. Número, Instagram e GitHub são
  *    importados, nunca escritos aqui. Não há LinkedIn, não há e-mail
@@ -62,12 +59,8 @@ export const CONVERSA = {
   secundarioPergunta: "Prefere enviar uma solicitação?",
   secundarioAcao: "Preencher formulário",
   secundarioFechar: "Fechar formulário",
-  /** O botão de envio diz a verdade sobre o que acontece em cada modo. */
-  enviarApi: "Enviar solicitação",
-  enviarWhatsapp: "Enviar pelo WhatsApp",
-  /** Sem backend ligado: explica o caminho antes do clique, não depois. */
-  notaWhatsapp: "O envio abre o WhatsApp com tudo o que você escreveu, já pronto para mandar.",
-  encaminhado: "Abrimos o WhatsApp com a sua mensagem pronta. Falta só enviar por lá.",
+  /** Texto aprovado do botão de envio (decisão 08). */
+  enviar: "Enviar solicitação",
 } as const;
 
 export const PRIVACIDADE = {
@@ -80,6 +73,26 @@ export const PRIVACIDADE = {
 export const SUCESSO = {
   titulo: "Seu próximo projeto começa aqui.",
   corpo: "Recebemos suas informações. Entraremos em contato para entender melhor sua empresa e conversar sobre o projeto.",
+} as const;
+
+/**
+ * As três falhas de envio. Em todas os dados continuam nos campos, e a saída
+ * é um link comum para a conversa (mensagem padrão, sem nada do que foi
+ * digitado). Redação de interface, não condição comercial.
+ */
+export const FALHA = {
+  erro: {
+    antes: "Não conseguimos enviar agora. Seus dados continuam aqui: tente de novo ou",
+    link: "fale conosco pelo WhatsApp",
+  },
+  limite: {
+    antes: "Recebemos muitas tentativas seguidas. Aguarde alguns minutos ou",
+    link: "fale conosco pelo WhatsApp",
+  },
+  indisponivel: {
+    antes: "O formulário está indisponível no momento. Seus dados continuam aqui; enquanto isso,",
+    link: "fale conosco pelo WhatsApp",
+  },
 } as const;
 
 export const MANIFESTO = ["Nada surge pronto.", "Tudo é construído."] as const;
@@ -129,7 +142,7 @@ export const PLACEHOLDER_NEUTRO = "O que sua empresa faz e o que você espera do
  */
 export const CONDICIONAIS: Partial<Record<ServicoId, string>> = {
   redesign:
-    "Se quiser, deixe o endereço do site atual: faço uma avaliação gratuita antes de montar a proposta.",
+    "Se quiser, deixe o endereço do site atual: fazemos uma avaliação gratuita antes de montar a proposta.",
   "nao-sei":
     "Sem problema. Analiso o que sua empresa precisa e recomendo a solução adequada junto com a proposta.",
 };
@@ -222,24 +235,24 @@ export const WHATSAPP = { numero: WHATSAPP_NUMBER, display: WHATSAPP_DISPLAY, hr
 export const DEPENDENCIAS = [
   {
     id: "backend",
-    o_que: "Backend de leads",
-    medida: "rota de API + destino do lead",
+    o_que: "Banco de dados dos leads",
+    medida: "LEAD_DATABASE_URL (ou DATABASE_URL) na Vercel",
     por_que:
-      "Não existe rota de formulário neste repositório. Sem ela a seção NÃO pode mostrar a mensagem de sucesso: ela só aparece depois de confirmação real. Enquanto não houver, o envio cai no caminho honesto — o WhatsApp com os dados já escritos.",
+      "A rota /api/lead grava cada pedido num Postgres. O código está pronto e testado contra um Postgres real; falta criar o banco (o Neon já está instalado no time da Vercel) e ligar a variável. Sem ela o formulário não aparece na página.",
   },
   {
-    id: "antispam",
-    o_que: "Proteção contra spam e rate limiting",
-    medida: "no servidor",
+    id: "aviso",
+    o_que: "Aviso ao responsável",
+    medida: "RESEND_API_KEY + LEAD_NOTIFY_TO, ou LEAD_NOTIFY_WEBHOOK_URL",
     por_que:
-      "O que dá para fazer no cliente já está feito: campo-armadilha invisível, tempo mínimo de preenchimento e trava contra envio duplicado. Limite por IP e verificação de origem só existem com servidor.",
+      "Depois de gravar, o servidor avisa por e-mail (Resend) e/ou webhook. Se o aviso falhar, o lead continua gravado e o cron diário (CRON_SECRET) tenta de novo. Sem nenhum canal de aviso o formulário também não aparece: guardar sem avisar deixaria a pessoa sem resposta.",
   },
   {
-    id: "generate-lead",
-    o_que: "O evento generate_lead",
-    medida: "aprovar a entrada em lib/analytics.ts",
+    id: "privacidade",
+    o_que: "Política de Privacidade",
+    medida: "incluir o formulário em data/privacidade.ts",
     por_que:
-      "O briefing pede `generate_lead` após confirmação do backend. Ele NÃO está na estratégia aprovada: `TrackName` tem `form_submit`, e o comentário de `lib/analytics.ts` diz que lead, proposta e contrato são registrados fora do site. Hoje a seção dispara `form_submit`, sem dado pessoal, e só com confirmação real.",
+      "A política precisa dizer que o formulário guarda nome, empresa, WhatsApp e a descrição do projeto, por quanto tempo e quem processa (banco e e-mail). O texto proposto está em docs/lp/leads.md e aguarda aprovação.",
   },
   {
     id: "legal",

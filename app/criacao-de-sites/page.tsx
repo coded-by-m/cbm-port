@@ -8,38 +8,81 @@ import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
 import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
 import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
+import { JsonLd } from "@/components/seo/JsonLd";
 import s from "./page.module.css";
 import { LANDING_PATH, META } from "@/data/criacaoDeSites";
-import { OG, OG_SIZE } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { PUBLIC_PRICE } from "@/data/servicePages";
+import { SERVICOS } from "@/components/lab/anatomia/dados";
+import { PERGUNTAS, respostaTexto } from "@/components/lab/perguntas/dados";
+import { leadsProntos } from "@/lib/leads/config";
+import { OG, OG_SIZE, graph, serviceSchema, webPageSchema } from "@/lib/seo";
+import { INDEXAVEL, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const URL_CANONICA = `${SITE_URL}${LANDING_PATH}`;
 
 export const metadata: Metadata = {
-  title: META.title,
+  // Absoluto: o título aprovado já traz "| Coded by M".
+  title: { absolute: META.title },
   description: META.description,
-  alternates: { canonical: LANDING_PATH },
+  alternates: { canonical: URL_CANONICA },
   /**
-   * Noindex de propósito. A página existe para receber clique pago: se o
-   * Google a indexasse, ela competiria com a `/` pelas mesmas buscas. O que
-   * importa aqui é o preview do link quando alguém encaminha a página no
-   * WhatsApp, e isso é o Open Graph abaixo.
+   * INDEXÁVEL EM PRODUÇÃO (2026-12-09, decisão 09). A página passou a
+   * receber tráfego orgânico além do pago; o `noindex, nofollow` que havia
+   * aqui era uma decisão antiga (não competir com a `/`) e foi retirado.
+   * Fora de produção — desenvolvimento, build local e preview da Vercel —
+   * continua bloqueada: ver `INDEXAVEL` em lib/site.ts e o cabeçalho
+   * `X-Robots-Tag` em next.config.js.
    */
-  robots: { index: false, follow: false },
+  robots: INDEXAVEL
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      }
+    : { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "pt_BR",
-    url: LANDING_PATH,
+    url: URL_CANONICA,
     title: META.title,
     description: META.description,
-    images: [{ url: OG.home, ...OG_SIZE, alt: "Coded by M: criação de sites para empresas" }],
+    images: [{ url: OG.landing, ...OG_SIZE, alt: META.ogAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: META.title,
     description: META.description,
-    images: [{ url: OG.home, alt: "Coded by M: criação de sites para empresas" }],
+    images: [{ url: OG.landing, alt: META.ogAlt }],
   },
 };
+
+/**
+ * Dados estruturados: só o que a página mostra. A página, os três serviços
+ * (com o piso publicado na pergunta de investimento, onde ele existe) e as
+ * onze perguntas, com as respostas aprovadas ao pé da letra. Organização,
+ * site e fundador vêm do layout raiz e são referenciados por `@id`.
+ */
+const PISOS: Record<string, string | undefined> = {
+  landing: PUBLIC_PRICE.landing.amount,
+  institucional: PUBLIC_PRICE.institucional.amount,
+};
+
+const DADOS_ESTRUTURADOS = graph(
+  webPageSchema({ path: LANDING_PATH, name: META.title, description: META.description, image: OG.landing }),
+  ...SERVICOS.map((x) =>
+    serviceSchema({ path: LANDING_PATH, id: x.id, name: x.nome, description: x.texto, minPrice: PISOS[x.id] }),
+  ),
+  {
+    "@type": "FAQPage",
+    "@id": `${URL_CANONICA}#faq`,
+    mainEntity: PERGUNTAS.map((p) => ({
+      "@type": "Question",
+      name: p.q,
+      acceptedAnswer: { "@type": "Answer", text: respostaTexto(p) },
+    })),
+  },
+);
 
 /**
  * Landing comercial de sites institucionais e landing pages — a landing
@@ -63,23 +106,28 @@ export const metadata: Metadata = {
  * WHATSAPP PRIMEIRO (2026-12-09). Todo CTA comercial abre a conversa direto:
  * cabeçalho, hero, percepção, barra do celular, encerramento e rodapé, com
  * as mensagens de `WA_LANDING` (lib/contact.ts) e a origem da campanha
- * anexada. O formulário é a alternativa, recolhido dentro do encerramento.
+ * anexada. O formulário é a alternativa, recolhido dentro do encerramento,
+ * e desde 2026-12-09 é um canal próprio: grava o pedido e avisa o
+ * responsável, sem passar pelo WhatsApp (app/api/lead, lib/leads).
  * Ações: `components/lp/acoes` (primária, secundária, terciária).
  *
  * Os componentes ainda moram em components/lab/: promovê-los para fora do
  * laboratório é uma mudança de pasta, não de visual.
  */
 /**
- * O formulário só envia para o servidor quando existe destino de leads
- * (`LEAD_WEBHOOK_URL`, ver app/api/lead/route.ts). Sem ele, o envio do
- * formulário abre o WhatsApp com o resumo — e o botão diz isso.
+ * O formulário só aparece quando o recebimento está configurado: banco para
+ * guardar e canal para avisar (`leadsProntos`, lib/leads/config.ts). Sem
+ * isso a alternativa fica fora da página e o encerramento é só a conversa —
+ * um formulário que não entrega seria um retorno falso. Lido no build: ligar
+ * as variáveis na Vercel pede um novo deploy.
  */
-const FORMULARIO = process.env.LEAD_WEBHOOK_URL ? "api" : "whatsapp";
+const FORMULARIO = leadsProntos();
 
 export default function LandingPage() {
   return (
     /* `site-home` mantém o fundo do <body> na base da paleta (globals.css). */
     <div className={`site-home ${s.pagina}`}>
+      <JsonLd data={DADOS_ESTRUTURADOS} />
       <a href="#conteudo" className={s.pular}>
         Pular para o conteúdo
       </a>
@@ -102,7 +150,7 @@ export default function LandingPage() {
           <EssentialClarity secao="perguntas" />
         </div>
         <div id="orcamento" className={s.ancora}>
-          <FinalStatementV3 secao="contato" modo={FORMULARIO} />
+          <FinalStatementV3 secao="contato" formulario={FORMULARIO} />
         </div>
       </main>
       <BarraMobile />

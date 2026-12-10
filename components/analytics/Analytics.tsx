@@ -14,9 +14,11 @@ import {
   trackContact,
   trackCta,
   trackEvent,
+  trackPortfolio,
   trackProjectOpen,
   type ConsentValue,
 } from "@/lib/analytics";
+import { currentAttribution } from "@/lib/attribution";
 
 /**
  * Carrega GA4, Google Ads e Meta Pixel APENAS após consentimento (LGPD).
@@ -51,6 +53,14 @@ export function Analytics() {
     window.fbq?.("track", "PageView");
   }, [pathname, consent]);
 
+  // Atribuição do lead: guarda as UTMs da chegada (só nesta aba) para o
+  // formulário não perdê-las se a pessoa navegar antes de enviar. O
+  // identificador de clique (gclid/gbraid/wbraid) só é guardado com
+  // consentimento; se ele for retirado, o que estava guardado é apagado.
+  useEffect(() => {
+    currentAttribution(consent === "granted");
+  }, [consent, pathname]);
+
   // Contato e formulário → Coded Insights sempre (first-party, sem cookie).
   // GA4/Meta continuam atrás do consentimento, dentro de `trackEvent`.
   //
@@ -72,9 +82,11 @@ export function Analytics() {
       // clique no CTA não é o clique no WhatsApp, e nenhum dos dois é contato.
       const cta = link.getAttribute("data-cm-cta");
       const project = link.getAttribute("data-cm-project");
-      if (!kind && !cta && !project) return;
+      // `data-cm-portfolio`: o link de um case dentro da página.
+      const portfolio = link.getAttribute("data-cm-portfolio");
+      if (!kind && !cta && !project && !portfolio) return;
       const tracked = Boolean(window.__codedInsightsInternals?.emit);
-      const key = `${cta ?? ""}|${project ?? ""}|${href}`;
+      const key = `${cta ?? ""}|${project ?? ""}|${portfolio ?? ""}|${href}`;
       const now = Date.now();
       if (key === last.key && now - last.at < 1000) {
         if (kind && tracked) e.stopPropagation();
@@ -91,7 +103,10 @@ export function Analytics() {
         cta_location: link.getAttribute("data-cm-place") ?? "section",
         service_type: link.getAttribute("data-cm-service") ?? undefined,
       };
-      if (cta) {
+      // O link de um case é `portfolio_click`, não `cta_click`: um clique,
+      // um evento.
+      if (portfolio) trackPortfolio(portfolio, section);
+      else if (cta) {
         const dest =
           kind ?? (href.startsWith("#") ? "anchor" : /^https?:/.test(href) ? "external" : "internal");
         trackCta(cta, dest, section, context);

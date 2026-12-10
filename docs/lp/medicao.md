@@ -1,34 +1,63 @@
 # Medição da landing `/criacao-de-sites`
 
-**Versão:** 2026-12-09 · **Branch:** `refactor/landing-conversion-refinement` · substitui a seção
-"Medição" de `docs/lp/criacao-de-sites.md` (que fica como histórico da landing anterior).
+**Versão:** 2026-12-09 (Final Refinement V3, decisão 10) · **Branch:**
+`refinement/final-commercial-audit` · substitui a versão da rodada anterior.
 
-A página é **WhatsApp-first**: toda ação comercial abre a conversa. O formulário é secundário e
-fica recolhido. Este documento diz o que cada evento significa, quem o recebe, o que ainda precisa
-ser configurado fora do site e o que o Coded Insights consegue (e não consegue) fazer hoje.
+A página é **WhatsApp-first**: toda ação comercial abre a conversa. O formulário é a alternativa,
+recolhida, e desde esta rodada é um canal próprio (grava o pedido e avisa o responsável — ver
+`docs/lp/leads.md`). Este documento diz o que cada evento significa, quem o recebe, como a
+campanha acompanha o lead, o que ainda precisa ser configurado fora do site e o que o Coded
+Insights consegue (e não consegue) fazer hoje.
+
+**Nada foi alterado em conta real**: nenhuma campanha, orçamento, estratégia de lance, ação de
+conversão ou propriedade do GA4 foi tocada.
 
 ## 1. O que cada evento significa
 
-Regra que organiza tudo: **clique é intenção; lead é confirmação.** Um clique no WhatsApp não prova
-que a pessoa mandou a mensagem.
+Regra que organiza tudo: **clique é intenção; lead é confirmação; contrato é fato registrado.**
+
+### Eventos do navegador
 
 | Evento | Quando dispara | Significado | Quem recebe |
 |---|---|---|---|
 | `page_view` | Carga e troca de rota | Visita | GA4 (com aceite) · Insights (sempre, pelo tracker) |
 | `section_view` | A seção cruza o meio da tela, uma vez por seção por visita | Leitura | GA4 (com aceite) · Insights mede sozinho por `data-cm-section` |
-| `cta_click` | Clique em qualquer ação marcada com `data-cm-cta` | Interação | GA4 · Insights (`custom_event` `cta.click`) |
-| `whatsapp_click` | Clique em link que abre o WhatsApp, ou envio do formulário no modo WhatsApp | **Intenção de contato** | GA4 · Insights · Meta `Contact` · Google Ads (conversão de clique, se o rótulo existir) |
+| `cta_click` | Clique em ação marcada com `data-cm-cta` | Interação | GA4 · Insights (`custom_event` `cta.click`) |
+| `portfolio_click` | Clique no link de um case (`data-cm-portfolio`) | Interesse em um projeto | GA4 · Insights (`custom_event` `portfolio.click`) |
 | `faq_expand` | Abrir uma pergunta | Dúvida | GA4 · Insights (`custom_event` `faq.expand`) |
+| `whatsapp_click` | Clique em link que abre o WhatsApp | **Intenção de contato — não é lead** | GA4 · Insights · Meta `Contact` · Google Ads (conversão de clique, se o rótulo existir) |
 | `form_open` | Expandir o formulário | Interesse no formulário | GA4 · Insights (`custom_event` `form.open`) |
 | `form_start` | Primeiro foco em um campo, uma vez por abertura | Começou a preencher | GA4 · Insights (`form_start` canônico) |
 | `form_error` | Envio com campo inválido, ou falha do servidor | Atrito | GA4 · Insights (`custom_event` `form.error`) |
-| `generate_lead` | **Só depois de o servidor confirmar a entrega** do formulário | **Lead recebido** | GA4 · Insights (`form_submit`, `form_role=lead`) · Meta `Lead` · Google Ads (conversão de lead, se o rótulo existir) |
+| `generate_lead` | **Só depois de o servidor confirmar que GRAVOU o pedido** | **Lead recebido** | GA4 · Insights (`form_submit`, `form_role=lead`) · Meta `Lead` · Google Ads (conversão de lead, se o rótulo existir) |
 | `project_view` / `project_open` | Projeto visto / site do cliente aberto | Prova conferida | GA4 · Insights |
 
-Eventos que **não existem no site** e nunca são disparados por clique — acontecem na conversa e
-precisam de registro comercial: `whatsapp_lead` (mensagem recebida de fato), `qualify_lead`,
-`proposal_sent`, `close_convert_lead`, `disqualify_lead`. Não há integração com a API do WhatsApp:
-o site não sabe se a mensagem foi enviada.
+`generate_lead` **não** sai em três casos: o servidor não confirmou; o pedido é idêntico a um já
+gravado (duplicado); ou é um envio de teste (`[TESTE]`).
+
+### Eventos comerciais (nunca saem do navegador)
+
+| Evento | O que é | Como é registrado |
+|---|---|---|
+| `whatsapp_lead` | A pessoa **enviou** a mensagem e a conversa começou | `npm run leads -- conversa …` (canal `whatsapp`) |
+| `qualify_lead` | Contato qualificado | `npm run leads -- etapa <id> qualificado` |
+| `proposal_sent` | Proposta enviada | `npm run leads -- etapa <id> proposta --valor …` |
+| `close_convert_lead` | Contrato fechado | `npm run leads -- etapa <id> fechado --valor …` |
+
+Nenhum clique dispara esses quatro. Eles são linhas e datas na tabela de leads, registradas por
+quem viveu o fato. `qualify_lead` e `close_convert_lead` são eventos recomendados do GA4;
+`whatsapp_lead` e `proposal_sent` são nomes próprios (o GA4 não tem equivalente). Hoje eles
+**existem no registro e na exportação para o Google Ads** (seção 5); **não são enviados ao GA4**
+(ver "Measurement Protocol", seção 5).
+
+A diferença entre as quatro coisas que costumam ser confundidas:
+
+| | O que prova | Onde fica |
+|---|---|---|
+| Clique no WhatsApp | Que alguém tocou no botão | GA4, Insights, Google Ads (conversão de clique) |
+| Conversa | Que a mensagem foi enviada e respondida | Tabela de leads, canal `whatsapp` |
+| Lead | Que há um contato identificado, por formulário ou conversa | Tabela de leads |
+| Contrato | Que o projeto foi fechado, com valor | Tabela de leads, etapa `fechado` |
 
 ### Parâmetros
 
@@ -37,17 +66,20 @@ o site não sabe se a mensagem foi enviada.
 | `cta_id` | `data-cm-cta` / `data-cm-id` | `lp-hero` |
 | `cta_text` | `data-cm-label` ou o texto do botão, limpo | `Solicitar orçamento` |
 | `cta_location` | `data-cm-place` | `header`, `hero`, `section`, `closing`, `form`, `sticky-bar`, `footer` |
-| `section_id` | `data-cm-section` mais próximo | `hero`, `projetos`, `percepcao`, `perguntas`, `contato` |
-| `contact_channel` | destino do link | `whatsapp`, `form` |
+| `section_id` | `data-cm-section` mais próximo | `hero`, `testimonials`, `projetos`, `percepcao`, `anatomia`, `processo`, `perguntas`, `contato` |
+| `contact_channel` | destino | `whatsapp`, `form` |
 | `service_type` | `data-cm-service` ou a opção escolhida no formulário | `redesign`, `institucional`, `landing`, `nao-sei` |
-| `cta_dest` | tipo do destino | `whatsapp`, `anchor`, `internal` |
-| `faq_id`, `form_id`, `error_fields` | o próprio componente | `03`, `orcamento`, `empresa.whatsapp` |
+| `project_id` | `data-cm-portfolio` / `data-cm-project` | `nord-arch`, `machado-plataformas`, `stige` |
+| `faq_id` | o índice da pergunta | `01` … `11` |
+| `cta_dest`, `form_id`, `error_fields` | o próprio componente | `whatsapp`, `orcamento`, `empresa.whatsapp` |
+
+`project_open` e `project_view` continuam mandando também o parâmetro antigo `project`, para não
+quebrar relatório existente; `project_id` é o padrão daqui em diante.
 
 **Nenhum parâmetro leva nome, telefone, e-mail, empresa, endereço de site ou texto digitado.**
 `error_fields` é a lista de *ids de campo*, não o que a pessoa escreveu. `cta_text` passa por
-`safeLabel()`, que descarta qualquer rótulo com cara de telefone ou e-mail. Os links de reenvio do
-formulário são botões que abrem o WhatsApp por script — o resumo com o nome da pessoa nunca fica no
-`href` de um link, onde a medição automática de cliques de saída poderia lê-lo.
+`safeLabel()`, que descarta qualquer rótulo com cara de telefone ou e-mail. O link de WhatsApp da
+mensagem de erro do formulário leva só a mensagem padrão.
 
 ### Identificadores (`cta_id`)
 
@@ -57,25 +89,36 @@ formulário são botões que abrem o WhatsApp por script — o resumo com o nome
 | Hero, primária | `lp-hero` | WhatsApp |
 | Hero, secundária | `lp-hero-projetos` | âncora `#projetos` |
 | Hero, terciária | `lp-hero-investimento` | âncora `#investimento` |
-| Projetos | `lp-projetos-todos` | `/projetos` |
+| Projetos, "Ver projeto" e lista complementar | — (`portfolio_click`, `project_id` = slug) | página do case |
+| Projetos, portfólio completo | `lp-projetos-todos` | `/projetos` |
 | Percepção | `lp-percepcao` | WhatsApp, mensagem de redesign |
 | Encerramento | `lp-final` | WhatsApp |
 | Barra do celular | `lp-barra-mobile` | WhatsApp |
-| Formulário, envio no modo WhatsApp | `lp-contato-form` | WhatsApp com o resumo |
-| Formulário, "Abrir de novo" | `lp-contato-form-reabrir` | WhatsApp (só `cta_click`, não conta outro contato) |
+| Formulário, link da mensagem de erro | `lp-contato-form-falha` | WhatsApp, mensagem padrão |
 | Rodapé | `lp-rodape-instagram`, `lp-rodape-github`, `lp-rodape-whatsapp` | externo |
 
 ### Contagem dupla: o que foi conferido
 
+- Um script de cada: `gtag/js` uma vez, o tracker do Insights uma vez, **nenhum GTM** (o site usa
+  `gtag.js` direto; não existe contêiner do Tag Manager).
 - Um clique em botão de WhatsApp gera **um** `cta_click` e **um** `whatsapp_click`. São dois eventos
   de propósito (interação e intenção); só `whatsapp_click` deve ser evento-chave.
+- O link de um case gera **um** `portfolio_click` e **nenhum** `cta_click`.
 - O formulário relata os próprios eventos (`data-cm-manual` + `data-cm-ignore`): nem o listener
-  global nem a captura automática do tracker contam o `submit`. Tentativa inválida não é lead.
-- Reenvio do **mesmo** pedido: o servidor responde que já recebeu e o site **não** dispara
-  `generate_lead` de novo. Pedido corrigido (qualquer campo diferente) é entregue de novo.
-- `section_view` sai uma vez por seção por visita.
-- Verificado em navegador automatizado, com os rastreadores bloqueados: 69 verificações, incluindo
-  "nenhum dado do formulário em GA4/Insights" e "nenhum evento ao GA4 depois de revogar".
+  global nem a captura automática do tracker contam o `submit`.
+- A demonstração da Nexa é inerte e ignorada pela medição (`data-cm-ignore`): não há clique em
+  contato fictício nem evento de conversão vindo dela.
+- `section_view` sai uma vez por seção por visita (as oito, conferidas com rolagem contínua em 1440
+  e 390 px).
+- Verificado em Chromium automatizado, com os rastreadores bloqueados: **91 verificações**
+  (`qa3.py`), incluindo "nenhum dado do formulário em GA4/Insights", "clique no WhatsApp não vira
+  lead" e "duplicado e teste não disparam `generate_lead`". Mais 22 testes unitários em
+  `scripts/analytics.test.mts` e 35 verificações complementares (`qa4.py`: links, teclado,
+  movimento reduzido e os mesmos fluxos no WebKit).
+
+**Não verificado:** a chegada dos eventos nas propriedades reais (GA4 DebugView, Tag Assistant,
+painel do Insights). Os testes bloqueiam os rastreadores de propósito, para não contaminar os
+dados. A conferência nas contas é o passo 8 da seção 7.
 
 ## 2. Consentimento
 
@@ -86,101 +129,128 @@ formulário são botões que abrem o WhatsApp por script — o resumo com o nome
 | Aceitou | Scripts carregam; eventos saem | Mede | Funciona |
 | Revogou depois de aceitar | Eventos param na hora; os scripts já carregados só somem na próxima carga | Mede | Funciona |
 
-- O contato **não depende** de cookie: todos os links de WhatsApp funcionam em qualquer estado.
-- "Preferências de cookies" no rodapé leva a `/privacidade#cookies`, onde ficam os botões
-  "Aceitar cookies" e "Recusar cookies". A âncora `#cookies` não existia: foi criada nesta rodada
-  (um `id` na página de privacidade, sem mudança visual).
-- O `gclid` só acompanha o lead do formulário quando há aceite. A origem da campanha (`utm_campaign`
-  / `utm_content`) vai como rótulo, não como identificador de pessoa.
-- A mensagem do WhatsApp termina com `(origem: <utm>)` **apenas** quando a URL do anúncio tem
-  `utm_campaign` ou `utm_content`. Fora de campanha a mensagem é a frase limpa. É a única atribuição
-  individual disponível hoje para a conversa; ver a seção 5.
+- O contato **não depende** de cookie: WhatsApp e formulário funcionam em qualquer estado.
+- "Preferências de cookies" no rodapé leva a `/privacidade#cookies`.
+- O identificador de clique (`gclid`, `gbraid`, `wbraid`) só é guardado e enviado com o aceite. O
+  servidor descarta o que chegar sem ele.
 
-## 3. Formulário e destino do lead
+## 3. Formulário
 
-`POST /api/lead` (`app/api/lead/route.ts`) valida no servidor e repassa o lead, em JSON, a um
-destino configurado por variável de ambiente. **O destino ainda não foi escolhido** — sem ele a
-rota responde `not_configured` e o formulário trabalha no modo WhatsApp (o botão diz "Enviar pelo
-WhatsApp" e nenhuma tela de sucesso aparece).
+Fluxo, variáveis, proteções, operação e testes: **`docs/lp/leads.md`**.
 
-| Variável | Papel |
-|---|---|
-| `LEAD_WEBHOOK_URL` | Endereço que recebe o lead. Definida, liga o modo `api` no próximo build. |
-| `LEAD_WEBHOOK_SECRET` | Opcional. Vai como `Authorization: Bearer …` para o destino conferir. |
-| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Conta do Google Ads (`AW-…`). |
-| `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` | Rótulo da conversão de clique no WhatsApp. |
-| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | Rótulo da conversão de lead do formulário. |
+## 4. Atribuição: como a campanha acompanha o contato
 
-Corpo entregue ao destino: `tipo`, `recebidoEm`, `pagina`, `nome`, `empresa`, `whatsapp` (só
-dígitos), `servico`, `servicoRotulo`, `site`, `descricao`, `origem`, `gclid`.
+| Canal | O que acompanha | Como |
+|---|---|---|
+| WhatsApp (clique) | Rótulo da campanha | A mensagem termina com `(origem: <utm_content ou utm_campaign>)` quando a URL do anúncio tem UTM (`lib/campaign.ts`). Fora de campanha a mensagem é a frase limpa |
+| Formulário | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | Sempre, gravados com o lead |
+| Formulário | `gclid`, `gbraid`, `wbraid` | **Só com consentimento**, gravados com o lead |
 
-O destino precisa responder **2xx com um corpo que não seja HTML**. Resposta em HTML (tela de
-login, página de erro de um script publicado sem acesso) é tratada como falha: a pessoa vê a
-mensagem de erro com o caminho do WhatsApp, e nenhum lead é contado.
+`lib/attribution.ts` guarda as UTMs da chegada em `sessionStorage` (só nesta aba, só nesta visita)
+para não perdê-las se a pessoa navegar antes de enviar; a campanha mais recente vence. Os
+identificadores de clique só entram nesse armazenamento com o aceite e são apagados dele se o
+consentimento for retirado. Nada disso identifica a pessoa: UTM é rótulo de campanha, e o `gclid`
+é o identificador de um clique, que só o Google sabe ligar a um anúncio.
 
-Proteções: verificação de origem (o pedido precisa vir da própria página), teto de tamanho,
-campo-armadilha, tempo mínimo de 2,5 s, validação igual à do navegador, 5 envios por IP a cada
-10 minutos, deduplicação de pedido idêntico e neutralização de fórmula (um valor que começa com
-`=`, `+`, `-` ou `@` chega como texto).
+`gbraid` e `wbraid` aparecem no lugar do `gclid` em tráfego de iOS 14+ sem permissão de
+rastreamento; por isso os três são capturados.
 
-**Limites conhecidos, registrados e não resolvidos nesta rodada:**
+## 5. Conversões offline (lead qualificado, proposta, contrato)
 
-- O limite por IP e a deduplicação vivem **na memória de cada instância**. Em serverless isso é
-  melhor esforço: instâncias diferentes não se enxergam. Para garantia, usar um armazenamento
-  compartilhado (KV/Redis) — é uma dependência nova, por isso ficou como proposta.
-- O campo-armadilha e o tempo mínimo são declarados pelo cliente. Param robô ingênuo, não um
-  script escrito para esta rota.
-- Se o destino demorar mais de 8 s, a pessoa vê erro e pode reenviar: o lead pode chegar em dobro.
-  Preferimos o dobro à perda.
+O que está pronto:
 
-## 4. Pendências no Google Ads e no GA4 (nada foi alterado em conta real)
+- Cada lead guarda o identificador de clique (com consentimento), as datas de cada etapa e os
+  valores de proposta e contrato.
+- `npm run leads -- exportar-ads <etapa> --conversao "<nome exato da ação>"` gera um CSV por tipo
+  de identificador, no modelo de **importação de conversões offline por clique** do Google Ads:
+  linha `Parameters:TimeZone=America/Sao_Paulo`, colunas `Google Click ID` (ou `GBRAID` /
+  `WBRAID`), `Conversion Name`, `Conversion Time` (`2026-12-09 14:03:11-03:00`),
+  `Conversion Value`, `Conversion Currency`. Sem dado pessoal.
+- `npm run leads -- resumo --gasto <valor>` calcula CPL, custo por lead qualificado, CAC, taxa de
+  fechamento, ticket médio e ROAS com o que existir. O que não tem base sai como "não calculado".
 
-Nenhuma configuração de campanha, conversão ou propriedade foi tocada.
+O que a documentação oficial do Google diz hoje (lida em 2026-12-09) e o que isso muda:
+
+- O caminho **recomendado** para leads é o das **conversões otimizadas para leads**, pelo **Data
+  Manager** do Google Ads (envia e-mail/telefone com hash junto do identificador de clique). A
+  importação de arquivo por `gclid` é tratada como método **legado**: continua funcionando, mas
+  implementações novas por API usam a Data Manager API.
+- O envio pode acontecer até **90 dias** depois do clique (63 no caso das conversões otimizadas
+  para leads). O Google deduplica por identificador + conversão + data.
+- A política de consentimento do Google para usuários finais vale para o EEE, Reino Unido e Suíça;
+  não encontrei exigência específica do Google para o Brasil. A regra daqui (só com aceite) vem da
+  LGPD e é a mais conservadora.
+
+Consequência prática: o CSV resolve já, sem integração nova. Migrar para conversões otimizadas
+para leads **exige** aceitar os termos de dados do cliente na conta do Google Ads e enviar
+telefone com hash — é decisão do responsável e está na lista da seção 7.
+
+**Measurement Protocol do GA4 (não implementado).** Mandar `qualify_lead` e `close_convert_lead`
+ao GA4 a partir do servidor exige o `api_secret` da propriedade e o `client_id` do GA de cada
+visitante guardado junto do lead. A sessão só é atribuída se o evento chegar em até 24 h, e
+eventos retroativos têm limite de 72 h — contrato raramente fecha nesse prazo. Guardar o
+`client_id` é guardar mais um identificador. Por isso ficou como proposta, não como código.
+
+## 6. WhatsApp: dá para ligar uma conversa real a uma campanha?
+
+**Não automaticamente, hoje.** Não existe mecanismo oficial do Google que confirme que uma mensagem
+foi enviada depois de um clique em `wa.me`. O clique abre outro aplicativo; o site não vê mais
+nada. O objeto `referral` da API do WhatsApp Business só existe para anúncios *Click-to-WhatsApp*
+da Meta, não para tráfego do Google.
+
+O que existe hoje, e funciona à mão: a mensagem chega com `(origem: <campanha>)`. Quem atende vê a
+campanha na própria conversa e registra o lead com `npm run leads -- conversa … --utm_campaign …`.
+Isso liga a conversa à **campanha**, não ao **clique** — serve para CPL e CAC por campanha, não
+para devolver a conversão ao Google Ads.
+
+Proposta para ligar ao clique (**não implementada; precisa de aprovação**): no momento do clique,
+com consentimento, o site grava o identificador de clique no servidor e recebe um código curto
+(`ref: A1B2`), que entra na mensagem pré-preenchida. Ao registrar a conversa, informa-se o código,
+e o lead herda o `gclid`. Custos: a mensagem ganha um código visível, a pessoa pode apagá-lo antes
+de enviar, e um identificador de clique passa a ser guardado antes de existir um lead. Alternativa
+de terceiros: a API oficial do WhatsApp Business (conta, número dedicado e custo por conversa).
+
+## 7. Pendências no Google Ads, GA4 e Vercel
 
 **Estado conferido em 2026-12-09:** o projeto `codedbym-site` na Vercel **não tem nenhuma variável
-de ambiente**. Consequências, hoje, em produção:
+de ambiente**. Hoje, em produção:
 
 - **Nenhuma conversão é enviada ao Google Ads** (faltam `NEXT_PUBLIC_GOOGLE_ADS_ID` e os rótulos).
-  Uma campanha ligada agora mediria cliques no anúncio e nada depois deles. **Isto bloqueia
-  declarar a página pronta para tráfego pago.**
+  Uma campanha ligada agora mediria cliques no anúncio e nada depois deles.
 - O GA4 e o Meta Pixel funcionam (os ids têm valor padrão no código), só depois do aceite.
-- O formulário opera no modo WhatsApp (falta `LEAD_WEBHOOK_URL`).
+- O formulário não aparece (falta o banco e o canal de aviso — `docs/lp/leads.md`).
 
 O que fazer, na ordem:
 
-0. **Vercel › Settings › Environment Variables:** criar `NEXT_PUBLIC_GOOGLE_ADS_ID` e
-   `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` (produção e preview) e publicar de novo. Variável `NEXT_PUBLIC_`
-   só entra no site no build seguinte.
-
-1. **GA4 › Eventos-chave:** marcar `generate_lead` (lead do formulário) e, separado,
-   `whatsapp_click` (intenção). Não marcar `cta_click`, `form_start` nem `form_open`.
-2. **GA4 › Medição otimizada:** desligar "Interações com formulário". Ligada, ela cria `form_start`
-   e `form_submit` próprios — `form_start` em dobro e `form_submit` até em tentativa inválida.
-   Conferir também se "Cliques de saída" está ligada; se estiver, tudo bem: nenhum link da página
-   carrega dado pessoal no endereço.
-3. **GA4 › Definições personalizadas:** registrar `cta_id`, `cta_location`, `section_id`,
-   `contact_channel`, `service_type` e `faq_id` como dimensões de evento, senão não aparecem nos
-   relatórios.
-4. **Google Ads › Conversões:** criar duas ações distintas.
-   - "Clique no WhatsApp" — categoria *Contato*, **secundária** (observação), contagem "uma".
-     Rótulo em `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL`.
+1. **Vercel › Environment Variables:** `NEXT_PUBLIC_GOOGLE_ADS_ID`,
+   `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` e, com o formulário ligado, `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`.
+   Variável `NEXT_PUBLIC_` só entra no site no build seguinte.
+2. **GA4 › Eventos-chave:** marcar `generate_lead` (lead do formulário) e, separado,
+   `whatsapp_click` (intenção). Não marcar `cta_click`, `form_start`, `form_open` nem
+   `portfolio_click`.
+3. **GA4 › Medição otimizada:** desligar "Interações com formulário" (ela criaria `form_start` e
+   `form_submit` próprios, em dobro).
+4. **GA4 › Definições personalizadas:** registrar `cta_id`, `cta_text`, `cta_location`,
+   `section_id`, `contact_channel`, `service_type`, `project_id` e `faq_id` como dimensões de
+   evento, senão não aparecem nos relatórios.
+5. **Google Ads › Conversões**, três grupos:
+   - "Clique no WhatsApp" — categoria *Contato*, **secundária**, contagem "uma".
    - "Lead do formulário" — categoria *Enviar formulário de lead*, **primária**, contagem "uma".
-     Rótulo em `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`. Só faz sentido depois de `LEAD_WEBHOOK_URL`.
-   - Enquanto não houver registro da conversa, a campanha só consegue otimizar para clique. Isso
-     precisa estar claro na leitura dos resultados: **custo por clique no WhatsApp não é custo por
-     lead.**
-5. **Google Ads › URL final:** usar `utm_source=google&utm_medium=cpc&utm_campaign=<nome>` (e
-   `utm_content` por anúncio). É o `utm_campaign` que aparece como `(origem: …)` na mensagem.
-   Manter a marcação automática (`gclid`) ligada.
-6. **Meta:** o clique no WhatsApp manda `Contact`; o lead confirmado manda `Lead`. Se alguma
-   campanha otimiza para `Lead`, ela só recebe o evento com o formulário em modo `api`.
-7. **Validar** com o Tag Assistant e o DebugView (`?debug_mode=true`, depois do aceite) antes de
-   ligar campanha.
-8. **`noindex`:** a página continua com `noindex` de propósito (recebe clique pago e não deve
-   competir com `/`). Isso **não** impede anúncio. Derruba a nota de SEO do Lighthouse (69) — é
-   esperado.
+   - Ações de **importação** (origem "Importar › Outras fontes de dados ou CRMs › Acompanhar
+     conversões de cliques"): "Conversa confirmada", "Lead qualificado", "Proposta enviada",
+     "Contrato fechado". O nome de cada uma é o que vai em `--conversao` no `exportar-ads`.
+   - Decidir se a conta passa a usar **conversões otimizadas para leads** (aceite dos termos de
+     dados do cliente).
+6. **Google Ads › URL final:** `utm_source=google&utm_medium=cpc&utm_campaign=<nome>` (e
+   `utm_content` por anúncio). Manter a marcação automática (`gclid`) ligada.
+7. **Meta:** o clique no WhatsApp manda `Contact`; o lead confirmado manda `Lead`.
+8. **Validar** com o Tag Assistant e o DebugView (`?debug_mode=true`, depois do aceite) antes de
+   ligar campanha, e conferir no painel do Insights.
 
-## 5. Coded Insights: diagnóstico
+Até existir registro das conversas, a campanha só consegue otimizar para clique: **custo por clique
+no WhatsApp não é custo por lead.**
+
+## 8. Coded Insights: diagnóstico
 
 Lido no código do próprio Insights (`packages/tracker-schema`, `packages/tracker-web`,
 `apps/web/features/tracking`, `packages/db/prisma/schema.prisma`, `docs/`). Não foi conferido se o
@@ -188,47 +258,35 @@ Lido no código do próprio Insights (`packages/tracker-schema`, `packages/track
 
 | Capacidade | Estado | Observação |
 |---|---|---|
-| Origem da sessão (UTMs, referrer, página de entrada) | **Existe** | Gravado por evento na tabela `events` |
-| Click IDs (`gclid`, `gbraid`, `wbraid`, `msclkid`…) | **Existe** | Capturado de propósito; só o primeiro encontrado |
-| Eventos de contato (`whatsapp_click`, `form_start`, `form_submit`) | **Existe** | Metas por nome de evento + uma condição |
-| Evento customizado | **Existe, com regra estrita** | `custom_event` + `name` com separador (`faq.expand`). Só aceita `element_id`, `section_role`, `section_id` |
-| Identidade persistente | **Não existe** | UUID de sessão por aba, 30 min. Liga evento a sessão, nunca a pessoa |
-| Contato / lead (nome, telefone, empresa) | **Não existe** | "Não é CRM" está nos não-objetivos do produto |
-| Entrada autenticada vinda de servidor (webhook, chave secreta) | **Não existe** | Único endpoint: `/api/collect/v1`, público, autenticado por chave pública + `Origin` |
-| Funil comercial (qualificado, proposta, contrato, valor) | **Não existe** | O mais próximo é "Auditar campanha", com totais digitados à mão |
-| Exportação / importação de conversões offline | **Não existe** | Há lista de sessões pagas na tela (até 200), sem exportar e sem dizer se converteu |
+| Origem da sessão (UTMs, referrer, página de entrada) | **Existe** | Gravado por evento |
+| Click IDs (`gclid`, `gbraid`, `wbraid`, `msclkid`…) | **Existe** | Na sessão; só o primeiro encontrado |
+| Eventos de contato (`whatsapp_click`, `form_start`, `form_submit`) | **Existe** | Metas por nome de evento + uma condição; **só contagem** |
+| Evento customizado | **Existe, com regra estrita** | `custom_event` + `name` com separador. Só aceita `element_id`, `section_role`, `section_id`; nome ou propriedade fora da lista derruba o **lote inteiro** |
+| Identidade persistente | **Não existe** | UUID de sessão por aba. Liga evento a sessão, nunca a pessoa |
+| Armazenamento de lead (nome, telefone, empresa) | **Não existe** | "Não é CRM" está nos não-objetivos do produto |
+| Entrada autenticada vinda de servidor | **Não existe** | Único endpoint: `/api/collect/v1`, público, por chave pública + `Origin` |
+| Notificação (e-mail, mensagem) | **Não existe em produção** | Há uma interface `EmailSender` só com adaptadores de log e de teste |
+| Funil comercial (qualificado, proposta, contrato, valor) | **Não existe** | "Auditar campanha" calcula CPA/CAC/ROAS com CSV enviado e totais digitados |
+| Exportação de conversões offline | **Não existe** | |
 
-**Risco tratado nesta rodada.** O coletor recusa o **lote inteiro** quando um evento traz nome ou
-propriedade fora da lista, e o site usa `__codedInsightsInternals.emit`, que não valida nada no
-navegador. Tudo que o site manda passa por `insightsEventFor()`, e um teste
-(`scripts/analytics.test.mts`) confere cada evento contra a lista aceita. `__codedInsightsInternals`
-é interface interna do tracker: se ela mudar, o site para de mandar eventos próprios (os automáticos
-continuam). Vale trocar por `codedInsights.track` quando houver janela.
+**Conclusão para a decisão 08:** não há nada no Insights que sirva para guardar um lead ou avisar
+alguém, e adaptá-lo seria construir o CRM que o próprio produto recusa ser. Por isso o recebimento
+é um backend mínimo no site. **O Insights continua sendo a plataforma central da medição de
+comportamento** (visitas, seções, cliques, intenção de contato, lead do formulário como
+`form_submit`); a tabela de leads guarda o que ele não guarda: quem é o contato e o que aconteceu
+com ele.
 
-### O que o site já manda, sem mudar nada no Insights
+**Risco tratado.** O site usa `__codedInsightsInternals.emit`, que não valida nada no navegador.
+Tudo que o site manda passa por `insightsEventFor()`, e um teste confere cada evento contra a
+lista aceita pelo coletor. É interface interna do tracker: se ela mudar, o site para de mandar
+eventos próprios (os automáticos continuam). Vale trocar por `codedInsights.track` quando houver
+janela.
 
-Cliques, seções e os eventos da tabela da seção 1. Para acompanhar no painel, criar as metas:
-`whatsapp_click` (intenção), `form_submit` com `form_role = lead` (lead do formulário),
-`custom_event` com `name = form.open` e `custom_event` com `name = faq.expand`.
-
-### O que **não** é possível prometer hoje
-
-- Dizer **qual clique no anúncio virou contrato**. O Insights sabe a origem da *sessão*; a conversa
-  acontece no WhatsApp, fora dele. A ponte hoje é manual: o `(origem: …)` na mensagem.
-- Importar conversões offline no Google Ads. Exige guardar o `gclid` junto de cada lead e exportar
-  no formato do Ads. O formulário já entrega o `gclid` ao destino (com aceite); o WhatsApp não.
+Metas a criar no painel: `whatsapp_click` (intenção), `form_submit` com `form_role = lead` (lead
+do formulário), `custom_event` com `name = form.open`, `faq.expand` e `portfolio.click`.
 
 ### Proposta mínima de integração (não implementada — precisa de aprovação)
 
-Sem CRM novo. Três peças pequenas, no Insights:
-
-1. Uma propriedade opcional `lead_ref` (token aleatório, sem dado pessoal) em `form_submit` e
-   `custom_event`. Liga o lead à sessão e, por ela, a UTM e `gclid`.
-2. Um `POST` autenticado por chave secreta do site que grava estágios por `lead_ref`:
-   recebido, qualificado, proposta, fechado, perdido, com data e valor.
-3. Uma visão ou CSV que junte estágio + campanha + `click_id`, no formato de importação do
-   Google Ads.
-
-Nome, telefone e empresa continuam **fora** do Insights. Enquanto isso não existir, o registro é
-uma planilha com: data, origem (o texto entre parênteses), tipo de projeto, qualificado (sim/não e
-por quê), proposta (data e valor), contrato (data, valor, margem).
+Sem CRM novo no Insights. Uma propriedade opcional `lead_ref` (token aleatório, sem dado pessoal)
+em `form_submit`, ligando o lead à sessão do Insights; e uma tela que cruze as etapas exportadas
+da tabela de leads com as sessões pagas. Nome, telefone e empresa continuam **fora** do Insights.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -228,10 +228,16 @@ export function EditorialTechnology({
             {BLOCO_2.eyebrow}
           </p>
           <h2 className={s.h2Grande}>
-            {HEADLINE_2_LINHAS.map((l) => (
-              <span className={s.linha} key={l} data-linha>
-                <span>{l}</span>
-              </span>
+            {/* O espaço entre as linhas não aparece (cada linha é um bloco),
+                mas existe no texto: sem ele o título chega ao leitor de tela
+                e ao buscador com as palavras coladas. */}
+            {HEADLINE_2_LINHAS.map((l, i) => (
+              <Fragment key={l}>
+                {i > 0 && " "}
+                <span className={s.linha} data-linha>
+                  <span>{l}</span>
+                </span>
+              </Fragment>
             ))}
           </h2>
           <p className={s.subheadline} data-sobe>

@@ -56,7 +56,7 @@ if (CONCLUSAO_LINHAS.join(" ") !== COPY.conclusao) {
 }
 
 export const NOTA_CONCEITUAL =
-  "Nexa Engenharia é uma empresa fictícia. As duas telas foram construídas pela Coded by M para esta demonstração e compartilham logotipo, fotografia e textos.";
+  "Demonstração conceitual. Nexa Engenharia é uma empresa fictícia. As duas telas foram construídas pela Coded by M para esta demonstração e compartilham logotipo, fotografia e textos.";
 
 /** As duas apresentações, com o rótulo que aparece sobre cada moldura. */
 export const VERSOES = [

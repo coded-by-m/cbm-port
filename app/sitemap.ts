@@ -8,10 +8,12 @@ import { LP_OU_PATH } from "@/data/landingOuInstitucional";
 import { SITE_PROPRIO_MODIFIED, SITE_PROPRIO_PATH } from "@/data/siteProprioWix";
 import { CALC_PATH } from "@/data/calculadoraPreco";
 import { PRIVACY_PATH } from "@/data/privacidade";
+import { LANDING_PATH } from "@/data/criacaoDeSites";
 
 /**
- * Rotas públicas e indexáveis. Fora daqui, de propósito: `/criacao-de-sites` e
- * `/lab` (noindex) e os cases "em breve" (404).
+ * Rotas públicas e indexáveis. Fora daqui, de propósito: `/lab` (noindex) e
+ * os cases "em breve" (404). A landing `/criacao-de-sites` entrou em
+ * 2026-12-09, quando passou a ser indexável.
  *
  * Sem `lastModified` na maior parte das rotas: a data do build não é a
  * data da última mudança da página, e um lastmod que muda a cada deploy
@@ -29,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    // A landing comercial: indexável desde 2026-12-09 (decisão 09).
+    { url: `${SITE_URL}${LANDING_PATH}`, changeFrequency: "monthly" as const, priority: 0.9 },
     // Artigo de preço na raiz. A URL não leva o ano para poder ser atualizada.
     {
       url: `${SITE_URL}${QUANTO_CUSTA_PATH}`,

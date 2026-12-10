@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
@@ -134,10 +134,16 @@ export function ArchitecturalContrast({
             {COPY.eyebrow}
           </p>
           <h2 className={s.headline}>
-            {HEADLINE_LINHAS.map((l) => (
-              <span className={s.linha} key={l} data-linha>
-                <span>{l}</span>
-              </span>
+            {/* O espaço entre as linhas não aparece (cada linha é um bloco),
+                mas existe no texto: sem ele o título chega ao leitor de tela
+                e ao buscador com as palavras coladas. */}
+            {HEADLINE_LINHAS.map((l, i) => (
+              <Fragment key={l}>
+                {i > 0 && " "}
+                <span className={s.linha} data-linha>
+                  <span>{l}</span>
+                </span>
+              </Fragment>
             ))}
           </h2>
           <p className={s.subheadline} data-sobe>
@@ -186,9 +192,10 @@ export function ArchitecturalContrast({
               no mesmo tom não teria clímax. */}
           <p className={s.conclusao} data-sobe>
             {CONCLUSAO_LINHAS.map((l, i) => (
-              <span key={l} data-virada={i > 0 || undefined}>
-                {l}
-              </span>
+              <Fragment key={l}>
+                {i > 0 && " "}
+                <span data-virada={i > 0 || undefined}>{l}</span>
+              </Fragment>
             ))}
           </p>
           <div className={s.acao} data-sobe>

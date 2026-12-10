@@ -149,17 +149,46 @@ export const DOCUMENTOS = [
 ] as const;
 
 /**
- * A prova técnica. TODO número aqui está publicado em
- * `data/comoEscolherEmpresa.ts` e `data/siteProprioWix.ts`, e carrega sua
- * fonte. O `projeto` não é decoração: sem ele o leitor atribui o número à
- * imagem que estiver vendo.
+ * A prova técnica. Os dois números estão publicados desde 04/11/2026 em
+ * `data/comoEscolherEmpresa.ts` e `data/siteProprioWix.ts`, com a fonte
+ * "Coded Insights". O `projeto` não é decoração: sem ele o leitor atribui o
+ * número à imagem que estiver vendo.
+ *
+ * COMUNICAÇÃO (2026-12-09, decisão 05). Quem lê é dono de empresa, não
+ * desenvolvedor. A sigla fica como rótulo; a `nota` diz em português o que o
+ * número mede e qual é a régua. O que cada linha afirma, e o que sustenta:
+ *
+ *   - "LCP 1,59 s": tempo até o conteúdo principal da página aparecer. A
+ *     régua de "bom" do Google é 2,5 s (web.dev/articles/vitals). Origem
+ *     registrada: painel do Coded Insights do site.
+ *   - "94/100": nota de desempenho do PageSpeed Insights no computador
+ *     (teste de laboratório do Google, de 0 a 100).
+ *   - Data: os números entraram no repositório em 04/11/2026 junto com o
+ *     recorte do painel que termina em 03/11/2026. Dia e hora exatos de cada
+ *     medição não estão registrados, então a página diz só o mês.
+ *
+ * Nenhum número novo: uma medição de hoje pode dar outro resultado (o site
+ * mudou e a rede varia), e trocar o publicado por uma medição pontual seria
+ * escolher o número mais bonito. A conferência de 09/12/2026 está em
+ * `docs/lp/criacao-de-sites.md`.
  */
 export const PROVA_TECNICA = {
   projeto: "Machado Plataformas",
-  fonte: "Medido no Coded Insights e no PageSpeed.",
+  fonte:
+    "Medições de novembro de 2026: tempo de carregamento no painel do Coded Insights; nota no PageSpeed Insights, em computador.",
   indicadores: [
-    { id: "lcp", valor: "1,59 s", rotulo: "LCP", nota: "tempo até o maior elemento aparecer" },
-    { id: "pagespeed", valor: "94", rotulo: "PageSpeed", nota: "nota no desktop" },
+    {
+      id: "lcp",
+      valor: "1,59 s",
+      rotulo: "LCP",
+      nota: "tempo até o conteúdo principal aparecer na tela. O Google considera bom até 2,5 s.",
+    },
+    {
+      id: "pagespeed",
+      valor: "94/100",
+      rotulo: "PageSpeed",
+      nota: "nota de velocidade do Google para o site, no computador.",
+    },
   ],
 } as const;
 
@@ -331,5 +360,11 @@ export const INSIGHTS_TELAS = [
 export const INSIGHTS_TELA = { width: 1582, height: 1000 } as const;
 
 /** Procedência, não legenda decorativa. Fica visível na seção. */
+/**
+ * A segunda frase (2026-12-09, decisão 05) diz o que "conversão" quer dizer
+ * no painel: a meta do site capturado é o clique no botão do WhatsApp. Clique
+ * é intenção — não é conversa confirmada, lead nem contrato, e a página não
+ * pode deixar o número de cliques ser lido como número de clientes.
+ */
 export const NOTA_PROCEDENCIA_INSIGHTS =
-  "Painel real do Coded Insights, capturado em 06/12/2026 num site de cliente, recorte de 90 dias. Os números são os do painel; o nome e o domínio do cliente foram mascarados.";
+  "Painel real do Coded Insights, capturado em 06/12/2026 num site de cliente, recorte de 90 dias. Os números são os do painel; o nome e o domínio do cliente foram mascarados. No painel, cada conversão é um clique no botão do WhatsApp: não equivale a uma conversa, a um lead ou a um contrato.";

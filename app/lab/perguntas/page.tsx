@@ -25,7 +25,6 @@ export default function PerguntasLabPage({
     return Array.isArray(v) ? v[0] : v;
   };
   const limpo = um("clean") === "1";
-  const montadas = PERGUNTAS.filter((p) => p.fonte === "montada");
 
   return (
     <main className={s.main}>
@@ -35,13 +34,9 @@ export default function PerguntasLabPage({
         <section className={s.dossie}>
           <h2 className={s.dossieTitulo}>Procedência das respostas</h2>
           <p className={s.dossieIntro}>
-            A documentação estratégica V1.2 não está no repositório. Cada resposta declara de
-            onde veio: <b>canônica</b> é importada de <code>data/servicePages.ts</code> e não
-            pode divergir do resto do site; <b>briefing</b> veio do seu texto, ao pé da letra;{" "}
-            <b>montada</b> é redação minha feita só com fatos já aprovados em outro lugar.{" "}
-            {montadas.length} das {PERGUNTAS.length} são montadas e precisam da sua leitura.{" "}
-            Até você conferir com o Master estratégico, as respostas comerciais{" "}
-            <b>não estão definitivamente aprovadas</b> — a dependência está registrada em{" "}
+            As {PERGUNTAS.length} respostas são a copy aprovada em 09/12/2026 (Final Refinement
+            V3), ao pé da letra. As outras rotas do site ainda publicam condições diferentes
+            (prazo, ajustes, entrega do código): a lista está em{" "}
             <code>docs/lp/pendencias-comerciais.md</code>. Esta área existe só aqui e na
             documentação: a seção publicada não exibe procedência.
           </p>

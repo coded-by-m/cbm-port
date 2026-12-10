@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { AcaoExplorar } from "@/components/lp/acoes/Acoes";
+import { AcaoExplorar, AcaoTexto } from "@/components/lp/acoes/Acoes";
 import { COPY, CURADOS, RESTANTES, procedencia, type Peca } from "../data";
 import { palavraDe, useDeriva, useMuro } from "./muro";
 import s from "./monumental.module.css";
@@ -80,13 +80,15 @@ function Palco({ p, i }: { p: Peca; i: number }) {
           {p.linha && <p className={s.linha}>{p.linha}</p>}
           <p className={s.procedencia}>{procedencia(p)}</p>
         </div>
-        <a className={s.ver} href={p.href} data-cm-cta={`vitrine-ver-${p.slug}`}>
-          <span className={s.verTexto}>Ver projeto</span>
-          <span className={s.leitor}> {p.nome}</span>
-          <svg className={s.seta} viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
-            <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
-          </svg>
-        </a>
+        {/* Terciária do sistema de ações (2026-12-09, decisão 03): o link do
+            case é navegação complementar, não conversão. Sublinhado
+            tipográfico com seta; alvo de toque de 44px; o nome do projeto
+            segue no texto para leitor de tela. */}
+        <AcaoTexto id={`vitrine-ver-${p.slug}`} href={p.href} seta="direita" projeto={p.slug} className={s.ver}>
+          <span>
+            Ver projeto<span className={s.leitor}> {p.nome}</span>
+          </span>
+        </AcaoTexto>
       </div>
     </article>
   );
@@ -123,7 +125,9 @@ export function AMonumental({
         <ul className={s.restantes}>
           {RESTANTES.map((p) => (
             <li key={p.slug}>
-              <a href={p.href}>{p.nome}</a>
+              <a href={p.href} data-cm-portfolio={p.slug}>
+                {p.nome}
+              </a>
             </li>
           ))}
         </ul>

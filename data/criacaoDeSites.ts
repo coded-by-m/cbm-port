@@ -10,7 +10,8 @@
  *
  * Regras:
  * - Só entra o que está confirmado.
- * - Primeira pessoa do singular: quem fala é o Matheus.
+ * - Voz: a copy aprovada em 2026-12-09 fala em primeira pessoa do plural
+ *   ("desenvolvemos"). Textos anteriores em "eu" só mudam com aprovação.
  * - Sem jargão: o comprador é dono de empresa, não desenvolvedor.
  */
 
@@ -28,11 +29,18 @@ export const WA_MESSAGE = WA_LANDING.orcamento;
 
 /* ── Metadados ───────────────────────────────────────────────────────────── */
 
+/**
+ * Título e descrição aprovados em 2026-12-09 (Final Refinement V3, decisão
+ * 09), ao pé da letra. O título é ABSOLUTO: a página o declara com
+ * `title: { absolute }` para o `template` do layout raiz não acrescentar
+ * "· Coded by M" por cima do "| Coded by M" aprovado.
+ */
 export const META = {
-  // Sem sufixo: o `template` do layout raiz acrescenta "· Coded by M".
-  title: "Criação de sites para empresas",
+  title: "Criação de Sites Profissionais | Coded by M",
   description:
-    "Sites institucionais e landing pages sob medida, desenhados e programados por Matheus Mendes em Florianópolis. Sites de clientes no ar para conferir. Orçamento pelo WhatsApp.",
+    "Sites institucionais e landing pages sob medida. Design exclusivo, desenvolvimento personalizado e atendimento direto em todo o Brasil. Solicite seu orçamento.",
+  /** Texto alternativo da imagem social (public/og/criacao-de-sites.jpg). */
+  ogAlt: "Um site à altura do que você construiu. Coded by M: criação de sites profissionais.",
 };
 
 /* ── Abertura (seção 01) ─────────────────────────────────────────────────── */
@@ -47,7 +55,9 @@ export const HERO = {
   kicker: "Criação de sites e landing pages sob medida",
   place: "Florianópolis, com atendimento em todo o Brasil",
   headline: "Um site à altura do que você construiu.",
-  sub: "Desenvolvo sites institucionais e landing pages sob medida para empresas que já fazem um bom trabalho no mundo real, mas ainda não mostram isso com a mesma força no digital.",
+  /* Subheadline aprovada em 2026-12-09 (Final Refinement V3, decisão 01).
+     É a única linha do hero que mudou; a voz passa a ser "nós". */
+  sub: "Desenvolvemos sites personalizados que valorizam sua empresa, fortalecem sua credibilidade e facilitam a conquista de novos clientes.",
   /** Rótulo da ilha do CTA. */
   ctaEyebrow: "Fale direto comigo",
   cta: "Solicitar orçamento",

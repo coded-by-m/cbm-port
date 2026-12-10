@@ -27,10 +27,20 @@ import s from "./estrategico.module.css";
  * O azul da Nexa aparece em três lugares e nada mais: o logotipo, o fio do
  * índice e a seta do contato. Na versão 01 ele está em onze.
  */
+/*
+ * SEMÂNTICA (2026-12-09, decisão 04). A tela é uma DEMONSTRAÇÃO dentro de uma
+ * moldura `role="img"`: para o leitor de tela ela é uma imagem, e para o
+ * buscador ela não pode ser conteúdo da landing. Por isso não há `<h2>`,
+ * `<h3>`, `<header>`, `<nav>`, `<section>` nem `<footer>` aqui dentro — os
+ * títulos da empresa fictícia entrariam no esqueleto de headings da página
+ * e os marcos, na navegação por regiões. Tudo é `<div>`/`<p>` com a mesma
+ * classe (o CSS é só por classe; nada mudou no desenho). As fotos levam
+ * `alt=""`: quem descreve a tela é o rótulo da moldura.
+ */
 export function NexaEstrategico() {
   return (
     <div className={s.site}>
-      <header className={s.topo}>
+      <div className={s.topo}>
         <span className={s.marca}>
           <LogoNexa size={18} />
           <span className={s.marcaTexto}>
@@ -38,19 +48,19 @@ export function NexaEstrategico() {
             <em>{NEXA.sobrenome}</em>
           </span>
         </span>
-        <nav className={s.nav}>
+        <div className={s.nav}>
           {NEXA.navegacao.map((item) => (
             <span key={item} className={s.navItem}>
               {item}
             </span>
           ))}
-        </nav>
+        </div>
         <span className={s.topoAcao}>Solicitar orçamento</span>
-      </header>
+      </div>
 
-      <section className={s.hero} data-marca="enquadramento">
+      <div className={s.hero} data-marca="enquadramento">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.heroFoto} src={NEXA.fotos.obra.src} alt={NEXA.fotos.obra.alt}
+        <img className={s.heroFoto} src={NEXA.fotos.obra.src} alt=""
           width={NEXA.fotos.obra.width}
           height={NEXA.fotos.obra.height}
           loading="lazy"
@@ -75,16 +85,16 @@ export function NexaEstrategico() {
         <p className={s.heroLateral}>
           {NEXA.descritor} — desde {NEXA.desde}
         </p>
-      </section>
+      </div>
 
-      <section className={s.manifesto} data-marca="respiro">
+      <div className={s.manifesto} data-marca="respiro">
         <div className={s.manifestoTexto}>
           <p className={s.selo}>A empresa</p>
-          <h2 className={s.h2}>{NEXA.sobreTitulo}</h2>
+          <p className={s.h2}>{NEXA.sobreTitulo}</p>
           <p className={s.paragrafo}>{NEXA.sobreTexto}</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.manifestoFoto} src={NEXA.fotos.equipe.src} alt={NEXA.fotos.equipe.alt}
+        <img className={s.manifestoFoto} src={NEXA.fotos.equipe.src} alt=""
           width={NEXA.fotos.equipe.width}
           height={NEXA.fotos.equipe.height}
           loading="lazy"
@@ -98,24 +108,24 @@ export function NexaEstrategico() {
             </div>
           ))}
         </dl>
-      </section>
+      </div>
 
-      <section className={s.servicos}>
-        <h2 className={s.servicosTitulo}>{NEXA.servicosTitulo}</h2>
+      <div className={s.servicos}>
+        <p className={s.servicosTitulo}>{NEXA.servicosTitulo}</p>
         <ol className={s.lista}>
           {NEXA.servicos.map((item) => (
             <li key={item.index} className={s.linha}>
               <span className={s.linhaIndex}>{item.index}</span>
-              <h3 className={s.linhaNome}>{item.nome}</h3>
+              <p className={s.linhaNome}>{item.nome}</p>
               <p className={s.linhaTexto}>{item.texto}</p>
             </li>
           ))}
         </ol>
-      </section>
+      </div>
 
-      <section className={s.obra}>
+      <div className={s.obra}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.obraFoto} src={NEXA.fotos.detalhe.src} alt={NEXA.fotos.detalhe.alt}
+        <img className={s.obraFoto} src={NEXA.fotos.detalhe.src} alt=""
           width={NEXA.fotos.detalhe.width}
           height={NEXA.fotos.detalhe.height}
           loading="lazy"
@@ -123,13 +133,13 @@ export function NexaEstrategico() {
         />
         <div className={s.obraLamina}>
           <p className={s.selo}>Obra entregue</p>
-          <h3 className={s.obraTitulo}>{NEXA.obraTitulo}</h3>
+          <p className={s.obraTitulo}>{NEXA.obraTitulo}</p>
           <p className={s.obraTexto}>{NEXA.obraTexto}</p>
         </div>
-      </section>
+      </div>
 
-      <section className={s.contato}>
-        <h2 className={s.contatoTitulo}>{NEXA.contatoTitulo}</h2>
+      <div className={s.contato}>
+        <p className={s.contatoTitulo}>{NEXA.contatoTitulo}</p>
         <dl className={s.dados}>
           <div>
             <dt>Telefone</dt>
@@ -152,9 +162,9 @@ export function NexaEstrategico() {
           Solicitar orçamento
           <i aria-hidden>→</i>
         </span>
-      </section>
+      </div>
 
-      <footer className={s.rodape}>
+      <div className={s.rodape}>
         <span className={s.marca}>
           <LogoNexa size={14} />
           <span className={s.marcaTexto}>
@@ -164,7 +174,7 @@ export function NexaEstrategico() {
         </span>
         <span>{NEXA.horario}</span>
         <span>{NEXA.praca}</span>
-      </footer>
+      </div>
     </div>
   );
 }

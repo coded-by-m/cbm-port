@@ -38,6 +38,8 @@ export const OG = {
   home: "/og/home.jpg",
   projetos: "/og/projetos.jpg",
   experiencia: "/og/experiencia.jpg",
+  /** Exclusiva da landing `/criacao-de-sites` (scripts/build-og-landing.py). */
+  landing: "/og/criacao-de-sites.jpg",
   case: (slug: string) => `/og/cases/${slug}.jpg`,
 } as const;
 
@@ -234,6 +236,45 @@ const AREA_SERVED = [
   { "@type": "City", name: "Florianópolis" },
   { "@type": "Country", name: "Brasil" },
 ];
+
+/**
+ * Um serviço da landing, com o nome e o texto que a página mostra. O piso só
+ * entra quando a página o publica (landing page e site institucional, na
+ * pergunta de investimento); redesign não tem preço público e sai sem `offers`.
+ */
+export function serviceSchema(opts: {
+  path: string;
+  id: string;
+  name: string;
+  description: string;
+  minPrice?: string;
+}): Json {
+  const url = `${SITE_URL}${opts.path}`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#servico-${opts.id}`,
+    name: opts.name,
+    description: opts.description,
+    serviceType: opts.name,
+    provider: { "@id": ORG_ID },
+    areaServed: AREA_SERVED,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    ...(opts.minPrice
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            priceCurrency: "BRL",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "BRL",
+              minPrice: opts.minPrice,
+            },
+          },
+        }
+      : {}),
+  };
+}
 
 
 /**

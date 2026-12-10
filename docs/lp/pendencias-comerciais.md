@@ -1,5 +1,10 @@
 # Pendências comerciais da landing nova
 
+> **Atualização de 2026-12-10 (Final Refinement V3).** Vários itens abaixo foram decididos pelo
+> briefing V3 ou mudaram de natureza. **Leia primeiro a seção 8**, no fim: ela diz o que está
+> resolvido, o que virou dependência externa e o que diverge em outras rotas. As seções 1 a 7
+> ficam como histórico.
+
 **Versão:** 2026-12-07 · **Escopo:** as seções construídas uma a uma no `/lab` para a
 `/criacao-de-sites`. · **Status:** bloqueante para publicação.
 
@@ -175,3 +180,68 @@ recursos necessários para sua empresa."*
 
 Preços conferidos nesta rodada na landing: "a partir de R$ 800" (landing page) e "a partir de
 R$ 1.500" (site institucional). Nenhum valor foi alterado.
+
+---
+
+## 8. Final Refinement V3 (2026-12-10): o que ficou resolvido e o que continua aberto
+
+Branch `refinement/final-commercial-audit`. **Não publicada**: merge e deploy aguardam aprovação.
+
+### Resolvido pelo briefing V3
+
+| Item deste documento | Como ficou |
+|---|---|
+| **1. Respostas do FAQ sem fonte** | As onze perguntas e respostas foram aprovadas no briefing V3 e estão na página ao pé da letra (`components/lab/perguntas/dados.ts`). A V1.2 continua não existindo no repositório, mas deixou de ser bloqueio para o FAQ. |
+| **2. Prazo na landing** | A landing publica **10 dias úteis** (landing page) e **20 dias úteis** (site institucional), com as duas ressalvas. As outras rotas continuam com 5 e 15: ver a tabela de divergências. |
+| **3. Parcelamento** | Aprovado: "Pix, débito e cartão de crédito em até 6 vezes sem juros. As condições de contratação são definidas na proposta." |
+| **4. Formulário sem backend** | O backend existe: gravação em Postgres, aviso por e-mail e/ou webhook, limite de envios, deduplicação, reenvio de avisos pendentes. `LEAD_WEBHOOK_URL` **não existe mais**; as variáveis novas estão em `docs/lp/leads.md`, §3. O formulário deixou de gerar mensagem de WhatsApp. |
+| **Fotos da seção de processo** | A nota passou a ser "Imagens ilustrativas." A promessa de troca por fotografia própria saiu da página. |
+| **`generate_lead`** | Só dispara depois que o servidor confirma a gravação, e nunca para envio duplicado ou de teste. |
+
+### Dependências externas (bloqueiam o formulário em produção, não a página)
+
+Enquanto elas não existirem, **a linha do formulário não é exibida** e o WhatsApp segue como único
+caminho; `/api/lead` responde 503. Nada é simulado.
+
+| Dependência | Quem faz | Onde está o passo a passo |
+|---|---|---|
+| Banco Postgres (a integração Neon já está instalada no time da Vercel; falta criar o banco) | Matheus | `docs/lp/leads.md`, §3 |
+| Aviso ao responsável: conta no Resend com domínio verificado **ou** URL de webhook | Matheus | `docs/lp/leads.md`, §3 |
+| `CRON_SECRET` para o reenvio diário de avisos pendentes | Matheus | `docs/lp/leads.md`, §3 |
+| Texto da política de privacidade citando o formulário (proposta pronta, **não aplicada**) | Matheus | `docs/lp/leads.md`, §8 |
+| Variáveis do GA4 e do Google Ads na Vercel; ações de conversão; importação offline | Matheus (contas reais) | `docs/lp/medicao.md`, §7 |
+| Validação e pedido de indexação no Search Console, depois do deploy | Matheus | `docs/lp/search-console.md` |
+
+### Continua aberto
+
+| Pendência | Estado |
+|---|---|
+| **Autorização de uso comercial das imagens de processo** | As quatro foram geradas por IA em 06/12/2026 (gpt-image, pelo Figma; `scripts/prepara-processo.py`), sem pessoas, marcas ou texto legível. Os termos da ferramenta e do plano usado precisam ser conferidos por quem tem a conta. **Não é possível comprovar a autorização a partir do repositório.** |
+| **Números da Machado (LCP 1,59 s; PageSpeed 94/100)** | Entraram no repositório em 04/11/2026 com origem no Coded Insights e no PageSpeed; dia, hora e aparelho exatos da medição de LCP não estão registrados, então a página diz só "novembro de 2026". A API do PageSpeed recusou as consultas de 09/12 (cota). Em 10/12, três execuções do Lighthouse 13 local em modo computador deram nota 94 / 91 / 85 (mediana 91) e LCP 1,25 / 1,52 / 2,38 s (mediana 1,52 s): compatível com o publicado, mas é outro instrumento, e o número da página **não foi trocado**. |
+| **181 cliques no WhatsApp (hero)** | Mantido como estava: é contagem de cliques no botão, do painel do Coded Insights, e a página diz isso. Não é número de leads nem de clientes. |
+| **Voz do hero e do aviso "Ainda não sei"** | O subtítulo e o FAQ aprovados estão no plural ("Desenvolvemos"); a etiqueta "Fale direto comigo" e os textos "Analiso…" / "Eu indico o caminho." continuam no singular. Não foram autorizados a mudar; ficam para decisão. |
+| **Razão social e CNPJ** (`LEGAL` em `lib/site.ts`) | Sem os dois, a linha legal do rodapé não aparece. |
+
+### Divergências comerciais em outras rotas e documentos (identificadas, **não alteradas**)
+
+A copy aprovada da landing diz: prazo de 10 e 20 dias úteis; código-fonte "mediante solicitação,
+após a quitação"; 60 dias de ajustes pontuais dentro do escopo; nada de revisões ilimitadas, de
+funcionalidade extra gratuita ou de CMS em todo projeto; voz no plural.
+
+| Onde | O que diz hoje | Diverge em |
+|---|---|---|
+| `data/home.ts:112` | prazo a partir de 5 e de 15 dias úteis | prazo |
+| `data/calculadoraPreco.ts` | prazos de 5 e 15 dias úteis | prazo |
+| `app/quanto-custa-um-site-florianopolis/page.tsx:229` | 5 e 15 dias úteis | prazo |
+| `data/comoEscolherEmpresa.ts:166` | 5 e 15 dias úteis | prazo |
+| `data/landingOuInstitucional.ts:98-99` | 5 e 15 dias úteis | prazo |
+| `data/home.ts:119`, `data/servicePages.ts:121`, `data/about.ts:45` | "código e acessos ficam com você na entrega" | propriedade do código (a landing condiciona à solicitação e à quitação) |
+| `data/servicePages.ts:110` (`LAYOUT_AJUSTES`) | layout ajustado até ficar do agrado | ajustes sem limite (a landing fala em escopo contratado e 60 dias) |
+| `data/services.ts:77` | "CMS leve e handover" entre as entregas do site institucional | CMS em todo projeto |
+| Home, guias, `/sobre` | primeira pessoa do singular | voz |
+| `PRODUCT.md:35` | "layout ajustado até aprovação" | ajustes sem limite |
+| `PRODUCT.md:40` | voz em primeira pessoa | voz |
+| `docs/lp/criacao-de-sites.md` (blocos de 2026-11-17) | prazos 5 e 15 citados como vigentes | documentação histórica |
+
+Alinhar ou não é decisão do Matheus; o briefing V3 pediu só a identificação.
+

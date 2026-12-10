@@ -1,47 +1,29 @@
-import {
-  CONTRATO_NF,
-  GARANTIA_GOOGLE,
-  HOSPEDAGEM_INCLUSA,
-  LAYOUT_AJUSTES,
-  PLANO_MENSAL,
-  PUBLIC_PRICE,
-} from "@/data/servicePages";
+import { PUBLIC_PRICE } from "@/data/servicePages";
 
 /**
  * Seção 07 — Essential Clarity. Perguntas frequentes.
  *
  * ────────────────────────────────────────────────────────────────────────
- * LEIA ISTO ANTES DE MEXER NAS RESPOSTAS
+ * AS ONZE RESPOSTAS SÃO A COPY APROVADA EM 2026-12-09 ("Final Refinement
+ * V3", decisão 07), AO PÉ DA LETRA. Foram aprovadas uma a uma pelo
+ * proprietário e substituem as respostas "canônicas" e "montadas" que
+ * estavam aqui (ver o histórico do arquivo). Não reescrever para caber
+ * melhor, não encurtar e não "melhorar": mudança de condição comercial é
+ * decisão do Matheus.
  *
- * O briefing manda usar "as onze perguntas e respostas aprovadas na
- * documentação estratégica V1.2". **Essa documentação não existe neste
- * repositório** — procurei em `docs/`, em `data/` e no histórico. O que
- * existe, e é o mais próximo de aprovado que há, são as respostas
- * canônicas de `data/servicePages.ts`, cada uma com data e autoria do
- * Matheus no comentário, compartilhadas hoje pela home, pelas guias e pela
- * landing.
+ * O QUE ESTA SEÇÃO NÃO PROMETE, de propósito: revisões ilimitadas,
+ * funcionalidades adicionais gratuitas e área de edição (CMS) em todo
+ * projeto.
  *
- * Então cada resposta aqui declara de onde veio, em `fonte`:
+ * ESTE ARQUIVO NÃO IMPORTA MAIS as respostas de `data/servicePages.ts`
+ * (`PLANO_MENSAL`, `HOSPEDAGEM_INCLUSA`, `LAYOUT_AJUSTES`, `GARANTIA_GOOGLE`).
+ * Elas continuam servindo a home e os guias e DIVERGEM desta copy em vários
+ * pontos (prazo 5/15, "ajustado até ficar do seu agrado", "código e acessos
+ * na entrega", voz em "eu"). As divergências estão listadas em
+ * `docs/lp/pendencias-comerciais.md`; as outras rotas não foram alteradas.
  *
- *   "canonica"  — IMPORTADA de `data/servicePages.ts`, sem cópia. Se a
- *                 constante mudar lá, muda aqui. É o grau mais alto.
- *   "briefing"  — veio do briefing desta seção ou da seção 06, ao pé da
- *                 letra, incluindo a microcopy obrigatória.
- *   "montada"   — frase minha, construída SÓ com fatos que já estão
- *                 aprovados em outro lugar do repositório. O comentário
- *                 de cada uma cita a origem. Nenhuma condição comercial
- *                 nova foi inventada: onde o fato não existe, a resposta
- *                 cala em vez de preencher.
- *
- * Quando a V1.2 aparecer, trocar os textos de `fonte: "montada"` é uma
- * edição só, e as "canonica" provavelmente nem precisam mudar.
- *
- * ENQUANTO ISSO NÃO ACONTECE, AS RESPOSTAS COMERCIAIS DESTA SEÇÃO NÃO
- * ESTÃO DEFINITIVAMENTE APROVADAS. A dependência está registrada em
- * `docs/lp/pendencias-comerciais.md`, com a tabela de procedência das
- * onze e o que falta conferir com o Master estratégico. Esse documento e
- * o dossiê do playground são os ÚNICOS lugares onde a procedência
- * aparece: a seção publicada não exibe nada disso.
+ * Só os dois valores continuam vindo de `PUBLIC_PRICE`: preço é o único dado
+ * que não pode existir em dois lugares.
  * ────────────────────────────────────────────────────────────────────────
  */
 
@@ -66,28 +48,32 @@ if (BLOCO.headlineGrupos.join(" ") !== BLOCO.headline) {
   throw new Error("Os grupos de quebra não reconstroem a manchete da seção 07.");
 }
 
-export type Fonte = "canonica" | "briefing" | "montada";
+export type Fonte = "aprovada";
 
 export type Pergunta = {
   id: string;
   index: string;
   assunto: string;
   q: string;
-  /** Parágrafos da resposta. Mais de um só quando o assunto pede. */
+  /** Parágrafos da resposta, na ordem e com o texto aprovados. */
   a: readonly string[];
   fonte: Fonte;
-  /** Aparece no dossiê do playground quando a resposta não é canônica. */
+  /** De onde veio o texto (aparece só no dossiê do /lab). */
   origem: string;
-  /** Só a 01: o bloco de valores entra no lugar deste marcador. */
+  /**
+   * Só a 01. A primeira frase aprovada ("Landing pages a partir de R$ 800 e
+   * sites institucionais a partir de R$ 1.500.") é dita na página pelos dois
+   * blocos de investimento, que o briefing manda preservar; escrevê-la de
+   * novo logo acima deles repetiria a mesma informação duas vezes. Ela fica
+   * aqui em `resumo` e vai inteira para os dados estruturados (FAQPage).
+   */
   valores?: true;
+  resumo?: string;
 };
 
-/**
- * Os prazos são os do briefing da seção 06 (10 e 20 dias úteis), que o
- * Matheus aprovou em 06/12/2026 junto com a seção. A landing antiga (5 e 15)
- * saiu em 08/12/2026, mas a home, a calculadora e dois guias ainda dizem
- * "a partir de 5" e "a partir de 15": falta decidir qual vale e alinhar.
- */
+const APROVADA = "Copy aprovada em 2026-12-09 (Final Refinement V3, decisão 07), ao pé da letra.";
+
+/** Os prazos médios desta seção e da 06. São os aprovados para a landing. */
 export const PRAZO = { landing: "10 dias úteis", institucional: "20 dias úteis" } as const;
 
 export const PERGUNTAS: readonly Pergunta[] = [
@@ -95,140 +81,145 @@ export const PERGUNTAS: readonly Pergunta[] = [
     id: "investimento",
     index: "01",
     assunto: "Investimento",
-    q: "Quanto custa um site?",
+    q: "Quanto custa criar um site?",
     valores: true,
+    resumo: `Landing pages a partir de ${PUBLIC_PRICE.landing.display} e sites institucionais a partir de ${PUBLIC_PRICE.institucional.display}.`,
     a: [
       "Esses valores correspondem a projetos de escopo essencial. Cada proposta é personalizada de acordo com a complexidade, os objetivos e os recursos necessários para sua empresa.",
     ],
-    fonte: "briefing",
-    origem: "Valores e microcopy vieram do briefing da seção 07, ao pé da letra. Os pisos conferem com PUBLIC_PRICE em data/servicePages.ts.",
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "pagamento",
     index: "02",
     assunto: "Formas de pagamento",
-    q: "Como funciona o pagamento?",
+    q: "Quais são as formas de pagamento?",
     a: [
-      "Dá para parcelar. O valor e o prazo são fechados na proposta, antes de começar, e todo projeto tem contrato e nota fiscal.",
-      "O desenvolvimento começa depois da contratação e do pagamento inicial.",
+      "Aceitamos Pix, débito e cartão de crédito em até 6 vezes sem juros. As condições de contratação são definidas na proposta, antes do início do projeto.",
     ],
-    fonte: "montada",
-    origem:
-      'Frase 1: INVESTMENT.changes ("Dá para parcelar, e todo projeto tem contrato e nota fiscal") + CONTRATO_NF. Frase 2: a ressalva de prazo do briefing da seção 06. O número de parcelas e o percentual da entrada NÃO estão aprovados em lugar nenhum e por isso não aparecem.',
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "prazo",
     index: "03",
     assunto: "Prazo de desenvolvimento",
-    q: "Em quanto tempo o site fica pronto?",
+    q: "Quanto tempo leva para meu site ficar pronto?",
     a: [
-      `Uma landing page sai a partir de ${PRAZO.landing}; um site institucional, a partir de ${PRAZO.institucional}.`,
-      "São prazos médios, sujeitos à complexidade, à disponibilidade dos materiais e às aprovações. A contagem começa após a contratação, o pagamento inicial e a entrega dos materiais necessários. O prazo do seu projeto vai escrito na proposta.",
+      `Em média, ${PRAZO.landing} para landing pages e ${PRAZO.institucional} para sites institucionais. O prazo depende da complexidade, da disponibilidade dos materiais e das aprovações necessárias.`,
+      "A contagem começa após a contratação, o pagamento inicial e a disponibilização dos materiais necessários.",
     ],
-    fonte: "briefing",
-    origem:
-      "Números e ressalvas do briefing da seção 06, aprovada em 06/12/2026. A última frase vem da landing anterior (PROCESS.deadline.note, removida em 08/12/2026). ATENÇÃO: a home (data/home.ts), a calculadora (data/calculadoraPreco.ts) e dois guias ainda publicam 5 e 15 dias úteis.",
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "mensalidade",
     index: "04",
     assunto: "Mensalidades",
-    q: "Tem mensalidade?",
+    q: "Preciso pagar alguma mensalidade?",
     a: [
-      PLANO_MENSAL,
-      "Ele é opcional. Com ou sem plano, o site continua seu, com código e acessos.",
+      "Não existe mensalidade obrigatória de desenvolvimento. O domínio e a hospedagem estão inclusos no primeiro ano.",
+      "Oferecemos planos opcionais de suporte e atualizações. As condições de renovação e eventuais serviços adicionais são apresentadas na proposta.",
     ],
-    fonte: "canonica",
-    origem: "PLANO_MENSAL, de data/servicePages.ts. A segunda frase é de INVESTMENT.after.",
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "propriedade",
     index: "05",
     assunto: "Propriedade do website",
-    q: "O site é meu mesmo?",
+    q: "O site será realmente meu?",
     a: [
-      "É. O domínio é registrado no nome da sua empresa e, na publicação, o código e os acessos passam para você.",
-      "Você fala direto com quem desenha e programa, sem repasse para terceiros, e não fica preso a mim para continuar.",
+      "Sim. O domínio é registrado em seu nome e o código-fonte pode ser disponibilizado mediante solicitação, após a quitação do projeto, conforme as condições contratuais.",
+      "Você não precisa permanecer vinculado à Coded by M para manter seu website.",
     ],
-    fonte: "montada",
-    origem:
-      "As duas frases são recorte de ESTUDIO_SOLO (data/servicePages.ts) e de DELIVERABLES (\"Na publicação, o código e os acessos passam para você. Nada fica preso comigo.\").",
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "participacao",
     index: "06",
     assunto: "Participação do cliente",
-    q: "Quanto do meu tempo o projeto toma?",
+    q: "Posso participar da criação do site?",
     a: [
-      "Quatro momentos: aprovar a proposta, ver o desenho e pedir ajustes, enviar os textos e as fotos que faltarem, e decidir no fim se quer o plano mensal.",
-      LAYOUT_AJUSTES.a,
+      "Sim. Você acompanha a evolução do projeto, participa das decisões e aprova a direção visual. Os ajustes são realizados conforme o escopo contratado.",
     ],
-    fonte: "montada",
-    origem:
-      'Frase 1: os quatro campos "Sua parte" de PROCESS, da landing anterior (removida em 08/12/2026), condensados numa linha. Frase 2: LAYOUT_AJUSTES, importada inteira.',
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "redesign",
     index: "07",
     assunto: "Redesign de websites existentes",
-    q: "Dá para refazer o site que eu já tenho?",
+    q: "Já tenho um site. Vocês podem modernizá-lo?",
     a: [
-      "Dá. Redesign é um dos três tipos de projeto do estúdio, ao lado de sites institucionais e landing pages.",
-      "O caminho é o mesmo de um site novo. O que muda é que boa parte do conteúdo já existe, e isso entra na conta do valor e do prazo da proposta.",
+      "Sim. Podemos realizar uma avaliação gratuita do seu website atual, identificar oportunidades de melhoria e apresentar uma proposta de redesign.",
     ],
-    fonte: "montada",
-    origem:
-      'SERVICOS da seção 05 ("Redesign — Modernize sua presença digital para refletir a empresa que você é hoje") e INVESTMENT.changes ("quanto do conteúdo já existe" muda o valor). Não há resposta aprovada sobre redesign no repositório: esta é a que mais precisa da V1.2.',
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "conteudo",
     index: "08",
     assunto: "Produção de textos e imagens",
-    q: "Preciso ter os textos e as fotos prontos?",
+    q: "Preciso fornecer todos os textos e imagens?",
     a: [
-      "Não prontos. As páginas e os textos são estruturados junto com você: você conta o que a empresa faz e eu organizo.",
-      "Fotos e documentos que já existirem entram no projeto; o que faltar, a gente combina na etapa de desenho. Logotipo não entra no escopo.",
+      "Auxiliamos na organização e estruturação do conteúdo do seu website. Caso seja necessária a produção de novas fotografias, vídeos ou outros materiais, essas necessidades serão avaliadas na proposta.",
     ],
-    fonte: "montada",
-    origem:
-      'DELIVERABLES.items "Conteúdo organizado" (frase 1, quase inteira), PROCESS ("Enviar os textos e as fotos que ainda faltarem") e DELIVERABLES.excluded, que lista logotipo entre o que fica de fora.',
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "dominio",
     index: "09",
     assunto: "Domínio, hospedagem e publicação",
-    q: "Hospedagem e domínio estão inclusos?",
-    a: [HOSPEDAGEM_INCLUSA.a],
-    fonte: "canonica",
-    origem: "HOSPEDAGEM_INCLUSA, importada inteira de data/servicePages.ts.",
+    q: "Vocês cuidam da hospedagem e publicação?",
+    a: [
+      "Sim. Cuidamos da configuração do domínio, da hospedagem e da publicação do seu website.",
+      "O domínio e a hospedagem estão inclusos no primeiro ano. As condições de renovação são informadas na proposta.",
+    ],
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "ajustes",
     index: "10",
     assunto: "Ajustes após a entrega",
-    q: "E se eu precisar mudar alguma coisa depois?",
+    q: "E se eu precisar de alterações depois da entrega?",
     a: [
-      "Durante o projeto, o layout é ajustado até ficar do seu agrado — nada é programado antes disso.",
-      "Depois da entrega, o plano mensal opcional cobre suporte e atualizações. Se o conteúdo muda com frequência, o site sai com uma área simples para você mesmo editar.",
+      "Oferecemos 60 dias para ajustes pontuais dentro do escopo contratado.",
+      "Novas páginas, funcionalidades e alterações mais amplas podem ser contratadas separadamente. Também disponibilizamos planos opcionais de manutenção.",
     ],
-    fonte: "montada",
-    origem:
-      "LAYOUT_AJUSTES (frase 1), PLANO_MENSAL e DELIVERABLES.extras (frase 2). O que acontece com um pedido de mudança sem plano mensal NÃO está aprovado em lugar nenhum e por isso a resposta não diz.",
+    fonte: "aprovada",
+    origem: APROVADA,
   },
   {
     id: "google",
     index: "11",
     assunto: "Visibilidade no Google e SEO",
-    q: "Vocês garantem o primeiro lugar no Google?",
-    a: [GARANTIA_GOOGLE.a],
-    fonte: "canonica",
-    origem: "GARANTIA_GOOGLE, importada inteira de data/servicePages.ts.",
+    q: "Meu site vai aparecer no Google?",
+    a: [
+      "Desenvolvemos seu website considerando fundamentos de SEO técnico, desempenho e estrutura de conteúdo.",
+      "Entretanto, o posicionamento nos resultados depende de diversos fatores e não pode ser garantido.",
+    ],
+    fonte: "aprovada",
+    origem: APROVADA,
   },
 ] as const;
 
-/** Guarda-corpo: o briefing pede onze assuntos, nem dez nem doze. */
+/** Guarda-corpo: são onze assuntos, nem dez nem doze. */
 if (PERGUNTAS.length !== 11) {
   throw new Error(`A seção 07 pressupõe onze perguntas; há ${PERGUNTAS.length}.`);
+}
+
+/**
+ * O texto corrido de uma resposta: o que vai para os dados estruturados
+ * (FAQPage). Na 01 inclui a frase dos valores, que na página é dita pelos
+ * dois blocos.
+ */
+export function respostaTexto(p: Pergunta): string {
+  return [p.resumo, ...p.a].filter(Boolean).join(" ");
 }
 
 /**
@@ -246,32 +237,17 @@ export const VALORES = [
   },
 ] as const;
 
-/** O que falta para a seção poder ir ao ar. */
+/**
+ * O que ainda depende de decisão. As três pendências antigas (documentação
+ * V1.2, prazo 10/20 x 5/15 e termos do parcelamento) foram RESOLVIDAS para
+ * a landing pela copy aprovada em 2026-12-09. O que resta é fora dela.
+ */
 export const DEPENDENCIAS = [
   {
-    id: "v12",
-    o_que: "A documentação estratégica V1.2",
-    medida: "as onze respostas aprovadas, em texto",
+    id: "outras-rotas",
+    o_que: "Alinhar as outras rotas à copy aprovada",
+    medida: "home, calculadora, três guias e /sobre",
     por_que:
-      "Não está no repositório. Seis das onze respostas são montagens minhas a partir de fatos já aprovados em outro lugar; nenhuma inventa condição comercial, mas nenhuma passou por você nesta redação.",
-  },
-  {
-    id: "prazos",
-    o_que: "Alinhar o prazo publicado",
-    medida: "10/20 ou 5/15 dias úteis, escrito em todos os lugares",
-    por_que:
-      "Esta seção usa 10 e 20, do briefing da seção 06. A landing antiga saiu, mas a home (data/home.ts), a calculadora (data/calculadoraPreco.ts) e dois guias ainda publicam 5 e 15.",
-  },
-  {
-    id: "parcelamento",
-    o_que: "Os termos do parcelamento",
-    medida: "número de parcelas e o que é o pagamento inicial",
-    por_que:
-      'A resposta 02 diz que "dá para parcelar" e que há um pagamento inicial, porque os dois estão aprovados. Quantas parcelas e quanto é a entrada, não — e eu não invento.',
+      "Essas páginas ainda publicam prazo de 5 e 15 dias úteis, \"layout ajustado até ficar do seu agrado\", \"código e acessos na entrega\" e \"CMS leve\" em todo institucional. A lista completa está em docs/lp/pendencias-comerciais.md. Nenhuma foi alterada: a decisão de mudar é do Matheus.",
   },
 ] as const;
-
-/* `CONTRATO_NF` é importada para o comentário de procedência da resposta 02
-   não ficar órfão: se a constante sumir de servicePages, isto quebra o
-   build em vez de deixar a citação mentir. */
-void CONTRATO_NF;

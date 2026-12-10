@@ -13,6 +13,15 @@ export const SITE_URL = (
 export const SITE_NAME = "Coded by M";
 
 /**
+ * Só a PRODUÇÃO é indexável. `VERCEL_ENV` vale "production" apenas no deploy
+ * de produção da Vercel; em preview, em desenvolvimento e num build local ela
+ * é outra coisa ou não existe, e a página fica fora do índice. A mesma regra
+ * está em next.config.js (cabeçalho `X-Robots-Tag` em todo o site fora de
+ * produção) — mexeu aqui, mexa lá.
+ */
+export const INDEXAVEL = process.env.VERCEL_ENV === "production";
+
+/**
  * Identificação empresarial exibida no rodapé da landing `/criacao-de-sites`.
  *
  * Razão social e CNPJ ainda não foram informados (pendência em

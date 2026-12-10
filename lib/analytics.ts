@@ -77,6 +77,8 @@ export type TrackName =
   | "cta_click"
   /** Abertura do site no ar de um projeto (link que sai da página). */
   | "project_open"
+  /** Clique num projeto do portfólio dentro da página (leva ao case). */
+  | "portfolio_click"
   /** Uma seção (`data-cm-section`) entrou na tela. Uma vez por página. */
   | "section_view"
   /** Uma pergunta do FAQ foi aberta. */
@@ -94,25 +96,26 @@ export type TrackName =
   | "generate_lead";
 
 /**
- * O que o site NÃO dispara, de propósito. São etapas que acontecem na
- * conversa e no comercial, fora do navegador:
+ * O que o NAVEGADOR não dispara, de propósito. São etapas que acontecem na
+ * conversa e no comercial, depois da página:
  *
  *   whatsapp_lead        conversa efetivamente iniciada e confirmada
  *   qualify_lead         contato qualificado
  *   proposal_sent        proposta enviada
  *   close_convert_lead   projeto contratado
- *   disqualify_lead      contato descartado
  *
  * Um clique no WhatsApp (`whatsapp_click`) não é uma conversa: a pessoa pode
- * fechar o aplicativo sem enviar. Esses cinco entram por registro comercial
- * (planilha/CRM) e, quando houver `gclid`, por importação de conversão
- * offline. Ver docs/lp/medicao.md.
+ * fechar o aplicativo sem enviar. Essas quatro são REGISTRADAS quando
+ * acontecem, na tabela de leads (`npm run leads -- conversa | etapa`,
+ * lib/leads/regras.ts `ETAPAS`), e vão para o Google Ads por importação de
+ * conversão offline quando o lead tem identificador de clique. Nenhum clique
+ * as dispara. Ver docs/lp/medicao.md e docs/lp/leads.md.
  */
 
 export interface TrackParams {
   /** `data-cm-id` do link (hero, footer, floating…). Não é dado pessoal. */
   location?: string;
-  /** Slug do case. Vira `element_id` do custom event `project.view`. */
+  /** Slug do case. Vira `element_id` no Insights e `project_id` no GA4. */
   project?: string;
   /** `data-cm-section` onde o clique aconteceu. */
   section?: string;
@@ -227,12 +230,13 @@ export function insightsEventFor(
   const project = insightToken(params.project);
   if (!project) return null;
   const properties: Record<string, string> = {
-    name: name === "project_open" ? "project.open" : "project.view",
+    name: name === "project_open" ? "project.open" : name === "portfolio_click" ? "portfolio.click" : "project.view",
     element_id: project,
   };
   if (section) properties.section_role = section;
   // Abrir o site do cliente sai da página: precisa ir antes da navegação.
-  return { name: "custom_event", properties, urgency: name === "project_open" ? "urgent" : "normal" };
+  // O clique num case troca de página: também vai antes da navegação.
+  return { name: "custom_event", properties, urgency: name === "project_view" ? "normal" : "urgent" };
 }
 
 type PendingInsight = InsightsEvent;
@@ -390,7 +394,14 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
     return;
   }
   const project = event?.properties.element_id;
-  if (project) gtagEvent(name === "project_open" ? "project_open" : "project_view", { project });
+  if (!project) return;
+  if (name === "portfolio_click") {
+    gtagEvent("portfolio_click", compact({ project_id: project, section_id: insightToken(params.section) }));
+    return;
+  }
+  // `project` é o nome antigo do parâmetro; `project_id` é o padrão desde
+  // 2026-12-09. Os dois seguem juntos para não quebrar relatório existente.
+  gtagEvent(name === "project_open" ? "project_open" : "project_view", { project, project_id: project });
 }
 
 /** Contexto opcional de um clique: de onde ele veio no layout e o que dizia. */
@@ -433,6 +444,11 @@ export function trackCta(id: string, dest: string, section?: string, context: Cl
     section,
     contact_channel: dest === "whatsapp" ? "whatsapp" : undefined,
   });
+}
+
+/** Clique num projeto do portfólio (o link do case). `slug` é o `data-cm-portfolio`. */
+export function trackPortfolio(slug: string, section?: string) {
+  trackEvent("portfolio_click", { project: slug, section });
 }
 
 /** Abertura do site no ar de um projeto, a partir de um link da página. */

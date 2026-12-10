@@ -54,3 +54,6 @@ landing-media/
 .processo-raw/
 
 .vercel
+
+# Exportações de conversão offline (scripts/leads.mts): geradas sob demanda
+exportacoes-ads/

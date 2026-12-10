@@ -231,6 +231,7 @@ test("tudo que vai ao Insights usa só nomes e propriedades que o coletor aceita
     ["form_error", { form_id: "orcamento", section: "contato", error_fields: "nome.whatsapp" }],
     ["generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" }],
     ["project_open", { project: "machado-plataformas", section: "projetos" }],
+    ["portfolio_click", { project: "nord-arch", section: "projetos" }],
   ];
   for (const [nome, params] of amostras) {
     const ev = withAds.insightsEventFor(nome, params);
@@ -246,4 +247,49 @@ test("tudo que vai ao Insights usa só nomes e propriedades que o coletor aceita
       assert.ok(ev.properties.name.length >= 3 && ev.properties.name.length <= 64);
     }
   }
+});
+
+test("portfolio_click: um clique num case leva o projeto como project_id", () => {
+  assert.deepEqual(withAds.insightsEventFor("portfolio_click", { project: "nord-arch", section: "projetos" }), {
+    name: "custom_event",
+    properties: { name: "portfolio.click", element_id: "nord-arch", section_role: "projetos" },
+    urgency: "urgent",
+  });
+  const calls = stubWindow("granted");
+  withAds.trackPortfolio("nord-arch", "projetos");
+  assert.deepEqual(calls, [
+    ["event", "portfolio_click", { project_id: "nord-arch", section_id: "projetos", transport_type: "beacon" }],
+  ]);
+});
+
+test("project_open segue com o parâmetro antigo e ganha project_id", () => {
+  const calls = stubWindow("granted");
+  withAds.trackProjectOpen("machado-plataformas", "projetos");
+  assert.deepEqual(calls, [
+    ["event", "project_open", { project: "machado-plataformas", project_id: "machado-plataformas", transport_type: "beacon" }],
+  ]);
+});
+
+test("sem consentimento o GA4 não recebe nada; o Insights recebe sem dado pessoal", () => {
+  const calls = stubWindow("denied");
+  const insights = [];
+  globalThis.window.__codedInsightsInternals = { emit: (...a) => insights.push(a) };
+  withAds.trackPortfolio("nord-arch", "projetos");
+  withAds.trackEvent("generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" });
+  withAds.trackEvent("faq_expand", { faq_id: "03", section: "perguntas" });
+  assert.equal(calls.length, 0);
+  assert.equal(insights.length, 3);
+});
+
+test("generate_lead leva canal e serviço, e nunca um dado do visitante", () => {
+  const calls = stubWindow("granted");
+  withAds.trackEvent("generate_lead", { form_id: "orcamento", section: "contato", service_type: "redesign" });
+  const lead = calls.find((c) => c[1] === "generate_lead");
+  assert.deepEqual(lead[2], {
+    form_id: "orcamento",
+    section_id: "contato",
+    contact_channel: "form",
+    service_type: "redesign",
+    transport_type: "beacon",
+  });
 });

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Laboratório · encerramento e conta
 const ESTADOS: { id: Estado; rotulo: string; nota: string }[] = [
   { id: "inicial", rotulo: "Inicial", nota: "vazio, foco e preenchido vivem aqui — são estados de campo" },
   { id: "erro", rotulo: "Erro de envio", nota: "o backend recusou; os dados continuam no formulário" },
-  { id: "sem-backend", rotulo: "Sem backend", nota: "o estado real de hoje: caminho honesto pelo WhatsApp" },
+  { id: "sem-backend", rotulo: "Indisponível", nota: "V3: o recebimento saiu do ar; V1/V2: sem backend" },
   { id: "enviando", rotulo: "Enviando", nota: "trava contra envio duplicado, campos desabilitados" },
   { id: "sucesso", rotulo: "Sucesso", nota: "SÓ após confirmação real do backend" },
 ];
@@ -24,7 +24,7 @@ const VERSOES = [
   {
     id: "v3",
     rotulo: "V3 · Conversational Edition",
-    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário recolhido (?aberto=1 abre, ?modo=api simula destino ligado)",
+    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário recolhido (?aberto=1 abre, ?form=0 mostra a página sem o recebimento configurado)",
   },
   {
     id: "v2",
@@ -45,7 +45,7 @@ type VersaoId = (typeof VERSOES)[number]["id"];
  * de `app/lab/layout.tsx`.
  *
  *   ?v=v3|v2|v1                                 troca de composição (V3 é o padrão)
- *   ?aberto=1 · ?modo=api                       só na V3: formulário aberto; destino de leads ligado
+ *   ?aberto=1 · ?form=0                         só na V3: formulário aberto; sem recebimento configurado (formulário oculto)
  *   ?estado=erro|sem-backend|enviando|sucesso   força um estado
  *   ?static=1                                   sem a revelação de entrada
  *   ?clean=1                                    sem o dossiê e sem as barras
@@ -112,15 +112,15 @@ export default function ContatoLabPage({
         </>
       )}
 
-      {/* `onEnviar` NÃO é passada: sem backend, o componente nunca mostra
-          sucesso por conta própria. O estado forçado acima serve só para
-          inspeção visual aqui no playground. */}
+      {/* A V3 envia de verdade para /api/lead (que responde 503 enquanto o
+          recebimento não estiver configurado neste ambiente). V1 e V2 não
+          enviam nada. O estado forçado acima é só inspeção visual. */}
       {versao === "v3" ? (
         <FinalStatementV3
           estatico={estatico}
           abertoInicial={um("aberto") === "1" || estado !== "inicial"}
-          modo={um("modo") === "api" ? "api" : "whatsapp"}
-          estadoInicial={estado === "sem-backend" ? "encaminhado" : estado}
+          formulario={um("form") !== "0"}
+          estadoInicial={estado === "sem-backend" ? "indisponivel" : estado}
         />
       ) : (
         <Secao estatico={estatico} estadoInicial={estado} />
@@ -130,11 +130,10 @@ export default function ContatoLabPage({
         <section className={s.dossie}>
           <h2 className={s.dossieTitulo}>O que falta para publicar</h2>
           <p className={s.dossieIntro}>
-            Não existe rota de formulário neste repositório, e a seção de contato da landing atual
-            diz no próprio comentário que não tem formulário de propósito — <b>&quot;um formulário
-            sem backend seria um retorno falso&quot;</b>. Por isso a mensagem de sucesso aqui só
-            aparece depois de uma confirmação real: o componente recebe <code>onEnviar</code> e, sem
-            ela, oferece o WhatsApp com tudo o que a pessoa escreveu. Nada é simulado.
+            O formulário da V3 tem recebimento próprio: <code>/api/lead</code> grava o pedido num
+            Postgres e avisa o responsável, e a mensagem de sucesso só aparece depois dessa
+            confirmação. <b>Nada é simulado e nada abre o WhatsApp sozinho.</b> O código está pronto;
+            o que falta é configuração externa, listada abaixo e em <code>docs/lp/leads.md</code>.
           </p>
           <ul className={s.dossieLista}>
             {DEPENDENCIAS.map((d) => (

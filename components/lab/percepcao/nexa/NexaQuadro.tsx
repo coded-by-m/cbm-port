@@ -49,6 +49,10 @@ function sincronizaCurso(janela: HTMLElement) {
   if (!medidos.length) return;
   grupo.style.setProperty("--curso", `${-Math.min(...medidos)}px`);
 }
+/* `inert` como atributo vazio: o React 18 só serializa a forma em string, e
+   os tipos do React declaram booleano (forma do React 19). */
+const INERTE = { inert: "" } as unknown as Record<string, never>;
+
 export function NexaQuadro({
   rotulo,
   children,
@@ -91,9 +95,16 @@ export function NexaQuadro({
   }, []);
 
   return (
-    <div className={[s.quadro, className].filter(Boolean).join(" ")}>
+    /* A tela é demonstração, não conteúdo da página (2026-12-09):
+       - `data-nosnippet`: o Google não usa o texto fictício (nome, telefone,
+         e-mail da Nexa) em trechos de resultado;
+       - `data-cm-ignore`: o tracker não captura clique aqui dentro;
+       - `inert` + `pointer-events: none` (quadro.module.css): nada é
+         focável, selecionável ou tocável — o telefone fictício não vira
+         link de discagem no celular. */
+    <div className={[s.quadro, className].filter(Boolean).join(" ")} data-nosnippet="" data-cm-ignore="">
       <div className={s.janela} ref={janela} role="img" aria-label={rotulo}>
-        <div className={s.pagina} ref={pagina} aria-hidden>
+        <div className={s.pagina} ref={pagina} aria-hidden {...INERTE}>
           {children}
         </div>
       </div>

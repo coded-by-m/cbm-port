@@ -9,8 +9,8 @@
  * 2. NENHUM NÚMERO INVENTADO. Os prazos são os do briefing (10 e 20 dias
  *    úteis) e vêm acompanhados das duas ressalvas que o briefing manda junto.
  *    Ver a nota em PRAZOS sobre a divergência com o resto do site.
- * 3. O QUE É PROVISÓRIO ESTÁ ESCRITO, não escondido. As quatro fotografias
- *    são conceituais e a seção diz isso na própria página.
+ * 3. O QUE É ILUSTRATIVO ESTÁ IDENTIFICADO. As quatro fotografias são
+ *    ilustrativas e a seção diz isso na própria página ("Imagens ilustrativas.").
  */
 
 export const BLOCO = {
@@ -117,15 +117,14 @@ export const PRAZOS = {
 } as const;
 
 /**
- * A letra miúda das fotografias. Fica na página enquanto as imagens forem
- * as conceituais, e sai no mesmo commit em que a fotografia real entrar.
- *
- * O briefing permite imagem conceitual no playground com uma condição:
- * que ela não se apresente como registro real da empresa. Esta linha é
- * essa condição cumprida.
+ * A identificação das fotografias (2026-12-09, decisão 06): as quatro são
+ * ilustrativas — geradas por IA em 06/12/2026 (gpt-image, via Figma; ver
+ * `scripts/prepara-processo.py`), sem pessoas, marcas ou texto legível. Não
+ * retratam o escritório nem um projeto, e a página diz isso em duas
+ * palavras. A nota anterior prometia a substituição por fotografia própria;
+ * essa promessa saiu da página, a identificação fica.
  */
-export const NOTA_FOTOGRAFIA =
-  "Fotografia conceitual, provisória: define a direção de arte da seção e não retrata o escritório nem nenhum projeto. Será substituída por fotografia própria.";
+export const NOTA_FOTOGRAFIA = "Imagens ilustrativas.";
 
 /** O que falta para a seção poder ir ao ar como está desenhada. */
 export const DEPENDENCIAS = [
