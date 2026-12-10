@@ -1,0 +1,268 @@
+{
+ "checks": [
+  [
+   "UTM: Insights recebe a campanha",
+   true,
+   "[{\"source\": \"google\", \"medium\": \"cpc\", \"campaign\": \"final-pass-teste\", \"term\": \"criacao de sites\"}]"
+  ],
+  [
+   "UTM: GA4 page_view com utm e gclid no dl",
+   true,
+   ""
+  ],
+  [
+   "GA4 section_view (1ª carga): as 7 seções abaixo da hero, 1x cada",
+   true,
+   "{'hero': 1, 'testimonials': 1, 'projetos': 1, 'percepcao': 1, 'anatomia': 1, 'processo': 1, 'perguntas': 1, 'contato': 1}"
+  ],
+  [
+   "Insights section_view (1ª carga): sem duplicar",
+   true,
+   "{'hero': 1, 'testimonials': 1, 'projetos': None, 'percepcao': 1, 'anatomia': 1, 'processo': 1, 'perguntas': 1, 'contato': 1}"
+  ],
+  [
+   "WhatsApp cabeçalho: whatsapp_click GA4 1x, Contact Meta 1x, whatsapp_click Insights 1x (+ cta_click 1x)",
+   true,
+   "ga4 wa=1 cta=1 meta=1 ins=1"
+  ],
+  [
+   "WhatsApp cabeçalho: abre o WhatsApp",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C']"
+  ],
+  [
+   "WhatsApp hero: whatsapp_click GA4 1x, Contact Meta 1x, whatsapp_click Insights 1x (+ cta_click 1x)",
+   true,
+   "ga4 wa=1 cta=1 meta=1 ins=1"
+  ],
+  [
+   "WhatsApp hero: abre o WhatsApp",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C']"
+  ],
+  [
+   "Conhecer projetos: cta_click GA4 1x e cta.click Insights 1x",
+   true,
+   "ga4=1 ins=1"
+  ],
+  [
+   "Ver investimento: cta_click GA4 1x e cta.click Insights 1x",
+   true,
+   "ga4=1 ins=1"
+  ],
+  [
+   "Ver todos os projetos: cta_click GA4 1x e cta.click Insights 1x",
+   true,
+   "ga4=1 ins=1"
+  ],
+  [
+   "WhatsApp percepção: whatsapp_click GA4 1x, Contact Meta 1x, whatsapp_click Insights 1x (+ cta_click 1x)",
+   true,
+   "ga4 wa=1 cta=1 meta=1 ins=1"
+  ],
+  [
+   "WhatsApp percepção: abre o WhatsApp",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C']"
+  ],
+  [
+   "FAQ abre: faq_expand GA4 1x e faq.expand Insights 1x",
+   true,
+   "ga4=1 ins=1"
+  ],
+  [
+   "WhatsApp encerramento: whatsapp_click GA4 1x, Contact Meta 1x, whatsapp_click Insights 1x (+ cta_click 1x)",
+   true,
+   "ga4 wa=1 cta=1 meta=1 ins=1"
+  ],
+  [
+   "WhatsApp encerramento: abre o WhatsApp",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C']"
+  ],
+  [
+   "WhatsApp rodapé: whatsapp_click GA4 1x, Contact Meta 1x, whatsapp_click Insights 1x",
+   true,
+   "ga4 wa=1 cta=None meta=1 ins=1"
+  ],
+  [
+   "WhatsApp rodapé: abre o WhatsApp",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C']"
+  ],
+  [
+   "Projeto da vitrine: portfolio_click GA4 1x e portfolio.click Insights 1x, sem cta_click",
+   true,
+   "ga4=1 ins=1 cta=None"
+  ],
+  [
+   "nenhum generate_lead / Lead (só cliques, sem formulário)",
+   true,
+   ""
+  ],
+  [
+   "celular: barra fixa = whatsapp_click GA4 1x, Insights 1x, Contact Meta 1x",
+   true,
+   "ga4=1 ins=1 meta=1"
+  ],
+  [
+   "celular: barra abre o WhatsApp",
+   true,
+   ""
+  ],
+  [
+   "nenhum e-mail ou telefone nos hits de coleta (URL + corpo)",
+   true,
+   "[]"
+  ]
+ ],
+ "storage": {
+  "session": {
+   "ci_session_988079f5": "{\"id\":\"c4f23ae0-f266-4264-86b4-18b04274a029\",\"last\":1796941604793}",
+   "cbm-atribuicao": "{\"utm_source\":\"google\",\"utm_medium\":\"cpc\",\"utm_campaign\":\"final-pass-teste\",\"utm_term\":\"criacao de sites\",\"gclid\":\"TESTE_FINAL_PASS\"}"
+  },
+  "local": {
+   "lastExternalReferrer": "empty",
+   "lastExternalReferrerTime": "1796941605035",
+   "_gcl_ls": "{\"schema\":\"gcl\",\"version\":1,\"gclid\":{\"value\":{\"value\":\"TESTE_FINAL_PASS\",\"creationTimeMs\":1796941605274,\"linkDecorationSources\":2},\"expires\":1804717605274}}",
+   "cbm-cookie-consent": "granted"
+  },
+  "cookie": "_fbp=fb.1.1796941605044.548329252866338728; _gcl_aw=GCL.1796941605.TESTE_FINAL_PASS; _ga=GA1.1.1877752866.1796941605; _ga_Q83X8CQL3X=GS2.1.s1796941605$o1$g0$t1796941605$j60$l0$h0"
+ },
+ "contagem": {
+  "insights | session_start | None": 1,
+  "insights | page_view | None": 5,
+  "insights | web_vital | None": 21,
+  "insights | section_view | hero": 3,
+  "meta | PageView | None": 7,
+  "ga4 | page_view | None": 5,
+  "gads | stats.g.doubleclick.net/g/collect | None": 1,
+  "ga4 | www.google.com.br/ads/ga-audiences | None": 2,
+  "ga4 | section_view | hero": 3,
+  "insights | section_view | testimonials": 1,
+  "ga4 | section_view | testimonials": 1,
+  "ga4 | section_view | projetos": 2,
+  "insights | scroll_milestone | None": 10,
+  "insights | section_view | percepcao": 2,
+  "ga4 | section_view | percepcao": 2,
+  "ga4 | section_view | anatomia": 1,
+  "insights | section_view | anatomia": 1,
+  "insights | section_view | processo": 1,
+  "ga4 | section_view | processo": 1,
+  "ga4 | section_view | perguntas": 2,
+  "insights | section_view | perguntas": 2,
+  "ga4 | scroll | None": 2,
+  "insights | section_view | contato": 2,
+  "ga4 | section_view | contato": 2,
+  "insights | cta.click | lp-header": 1,
+  "insights | whatsapp_click | lp-header": 1,
+  "meta | Contact | lp-header": 1,
+  "insights | cta.click | lp-hero": 1,
+  "insights | whatsapp_click | lp-hero": 1,
+  "meta | Contact | lp-hero": 1,
+  "ga4 | cta_click | lp-header": 1,
+  "ga4 | whatsapp_click | lp-header": 1,
+  "ga4 | cta_click | lp-hero": 1,
+  "ga4 | whatsapp_click | lp-hero": 1,
+  "insights | cta.click | lp-hero-projetos": 1,
+  "meta | SubscribedButtonClick | None": 5,
+  "insights | section_view | projetos": 2,
+  "insights | cta.click | lp-hero-investimento": 1,
+  "ga4 | cta_click | lp-hero-projetos": 1,
+  "ga4 | cta_click | lp-hero-investimento": 1,
+  "insights | cta.click | lp-projetos-todos": 1,
+  "ga4 | cta_click | lp-projetos-todos": 1,
+  "insights | section_view | projects": 1,
+  "insights | section_view | projeto-nord-arch": 1,
+  "ga4 | section_view | projects": 1,
+  "ga4 | section_view | projeto-nord-arch": 1,
+  "ga4 | user_engagement | None": 3,
+  "insights | cta.click | lp-percepcao": 1,
+  "insights | whatsapp_click | lp-percepcao": 1,
+  "meta | Contact | lp-percepcao": 1,
+  "ga4 | cta_click | lp-percepcao": 1,
+  "ga4 | whatsapp_click | lp-percepcao": 1,
+  "insights | faq.expand | 02": 1,
+  "ga4 | faq_expand | 02": 1,
+  "insights | cta.click | lp-final": 1,
+  "insights | whatsapp_click | lp-final": 1,
+  "meta | Contact | lp-final": 1,
+  "insights | whatsapp_click | lp-rodape-whatsapp": 1,
+  "meta | Contact | lp-rodape-whatsapp": 1,
+  "ga4 | cta_click | lp-final": 1,
+  "ga4 | whatsapp_click | lp-final": 1,
+  "ga4 | whatsapp_click | lp-rodape-whatsapp": 1,
+  "insights | portfolio.click | nord-arch": 1,
+  "ga4 | portfolio_click | nord-arch": 1,
+  "insights | project.view | nord-arch": 1,
+  "insights | section_view | case-study": 1,
+  "ga4 | section_view | case-study": 1
+ },
+ "vis": {
+  "WhatsApp cabeçalho": [
+   true,
+   [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C"
+   ]
+  ],
+  "WhatsApp hero": [
+   true,
+   [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C"
+   ]
+  ],
+  "Conhecer projetos": [
+   true,
+   []
+  ],
+  "Ver investimento": [
+   true,
+   []
+  ],
+  "Ver todos os projetos": [
+   true,
+   []
+  ],
+  "WhatsApp percepção": [
+   true,
+   [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C"
+   ]
+  ],
+  "FAQ abre": [
+   true,
+   []
+  ],
+  "WhatsApp encerramento": [
+   true,
+   [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C"
+   ]
+  ],
+  "WhatsApp rodapé": [
+   true,
+   [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20C"
+   ]
+  ],
+  "Projeto da vitrine": [
+   true,
+   []
+  ]
+ },
+ "insights_secoes": {
+  "hero": 1,
+  "testimonials": 1,
+  "projetos": null,
+  "percepcao": 1,
+  "anatomia": 1,
+  "processo": 1,
+  "perguntas": 1,
+  "contato": 1
+ },
+ "meta": {
+  "PageView": 7,
+  "Contact": 5,
+  "SubscribedButtonClick": 5
+ }
+}

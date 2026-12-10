@@ -1,11 +1,13 @@
 # Indexação da `/criacao-de-sites`: o que mudou e como validar no Search Console
 
-**Versão:** 2026-12-10 (Final Refinement V3, decisão 09) · **Status:** código pronto na branch
-`refinement/final-commercial-audit`, **não publicado**.
+**Versão:** 2026-12-10 (Final Refinement V3, decisão 09; status revisto no Final Production Pass)
+· **Status:** **publicado.** Em produção a página responde `index, follow` (conferido em
+2026-12-10 sobre `https://www.codedbym.com/criacao-de-sites`). **A presença no índice do Google
+não foi verificada:** não houve acesso ao Search Console nesta sessão.
 
-> **Nada aqui afirma que a página está indexada.** Indexação é uma decisão do Google, só pode ser
-> comprovada dentro do Search Console, e só depois que esta branch for para produção. Até lá a
-> página publicada continua com `noindex, nofollow`.
+> **Nada aqui afirma que a página está indexada.** Indexação é uma decisão do Google e só pode ser
+> comprovada dentro do Search Console (Inspeção de URL: "O URL está no Google"). O procedimento
+> está na seção 3.
 
 ---
 
@@ -53,7 +55,24 @@ Google sobre a URL pública e o comportamento real do Googlebot e do AdsBot.
 ("Brand foundation", "Site map", "Visual direction", "Design system") são `h4` logo depois de um
 `h2`, antes dos `h3`. Já era assim; o Lighthouse não acusa. Trocar o nível pede conferência visual.
 
-## 3. Procedimento no Search Console (depois do deploy em produção)
+### Conferido em produção (Final Production Pass, 2026-12-10)
+
+Sobre `https://www.codedbym.com/criacao-de-sites`, com as plataformas de medição bloqueadas:
+
+- Resposta 200, `<meta name="robots" content="index, follow">`, sem `X-Robots-Tag`, HSTS ativo,
+  compressão brotli.
+- Canonical `https://www.codedbym.com/criacao-de-sites`; título e descrição iguais aos da seção 1.
+- Redirecionamentos: `http://` → `https://` → `www` (308) e barra final → sem barra (308).
+- Open Graph: `og.jpg` responde 200, 1200×630, 86 KB.
+- `robots.txt` libera tudo; `sitemap.xml` com 22 URLs, a landing entre elas.
+- JSON-LD lido do HTML publicado: `ProfessionalService`, `Person`, `WebSite`, `WebPage`, três
+  `Service` e `FAQPage` com as onze perguntas, equivalentes ao texto visível. Nenhuma avaliação.
+- Nenhum link ou imagem quebrada (18 links, 35 imagens).
+
+**Ainda não conferido:** Inspeção de URL, Teste de Pesquisa Aprimorada sobre a URL pública e o
+relatório de páginas do Search Console. Isso exige a conta do Google da propriedade.
+
+## 3. Procedimento no Search Console
 
 1. **Conferir a resposta pública.** Abrir `https://www.codedbym.com/criacao-de-sites`, ver o
    código-fonte e confirmar `<meta name="robots" content="index, follow">`. Na aba Rede, confirmar

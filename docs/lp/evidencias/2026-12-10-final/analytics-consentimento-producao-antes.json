@@ -1,0 +1,520 @@
+{
+ "checks": [
+  [
+   "sem decisão: banner visível",
+   true,
+   ""
+  ],
+  [
+   "sem decisão: GA4 e Meta não carregam",
+   true,
+   "['https://insights.codedbym.com/tracker/v1.js', 'https://insights.codedbym.com/tracker/v1-vitals.js']"
+  ],
+  [
+   "sem decisão: Coded Insights inicializa (primeira parte)",
+   true,
+   "object"
+  ],
+  [
+   "sem decisão: Insights registra session_start + page_view",
+   true,
+   "Counter({'web_vital': 2, 'session_start': 1, 'page_view': 1, 'section_view': 1})"
+  ],
+  [
+   "sem decisão: nenhum hit GA4/Meta/Ads",
+   true,
+   ""
+  ],
+  [
+   "sem decisão: nenhum cookie",
+   true,
+   "[]"
+  ],
+  [
+   "recusa: banner some e decisão gravada",
+   true,
+   ""
+  ],
+  [
+   "recusa (revisita): sem banner, sem GA4/Meta, sem cookies",
+   true,
+   "[]"
+  ],
+  [
+   "recusa: nenhum hit GA4/Meta",
+   true,
+   ""
+  ],
+  [
+   "aceite: gtag e fbq carregam sem recarregar",
+   true,
+   ""
+  ],
+  [
+   "aceite: 1 page_view no GA4",
+   true,
+   "Counter({'page_view': 1, 'www.google.com.br/ads/ga-audiences': 1, 'section_view': 1})"
+  ],
+  [
+   "aceite: 1 PageView na Meta",
+   true,
+   "Counter({'PageView': 1})"
+  ],
+  [
+   "aceite: cookies _ga e _fbp gravados",
+   true,
+   "['_fbp', '_ga', '_ga_Q83X8CQL3X']"
+  ],
+  [
+   "revogação: decisão vira denied e GA4/Meta saem após recarregar",
+   true,
+   ""
+  ],
+  [
+   "revogação: cookies de terceiros apagados",
+   false,
+   "['_fbp', '_ga', '_ga_Q83X8CQL3X']"
+  ],
+  [
+   "pós-revogação: nenhum hit GA4/Meta",
+   true,
+   ""
+  ],
+  [
+   "UTM: Insights recebe a campanha",
+   true,
+   "[{\"source\": \"google\", \"medium\": \"cpc\", \"campaign\": \"final-pass-teste\", \"term\": \"criacao de sites\"}]"
+  ],
+  [
+   "UTM: page_view do GA4 leva utm e gclid no dl",
+   true,
+   "https://www.codedbym.com/criacao-de-sites?utm_source=google&utm_medium=cpc&utm_campaign=final-pass-teste&utm_term=criacao+de+sites&gclid=TESTE_FINAL_PASS"
+  ],
+  [
+   "section_view no GA4 para as seções abaixo da hero (sem duplicar)",
+   false,
+   "{'testimonials': 1, 'projetos': 1, 'percepcao': 1, 'anatomia': 1, 'processo': 1, 'perguntas': 1}"
+  ],
+  [
+   "section_view no Insights (sem duplicar)",
+   false,
+   "{None: 5}"
+  ],
+  [
+   "clique WhatsApp cabeçalho: whatsapp_click no GA4, Meta Contact e Insights, 1 vez cada",
+   false,
+   "{('insights', 'custom_event'): 1, ('insights', 'whatsapp_click'): 1, ('meta', 'Contact'): 1}"
+  ],
+  [
+   "clique WhatsApp cabeçalho: abre o WhatsApp (navegação interceptada)",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20Coded%20by%']"
+  ],
+  [
+   "clique WhatsApp hero: whatsapp_click no GA4, Meta Contact e Insights, 1 vez cada",
+   false,
+   "{('ga4', 'cta_click'): 1, ('ga4', 'whatsapp_click'): 1, ('insights', 'custom_event'): 1, ('insights', 'whatsapp_click'): 1, ('meta', 'Contact'): 1}"
+  ],
+  [
+   "clique WhatsApp hero: abre o WhatsApp (navegação interceptada)",
+   true,
+   "['https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20Coded%20by%']"
+  ],
+  [
+   "clique Conhecer projetos: cta_click 1 vez, sem lead",
+   true,
+   "{('ga4', 'cta_click'): 1, ('ga4', 'whatsapp_click'): 1, ('insights', 'custom_event'): 1, ('meta', 'SubscribedButtonClick'): 1, ('meta', 'PageView'): 1, ('insights', 'section_view'): 1}"
+  ],
+  [
+   "clique Ver investimento: cta_click 1 vez, sem lead",
+   true,
+   "{('ga4', 'cta_click'): 1, ('insights', 'custom_event'): 1, ('meta', 'SubscribedButtonClick'): 1, ('meta', 'PageView'): 1}"
+  ],
+  [
+   "clique Projeto da vitrine: portfolio_click 1 vez",
+   false,
+   "{('ga4', 'cta_click'): 1, ('insights', 'custom_event'): 1, ('meta', 'SubscribedButtonClick'): 1}"
+  ],
+  [
+   "clique FAQ abre: elemento visível",
+   false,
+   "[data-cm-section=\"perguntas\"] button[aria-expanded=\"false\"]"
+  ],
+  [
+   "clique WhatsApp percepção: elemento visível",
+   false,
+   "a[data-cm-cta=\"lp-percepcao\"], a[data-cm-id=\"lp-percepcao\"]"
+  ],
+  [
+   "clique WhatsApp encerramento: elemento visível",
+   false,
+   "a[data-cm-cta=\"lp-final\"], a[data-cm-id=\"lp-final\"]"
+  ],
+  [
+   "clique WhatsApp rodapé: elemento visível",
+   false,
+   "a[data-cm-cta=\"lp-rodape-whatsapp\"], a[data-cm-id=\"lp-rodape-whatsapp\"]"
+  ],
+  [
+   "nenhum generate_lead sem formulário (só cliques)",
+   true,
+   ""
+  ],
+  [
+   "celular: barra fixa gera whatsapp_click 1 vez por plataforma",
+   false,
+   "{('ga4', 'section_view'): 2, ('insights', 'section_view'): 1, ('insights', 'custom_event'): 1, ('insights', 'whatsapp_click'): 1, ('meta', 'Contact'): 1}"
+  ]
+ ],
+ "gtag_config": [
+  [
+   "config",
+   "G-Q83X8CQL3X"
+  ]
+ ],
+ "cookies_apos_revogar": [
+  "_fbp",
+  "_ga",
+  "_ga_Q83X8CQL3X"
+ ],
+ "insights_campaign": [
+  {
+   "source": "google",
+   "medium": "cpc",
+   "campaign": "final-pass-teste",
+   "term": "criacao de sites"
+  }
+ ],
+ "attribution_storage": {
+  "ci_session_988079f5": "{\"id\":\"410d031e-4c5e-45aa-a534-68532adf6609\",\"last\":1796940974672}",
+  "cbm-atribuicao": "{\"utm_source\":\"google\",\"utm_medium\":\"cpc\",\"utm_campaign\":\"final-pass-teste\",\"utm_term\":\"criacao de sites\",\"gclid\":\"TESTE_FINAL_PASS\"}"
+ },
+ "attribution_local": {
+  "lastExternalReferrer": "empty",
+  "lastExternalReferrerTime": "1796940974876",
+  "_gcl_ls": "{\"schema\":\"gcl\",\"version\":1,\"gclid\":{\"value\":{\"value\":\"TESTE_FINAL_PASS\",\"creationTimeMs\":1796940975127,\"linkDecorationSources\":2},\"expires\":1804716975127}}",
+  "cbm-cookie-consent": "granted"
+ },
+ "section_ga": {
+  "testimonials": 1,
+  "projetos": 1,
+  "percepcao": 1,
+  "anatomia": 1,
+  "processo": 1,
+  "perguntas": 1
+ },
+ "section_insights": {
+  "null": 5
+ },
+ "cliques_desktop": {
+  "WhatsApp cabeçalho": {
+   "eventos": [
+    [
+     "insights",
+     "custom_event",
+     {
+      "name": "cta.click",
+      "element_id": "lp-header",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "insights",
+     "whatsapp_click",
+     {
+      "element_id": "lp-header",
+      "element_role": "whatsapp",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "meta",
+     "Contact",
+     {
+      "cd[content_name]": "lp-header"
+     }
+    ]
+   ],
+   "nav": [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20Coded%20by%"
+   ]
+  },
+  "WhatsApp hero": {
+   "eventos": [
+    [
+     "ga4",
+     "cta_click",
+     {
+      "ep.cta_id": "lp-header",
+      "ep.cta_dest": "whatsapp",
+      "ep.cta_text": "Solicitar orçamento",
+      "ep.cta_location": "header",
+      "ep.section_id": "hero",
+      "ep.contact_channel": "whatsapp",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "ga4",
+     "whatsapp_click",
+     {
+      "ep.location": "lp-header",
+      "ep.cta_id": "lp-header",
+      "ep.cta_location": "header",
+      "ep.section_id": "hero",
+      "ep.contact_channel": "whatsapp",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "insights",
+     "custom_event",
+     {
+      "name": "cta.click",
+      "element_id": "lp-hero",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "insights",
+     "whatsapp_click",
+     {
+      "element_id": "lp-hero",
+      "element_role": "whatsapp",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "meta",
+     "Contact",
+     {
+      "cd[content_name]": "lp-hero"
+     }
+    ]
+   ],
+   "nav": [
+    "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20Coded%20by%"
+   ]
+  },
+  "Conhecer projetos": {
+   "eventos": [
+    [
+     "ga4",
+     "cta_click",
+     {
+      "ep.cta_id": "lp-hero",
+      "ep.cta_dest": "whatsapp",
+      "ep.cta_text": "Solicitar orçamento",
+      "ep.cta_location": "hero",
+      "ep.section_id": "hero",
+      "ep.contact_channel": "whatsapp",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "ga4",
+     "whatsapp_click",
+     {
+      "ep.location": "lp-hero",
+      "ep.cta_id": "lp-hero",
+      "ep.cta_location": "hero",
+      "ep.section_id": "hero",
+      "ep.contact_channel": "whatsapp",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "insights",
+     "custom_event",
+     {
+      "name": "cta.click",
+      "element_id": "lp-hero-projetos",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "meta",
+     "SubscribedButtonClick",
+     {
+      "cd[buttonFeatures]": "{\"classList\":\"acoes_acao__zmk4p acoes_secundaria__r_qvI hero-cena_secundario__2IqXq\",\"destination\":\"https://www.codedbym.com/criacao-de-sites?utm_source=google&utm_medium=cpc&utm_campaign=final-pass-teste&utm_term=criacao+de+sites&gclid=TESTE_FINAL_PASS#projetos\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"CONHECER PROJETOS\",\"numChildButtons\":0,\"tag\":\"a\",\"type\":null,\"name\":\"\"}",
+      "cd[buttonText]": "CONHECER PROJETOS",
+      "cd[formFeatures]": "[]",
+      "cd[pageFeatures]": "{\"title\":\"Criação de Sites Profissionais | Coded by M\"}"
+     }
+    ],
+    [
+     "meta",
+     "PageView",
+     {}
+    ],
+    [
+     "insights",
+     "section_view",
+     {
+      "section_role": "projetos"
+     }
+    ]
+   ],
+   "nav": []
+  },
+  "Ver investimento": {
+   "eventos": [
+    [
+     "ga4",
+     "cta_click",
+     {
+      "ep.cta_id": "lp-hero-projetos",
+      "ep.cta_dest": "anchor",
+      "ep.cta_text": "Conhecer projetos",
+      "ep.cta_location": "section",
+      "ep.section_id": "hero",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "insights",
+     "custom_event",
+     {
+      "name": "cta.click",
+      "element_id": "lp-hero-investimento",
+      "section_role": "hero"
+     }
+    ],
+    [
+     "meta",
+     "SubscribedButtonClick",
+     {
+      "cd[buttonFeatures]": "{\"classList\":\"hero-cena_atalho__mcEfV\",\"destination\":\"https://www.codedbym.com/criacao-de-sites?utm_source=google&utm_medium=cpc&utm_campaign=final-pass-teste&utm_term=criacao+de+sites&gclid=TESTE_FINAL_PASS#investimento\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"VER INVESTIMENTO\",\"numChildButtons\":0,\"tag\":\"a\",\"type\":null,\"name\":\"\"}",
+      "cd[buttonText]": "VER INVESTIMENTO",
+      "cd[formFeatures]": "[]",
+      "cd[pageFeatures]": "{\"title\":\"Criação de Sites Profissionais | Coded by M\"}"
+     }
+    ],
+    [
+     "meta",
+     "PageView",
+     {}
+    ]
+   ],
+   "nav": []
+  },
+  "Projeto da vitrine": {
+   "eventos": [
+    [
+     "ga4",
+     "cta_click",
+     {
+      "ep.cta_id": "lp-hero-investimento",
+      "ep.cta_dest": "anchor",
+      "ep.cta_text": "Ver investimento",
+      "ep.cta_location": "section",
+      "ep.section_id": "hero",
+      "ep.transport_type": "beacon"
+     }
+    ],
+    [
+     "insights",
+     "custom_event",
+     {
+      "name": "portfolio.click",
+      "element_id": "nord-arch",
+      "section_role": "projetos"
+     }
+    ],
+    [
+     "meta",
+     "SubscribedButtonClick",
+     {
+      "cd[buttonFeatures]": "{\"classList\":\"monumental_ver__5v2JC\",\"destination\":\"https://www.codedbym.com/cases/nord-arch\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"VER PROJETO\\nNORD ARCH\",\"numChildButtons\":0,\"tag\":\"a\",\"type\":null,\"name\":\"\"}",
+      "cd[buttonText]": "VER PROJETO\nNORD ARCH",
+      "cd[formFeatures]": "[]",
+      "cd[pageFeatures]": "{\"title\":\"Criação de Sites Profissionais | Coded by M\"}"
+     }
+    ]
+   ],
+   "nav": [
+    "https://www.codedbym.com/cases/nord-arch",
+    "https://www.codedbym.com/cases/nord-arch"
+   ]
+  },
+  "FAQ abre": {
+   "eventos": null,
+   "nav": [
+    "https://www.codedbym.com/cases/nord-arch"
+   ]
+  },
+  "WhatsApp percepção": {
+   "eventos": null,
+   "nav": []
+  },
+  "WhatsApp encerramento": {
+   "eventos": null,
+   "nav": []
+  },
+  "WhatsApp rodapé": {
+   "eventos": null,
+   "nav": []
+  }
+ },
+ "barra": {
+  "eventos": [
+   [
+    "ga4",
+    "section_view",
+    {
+     "ep.section_id": "hero",
+     "ep.transport_type": "beacon"
+    }
+   ],
+   [
+    "ga4",
+    "section_view",
+    {
+     "ep.section_id": "anatomia",
+     "ep.transport_type": "beacon"
+    }
+   ],
+   [
+    "insights",
+    "section_view",
+    {
+     "section_role": "anatomia"
+    }
+   ],
+   [
+    "insights",
+    "custom_event",
+    {
+     "name": "cta.click",
+     "element_id": "lp-barra-mobile"
+    }
+   ],
+   [
+    "insights",
+    "whatsapp_click",
+    {
+     "element_id": "lp-barra-mobile",
+     "element_role": "whatsapp"
+    }
+   ],
+   [
+    "meta",
+    "Contact",
+    {
+     "cd[content_name]": "lp-barra-mobile"
+    }
+   ]
+  ],
+  "nav": [
+   "https://wa.me/5548999916638?text=Ol%C3%A1!%20Conheci%20a%20Coded%20by%"
+  ]
+ },
+ "pii": [
+  "5548999916",
+  "5548999916",
+  "1804716975",
+  "5548999916",
+  "5548999916",
+  "5548999916"
+ ]
+}

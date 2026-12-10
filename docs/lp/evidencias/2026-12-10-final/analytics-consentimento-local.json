@@ -1,0 +1,91 @@
+{
+ "checks": [
+  [
+   "sem decisão: banner visível",
+   true,
+   ""
+  ],
+  [
+   "sem decisão: GA4 e Meta não carregam",
+   true,
+   "['https://insights.codedbym.com/tracker/v1.js', 'https://insights.codedbym.com/tracker/v1-vitals.js']"
+  ],
+  [
+   "sem decisão: Coded Insights inicializa (primeira parte)",
+   true,
+   "object"
+  ],
+  [
+   "sem decisão: Insights registra session_start + page_view",
+   true,
+   "Counter({'web_vital': 2, 'session_start': 1, 'page_view': 1, 'section_view': 1})"
+  ],
+  [
+   "sem decisão: nenhum hit GA4/Meta/Ads",
+   true,
+   ""
+  ],
+  [
+   "sem decisão: nenhum cookie",
+   true,
+   "[]"
+  ],
+  [
+   "recusa: banner some e decisão gravada",
+   true,
+   ""
+  ],
+  [
+   "recusa (revisita): sem banner, sem GA4/Meta, sem cookies",
+   true,
+   "[]"
+  ],
+  [
+   "recusa: nenhum hit GA4/Meta",
+   true,
+   ""
+  ],
+  [
+   "aceite: gtag e fbq carregam sem recarregar",
+   true,
+   ""
+  ],
+  [
+   "aceite: 1 page_view no GA4",
+   true,
+   "Counter({'page_view': 1, 'www.googletagmanager.com/td': 1, 'www.google.com.br/ads/ga-audiences': 1, 'section_view': 1})"
+  ],
+  [
+   "aceite: 1 PageView na Meta",
+   true,
+   "Counter({'PageView': 1})"
+  ],
+  [
+   "aceite: cookies _ga e _fbp gravados",
+   true,
+   "['_fbp', '_ga', '_ga_Q83X8CQL3X']"
+  ],
+  [
+   "revogação: decisão vira denied e GA4/Meta saem após recarregar",
+   true,
+   ""
+  ],
+  [
+   "revogação: cookies de terceiros apagados",
+   true,
+   "[]"
+  ],
+  [
+   "pós-revogação: nenhum hit GA4/Meta",
+   true,
+   ""
+  ]
+ ],
+ "gtag_config": [
+  [
+   "config",
+   "G-Q83X8CQL3X"
+  ]
+ ],
+ "cookies_apos_revogar": []
+}
