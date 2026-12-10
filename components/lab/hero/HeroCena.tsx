@@ -72,27 +72,41 @@ const CENA = "/lab/hero/cena";
    aparelhos são imagens à parte e continuam na resolução cheia. */
 const CENA_SIZES = "(max-width: 599px) 150vw, (max-width: 1099px) 159vw, 100vw";
 
-/** As duas telas da cena. Larguras e proporções: as que `telas.py` imprime. */
-type Aparelho = { nome: string; larguras: [number, number]; w: number; h: number; sizes: string };
+/**
+ * As duas telas da cena. Larguras e proporções: as que `telas.py` imprime.
+ * `degraus`: [largura do arquivo, sufixo]. O monitor tem o degrau do meio
+ * (1031 px, Final Production Pass): sem ele o celular de densidade 3, que
+ * precisa de 800 a 960 px, baixava o de 1375 px (115 KB em vez de 74).
+ */
+type Aparelho = { nome: string; degraus: [number, string][]; w: number; h: number; sizes: string };
 const MONITOR: Aparelho = {
   nome: "hero-tela",
-  larguras: [687, 1375],
+  degraus: [
+    [687, ""],
+    [1031, "@1.5x"],
+    [1375, "@2x"],
+  ],
   w: 1375,
   h: 900,
-  sizes: "(max-width: 599px) 75vw, (max-width: 1099px) 54vw, 34vw",
+  /* No computador a cena para de crescer com a altura (1600px): acima
+     disso a tela não passa de ~960px, mesmo numa janela de 3840. */
+  sizes: "(max-width: 599px) 75vw, (max-width: 1099px) 54vw, min(34vw, 960px)",
 };
 const CELULAR: Aparelho = {
   nome: "hero-cel",
-  larguras: [208, 416],
+  degraus: [
+    [208, ""],
+    [416, "@2x"],
+  ],
   w: 416,
   h: 896,
-  sizes: "(max-width: 599px) 17vw, (max-width: 1099px) 13vw, 8vw",
+  sizes: "(max-width: 599px) 17vw, (max-width: 1099px) 13vw, min(8vw, 220px)",
 };
 
 /** `/cases/<pasta>/desktop-top.webp` → `/cases/<pasta>/<nome>…webp`. */
 const arquivo = (p: Peca, nome: string, sufixo = "") => p.quadro.replace(/[^/]+$/, `${nome}${sufixo}.webp`);
 const srcSet = (p: Peca, a: Aparelho, cor = "") =>
-  `${arquivo(p, a.nome + cor)} ${a.larguras[0]}w, ${arquivo(p, a.nome + cor, "@2x")} ${a.larguras[1]}w`;
+  a.degraus.map(([largura, sufixo]) => `${arquivo(p, a.nome + cor, sufixo)} ${largura}w`).join(", ");
 
 /** Uma tela: o projeto da vez, o anterior parado embaixo e a cor no hover. */
 function Tela({
@@ -246,14 +260,20 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
           posiciona na hero, pelas medidas da cena; no celular é o bloco de
           texto, em fluxo, acima da cena. */}
       <div className={s.texto}>
-        <h1 id="hero-titulo" className={s.titulo}>
-          {PARTES.map((parte, i) => (
-            <Fragment key={parte}>
-              {i > 0 && " "}
-              <span className={s.parte}>{parte}</span>
-            </Fragment>
-          ))}
-        </h1>
+        {/* O eyebrow e o título andam juntos: no computador a caixa é que é
+            posicionada pela cena, e o eyebrow pousa sempre logo acima do
+            título, qualquer que seja o corpo dele. */}
+        <div className={s.chamada}>
+          <p className={s.rotulo}>{HERO.eyebrow}</p>
+          <h1 id="hero-titulo" className={s.titulo}>
+            {PARTES.map((parte, i) => (
+              <Fragment key={parte}>
+                {i > 0 && " "}
+                <span className={s.parte}>{parte}</span>
+              </Fragment>
+            ))}
+          </h1>
+        </div>
         <p className={s.sub}>{HERO.sub}</p>
 
         <div className={s.acoes}>

@@ -6,7 +6,7 @@ Entra a cena limpa (limpa.png, de limpar.py) e o celular renderizado
   public/lab/hero/cena-{1360,2040,2720}.webp
       a cena com o celular pousado no piso (sombra e reflexo) e o primeiro
       projeto já pintado nas duas telas
-  public/cases/<pasta>/hero-tela(.webp|@2x.webp)  e  hero-tela-cor(...)
+  public/cases/<pasta>/hero-tela(.webp|@1.5x.webp|@2x.webp)  e  hero-tela-cor(...)
       o site no monitor: P&B que deixa passar o vermelho / a cor do site
   public/cases/<pasta>/hero-cel(.webp|@2x.webp)   e  hero-cel-cor(...)
       o site no celular, idem
@@ -172,6 +172,10 @@ for i, pasta in enumerate(PASTAS):
             grande, pequeno = (tela.bw*3//2, tela.bw*3//4) if tela is MONITOR else (tela.bw*2, tela.bw)
             total += webp(t, destino + '@2x.webp', grande, 82)
             total += webp(t, destino + '.webp', pequeno, 82)
+            # monitor: o degrau do meio (1,125× da cena), para o celular de
+            # densidade 3 não baixar o de 1,5× (Final Production Pass)
+            if tela is MONITOR:
+                total += webp(t, destino + '@1.5x.webp', tela.bw*9//8, 82)
             if i == 0 and variante == 'tom':
                 tela.pousar(cena, t)
     print(pasta)

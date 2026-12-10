@@ -82,13 +82,41 @@
   display: contents;
 }
 
-/* O título pousa logo acima da linha do bloco: as ações começam nela. */
-.titulo {
+/* O título (com o eyebrow em cima) pousa logo acima da linha do bloco: as
+   ações começam nela. */
+.chamada {
   position: absolute;
   z-index: 1;
   left: var(--recuo);
   bottom: calc(var(--h) - var(--y-bloco) + clamp(26px, calc(var(--ph) * 0.042), 52px));
   width: var(--coluna);
+}
+
+/* O eyebrow: o rótulo editorial da página (caixa alta espaçada, traço
+   vermelho curto), discreto, na cor do subtítulo. */
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, calc(var(--pw) * 0.0075), 18px);
+  margin: 0 0 clamp(16px, calc(var(--ph) * 0.024), 30px);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(11.5px, calc(var(--pw) * 0.0068), 15px);
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.rotulo::before {
+  content: "";
+  flex: none;
+  width: clamp(22px, calc(var(--pw) * 0.0146), 34px);
+  height: 2px;
+  background: rgb(var(--cbm-red));
+}
+
+.titulo {
   margin: 0;
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 700;
@@ -514,9 +542,17 @@
     padding: clamp(28px, 7vw, 56px) var(--recuo) 0;
   }
 
-  .titulo {
+  .chamada {
     position: static;
     width: auto;
+  }
+
+  .rotulo {
+    font-size: clamp(11px, 1.5vw, 13px);
+    margin-bottom: clamp(14px, 3vw, 20px);
+  }
+
+  .titulo {
     font-size: clamp(30px, calc((100vw - var(--recuo) * 2) / 13.55), 64px);
   }
 
@@ -590,6 +626,16 @@
      site aparece mais cedo na primeira tela. */
   .cena {
     margin-top: -20px;
+  }
+
+  /* O eyebrow toma a primeira linha: o respiro do topo e o dele encolhem
+     para a cena não descer a altura inteira dele na primeira tela. */
+  .texto {
+    padding-top: 20px;
+  }
+
+  .rotulo {
+    margin-bottom: 12px;
   }
 
   /* Uma parte do título por linha: quatro linhas, bem maiores. */

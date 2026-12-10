@@ -53,6 +53,10 @@ export const META = {
 export const HERO = {
   /** O que é vendido e onde, antes do título. */
   kicker: "Criação de sites e landing pages sob medida",
+  /* Eyebrow da hero em cena (Final Production Pass, 2026-12-10): nomeia o
+     serviço acima do título. Em caixa alta só pelo CSS — o leitor de tela lê
+     a frase normal. */
+  eyebrow: "Criação de sites profissionais",
   place: "Florianópolis, com atendimento em todo o Brasil",
   headline: "Um site à altura do que você construiu.",
   /* Subheadline aprovada em 2026-12-09 (Final Refinement V3, decisão 01).
