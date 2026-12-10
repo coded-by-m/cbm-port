@@ -25,11 +25,19 @@ import s from "./editorial-voices.module.css";
 export function EditorialVoices({
   motion = true,
   lightHead = false,
+  cena = false,
 }: {
   /** `false` desliga as entradas. */
   motion?: boolean;
   /** Variante V5: coluna do título numa lâmina off-white (superfície INK do DS). */
   lightHead?: boolean;
+  /**
+   * Variante "em cena" (2026-12-10): a mesma composição no mundo da hero
+   * escura (`HeroCena`) — fundo, margem e peso dela, sem a lâmina clara, e
+   * a escala acompanha a tela acima de 1440px. Tem precedência sobre
+   * `lightHead`.
+   */
+  cena?: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
 
@@ -73,7 +81,7 @@ export function EditorialVoices({
   return (
     <section
       ref={root}
-      className={lightHead ? `${s.section} ${s.lightHead}` : s.section}
+      className={cena ? `${s.section} ${s.cena}` : lightHead ? `${s.section} ${s.lightHead}` : s.section}
       aria-labelledby="depoimentos-titulo" data-cm-section="testimonials">
       <div className={s.inner}>
         <div className={s.top} data-ev-group>
@@ -156,8 +164,8 @@ function Credit({ voice }: { voice: Voice }) {
           style={
             {
               "--logo": `url(${logo.src})`,
-              width: Math.round(logo.height * logo.ratio),
-              height: logo.height,
+              "--logo-w": Math.round(logo.height * logo.ratio),
+              "--logo-h": logo.height,
             } as CSSProperties
           }
         />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HeroMonumental } from "@/components/lab/hero/HeroMonumental";
+import { HeroCena } from "@/components/lab/hero/HeroCena";
 import { EditorialVoices } from "@/components/lab/editorial-voices/EditorialVoices";
 import { AMonumental } from "@/components/lab/vitrine/monumental/AMonumental";
 import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/ArchitecturalContrast";
@@ -89,8 +89,8 @@ const DADOS_ESTRUTURADOS = graph(
  * nova, montada em 2026-12-08 com as oito seções aprovadas uma a uma no
  * /lab (cada uma tem a sua rota lá, para comparação e ajuste):
  *
- *   01 Hero Monumental ............ /lab/hero
- *   02 Depoimentos (V5, lâmina) ... /lab/depoimentos
+ *   01 Hero em cena (2026-12-10) .... /lab/hero  (a Monumental: /lab/hero?v=monumental)
+ *   02 Depoimentos (em cena) ..... /lab/depoimentos?v=cena  (a lâmina V5: /lab/depoimentos)
  *   03 Projetos (Monumental) ...... /lab/vitrine?v=monumental
  *   04 Percepção (A2) ............. /lab/percepcao
  *   05 Anatomia (C2) .............. /lab/anatomia
@@ -135,9 +135,9 @@ export default function LandingPage() {
           A hero fica dentro do <main>: é ela que tem o h1. */}
       <main id="conteudo" tabIndex={-1} className={s.main}>
         <div id="top">
-          <HeroMonumental />
+          <HeroCena />
         </div>
-        <EditorialVoices lightHead />
+        <EditorialVoices cena />
         <div id="projetos" className={s.ancora}>
           <AMonumental secao="projetos" />
         </div>

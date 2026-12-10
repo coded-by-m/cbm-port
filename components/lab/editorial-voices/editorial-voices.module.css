@@ -25,6 +25,9 @@
   --ev-head-gap: 22px;
   --ev-pad-y: clamp(56px, 5.6vw, 80px);
   --ev-cols-gap: clamp(44px, 4vw, 56px);
+  /* O "pixel" da seção. 1px em toda parte; a variante em cena o estica
+     acima de 1440px para a escala acompanhar a tela. */
+  --ev-u: 1px;
   background: rgb(var(--cbm-raised));
   color: var(--ev-warm);
 }
@@ -175,6 +178,8 @@
 
 .logo {
   flex: none;
+  width: calc(var(--logo-w) * var(--ev-u));
+  height: calc(var(--logo-h) * var(--ev-u));
   background: var(--ev-warm);
   -webkit-mask: var(--logo) left center / contain no-repeat;
   mask: var(--logo) left center / contain no-repeat;
@@ -349,6 +354,140 @@
   color: rgb(var(--cbm-gray-600));
 }
 
+/* ---------------- Em cena: a 02 no mundo da hero ----------------
+ * A hero (`HeroCena`) é preta azulada, sangra a tela inteira e escala com
+ * ela; a lâmina off-white colada no pé dela lia como outro site. Aqui a
+ * composição é a mesma (título 1–5, voz principal 7–12, duas vozes embaixo),
+ * mas com o que é da hero: o fundo (#070b10), a margem (`--recuo` dela), o
+ * título em Panchang 700 fechado, os rótulos em 700, e nenhuma chapa clara.
+ * Acima de 1440px tudo cresce junto (`--ev-u`), como a hero cresce: em 2K a
+ * seção não vira uma ilha estreita no meio da tela.
+ */
+.cena {
+  --ev-u: clamp(1px, calc(100vw / 1440), 1.7px);
+  --ev-recuo: clamp(16px, 3.8vw, 96px);
+  --ev-white: #ffffff;
+  --ev-warm: #f5f2ed;
+  --ev-soft: rgb(245 242 237 / 0.68);
+  --ev-rule: rgb(245 242 237 / 0.13);
+  --ev-gutter: clamp(16px, 2.2vw, calc(32 * var(--ev-u)));
+  --ev-eyebrow-lh: calc(16 * var(--ev-u));
+  --ev-head-gap: calc(26 * var(--ev-u));
+  --ev-pad-y: clamp(64px, 7.4vw, calc(108 * var(--ev-u)));
+  --ev-cols-gap: clamp(44px, 4.4vw, calc(64 * var(--ev-u)));
+  position: relative;
+  isolation: isolate;
+  background: #070b10;
+}
+/* A luz fria que vem do alto na hero continua aqui, bem mais baixa; no pé,
+   o preto azulado se desfaz no grafite da seção seguinte. */
+.cena::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent calc(100% - clamp(120px, 14vw, 260px)), rgb(var(--cbm-base))),
+    radial-gradient(ellipse 62% 78% at 16% 0%, rgb(148 168 190 / 0.075), transparent 72%);
+  pointer-events: none;
+}
+.cena .inner {
+  max-width: none;
+  padding: var(--ev-pad-y) var(--ev-recuo);
+}
+.cena .top {
+  row-gap: clamp(24px, 2.4vw, calc(34 * var(--ev-u)));
+}
+.cena .eyebrow {
+  gap: calc(12 * var(--ev-u));
+  font-weight: 700;
+  font-size: calc(11.5 * var(--ev-u));
+  letter-spacing: 0.2em;
+}
+.cena .diamond {
+  width: calc(7 * var(--ev-u));
+  height: calc(7 * var(--ev-u));
+}
+/* A linha mais larga ("quem já construiu") mede ~12,5 corpos: o corpo sai
+   da largura das 5 colunas para o título fechar em 3 linhas. */
+.cena .headline {
+  font-size: clamp(28px, 2.78vw, calc(40 * var(--ev-u)));
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.cena .standfirst {
+  padding-top: calc(18 * var(--ev-u));
+  font-weight: 500;
+  font-size: calc(15 * var(--ev-u));
+}
+.cena .markLarge {
+  font-size: clamp(84px, 8.6vw, calc(124 * var(--ev-u)));
+}
+.cena .quoteLarge p {
+  font-size: clamp(22px, 2.35vw, calc(34 * var(--ev-u)));
+}
+.cena .creditRow {
+  gap: calc(14 * var(--ev-u)) calc(24 * var(--ev-u));
+  padding-top: calc(18 * var(--ev-u));
+}
+.cena .credit {
+  gap: calc(16 * var(--ev-u));
+}
+.cena .who {
+  gap: calc(5 * var(--ev-u));
+}
+.cena .logo + .who {
+  padding-left: calc(16 * var(--ev-u));
+}
+.cena .name {
+  font-weight: 700;
+  font-size: calc(15 * var(--ev-u));
+}
+.cena .org {
+  font-weight: 500;
+}
+.cena .source {
+  font-weight: 700;
+  font-size: calc(11 * var(--ev-u));
+}
+.cena .rating {
+  gap: calc(10 * var(--ev-u));
+}
+.cena .stars {
+  gap: calc(3 * var(--ev-u));
+}
+.cena .stars svg {
+  width: calc(12 * var(--ev-u));
+  height: calc(12 * var(--ev-u));
+}
+.cena .featured .stars svg {
+  width: calc(14 * var(--ev-u));
+  height: calc(14 * var(--ev-u));
+}
+.cena .score {
+  padding-left: calc(10 * var(--ev-u));
+  font-weight: 700;
+  font-size: calc(14 * var(--ev-u));
+}
+.cena .featured .score {
+  font-size: calc(15 * var(--ev-u));
+}
+.cena .secondary {
+  padding-top: calc(24 * var(--ev-u));
+}
+.cena .secondary + .secondary::before {
+  top: calc(24 * var(--ev-u));
+}
+.cena .quote {
+  /* Os 34em da base são do corpo herdado (16px): aqui crescem com a tela. */
+  max-width: calc(544 * var(--ev-u));
+  margin: calc(16 * var(--ev-u)) 0 calc(24 * var(--ev-u));
+}
+.cena .quote p {
+  font-weight: 500;
+  font-size: clamp(16px, 1.25vw, calc(18 * var(--ev-u)));
+}
+
 /* ---------------- Tablet ---------------- */
 
 @media (max-width: 1023px) {
@@ -382,6 +521,11 @@
   }
   .lightHead .headline {
     font-size: clamp(24px, 3.6vw, 32px);
+  }
+  /* Em cena, empilhado: o título ocupa a largura, em 3 linhas. */
+  .cena .headline {
+    max-width: none;
+    font-size: clamp(26px, 7.2vw, 46px);
   }
 }
 
