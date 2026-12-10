@@ -1,0 +1,603 @@
+/**
+ * Seção 01 — a hero em cena.
+ *
+ * A cena é uma imagem 16:9 (2720×1530). No computador ela encosta no canto
+ * de baixo, à direita, do tamanho que couber inteira (`--pw` × `--ph`); o
+ * que sobra de hero — à esquerda numa janela larga, no alto numa janela
+ * alta — é o grafite do fundo, e a borda da imagem some nele por máscara.
+ *
+ * Tudo o que acompanha a cena é medido NELA. As frações abaixo são pontos da
+ * imagem (x de 0 a 1 da esquerda, y de 0 a 1 do alto):
+ *
+ *   bloco vermelho   começa em x 0,427 · topo em y 0,552 · piso até y 0,911
+ *   tela do monitor  caixa x 0,5393 · y 0,2667 · 0,3371 × 0,3922 (telas.py)
+ *   tela do celular  caixa x 0,4721 · y 0,5948 · 0,0765 × 0,2928 (telas.py)
+ *   moldura do monitor, lado esquerdo, na altura do título: x 0,535
+ *   fio em pé        x 0,9545
+ *
+ * `--x-bloco` e `--y-bloco` trazem os dois primeiros para a hero: são a
+ * distância do bloco até a borda esquerda e até o alto da seção.
+ */
+
+.hero {
+  --fundo: #070b10;
+  --texto: #f5f2ed;
+  --texto-2: rgb(245 242 237 / 0.82);
+  --texto-3: rgb(245 242 237 / 0.68);
+  --fio: rgb(245 242 237 / 0.13);
+  --recuo: clamp(16px, 3.8vw, 96px);
+  /* Tela cheia até 1600px de altura: cobre monitor 2K (1440) inteiro. */
+  --h: clamp(640px, 100svh, 1600px);
+  --pw: min(100vw, calc(var(--h) * 16 / 9));
+  --ph: calc(var(--pw) * 9 / 16);
+  --topo: clamp(64px, calc(var(--ph) * 0.081), 112px);
+  --x-bloco: calc(100vw - var(--pw) * 0.573);
+  --y-bloco: calc(var(--h) - var(--ph) * 0.448);
+  /* A coluna do título: ele fica acima da linha do bloco, então pode passar
+     da quina dele e ir até perto do monitor (x 0,518 da cena). */
+  --coluna: calc(100vw - var(--pw) * 0.482 - var(--recuo));
+  position: relative;
+  isolation: isolate;
+  height: var(--h);
+  color: var(--texto);
+  background: var(--fundo);
+  overflow: clip;
+}
+
+/* ── cabeçalho ────────────────────────────────────────────────────────── */
+.topo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--topo);
+  /* À direita, a ação para antes do fio em pé. */
+  padding-inline: var(--recuo) calc(var(--pw) * 0.056);
+  border-bottom: 1px solid var(--fio);
+}
+
+.marca {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--texto);
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(14px, calc(var(--pw) * 0.0102), 21px);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topoAcao {
+  flex: none;
+}
+
+/* ── texto ────────────────────────────────────────────────────────────── */
+.texto {
+  display: contents;
+}
+
+/* O título pousa logo acima da linha do bloco: as ações começam nela. */
+.titulo {
+  position: absolute;
+  z-index: 1;
+  left: var(--recuo);
+  bottom: calc(var(--h) - var(--y-bloco) + clamp(26px, calc(var(--ph) * 0.042), 52px));
+  width: var(--coluna);
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 700;
+  /* Medido neste peso e espaçamento: "Um site à altura do" tem 12,73 corpos
+     e "que você construiu." 13,33; a parte mais larga sozinha, 7,27. O
+     divisor é a linha mais larga com uma folga; o segundo
+     limite (10,5% da altura da cena) segura o título longe do subtítulo e
+     do cabeçalho em janela larga e baixa. */
+  font-size: clamp(30px, min(calc(var(--coluna) / 13.55), calc(var(--ph) * 0.105)), 132px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.parte {
+  white-space: nowrap;
+}
+
+/* O subtítulo sobe para o alto da cena, alinhado à quina do bloco. */
+.sub {
+  position: absolute;
+  z-index: 1;
+  left: var(--x-bloco);
+  /* A base fica a 24,6% da altura da cena: logo acima do monitor. */
+  bottom: calc(var(--ph) * 0.754);
+  /* Em "em": a quebra é a mesma em qualquer tela. Três linhas equilibradas,
+     que terminam antes da chapa de metal (duas encostariam nela). */
+  width: 24.5em;
+  text-wrap: balance;
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, calc(var(--pw) * 0.0092), 23px);
+  line-height: 1.55;
+  color: var(--texto-2);
+}
+
+.acoes {
+  position: absolute;
+  z-index: 1;
+  left: var(--recuo);
+  top: var(--y-bloco);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 14px;
+}
+
+.acoes .primario,
+.acoes .secundario {
+  min-height: 56px;
+}
+
+/* Tela grande: os botões crescem com a cena, como o resto do texto. */
+@media (min-width: 1440px) {
+  .acoes {
+    column-gap: clamp(12px, calc(var(--pw) * 0.007), 18px);
+    row-gap: clamp(14px, calc(var(--ph) * 0.014), 20px);
+  }
+
+  .acoes .primario,
+  .acoes .secundario {
+    min-height: clamp(56px, calc(var(--ph) * 0.054), 76px);
+    padding-inline: clamp(22px, calc(var(--pw) * 0.0122), 32px) clamp(20px, calc(var(--pw) * 0.0112), 30px);
+    font-size: clamp(12px, calc(var(--pw) * 0.0068), 15.5px);
+  }
+
+  .hero .topo .topoAcao {
+    min-height: clamp(44px, calc(var(--ph) * 0.045), 60px);
+    padding-inline: clamp(15px, calc(var(--pw) * 0.0088), 24px) clamp(14px, calc(var(--pw) * 0.0082), 22px);
+    font-size: clamp(11px, calc(var(--pw) * 0.006), 13.5px);
+  }
+}
+
+/* A nota não alarga a coluna do botão: ocupa a largura que ele tem. */
+.nota {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(13.5px, calc(var(--pw) * 0.0076), 17px);
+  line-height: 1.5;
+  color: var(--texto-3);
+}
+
+/* O atalho fala a língua dos rótulos: caixa alta espaçada, sem sublinhado
+   e sem seta. */
+.atalho {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -12px;
+  color: var(--texto);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, calc(var(--pw) * 0.0068), 15px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.atalho:hover {
+  color: rgb(var(--cbm-red));
+}
+
+.atalho:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 4px;
+}
+
+/* ── a cena ───────────────────────────────────────────────────────────── */
+.cena {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.palco {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--pw);
+  aspect-ratio: 16 / 9;
+}
+
+.fundo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+  /* A borda do alto e a da esquerda somem no grafite: é o que deixa a cena
+     menor que a hero sem aparecer o corte. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%), linear-gradient(to bottom, transparent, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 13%), linear-gradient(to bottom, transparent, #000 10%);
+  mask-composite: intersect;
+}
+
+/* As caixas que envolvem cada tela (medidas em telas.py). */
+.tela {
+  position: absolute;
+}
+
+.monitor {
+  left: 53.9338%;
+  top: 26.6667%;
+  width: 33.7132%;
+  height: 39.2157%;
+}
+
+.celular {
+  left: 47.2059%;
+  top: 59.4771%;
+  width: 7.6471%;
+  height: 29.281%;
+}
+
+.site,
+.cor {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+}
+
+/* A cortina: o projeto novo sobe por cima do anterior, que fica parado
+   embaixo até a troca seguinte. */
+@keyframes entra {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.site[data-fase="entra"] {
+  animation: entra 0.95s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+/* O celular acompanha um instante depois. */
+.celular .site[data-fase="entra"] {
+  animation-delay: 0.14s;
+}
+
+.cor {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.cor[data-on] {
+  opacity: 1;
+}
+
+/* ── etiqueta, contador, linha vertical ───────────────────────────────── */
+/* O nome do projeto, na frente do piso (a faixa escura sob a cena, de
+   y 0,911 até o pé). Sem caixa: o piso já é a chapa. */
+.etiqueta {
+  position: absolute;
+  left: calc(42.7% + clamp(16px, calc(var(--pw) * 0.0125), 30px));
+  top: 91.1%;
+  bottom: 0;
+  display: grid;
+  align-content: center;
+  color: var(--texto);
+}
+
+.etiqueta p {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.etiquetaNome {
+  font-weight: 700;
+  font-size: clamp(12px, calc(var(--pw) * 0.0074), 17px);
+  letter-spacing: 0.16em;
+}
+
+.etiquetaMeta {
+  font-weight: 500;
+  font-size: clamp(10.5px, calc(var(--pw) * 0.0062), 14px);
+  letter-spacing: 0.14em;
+  color: var(--texto-3);
+}
+
+.contador {
+  position: absolute;
+  z-index: 1;
+  left: var(--recuo);
+  bottom: calc(var(--ph) * 0.052);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: "Panchang", system-ui, sans-serif;
+  line-height: 0.8;
+}
+
+.contadorVez {
+  font-weight: 700;
+  font-size: clamp(40px, calc(var(--ph) * 0.064), 92px);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(245 242 237 / 0.86);
+}
+
+.contadorTotal {
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, calc(var(--pw) * 0.007), 16px);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: rgb(245 242 237 / 0.56);
+}
+
+@keyframes trocar {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero:not([data-estatico]) .troca {
+  animation: trocar 0.6s ease 0.25s both;
+}
+
+/* O lugar em pé, na calha à direita do fio. */
+.vertical {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--pw) * 0.0455 / 2);
+  top: calc(var(--h) - var(--ph) * 0.845);
+  margin: 0;
+  transform: translateX(50%);
+  writing-mode: vertical-rl;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(10.5px, calc(var(--pw) * 0.0066), 15px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(245 242 237 / 0.78);
+}
+
+/* O fio em pé, de cima a baixo. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--pw) * 0.0455);
+  width: 1px;
+  background: var(--fio);
+  pointer-events: none;
+}
+
+/* Computador estreito: os botões apertam e, abaixo de 1240px, empilham. */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .acoes .primario,
+  .acoes .secundario {
+    gap: 9px;
+    padding-inline: 16px 14px;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1239px) {
+  .acoes {
+    grid-template-columns: auto;
+    row-gap: 10px;
+  }
+
+  .nota {
+    width: auto;
+    min-width: 0;
+    max-width: 34ch;
+  }
+
+  .atalho {
+    justify-self: start;
+    margin-top: -6px;
+  }
+
+  /* Com os botões empilhados não sobra pé para o contador. */
+  .contador {
+    display: none;
+  }
+}
+
+/* Janela baixa: o contador não cabe sob as ações. */
+@media (max-height: 700px) and (min-width: 1100px) {
+  .contador {
+    display: none;
+  }
+}
+
+/* ── celular e tablet: o texto em cima, a cena embaixo ────────────────── */
+@media (max-width: 1099px) {
+  .hero {
+    /* O trecho da cena que aparece: de --vx0 a --vx1 na largura, de --vy0 a
+       --vy1 na altura. No tablet, o bloco inteiro com um respiro à esquerda. */
+    --vx0: 0.37;
+    --vx1: 1;
+    --vy0: 0.07;
+    --vy1: 1;
+    --largura: calc(var(--vx1) - var(--vx0));
+    --altura: calc(var(--vy1) - var(--vy0));
+    --pw: calc(100vw / var(--largura));
+    --topo: 64px;
+    height: auto;
+  }
+
+  .topo {
+    padding-inline: var(--recuo);
+  }
+
+  .texto {
+    display: block;
+    padding: clamp(28px, 7vw, 56px) var(--recuo) 0;
+  }
+
+  .titulo {
+    position: static;
+    width: auto;
+    font-size: clamp(30px, calc((100vw - var(--recuo) * 2) / 13.55), 64px);
+  }
+
+  .sub {
+    position: static;
+    width: auto;
+    max-width: 52ch;
+    margin-top: clamp(16px, 3.4vw, 24px);
+    font-size: clamp(16px, 2.3vw, 19px);
+  }
+
+  .acoes {
+    position: static;
+    margin-top: clamp(22px, 4.6vw, 32px);
+  }
+
+  .cena {
+    position: relative;
+    inset: auto;
+    aspect-ratio: calc(var(--largura) * 16) / calc(var(--altura) * 9);
+    margin-top: clamp(20px, 5vw, 40px);
+    overflow: hidden;
+  }
+
+  .palco {
+    right: auto;
+    bottom: auto;
+    left: calc(-100% * var(--vx0) / var(--largura));
+    top: calc(-100% * var(--vy0) / var(--altura));
+    width: calc(100% / var(--largura));
+  }
+
+  .fundo {
+    -webkit-mask-image: linear-gradient(to right, transparent 37%, #000 43%), linear-gradient(to bottom, transparent 7%, #000 19%);
+    mask-image: linear-gradient(to right, transparent 37%, #000 43%), linear-gradient(to bottom, transparent 7%, #000 19%);
+  }
+
+  .contador,
+  .vertical,
+  .hero::after {
+    display: none;
+  }
+}
+
+/* Celular: a cena fecha nos dois aparelhos, de borda a borda; o bloco
+   vermelho sangra pelos dois lados. */
+@media (max-width: 599px) {
+  .hero {
+    --vx0: 0.452;
+    --vx1: 0.905;
+    --vy0: 0.15;
+  }
+
+  .fundo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 26%);
+    mask-image: linear-gradient(to bottom, transparent 15%, #000 26%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+
+  .etiqueta {
+    left: calc(var(--vx0) * 100% + var(--recuo));
+  }
+
+  /* Uma parte do título por linha: quatro linhas, bem maiores. */
+  .titulo {
+    font-size: clamp(34px, calc((100vw - var(--recuo) * 2) / 7.5), 72px);
+    line-height: 1;
+  }
+
+  /* Os dois botões empilham na largura toda; a nota e o atalho vêm depois. */
+  .acoes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .acoes .primario,
+  .acoes .secundario {
+    display: flex;
+  }
+
+  .nota {
+    width: auto;
+    min-width: 0;
+    margin-top: 4px;
+  }
+
+  .atalho {
+    justify-self: start;
+    margin-top: -4px;
+  }
+}
+
+/* Cabeçalho estreito: abaixo de 420px a marca é só o símbolo — o nome
+   inteiro está no `aria-label` do link. */
+@media (min-width: 420px) and (max-width: 480px) {
+  .hero .topoAcao {
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .topoAcao > svg:last-child {
+    display: none;
+  }
+
+  .marca {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 419px) {
+  .marcaNome {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:not([data-estatico]) .troca,
+  .hero .site {
+    animation: none;
+  }
+
+  .cor,
+  .atalho {
+    transition: none;
+  }
+}
