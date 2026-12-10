@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
-import { AcaoExplorar, AcaoTexto, AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
+import { AcaoExplorar, AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { HERO } from "@/data/criacaoDeSites";
 import { CLIENT_PROOF } from "@/data/clientProof";
 import { PECAS } from "../vitrine/data";
@@ -31,12 +31,12 @@ import s from "./hero-monumental.module.css";
  * Texto: `data/criacaoDeSites.ts` (HERO), a direção aprovada em 2026-12-08.
  *
  * Ações (sistema de 2026-12-09, `components/lp/acoes`): a primária vermelha
- * abre o WhatsApp direto, no cabeçalho (`lp-header`) e na ilha (`lp-hero`);
+ * abre o WhatsApp direto, no cabeçalho (`lp-header`) e na abertura (`lp-hero`);
  * a secundária leva ao portfólio; a terciária, ao investimento. As três
  * preservam a origem da campanha e os ids de medição `lp-hero*`.
  *
- * O CTA mora numa ilha clara: é o único ponto off-white grande da dobra,
- * então a decisão é o que mais pesa depois do título.
+ * As ações ficam direto no grafite, na linha do apoio (2026-12-10: a ilha
+ * clara do CTA saiu). O único bloco claro da dobra é o site na tela.
  */
 
 /**
@@ -151,19 +151,23 @@ export function HeroMonumental({ estatico = false }: { estatico?: boolean }) {
         </div>
         <p className={s.sub}>{HERO.sub}</p>
 
-        <div className={s.ilha}>
-          <p className={s.ilhaRotulo}>{HERO.ctaEyebrow}</p>
-          <AcaoWhatsApp id="lp-hero" lugar="hero" sobre="claro" className={s.primario}>
-            {HERO.cta}
-          </AcaoWhatsApp>
-          <p className={s.nota}>{HERO.ctaNote}</p>
-          <div className={s.links}>
-            <AcaoExplorar id={HERO.secundario.id} href={HERO.secundario.href} seta="baixo" sobre="claro" className={s.secundario}>
+        {/* As ações pousam direto no grafite, na linha do apoio: primária e
+            secundária lado a lado, a nota e o atalho do investimento embaixo.
+            Sem caixa: o único bloco claro da dobra é o site na tela. */}
+        <div className={s.acoes}>
+          <div className={s.botoes}>
+            <AcaoWhatsApp id="lp-hero" lugar="hero" className={s.primario}>
+              {HERO.cta}
+            </AcaoWhatsApp>
+            <AcaoExplorar id={HERO.secundario.id} href={HERO.secundario.href} seta="baixo" className={s.secundario}>
               {HERO.secundario.label}
             </AcaoExplorar>
-            <AcaoTexto id={HERO.terciario.id} href={HERO.terciario.href} seta="baixo" sobre="claro">
+          </div>
+          <div className={s.apoio}>
+            <p className={s.nota}>{HERO.ctaNote}</p>
+            <a className={s.atalho} href={HERO.terciario.href} data-cm-cta={HERO.terciario.id}>
               {HERO.terciario.label}
-            </AcaoTexto>
+            </a>
           </div>
         </div>
       </div>

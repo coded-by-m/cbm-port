@@ -7,12 +7,14 @@ import { WA_LANDING, type WaLandingKey } from "@/lib/contact";
 import s from "./acoes.module.css";
 
 /**
- * As três ações da landing `/criacao-de-sites`. As regras visuais estão em
+ * As ações da landing `/criacao-de-sites`. As regras visuais estão em
  * `acoes.module.css`; aqui fica o que cada uma É:
  *
  *   <AcaoWhatsApp>  primária, conversão. Abre a conversa direto.
  *   <AcaoExplorar>  secundária, navegação dentro do site.
- *   <AcaoTexto>     terciária, link complementar.
+ *
+ * O link complementar (terciário) não é componente: cada seção o escreve na
+ * tipografia dos próprios rótulos, sem sublinhado e sem seta (2026-12-10).
  *
  * Medição: `id` vira `data-cm-cta` (clique em botão de ação) e, na primária,
  * também `data-cm-id` (o "onde" do clique no WhatsApp). O listener global de
@@ -130,34 +132,6 @@ export function AcaoExplorar({
     >
       <span className={s.texto}>{children}</span>
       <SetaNavegacao seta={seta} />
-    </a>
-  );
-}
-
-export function AcaoTexto({
-  id,
-  href,
-  seta,
-  sobre = "escuro",
-  className,
-  children,
-}: {
-  id: string;
-  href: string;
-  seta?: "baixo" | "direita";
-  sobre?: Sobre;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      className={`${s.acao} ${s.terciaria}${className ? ` ${className}` : ""}`}
-      href={href}
-      data-sobre={sobre}
-      data-cm-cta={id}
-    >
-      {children}
-      {seta && <SetaNavegacao seta={seta} />}
     </a>
   );
 }

@@ -58,8 +58,6 @@ export const HERO = {
   /* Subheadline aprovada em 2026-12-09 (Final Refinement V3, decisão 01).
      É a única linha do hero que mudou; a voz passa a ser "nós". */
   sub: "Desenvolvemos sites personalizados que valorizam sua empresa, fortalecem sua credibilidade e facilitam a conquista de novos clientes.",
-  /** Rótulo da ilha do CTA. */
-  ctaEyebrow: "Fale direto comigo",
   cta: "Solicitar orçamento",
   ctaNote: "Abre o WhatsApp com a mensagem pronta. Valor e prazo fechados antes de começar.",
   /**

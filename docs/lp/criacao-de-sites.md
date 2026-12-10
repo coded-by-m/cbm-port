@@ -6,9 +6,9 @@
 >
 > | # | Decisão | Estado |
 > |---|---|---|
-> | 01 | Hero: só o subtítulo trocado ("Desenvolvemos sites personalizados…") | Aplicada |
+> | 01 | Hero: subtítulo trocado ("Desenvolvemos sites personalizados…"). **Depois, a pedido do Matheus (2026-12-10): a ilha clara do CTA saiu e a primeira dobra foi recomposta** — ver nota abaixo da tabela | Aplicada |
 > | 02 | Depoimentos: preservação integral | Conferida; nenhuma alteração |
-> | 03 | Portfólio: link de case em hierarquia terciária | Aplicada |
+> | 03 | Portfólio: link de case em hierarquia terciária — rótulo em caixa alta, sem sublinhado e sem seta | Aplicada |
 > | 04 | Percepção: demonstração Nexa inerte, sem contato clicável nem evento; nota conceitual discreta | Aplicada |
 > | 05 | Soluções: indicadores explicados para dono de empresa, com origem e período | Aplicada; números não alterados |
 > | 06 | Processo: "Imagens ilustrativas."; prazos 10 / 20 dias úteis | Aplicada; autorização de uso das imagens a confirmar |
@@ -17,6 +17,16 @@
 > | 09 | SEO e indexação | Implementada; indexação real só se comprova depois do deploy |
 > | 10 | Analytics e Google Ads | Implementada no site; configuração das contas pendente |
 > | 11 | Performance e responsividade | Medida; metas de celular não atingidas em laboratório, exceções documentadas |
+>
+> **Primeira dobra recomposta (2026-12-10, depois da entrega).** O Matheus rejeitou o cartão
+> off-white do CTA ("card amarelo") e a primeira dobra como estava. O cartão saiu: as ações ficam
+> direto no grafite, na linha do subtítulo — "Solicitar orçamento" (primária) e "Conhecer projetos"
+> (contorno) lado a lado, a nota do WhatsApp e o atalho "Ver investimento" embaixo, este como rótulo
+> em caixa alta, sem sublinhado e sem seta. O rótulo "Fale direto comigo" deixou de existir. O palco
+> subiu: o computador entra na primeira dobra com 323 px visíveis em 1440×900 (antes, ~165 px) e
+> 198 px em 390×844. Textos, ids de medição (`lp-hero`, `lp-hero-projetos`, `lp-hero-investimento`)
+> e o conjunto do Machado não mudaram. `AcaoTexto` (link sublinhado com seta) foi removido do
+> sistema de ações: ninguém mais o usava.
 >
 > Documentos desta rodada: `docs/lp/leads.md` (formulário), `docs/lp/medicao.md` (eventos e
 > anúncios), `docs/lp/search-console.md` (indexação), `docs/lp/pendencias-comerciais.md` §8
@@ -163,7 +173,7 @@ direção visual saiu da identidade da marca (`DESIGN-LANGUAGE.md`), não de ref
 | `components/lab/hero`, `editorial-voices`, `vitrine/monumental`, `percepcao/a2`, `anatomia/c2`, `processo`, `perguntas`, `contato/v2` | As oito seções, na ordem. Cada uma guarda a própria copy em `dados.ts` e tem rota de comparação no `/lab` |
 | `public/cases/machado/reel-hero-*` | Vídeo e pôster do palco da abertura (Machado local) |
 | `lib/analytics.ts`, `components/analytics/Analytics.tsx` | Taxonomia de eventos e consentimento (`docs/lp/medicao.md`) |
-| `components/lp/acoes` | Os três níveis de CTA (`AcaoWhatsApp`, `AcaoExplorar`, `AcaoTexto`) |
+| `components/lp/acoes` | Os dois botões do sistema de CTA (`AcaoWhatsApp`, `AcaoExplorar`); o link terciário é escrito por seção, como rótulo |
 | `components/lp/barra` | Barra de conversão do celular |
 | `components/lab/contato/v3` | Encerramento conversacional, formulário recolhível e rodapé (substitui `contato/v2` na rota; a V2 segue em `/lab/contato?v=v2`) |
 | `components/lab/contato/lead.ts`, `app/api/lead/route.ts`, `lib/leads/*` | Recebimento do lead: gravação em Postgres e aviso ao responsável (`docs/lp/leads.md`) |

@@ -1,15 +1,17 @@
 /*
  * Sistema de ações da landing `/criacao-de-sites` (2026-12-09).
  *
- * Três níveis, e só três:
+ * Dois níveis de botão:
  *
  *   PRIMÁRIA    conversão. Vermelho oficial, tinta grafite (5,2:1), glifo do
  *               canal à esquerda e seta diagonal à direita. Sempre WhatsApp.
  *   SECUNDÁRIA  exploração. Contorno de 1px, preenchimento que corre da
  *               esquerda no hover, seta de navegação (↓ âncora, → rota).
- *   TERCIÁRIA   complementar. Link tipográfico sublinhado, mais nada.
  *
- * O que é igual nas três: canto reto, Satoshi, anel de foco de 2px a 3px de
+ * O link complementar (terciário) não mora aqui: cada seção o escreve na
+ * tipografia dos próprios rótulos, sem sublinhado e sem seta.
+ *
+ * O que é igual nas duas: canto reto, Satoshi, anel de foco de 2px a 3px de
  * distância, alvo de toque de 44px no mínimo, nenhuma animação que se repete.
  * O verde do WhatsApp não aparece: o canal é dito pelo glifo e pelo texto, a
  * cor é da Coded by M.
@@ -195,39 +197,13 @@
 }
 
 .secundaria:hover .seta[data-seta="direita"],
-.secundaria:focus-visible .seta[data-seta="direita"],
-.terciaria:hover .seta[data-seta="direita"] {
+.secundaria:focus-visible .seta[data-seta="direita"] {
   transform: translateX(4px);
 }
 
 .secundaria:hover .seta[data-seta="baixo"],
-.secundaria:focus-visible .seta[data-seta="baixo"],
-.terciaria:hover .seta[data-seta="baixo"] {
+.secundaria:focus-visible .seta[data-seta="baixo"] {
   transform: translateY(3px);
-}
-
-/* ── terciária ────────────────────────────────────────────────────────── */
-
-.terciaria {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: var(--a-texto);
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: underline;
-  text-decoration-color: var(--a-borda);
-  text-underline-offset: 6px;
-  white-space: nowrap;
-  transition: text-decoration-color 0.25s ease;
-}
-
-.terciaria:hover {
-  text-decoration-color: var(--a-texto);
 }
 
 /* ── comum ────────────────────────────────────────────────────────────── */
@@ -245,7 +221,6 @@
   .primaria,
   .secundaria,
   .secundaria::before,
-  .terciaria,
   .seta,
   .setaDiagonal {
     transition-duration: 0.01ms;
@@ -254,8 +229,7 @@
   .primaria:hover .setaDiagonal,
   .primaria:focus-visible .setaDiagonal,
   .secundaria:hover .seta,
-  .secundaria:focus-visible .seta,
-  .terciaria:hover .seta {
+  .secundaria:focus-visible .seta {
     transform: none;
   }
 }
