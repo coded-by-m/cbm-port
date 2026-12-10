@@ -1,8 +1,7 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import {
   ATENDIMENTO,
@@ -26,7 +25,6 @@ import {
 } from "../pecas";
 import s from "./c2.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Seção 05, alternativa C2 — "Editorial Technology".
@@ -68,110 +66,119 @@ export function EditorialTechnology({
     if (!el) return;
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const quando = (alvo: Element | null, start = "top 80%") => entrada(alvo ?? el, start);
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let ctx: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      ctx = gsap.context(() => {
+        const quando = (alvo: Element | null, start = "top 80%") => entrada(alvo ?? el, start);
 
-      gsap.from(el.querySelectorAll("[data-linha] > span"), {
-        yPercent: 110,
-        duration: 1,
-        ease: "power3.out",
-        stagger: 0.08,
-        scrollTrigger: quando(el, "top 78%"),
-      });
+        gsap.from(el.querySelectorAll("[data-linha] > span"), {
+          yPercent: 110,
+          duration: 1,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: quando(el, "top 78%"),
+        });
 
-      gsap.from(el.querySelectorAll("[data-sobe]"), {
-        opacity: 0,
-        y: 16,
-        duration: 0.75,
-        ease: "power2.out",
-        stagger: 0.07,
-        scrollTrigger: quando(el, "top 74%"),
-      });
+        gsap.from(el.querySelectorAll("[data-sobe]"), {
+          opacity: 0,
+          y: 16,
+          duration: 0.75,
+          ease: "power2.out",
+          stagger: 0.07,
+          scrollTrigger: quando(el, "top 74%"),
+        });
 
-      /* Serviços: sobem escalonados, cada um do seu recuo. */
-      gsap.from(el.querySelectorAll("[data-servico]"), {
-        opacity: 0,
-        y: 28,
-        duration: 0.85,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: quando(el.querySelector("[data-servicos]"), "top 84%"),
-      });
+        /* Serviços: sobem escalonados, cada um do seu recuo. */
+        gsap.from(el.querySelectorAll("[data-servico]"), {
+          opacity: 0,
+          y: 28,
+          duration: 0.85,
+          ease: "power3.out",
+          stagger: 0.1,
+          scrollTrigger: quando(el.querySelector("[data-servicos]"), "top 84%"),
+        });
 
-      gsap.from(el.querySelectorAll("[data-doc]"), {
-        opacity: 0,
-        y: 26,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.09,
-        scrollTrigger: quando(el.querySelector("[data-docs]"), "top 86%"),
-      });
+        gsap.from(el.querySelectorAll("[data-doc]"), {
+          opacity: 0,
+          y: 26,
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: 0.09,
+          scrollTrigger: quando(el.querySelector("[data-docs]"), "top 86%"),
+        });
 
-      const nord = el.querySelector<HTMLElement>("[data-nord]");
-      if (nord) {
-        gsap.fromTo(
-          nord,
-          { "--revela": 0 },
-          {
-            "--revela": 1,
-            ease: "none",
-            scrollTrigger: { trigger: nord, start: "top 80%", end: "bottom 58%", scrub: 0.5 },
-          },
-        );
-      }
+        const nord = el.querySelector<HTMLElement>("[data-nord]");
+        if (nord) {
+          gsap.fromTo(
+            nord,
+            { "--revela": 0 },
+            {
+              "--revela": 1,
+              ease: "none",
+              scrollTrigger: { trigger: nord, start: "top 80%", end: "bottom 58%", scrub: 0.5 },
+            },
+          );
+        }
 
-      gsap.from(el.querySelectorAll("[data-indicador]"), {
-        opacity: 0,
-        y: 18,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.12,
-        scrollTrigger: quando(el.querySelector("[data-prova]"), "top 88%"),
-      });
+        gsap.from(el.querySelectorAll("[data-indicador]"), {
+          opacity: 0,
+          y: 18,
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: 0.12,
+          scrollTrigger: quando(el.querySelector("[data-prova]"), "top 88%"),
+        });
 
-      /* Insights: as três chapas sobem em sequência, a da frente por
-         último. A exploração é controlada — um deslocamento curto com
-         scrub, não um carrossel nem um vídeo em loop. */
-      const palco = el.querySelector<HTMLElement>("[data-palco]");
-      gsap.from(el.querySelectorAll("[data-chapa]"), {
-        opacity: 0,
-        y: 54,
-        duration: 1.1,
-        ease: "power3.out",
-        stagger: 0.13,
-        scrollTrigger: quando(palco, "top 86%"),
-      });
-      if (palco) {
-        gsap.fromTo(
-          palco,
-          { "--explora": 0 },
-          {
-            "--explora": 1,
-            ease: "none",
-            scrollTrigger: { trigger: palco, start: "top 70%", end: "bottom 40%", scrub: 0.7 },
-          },
-        );
-      }
-      gsap.from(el.querySelectorAll("[data-capacidade]"), {
-        opacity: 0,
-        y: 12,
-        duration: 0.6,
-        ease: "power2.out",
-        stagger: 0.08,
-        scrollTrigger: quando(el.querySelector("[data-capacidades]"), "top 92%"),
-      });
+        /* Insights: as três chapas sobem em sequência, a da frente por
+           último. A exploração é controlada — um deslocamento curto com
+           scrub, não um carrossel nem um vídeo em loop. */
+        const palco = el.querySelector<HTMLElement>("[data-palco]");
+        gsap.from(el.querySelectorAll("[data-chapa]"), {
+          opacity: 0,
+          y: 54,
+          duration: 1.1,
+          ease: "power3.out",
+          stagger: 0.13,
+          scrollTrigger: quando(palco, "top 86%"),
+        });
+        if (palco) {
+          gsap.fromTo(
+            palco,
+            { "--explora": 0 },
+            {
+              "--explora": 1,
+              ease: "none",
+              scrollTrigger: { trigger: palco, start: "top 70%", end: "bottom 40%", scrub: 0.7 },
+            },
+          );
+        }
+        gsap.from(el.querySelectorAll("[data-capacidade]"), {
+          opacity: 0,
+          y: 12,
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.08,
+          scrollTrigger: quando(el.querySelector("[data-capacidades]"), "top 92%"),
+        });
 
-      gsap.from(el.querySelectorAll("[data-humano]"), {
-        opacity: 0,
-        y: 20,
-        duration: 0.85,
-        ease: "power2.out",
-        stagger: 0.1,
-        scrollTrigger: quando(el.querySelector("[data-atendimento]"), "top 82%"),
-      });
-    }, el);
+        gsap.from(el.querySelectorAll("[data-humano]"), {
+          opacity: 0,
+          y: 20,
+          duration: 0.85,
+          ease: "power2.out",
+          stagger: 0.1,
+          scrollTrigger: quando(el.querySelector("[data-atendimento]"), "top 82%"),
+        });
+      }, el);
+    });
 
-    return () => ctx.revert();
+    return () => {
+      vivo = false;
+      ctx?.revert();
+    };
   }, [estatico]);
 
   return (

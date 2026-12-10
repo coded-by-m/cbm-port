@@ -1,8 +1,7 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { NexaQuadro } from "../nexa/NexaQuadro";
@@ -11,7 +10,6 @@ import { NexaEstrategico } from "../nexa/NexaEstrategico";
 import { CONCLUSAO_LINHAS, COPY, DIFERENCAS, HEADLINE_LINHAS, NOTA_CONCEITUAL, VERSOES } from "../dados";
 import s from "./a2.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Seção 04, alternativa A2 — "Architectural Contrast".
@@ -48,74 +46,83 @@ export function ArchitecturalContrast({
     if (!el) return;
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll("[data-coluna-fio]"), {
-        scaleY: 0,
-        transformOrigin: "top center",
-        duration: 1.2,
-        ease: "power3.inOut",
-        stagger: 0.035,
-        scrollTrigger: entrada(el, "top 85%"),
-      });
-
-      gsap.from(el.querySelectorAll("[data-linha] > span"), {
-        yPercent: 110,
-        duration: 1.05,
-        ease: "power3.out",
-        stagger: 0.08,
-        scrollTrigger: entrada(el, "top 78%"),
-      });
-
-      gsap.from(el.querySelectorAll("[data-sobe]"), {
-        opacity: 0,
-        y: 18,
-        duration: 0.8,
-        ease: "power2.out",
-        stagger: 0.07,
-        scrollTrigger: entrada(el, "top 72%"),
-      });
-
-      /* A lâmina NÃO entra animada, de propósito. Ela é a superfície de onde
-         o painel 02 tira a própria legibilidade; anime-a e o numeral, o
-         rótulo e o resumo passam um segundo invisíveis, escuro sobre
-         escuro. A entrada fica por conta das máscaras dos painéis. */
-
-      el.querySelectorAll<HTMLElement>("[data-painel]").forEach((p, i) => {
-        gsap.from(p, {
-          clipPath: "inset(0% 0% 100% 0%)",
-          duration: 1.15,
-          delay: 0.18 + i * 0.12,
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let ctx: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      ctx = gsap.context(() => {
+        gsap.from(el.querySelectorAll("[data-coluna-fio]"), {
+          scaleY: 0,
+          transformOrigin: "top center",
+          duration: 1.2,
           ease: "power3.inOut",
-          scrollTrigger: entrada(el.querySelector("[data-comparacao]"), "top 84%"),
+          stagger: 0.035,
+          scrollTrigger: entrada(el, "top 85%"),
         });
-      });
 
-      /* Um só ScrollTrigger escreve `--pan`; as duas molduras leem a mesma
-         variável e nunca dessincronizam. */
-      const comparacao = el.querySelector<HTMLElement>("[data-comparacao]");
-      if (comparacao) {
-        gsap.fromTo(
-          comparacao,
-          { "--pan": 0 },
-          {
-            "--pan": 1,
-            ease: "none",
-            scrollTrigger: { trigger: comparacao, start: "top 72%", end: "bottom 28%", scrub: 0.6 },
-          },
-        );
-      }
+        gsap.from(el.querySelectorAll("[data-linha] > span"), {
+          yPercent: 110,
+          duration: 1.05,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: entrada(el, "top 78%"),
+        });
 
-      gsap.from(el.querySelectorAll("[data-carimbo] > li"), {
-        opacity: 0,
-        y: 12,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.09,
-        scrollTrigger: entrada(el.querySelector("[data-carimbo]"), "top 92%"),
-      });
-    }, el);
+        gsap.from(el.querySelectorAll("[data-sobe]"), {
+          opacity: 0,
+          y: 18,
+          duration: 0.8,
+          ease: "power2.out",
+          stagger: 0.07,
+          scrollTrigger: entrada(el, "top 72%"),
+        });
 
-    return () => ctx.revert();
+        /* A lâmina NÃO entra animada, de propósito. Ela é a superfície de onde
+           o painel 02 tira a própria legibilidade; anime-a e o numeral, o
+           rótulo e o resumo passam um segundo invisíveis, escuro sobre
+           escuro. A entrada fica por conta das máscaras dos painéis. */
+
+        el.querySelectorAll<HTMLElement>("[data-painel]").forEach((p, i) => {
+          gsap.from(p, {
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 1.15,
+            delay: 0.18 + i * 0.12,
+            ease: "power3.inOut",
+            scrollTrigger: entrada(el.querySelector("[data-comparacao]"), "top 84%"),
+          });
+        });
+
+        /* Um só ScrollTrigger escreve `--pan`; as duas molduras leem a mesma
+           variável e nunca dessincronizam. */
+        const comparacao = el.querySelector<HTMLElement>("[data-comparacao]");
+        if (comparacao) {
+          gsap.fromTo(
+            comparacao,
+            { "--pan": 0 },
+            {
+              "--pan": 1,
+              ease: "none",
+              scrollTrigger: { trigger: comparacao, start: "top 72%", end: "bottom 28%", scrub: 0.6 },
+            },
+          );
+        }
+
+        gsap.from(el.querySelectorAll("[data-carimbo] > li"), {
+          opacity: 0,
+          y: 12,
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: 0.09,
+          scrollTrigger: entrada(el.querySelector("[data-carimbo]"), "top 92%"),
+        });
+      }, el);
+    });
+
+    return () => {
+      vivo = false;
+      ctx?.revert();
+    };
   }, [estatico]);
 
   return (

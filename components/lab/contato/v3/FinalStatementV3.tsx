@@ -2,8 +2,7 @@
 
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -30,7 +29,6 @@ import { LeadError, enviarLead, novaChave } from "../lead";
 import { VAZIO, mascaraWhatsapp, validar, type Dados } from "../logica";
 import s from "./v3.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /** O que a barra do celular escuta para sumir enquanto o formulário está aberto. */
 export const EVENTO_FORMULARIO = "cbm:formulario";
@@ -128,33 +126,42 @@ export function FinalStatementV3({
     if (!el) return;
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll("[data-fio]"), {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.06,
-        scrollTrigger: entrada(el, "top 72%"),
-      });
-      gsap.from(el.querySelectorAll("[data-entra]"), {
-        y: 18,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.09,
-        scrollTrigger: entrada(el, "top 72%"),
-      });
-      gsap.from(el.querySelectorAll("[data-assina]"), {
-        opacity: 0,
-        y: 24,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: entrada(el.querySelector("[data-rodape]"), "top 88%"),
-      });
-    }, el);
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let ctx: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      ctx = gsap.context(() => {
+        gsap.from(el.querySelectorAll("[data-fio]"), {
+          scaleX: 0,
+          transformOrigin: "left center",
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: entrada(el, "top 72%"),
+        });
+        gsap.from(el.querySelectorAll("[data-entra]"), {
+          y: 18,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.09,
+          scrollTrigger: entrada(el, "top 72%"),
+        });
+        gsap.from(el.querySelectorAll("[data-assina]"), {
+          opacity: 0,
+          y: 24,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: entrada(el.querySelector("[data-rodape]"), "top 88%"),
+        });
+      }, el);
+    });
 
-    return () => ctx.revert();
+    return () => {
+      vivo = false;
+      ctx?.revert();
+    };
   }, [estatico]);
 
   /* O formulário sai do DOM no sucesso: o foco, que estava no botão de

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { HeroCena } from "@/components/lab/hero/HeroCena";
 import { EditorialVoices } from "@/components/lab/editorial-voices/EditorialVoices";
 import { AMonumental } from "@/components/lab/vitrine/monumental/AMonumental";
@@ -123,7 +124,18 @@ const DADOS_ESTRUTURADOS = graph(
  */
 const FORMULARIO = leadsProntos();
 
+/**
+ * As duas fontes da primeira dobra que o layout raiz não pré-carrega: o
+ * subtítulo e a nota (Satoshi 500) e os botões (Satoshi 700). Sem isso elas
+ * só eram descobertas pelo CSS e trocavam depois da primeira pintura — no
+ * tablet, a troca do subtítulo empurrava botões e cena (CLS 0,027, medido em
+ * 2026-12-10). Já eram baixadas antes do LCP; aqui só chegam mais cedo. Vale
+ * só para esta rota (o layout raiz é do site inteiro).
+ */
+const FONTES_DA_DOBRA = ["/fonts/Satoshi-500.woff2", "/fonts/Satoshi-700.woff2"];
+
 export default function LandingPage() {
+  for (const href of FONTES_DA_DOBRA) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     /* `site-home` mantém o fundo do <body> na base da paleta (globals.css). */
     <div className={`site-home ${s.pagina}`}>

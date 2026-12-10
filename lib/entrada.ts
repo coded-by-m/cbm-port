@@ -1,4 +1,4 @@
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
  * Gatilho de uma entrada por rolagem (dispara uma vez).
@@ -18,7 +18,14 @@ export function entrada(trigger: Element | null, start: string): ScrollTrigger.V
     once: true,
     onRefresh: (self) => {
       const anim = self.animation;
-      if (anim && anim.progress() === 0 && self.start > ScrollTrigger.maxScroll(window)) anim.progress(1);
+      if (anim && anim.progress() === 0 && self.start > rolagemMaxima()) anim.progress(1);
     },
   };
+}
+
+/* O mesmo que `ScrollTrigger.maxScroll(window)`, sem trazer o ScrollTrigger
+   para o pacote inicial (o import acima é só de tipo; lib/gsap-tardio.ts). */
+function rolagemMaxima() {
+  const doc = document.documentElement;
+  return Math.max(0, doc.scrollHeight - window.innerHeight);
 }

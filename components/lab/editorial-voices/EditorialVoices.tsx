@@ -1,8 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { FEATURED, SECONDARY, type Voice } from "./voices";
 import s from "./editorial-voices.module.css";
@@ -45,38 +44,48 @@ export function EditorialVoices({
   useLayoutEffect(() => {
     const el = root.current;
     if (!el || !motion) return;
-    gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      el.querySelectorAll<HTMLElement>("[data-ev-group]").forEach((group) => {
-        const rules = group.querySelectorAll("[data-ev-rule]");
-        const marks = group.querySelectorAll("[data-ev-mark]");
-        const blocks = group.querySelectorAll("[data-ev-block]");
-        const stars = group.querySelectorAll("[data-ev-star]");
-        const tl = gsap.timeline({
-          scrollTrigger: entrada(group, "top 86%"),
-          defaults: { clearProps: "transform,opacity" },
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let mm: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      const m = gsap.matchMedia();
+      mm = m;
+      m.add("(prefers-reduced-motion: no-preference)", () => {
+        el.querySelectorAll<HTMLElement>("[data-ev-group]").forEach((group) => {
+          const rules = group.querySelectorAll("[data-ev-rule]");
+          const marks = group.querySelectorAll("[data-ev-mark]");
+          const blocks = group.querySelectorAll("[data-ev-block]");
+          const stars = group.querySelectorAll("[data-ev-star]");
+          const tl = gsap.timeline({
+            scrollTrigger: entrada(group, "top 86%"),
+            defaults: { clearProps: "transform,opacity" },
+          });
+          // Régua desenha da esquerda, a aspa sobe, o texto chega atrás, e as
+          // estrelas acendem uma a uma por último: a nota é o fecho.
+          if (rules.length) {
+            tl.from(rules, { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, 0);
+          }
+          if (marks.length) {
+            tl.from(marks, { yPercent: 35, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.05);
+          }
+          tl.from(blocks, { y: 14, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.15);
+          if (stars.length) {
+            tl.from(
+              stars,
+              { scale: 0.3, opacity: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)", stagger: 0.05 },
+              0.55,
+            );
+          }
         });
-        // Régua desenha da esquerda, a aspa sobe, o texto chega atrás, e as
-        // estrelas acendem uma a uma por último: a nota é o fecho.
-        if (rules.length) {
-          tl.from(rules, { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, 0);
-        }
-        if (marks.length) {
-          tl.from(marks, { yPercent: 35, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.05);
-        }
-        tl.from(blocks, { y: 14, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.15);
-        if (stars.length) {
-          tl.from(
-            stars,
-            { scale: 0.3, opacity: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)", stagger: 0.05 },
-            0.55,
-          );
-        }
       });
     });
-    return () => mm.revert();
+
+    return () => {
+      vivo = false;
+      mm?.revert();
+    };
   }, [motion]);
 
   return (

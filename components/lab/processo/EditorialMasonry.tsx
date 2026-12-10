@@ -1,13 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { BLOCO, ETAPAS, NOTA_FOTOGRAFIA, PRAZOS } from "./dados";
 import s from "./processo.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Seção 06 — "Editorial Masonry". Nosso Processo.
@@ -57,77 +55,86 @@ export function EditorialMasonry({
     if (!el) return;
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      /* Entrada coordenada do cabeçalho: sobe junto, com um atraso curto
-         entre as três peças. Nada de letra por letra. */
-      gsap.from(el.querySelectorAll("[data-entra]"), {
-        y: 18,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.08,
-        scrollTrigger: entrada(el, "top 78%"),
-      });
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let ctx: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      ctx = gsap.context(() => {
+        /* Entrada coordenada do cabeçalho: sobe junto, com um atraso curto
+           entre as três peças. Nada de letra por letra. */
+        gsap.from(el.querySelectorAll("[data-entra]"), {
+          y: 18,
+          opacity: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: entrada(el, "top 78%"),
+        });
 
-      el.querySelectorAll<HTMLElement>("[data-peca]").forEach((peca) => {
-        const quadro = peca.querySelector("[data-quadro]");
-        const foto = peca.querySelector("[data-foto]");
-        const texto = peca.querySelector("[data-texto]");
+        el.querySelectorAll<HTMLElement>("[data-peca]").forEach((peca) => {
+          const quadro = peca.querySelector("[data-quadro]");
+          const foto = peca.querySelector("[data-foto]");
+          const texto = peca.querySelector("[data-texto]");
 
-        /* A imagem é revelada por máscara, de baixo para cima. É o gesto da
-           referência: a foto não aparece, ela é descoberta. */
-        if (quadro) {
-          gsap.from(quadro, {
-            clipPath: "inset(0% 0% 100% 0%)",
-            duration: 1.15,
-            ease: "power3.inOut",
-            scrollTrigger: entrada(peca, "top 85%"),
-          });
-        }
+          /* A imagem é revelada por máscara, de baixo para cima. É o gesto da
+             referência: a foto não aparece, ela é descoberta. */
+          if (quadro) {
+            gsap.from(quadro, {
+              clipPath: "inset(0% 0% 100% 0%)",
+              duration: 1.15,
+              ease: "power3.inOut",
+              scrollTrigger: entrada(peca, "top 85%"),
+            });
+          }
 
-        /* Parallax de baixa intensidade. A foto é renderizada 8% maior que o
-           quadro justamente para ter essa folga: o deslocamento acontece
-           dentro da própria moldura, e nunca descobre a borda. */
-        if (foto) {
-          gsap.fromTo(
-            foto,
-            { yPercent: -3.2 },
-            {
-              yPercent: 3.2,
-              ease: "none",
-              scrollTrigger: {
-                trigger: peca,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
+          /* Parallax de baixa intensidade. A foto é renderizada 8% maior que o
+             quadro justamente para ter essa folga: o deslocamento acontece
+             dentro da própria moldura, e nunca descobre a borda. */
+          if (foto) {
+            gsap.fromTo(
+              foto,
+              { yPercent: -3.2 },
+              {
+                yPercent: 3.2,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: peca,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.6,
+                },
               },
-            },
-          );
-        }
+            );
+          }
 
-        if (texto) {
-          gsap.from(texto, {
-            y: 14,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            delay: 0.12,
-            scrollTrigger: entrada(peca, "top 82%"),
-          });
-        }
-      });
+          if (texto) {
+            gsap.from(texto, {
+              y: 14,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power3.out",
+              delay: 0.12,
+              scrollTrigger: entrada(peca, "top 82%"),
+            });
+          }
+        });
 
-      gsap.from(el.querySelectorAll("[data-prazo]"), {
-        y: 12,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: entrada(el.querySelector("[data-faixa]"), "top 90%"),
-      });
-    }, el);
+        gsap.from(el.querySelectorAll("[data-prazo]"), {
+          y: 12,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: entrada(el.querySelector("[data-faixa]"), "top 90%"),
+        });
+      }, el);
+    });
 
-    return () => ctx.revert();
+    return () => {
+      vivo = false;
+      ctx?.revert();
+    };
   }, [estatico]);
 
   return (

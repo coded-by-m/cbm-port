@@ -1,14 +1,12 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { trackEvent } from "@/lib/analytics";
 import { BLOCO, PERGUNTAS, VALORES } from "./dados";
 import s from "./perguntas.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Seção 07 — "Essential Clarity". Perguntas frequentes.
@@ -55,21 +53,30 @@ export function EssentialClarity({
     if (!el) return;
     if (estatico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      /* Uma revelação só, em dois blocos. Nada por pergunta: onze entradas
-         individuais viram enfeite e atrasam a leitura, que é o contrário
-         do que esta seção existe para fazer. */
-      gsap.from(el.querySelectorAll("[data-entra]"), {
-        y: 16,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: entrada(el, "top 76%"),
-      });
-    }, el);
+    /* O GSAP chega depois da primeira pintura (lib/gsap-tardio.ts). */
+    let ctx: { revert(): void } | undefined;
+    let vivo = true;
+    carregarGsap().then(({ gsap }) => {
+      if (!vivo) return;
+      ctx = gsap.context(() => {
+        /* Uma revelação só, em dois blocos. Nada por pergunta: onze entradas
+           individuais viram enfeite e atrasam a leitura, que é o contrário
+           do que esta seção existe para fazer. */
+        gsap.from(el.querySelectorAll("[data-entra]"), {
+          y: 16,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.1,
+          scrollTrigger: entrada(el, "top 76%"),
+        });
+      }, el);
+    });
 
-    return () => ctx.revert();
+    return () => {
+      vivo = false;
+      ctx?.revert();
+    };
   }, [estatico]);
 
   /* Teclado: além de Enter e Espaço, que o <button> já dá de graça, as
