@@ -271,10 +271,11 @@ página sai `noindex` fora de produção (7/7). Rota: 35/35 (`docs/lp/leads.md`,
 **Responsividade.** Capturas de página inteira em 320, 360, 390, 430, 768, 1024, 1366, 1440,
 1920, 2560 e 3840 px, antes e depois: sem rolagem horizontal, um `h1`, nenhum erro de console, os
 mesmos elementos de sempre passando da largura (a faixa arrastável do painel). **Depoimentos:**
-mesma altura nas onze larguras e 0,0 % de pixels diferentes em oito delas; em 430 e 768 px a
-diferença (0,4 % e 1,8 %) é o antialiasing do texto, porque a seção passou a começar em outra
-fração de pixel depois que o subtítulo do hero ficou uma linha menor — conferido lado a lado.
-As demais seções mudaram só onde havia decisão.
+mesma altura nas onze larguras e 0,0 % de pixels diferentes em sete delas (360 e de 1024 a
+3840 px). Em 320, 390, 430 e 768 px o conteúdo é o mesmo, deslocado em até 1 px: o subtítulo novo
+do hero ocupa uma linha a menos nessas larguras, a seção passa a começar em outra fração de pixel
+e o serrilhado do texto muda (0,4 % a 6 % dos pixels; abaixo de 1 % alinhando 1 px). Conferido
+lado a lado. As demais seções mudaram só onde havia decisão.
 
 **Lighthouse 13 (laboratório, build local, mediana de 3; não é dado de campo).**
 
