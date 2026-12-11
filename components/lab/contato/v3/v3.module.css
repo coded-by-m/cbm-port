@@ -266,6 +266,31 @@
   color: var(--tinta-2);
 }
 
+.micro + .micro {
+  margin-top: -6px;
+}
+
+/* O e-mail: na tinta cheia e em 700, sem sublinhado; o endereço já diz o
+   que é. Sublinha só no hover e no foco. */
+.email {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.email:hover,
+.email:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.email:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 /* ──────────────────────── O caminho secundário ──────────────────────── */
 
 .secundario {

@@ -20,6 +20,11 @@ export const GITHUB_URL = "https://github.com/coded-by-m";
  */
 export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=1362888323480500884";
 
+/** E-mail de contato (confirmado pelo Matheus em 2026-12-11): canal
+ *  secundário, ao lado do WhatsApp, no encerramento e no rodapé da landing. */
+export const EMAIL = "contato.codedbym@gmail.com";
+export const EMAIL_HREF = `mailto:${EMAIL}`;
+
 /** Número formatado pra exibição. */
 export const WHATSAPP_DISPLAY = "+55 48 99991-6638";
 

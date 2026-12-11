@@ -9,6 +9,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SetaDiagonal, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
 import { trackEvent } from "@/lib/analytics";
 import { LEGAL, SITE_NAME } from "@/lib/site";
+import { EMAIL, EMAIL_HREF } from "@/lib/contact";
 import {
   BLOCO,
   CAMPOS,
@@ -354,6 +355,15 @@ export function FinalStatementV3({
                 </span>
               </a>
               <p className={s.micro}>{CONVERSA.microcopy}</p>
+              {/* 2026-12-11 (tráfego pago): o e-mail como segundo canal, para
+                  quem não usa WhatsApp no trabalho. `mailto:` é medido sozinho
+                  como `email_click` (lib/analytics.ts). */}
+              <p className={s.micro}>
+                Prefere e-mail?{" "}
+                <a className={s.email} href={EMAIL_HREF} data-cm-cta="lp-final-email" data-cm-place="cta_final">
+                  {EMAIL}
+                </a>
+              </p>
             </div>
           </div>
 
@@ -791,6 +801,9 @@ function Rodape({ waHref }: { waHref: string }) {
                 <span className={s.sr}> (abre em nova aba)</span>
               </a>
             ))}
+            <a className={s.rodapeLink} href={EMAIL_HREF} data-cm-id="lp-rodape-email" data-cm-place="footer">
+              {EMAIL}
+            </a>
           </nav>
 
           <nav className={s.legais} aria-label="Informações legais">
