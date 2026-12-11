@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { AcaoExplorar } from "@/components/lp/acoes/Acoes";
-import { COPY, CURADOS, RESTANTES, procedencia, type Peca } from "../data";
+import { COPY, PECAS, procedencia, type Peca } from "../data";
 import { palavraDe } from "../monumental/muro";
 import m from "../monumental/monumental.module.css";
 import s from "./faixas.module.css";
@@ -11,23 +11,75 @@ import s from "./faixas.module.css";
  * Direção 6 — FAIXAS (rascunho dele, 2026-12-10): a Monumental apertada.
  *
  * A seção tinha 4,2 telas no desktop (25% da página), um palco inteiro por
- * projeto. Aqui os três curados viram faixas empilhadas num bloco de altura
+ * projeto. Aqui quatro projetos (ver `FAIXAS`) viram faixas empilhadas num bloco de altura
  * FIXA: nome em display de um lado, a janela do site do outro, alternando
- * como na Monumental. Uma faixa está sempre aberta (a primeira, de início);
+ * como na Monumental. Uma faixa está sempre aberta (a primeira, a Machado, de início);
  * o mouse abre outra, e ela cresce enquanto as demais encolhem na mesma
  * medida — nada abaixo da seção se mexe.
  *
  * Fechada, a janela mostra uma fatia do alto do site, em P&B; aberta, o
  * computador inteiro, o celular e a legenda, em cor.
  *
- * Mouse: abre com 120 ms de atraso, para o caminho até a terceira faixa não
+ * Mouse: abre com 120 ms de atraso, para o caminho até a última faixa não
  * piscar a segunda. Sem laço: com as outras fechadas, a área da faixa aberta
  * sempre contém a área que ela tinha fechada, então ela não "foge" do mouse.
  * Toque e teclado: abrem no toque e no foco. Celular: acordeão em coluna,
  * altura livre. Movimento reduzido e `?static=1`: troca sem animação.
  */
 
-const COM_LEVES = new Set(["nord-arch", "machado", "stige"]);
+const COM_LEVES = new Set(["nord-arch", "machado", "stige", "zion-guinchos"]);
+
+/**
+ * Uma faixa pode apontar para fora: a Zion não tem case no site, então o
+ * botão leva ao site no ar, em outra aba (a landing fica aberta atrás).
+ */
+type PecaFaixa = Peca & { externo?: boolean };
+
+/**
+ * A curadoria das faixas (decisão dele, 2026-12-10): cliente real primeiro,
+ * quatro faixas, três clientes no ar e um estudo. A Machado abre aberta
+ * porque muita gente só vê a faixa que já vem aberta.
+ *
+ * A Zion não está em `data/cases.ts` (não tem case): entra aqui, com as duas
+ * telas da MESMA captura de 2026-12-04 (`landing-media/sites/zion-guinchos`).
+ */
+const ZION: PecaFaixa = {
+  slug: "zion-guinchos",
+  index: "",
+  nome: "Zion Guinchos",
+  tipo: "Landing Page",
+  setor: "Guincho 24h",
+  ano: "2026",
+  site: "zionguinchos.com.br",
+  conceito: false,
+  quadro: "/cases/zion-guinchos/desktop-top.webp",
+  quadro2x: "/cases/zion-guinchos/desktop-top@2x.webp",
+  celular: "/cases/zion-guinchos/mobile-top@2x.webp",
+  linha:
+    "Guincho 24 horas em Palhoça, São José e Florianópolis. Uma landing page feita para quem precisa de atendimento agora.",
+  href: "https://zionguinchos.com.br",
+  externo: true,
+};
+
+const LINHAS: Record<string, string> = {
+  "valdete-costuras":
+    "Ateliê de costura em Palhoça: ajustes, consertos e uniformes, com a voz de quem atende pessoalmente, do recado no WhatsApp à peça pronta.",
+};
+
+const doSite = (slug: string): PecaFaixa | undefined => {
+  const p = PECAS.find((x) => x.slug === slug);
+  return p && { ...p, linha: p.linha ?? LINHAS[slug] };
+};
+
+const FAIXAS: PecaFaixa[] = [
+  doSite("machado-plataformas"),
+  doSite("nord-arch"),
+  ZION,
+  doSite("valdete-costuras"),
+].filter((p): p is PecaFaixa => Boolean(p));
+
+/** O resto do portfólio, na ordem do site, sem repetir as faixas. */
+const RESTO = PECAS.filter((p) => !FAIXAS.some((f) => f.slug === p.slug));
 const pastaDe = (caminho: string) => caminho.split("/").slice(-2, -1)[0];
 
 /* `inert` como atributo vazio: o React 18 só serializa a forma em string. */
@@ -44,7 +96,7 @@ function Faixa({
   aoSair,
   guardar,
 }: {
-  p: Peca;
+  p: PecaFaixa;
   i: number;
   aberta: boolean;
   abrir: (i: number) => void;
@@ -102,9 +154,15 @@ function Faixa({
               href={p.href}
               data-cm-cta={`vitrine-ver-${p.slug}`}
               data-cm-portfolio={p.slug}
+              {...(p.externo ? { target: "_blank", rel: "noopener" } : {})}
               onClick={(e) => e.stopPropagation()}
             >
-              Ver projeto<span className={m.leitor}> {p.nome}</span>
+              {p.externo ? "Ver site no ar" : "Ver projeto"}
+              <span className={m.leitor}>
+                {" "}
+                {p.nome}
+                {p.externo && " (abre em outra aba)"}
+              </span>
             </a>
           </div>
         </div>
@@ -211,7 +269,7 @@ export function AFaixas({
       </header>
 
       <div className={s.faixas} data-estatico={estatico || undefined}>
-        {CURADOS.map((p, i) => (
+        {FAIXAS.map((p, i) => (
           <Faixa
             key={p.slug}
             p={p}
@@ -228,7 +286,7 @@ export function AFaixas({
       <footer className={m.saida}>
         <p className={m.tambem}>Também no portfólio</p>
         <ul className={m.restantes}>
-          {RESTANTES.map((p) => (
+          {RESTO.map((p) => (
             <li key={p.slug}>
               <a href={p.href} data-cm-portfolio={p.slug}>
                 {p.nome}

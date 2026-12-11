@@ -2,7 +2,7 @@
  * Direção 6 — Faixas. Cabeçalho, legenda e saída vêm da Monumental
  * (monumental.module.css); aqui só o bloco das faixas.
  *
- * Desktop: bloco de altura fixa; a faixa aberta tem `flex-grow` 3,2 e as
+ * Desktop: bloco de altura fixa; a faixa aberta tem `flex-grow` 3,6 e as
  * fechadas 1. A soma não muda, então a seção não muda de altura e nada
  * abaixo dela se mexe quando outra faixa abre.
  */
@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   width: min(100% - 2 * var(--recuo), 1240px);
-  height: clamp(600px, 86vh, 860px);
+  height: clamp(660px, 92vh, 940px);
   margin-inline: auto;
   /* Só a linha de cima: a de baixo é a da saída ("Também no portfólio"). */
   border-top: 1px solid var(--borda);
@@ -38,7 +38,7 @@
 }
 
 .faixa[data-aberta] {
-  flex-grow: 3.2;
+  flex-grow: 3.6;
   cursor: auto;
 }
 
