@@ -69,8 +69,52 @@ export const HERO = {
    * terciário é o atalho para o investimento. `id` = `data-cm-cta` (medição;
    * os ids não mudaram, para a série histórica continuar).
    */
-  secundario: { href: "#projetos", label: "Conhecer projetos", id: "lp-hero-projetos" },
-  terciario: { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
+  /* 2026-12-11 (preparação do tráfego pago): o investimento vira o botão
+     secundário e rola até a seção Investimento; os projetos descem para o
+     link complementar. Os ids acompanham cada ação, não a posição. */
+  secundario: { href: "#investimento", label: "Ver investimento", id: "lp-hero-investimento" },
+  terciario: { href: "#projetos", label: "Conhecer projetos", id: "lp-hero-projetos" },
   /** Cliente do palco: o único com resultado medido. */
   figureSlug: "machado-plataformas",
+} as const;
+
+/**
+ * Seção Investimento (2026-12-11, preparação do tráfego pago), logo depois
+ * dos depoimentos: quem vem do anúncio quer saber quanto custa antes de
+ * qualquer outra coisa.
+ *
+ * NADA AQUI É NOVO. Preço: `PUBLIC_PRICE` (o mesmo do site inteiro). Prazos:
+ * `PRAZO` das perguntas. Pagamento: a resposta 02 do FAQ, literal. Os
+ * inclusos são o que o FAQ já afirma para todo projeto (respostas 09 e 10)
+ * e a seção 05 ("Sem modelos prontos"; velocidade, acessibilidade, buscas).
+ * O painel de resultados NÃO entra na lista: a própria página diz
+ * "Disponibilidade conforme o plano contratado".
+ *
+ * "Para quem é" mora aqui, numa linha por segmento, em vez de ser uma seção
+ * à parte: qualifica quem está prestes a ver o preço sem somar outra tela.
+ */
+export const INVESTIMENTO = {
+  eyebrow: "Investimento",
+  headline: "Quanto custa, quanto tempo leva e o que vem junto.",
+  paraQuem: {
+    rotulo: "Para quem é",
+    segmentos: [
+      { nome: "Clínicas e estética", linha: "Para passar confiança antes da primeira consulta." },
+      { nome: "Prestadores de serviço", linha: "Para mostrar o serviço com clareza e receber o contato no WhatsApp." },
+      { nome: "Indústria", linha: "Para apresentar a fábrica, os produtos e a capacidade técnica." },
+    ],
+  },
+  /** Condição de lançamento do institucional (Matheus, 2026-12-11). */
+  lancamento: "Condição de lançamento até 31/03/2027",
+  inclusoRotulo: "Incluso nos dois",
+  inclusos: [
+    "Design criado do zero, sem modelo pronto",
+    "Velocidade, acessibilidade e SEO técnico",
+    "Domínio e hospedagem no primeiro ano",
+    "Configuração e publicação do site",
+    "60 dias para ajustes pontuais",
+  ],
+  /** O texto vem da resposta 02 do FAQ (`PERGUNTAS`), lido pelo componente. */
+  pagamentoRotulo: "Formas de pagamento",
+  nota: "Valores de escopo essencial. Valor e prazo fechados na proposta, antes de começar.",
 } as const;

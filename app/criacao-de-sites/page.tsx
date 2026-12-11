@@ -7,6 +7,7 @@ import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/Architectur
 import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechnology";
 import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
 import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
+import { Investimento } from "@/components/lp/investimento/Investimento";
 import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -101,7 +102,8 @@ const DADOS_ESTRUTURADOS = graph(
  *
  * Só as direções definidas entram; as alternativas ficam no /lab. As
  * âncoras dos links internos: #top (rodapé), #projetos e #investimento
- * (hero; a 01 das perguntas é o investimento e abre sozinha) e #orcamento
+ * (hero; desde 2026-12-11 é a seção Investimento, e as perguntas viraram
+ * #perguntas) e #orcamento
  * (o encerramento; é também o que a barra do celular observa para sumir).
  *
  * WHATSAPP PRIMEIRO (2026-12-09). Todo CTA comercial abre a conversa direto:
@@ -150,6 +152,9 @@ export default function LandingPage() {
           <HeroCena />
         </div>
         <EditorialVoices cena />
+        <div id="investimento" className={s.ancora}>
+          <Investimento />
+        </div>
         <div id="projetos" className={s.ancora}>
           <AFaixas secao="projetos" />
         </div>
@@ -158,7 +163,7 @@ export default function LandingPage() {
         <div id="processo" className={s.ancora}>
           <EditorialMasonry secao="processo" />
         </div>
-        <div id="investimento" className={s.ancora}>
+        <div id="perguntas" className={s.ancora}>
           <EssentialClarity secao="perguntas" />
         </div>
         <div id="orcamento" className={s.ancora}>

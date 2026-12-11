@@ -1,0 +1,309 @@
+/*
+ * Seção Investimento. Sem estilo novo: as cores, a tipografia e o cartão
+ * em destaque são os da seção 05 (anatomia/c2/c2.module.css) — o rótulo com
+ * o losango vermelho, o título em Panchang, a superfície off-white que já
+ * destaca o institucional lá. Canto reto, sem sombra, sem brilho.
+ */
+
+.secao {
+  --i-pad: clamp(24px, 5vw, 80px);
+  --i-medida: 1760px;
+  --i-gutter: clamp(16px, 2.2vw, 32px);
+  --i-warm: #ebe6de;
+  --i-soft: #aaa6a0;
+  --i-fio: rgb(245 242 237 / 0.14);
+  --i-sinal: rgb(var(--cbm-red));
+  --papel: #efede8;
+  --papel-tinta: #141414;
+  --papel-fraco: #5a5751;
+  /* O vermelho no off-white, rebaixado para passar de 4,5:1 (o mesmo da 05). */
+  --sinal-papel: #c9242e;
+
+  position: relative;
+  background: rgb(var(--cbm-base));
+  color: var(--i-warm);
+}
+
+.inner {
+  max-width: var(--i-medida);
+  margin: 0 auto;
+  padding: clamp(64px, 6.5vw, 108px) var(--i-pad) clamp(64px, 7vw, 112px);
+}
+
+/* ---------------- Cabeça ---------------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--i-soft);
+}
+.losango {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--i-sinal);
+  transform: rotate(45deg);
+}
+.h2 {
+  margin: 0;
+  max-width: 22ch;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3.1vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: var(--i-warm);
+}
+
+/* ---------------- Para quem é ---------------- */
+
+.paraQuem {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  column-gap: var(--i-gutter);
+  row-gap: 14px;
+  margin-top: clamp(32px, 3.4vw, 52px);
+  padding-top: clamp(18px, 1.8vw, 26px);
+  border-top: 1px solid var(--i-fio);
+}
+.rotulo {
+  display: block;
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--i-soft);
+}
+.segmentos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--i-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segmento {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.segmentoNome {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--i-warm);
+}
+.segmentoLinha {
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--i-soft);
+}
+
+/* ---------------- Cartões ---------------- */
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--i-gutter);
+  align-items: stretch;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.cartao {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 40px);
+  border: 1px solid var(--i-fio);
+  background: rgb(245 242 237 / 0.035);
+}
+/* O institucional é a superfície clara. */
+.cartao[data-destaque] {
+  border-color: var(--papel);
+  background: var(--papel);
+  color: var(--papel-tinta);
+}
+.cartaoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.nome {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+.selo {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sinal-papel);
+}
+.preco {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: clamp(22px, 2.4vw, 36px) 0 clamp(12px, 1.2vw, 18px);
+}
+.aPartir {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--i-soft);
+}
+.valor {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.texto {
+  margin: 0;
+  max-width: 40ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--i-soft);
+}
+.prazo {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: clamp(20px, 2vw, 28px) 0 clamp(24px, 2.4vw, 34px);
+  padding: 14px 0;
+  border-top: 1px solid var(--i-fio);
+  border-bottom: 1px solid var(--i-fio);
+  font-family: "Satoshi", sans-serif;
+}
+.prazo dt {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--i-soft);
+}
+.prazo dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+.inclusos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px var(--i-gutter);
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Satoshi", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.inclusos li {
+  display: flex;
+  gap: 12px;
+}
+/* O marcador é o quadradinho vermelho dos rótulos, não um ✓ de template. */
+.inclusos li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.55em;
+  background: var(--i-sinal);
+}
+.acao {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.cartao[data-destaque] .aPartir,
+.cartao[data-destaque] .texto,
+.cartao[data-destaque] .prazo dt {
+  color: var(--papel-fraco);
+}
+.cartao[data-destaque] .prazo {
+  border-color: rgb(20 20 20 / 0.16);
+}
+
+/* ---------------- Pagamento ---------------- */
+
+.rodape {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px var(--i-gutter);
+  align-items: start;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.condicoes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pagamento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  max-width: 60ch;
+  font-family: "Satoshi", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--i-warm);
+}
+.nota {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--i-soft);
+}
+
+/* ---------------- Telas estreitas ---------------- */
+
+@media (max-width: 900px) {
+  .paraQuem,
+  .rodape {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentos,
+  .inclusos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .inclusos {
+    gap: 10px;
+  }
+  .cartoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .acao {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

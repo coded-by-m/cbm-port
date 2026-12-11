@@ -48,6 +48,12 @@ export const WA_LANDING = {
   /** Seção 04 (percepção de valor): quem já tem site e quer melhorar. */
   redesign:
     "Olá! Conheci a Coded by M pelo site e quero melhorar o site da minha empresa.",
+  /** Seção Investimento, card do site institucional. */
+  institucional:
+    "Olá! Conheci a Coded by M pelo site e quero um orçamento de site institucional para minha empresa.",
+  /** Seção Investimento, card da landing page. */
+  landing:
+    "Olá! Conheci a Coded by M pelo site e quero um orçamento de landing page para minha empresa.",
 } as const;
 
 export type WaLandingKey = keyof typeof WA_LANDING;
