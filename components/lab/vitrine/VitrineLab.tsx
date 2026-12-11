@@ -5,6 +5,7 @@ import { IndiceFiado } from "./indice/IndiceFiado";
 import { TeatroPreto } from "./teatro/TeatroPreto";
 import { AChamada } from "./chamada/AChamada";
 import { AMonumental } from "./monumental/AMonumental";
+import { AFaixas } from "./faixas/AFaixas";
 import { PECAS } from "./data";
 import s from "./vitrine-lab.module.css";
 
@@ -25,11 +26,13 @@ import s from "./vitrine-lab.module.css";
  *            a mídia do projeto ativo; a linha abre e o nome troca de voz.
  *   monumental  MONUMENTAL — referência 02: o nome do projeto em escala de
  *            muro, carvão, atrás do computador e do celular.
+ *   faixas   FAIXAS — rascunho dele (2026-12-10): a Monumental apertada em
+ *            três faixas de altura fixa; o mouse abre uma, as outras encolhem.
  *
- * Parâmetros: `?v=indice|teatro|chamada|monumental`, `?static=1`, `?clean=1`.
+ * Parâmetros: `?v=indice|teatro|chamada|monumental|faixas`, `?static=1`, `?clean=1`.
  */
 
-export type Versao = "indice" | "teatro" | "chamada" | "monumental";
+export type Versao = "indice" | "teatro" | "chamada" | "monumental" | "faixas";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
   {
@@ -51,6 +54,11 @@ const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
     id: "monumental",
     rotulo: "5 · Monumental",
     nota: "Referência 02: nome em escala de muro atrás de computador + celular",
+  },
+  {
+    id: "faixas",
+    rotulo: "6 · Faixas",
+    nota: "Monumental apertada: três faixas de altura fixa, o mouse abre uma",
   },
 ];
 
@@ -129,6 +137,7 @@ export function VitrineLab({
         {v === "teatro" && <TeatroPreto estatico={estatico} />}
         {v === "chamada" && <AChamada estatico={estatico} />}
         {v === "monumental" && <AMonumental estatico={estatico} />}
+        {v === "faixas" && <AFaixas estatico={estatico} />}
       </div>
     </main>
   );

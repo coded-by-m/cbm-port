@@ -1,0 +1,309 @@
+/**
+ * Direção 6 — Faixas. Cabeçalho, legenda e saída vêm da Monumental
+ * (monumental.module.css); aqui só o bloco das faixas.
+ *
+ * Desktop: bloco de altura fixa; a faixa aberta tem `flex-grow` 3,2 e as
+ * fechadas 1. A soma não muda, então a seção não muda de altura e nada
+ * abaixo dela se mexe quando outra faixa abre.
+ */
+
+.faixas {
+  --curva: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --borda: rgb(var(--cbm-gray-800));
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2 * var(--recuo), 1240px);
+  height: clamp(600px, 86vh, 860px);
+  margin-inline: auto;
+  /* Só a linha de cima: a de baixo é a da saída ("Também no portfólio"). */
+  border-top: 1px solid var(--borda);
+}
+
+/* ── a faixa ──────────────────────────────────────────────────────────── */
+.faixa {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 3.2vw, 64px);
+  padding-block: clamp(14px, 1.4vw, 22px);
+  cursor: pointer;
+  transition: flex-grow 0.65s var(--curva);
+}
+
+.faixa + .faixa {
+  border-top: 1px solid var(--borda);
+}
+
+.faixa[data-aberta] {
+  flex-grow: 3.2;
+  cursor: auto;
+}
+
+/* Alternância da Monumental: a mídia troca de lado a cada faixa. As colunas
+   espelham junto, para a janela ter o mesmo tamanho nas três faixas. */
+.faixa[data-lado="midia-esquerda"] {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.faixa[data-lado="midia-esquerda"] .texto {
+  order: 2;
+}
+
+/* ── texto: o nome e a legenda ────────────────────────────────────────── */
+.texto {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* O nome mede pela coluna: "NORD ARCH", o mais longo dos três, tem cerca
+     de 8,9 em de largura no Panchang 800. */
+  container-type: inline-size;
+}
+
+.titulo {
+  margin: 0;
+}
+
+.gatilho {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gatilho:focus-visible {
+  outline: 2px solid rgb(var(--cbm-white));
+  outline-offset: 6px;
+}
+
+/* O nome na voz da palavra de muro: Panchang no peso mais forte, caixa alta.
+   Fechado, cinza; aberto, branco. */
+.nome {
+  display: block;
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 10.6cqi, 84px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(var(--cbm-gray-500));
+  transition: color 0.4s ease;
+}
+
+@media (hover: hover) {
+  .faixa:not([data-aberta]):hover .nome {
+    color: rgb(var(--cbm-gray-300));
+  }
+}
+
+.faixa[data-aberta] .nome {
+  color: rgb(var(--cbm-white));
+}
+
+/* A legenda aparece depois que a faixa começa a abrir. */
+.detalhe {
+  margin-top: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--curva);
+}
+
+.faixa[data-aberta] .detalhe {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+.detalheDentro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+}
+
+.ver {
+  margin-top: 6px;
+}
+
+/* ── mídia: a janela do site ──────────────────────────────────────────── */
+.midia {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+}
+
+.computador,
+.celular {
+  margin: 0;
+  background: rgb(var(--cbm-sunken));
+  box-shadow:
+    0 0 0 1px rgb(var(--cbm-gray-700) / 0.7),
+    0 36px 72px -28px rgb(0 0 0 / 0.9);
+}
+
+.computador {
+  height: 100%;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+/* Fechada, a janela mostra uma fatia do MEIO da primeira tela (o topo de
+   alguns sites é só cabeçalho escuro: a Stige fechada ficava preta). P&B e
+   mais escura; ao abrir, ganha cor e desliza para o topo, como na hero. */
+.computador img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 6px;
+  filter: grayscale(1) brightness(0.7);
+  transition:
+    filter 0.5s ease,
+    object-position 0.65s var(--curva);
+}
+
+@media (hover: hover) {
+  .faixa:not([data-aberta]):hover .computador img {
+    filter: grayscale(1) brightness(0.9);
+  }
+}
+
+.faixa[data-aberta] .computador img {
+  filter: none;
+  object-position: top center;
+}
+
+/* O celular entra só na faixa aberta, encaixado no canto direito do
+   computador, por dentro da coluna (a faixa corta o que passa da borda).
+   Sempre à direita, mesmo quando a mídia troca de lado: à esquerda ele
+   cobria o nome da marca, que nesses sites fica no lado esquerdo. */
+.celular {
+  position: absolute;
+  bottom: 0;
+  right: 2.5%;
+  width: clamp(84px, 17%, 132px);
+  padding: 4px;
+  border-radius: 16px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s var(--curva);
+}
+
+.faixa[data-aberta] .celular {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+
+.celular img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+}
+
+/* ── celular: acordeão em coluna, altura livre ────────────────────────── */
+@media (max-width: 900px) {
+  .faixas {
+    height: auto;
+  }
+
+  .faixa,
+  .faixa[data-lado="midia-esquerda"] {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "nome"
+      "midia"
+      "detalhe";
+    gap: 14px;
+    padding-block: 20px;
+    cursor: auto;
+  }
+
+  .texto {
+    display: contents;
+  }
+
+  .titulo {
+    grid-area: nome;
+  }
+
+  .nome {
+    font-size: clamp(28px, 9vw, 56px);
+  }
+
+  /* Só a faixa que ABRE anima; a que fecha encolhe na hora e o componente
+     compensa a rolagem no mesmo quadro, para a faixa tocada não sair de
+     debaixo do dedo (sem isso ela pulava 317 px para cima). */
+  .midia {
+    grid-area: midia;
+    height: 76px;
+    transition: none;
+  }
+
+  .faixa[data-aberta] .midia {
+    /* A largura útil × 10/16: o computador inteiro. */
+    height: calc((100vw - 2 * var(--recuo)) * 0.625);
+    transition: height 0.5s var(--curva);
+  }
+
+  .celular {
+    width: 25%;
+    right: 3%;
+  }
+
+  .detalhe {
+    grid-area: detalhe;
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    transform: none;
+    transition: none;
+  }
+
+  .faixa[data-aberta] .detalhe {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.45s var(--curva),
+      opacity 0.3s ease 0.15s;
+  }
+
+  .texto {
+    container-type: normal;
+  }
+
+  .detalheDentro {
+    overflow: hidden;
+  }
+}
+
+/* ── sem animação ─────────────────────────────────────────────────────── */
+.faixas[data-estatico] *,
+.faixas[data-estatico] {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faixas,
+  .faixas * {
+    transition: none !important;
+  }
+}
