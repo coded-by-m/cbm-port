@@ -1,0 +1,532 @@
+/* /lab/acoes, rodada 7: o canto vira a seta, do desenho dele. A prancha vem
+   de acoes-lab.module.css; a base do botão é a da rodada 5 (chapado,
+   vermelho fundo, hover escurece, sem brilho nem sombra).
+
+   Geometria, na proporção do desenho, num botão de 56px:
+   triângulo de 22px de lado, com o ângulo reto no canto de cima à direita;
+   o corpo cortado a 45° com 27px de lado; entre os dois, 5px na horizontal,
+   que dão 5 / √2 = 3,5px de fresta de verdade.
+   Branco / #d41f2c: 5,21:1 · Lc 79; no hover (#b8141f) 6,65:1. */
+
+.raiz {
+  --vermelho: #fb3640;
+  --off: #f1eee8;
+  --face: #d41f2c;
+  --face-hover: #b8141f;
+  --face-funda: #9e111c;
+  --alt: 56px;
+  --seta: 22px;
+  --fresta: 5px;
+  --corte: calc(var(--seta) + var(--fresta));
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── intro ── */
+
+.intro {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.introTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.introGrade {
+  display: grid;
+  gap: 12px 32px;
+}
+
+@media (min-width: 900px) {
+  .introGrade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.introGrade p {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.introGrade b {
+  color: var(--off);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── cenas ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 28px 22px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.74)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+/* ── o botão com o canto ── */
+
+.botao {
+  --fill: var(--face);
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  color: #ffffff;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.1s ease,
+    color 0.2s ease;
+}
+
+.botao[data-sobre="escuro"] {
+  --foco: var(--off);
+}
+
+.botao[data-sobre="claro"] {
+  --foco: #0a0a0a;
+}
+
+/* O contorno do botão é um retângulo (o triângulo fecha o canto), então o
+   anel de foco da landing acompanha a forma inteira. */
+.botao:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.botao:active {
+  transform: translateY(1px);
+  transition-duration: 0.06s;
+}
+
+/* Hover: o vermelho escurece (a regra da Andercore, da rodada 5). */
+.botao:hover,
+.botao:focus-visible,
+.botao[data-quadro="andando"] {
+  --fill: var(--face-hover);
+}
+
+/* O corpo, com o canto de cima à direita cortado a 45°. */
+.corpo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--alt);
+  padding: 0 calc(var(--corte) + 12px) 0 22px;
+  background: var(--fill);
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  transition: background-color 0.2s ease;
+}
+
+.conteudo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  text-wrap: balance;
+}
+
+/* O canto que saiu: triângulo retângulo, ângulo reto no canto do botão. */
+.seta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--seta);
+  height: var(--seta);
+  background: var(--fill);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transition: background-color 0.2s ease;
+}
+
+/* 1 · SALTA ──────────────────────────────────────────────────────────── */
+
+/* 3px em x e em y: o triângulo se afasta 4,2px na diagonal e a fresta vai
+   de 3,5 para 7,8px. Fica fora enquanto o cursor está em cima. */
+.salta .seta {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.salta:hover .seta,
+.salta:focus-visible .seta {
+  transform: translate(3px, -3px);
+  transition:
+    background-color 0.2s ease,
+    transform 0.35s var(--curva);
+}
+
+.salta[data-quadro] .seta {
+  transform: translate(calc(var(--p) * 3px), calc(var(--p) * -3px));
+  transition: none;
+}
+
+/* 2 · GIRA ───────────────────────────────────────────────────────────── */
+
+/* Centro de giro = centroide do triângulo: a 2/3 da largura e 1/3 da altura.
+   A volta é inteira, então quando o cursor sai e a animação é retirada não
+   há salto. A ponta mais longe está a 16,4px do centro, que fica a 7,3px
+   das bordas: no meio da volta ela passa uns 9px para fora. */
+.gira .seta {
+  transform-origin: 66.667% 33.333%;
+}
+
+.gira:hover .seta,
+.gira:focus-visible .seta {
+  animation: girar 0.8s var(--curva);
+}
+
+.gira[data-quadro] .seta {
+  animation: none;
+  transform: rotate(calc(var(--p) * 360deg));
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3 · VIRA ───────────────────────────────────────────────────────────── */
+
+/* Meia volta em torno do eixo de simetria (a diagonal do canto até o meio
+   da fresta): o triângulo cai igual. Curva simétrica, de mecanismo. */
+.vira .seta {
+  transform-origin: 50% 50%;
+}
+
+.vira:hover .seta,
+.vira:focus-visible .seta {
+  animation: virar 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.vira[data-quadro] .seta {
+  animation: none;
+  transform: perspective(120px) rotate3d(1, -1, 0, calc(var(--p) * 180deg));
+}
+
+@keyframes virar {
+  from {
+    transform: perspective(120px) rotate3d(1, -1, 0, 0deg);
+  }
+  to {
+    transform: perspective(120px) rotate3d(1, -1, 0, 180deg);
+  }
+}
+
+/* 4 · VARRE ──────────────────────────────────────────────────────────── */
+
+/* O corpo não escurece sozinho: quem escurece é a capa, que atravessa. */
+.varre:hover,
+.varre:focus-visible,
+.varre[data-quadro] {
+  --fill: var(--face);
+}
+
+/* A capa é um paralelogramo inclinado a 45° (skewX em torno do meio da
+   altura), com a frente paralela ao corte. Parada, está toda à esquerda,
+   fora do corpo; acesa, a frente para exatamente sobre o corte: a borda
+   direita (sem inclinação) fica a 27 − 28 = −1px da direita, então o ponto
+   de cima da frente cai em 100% − 27px, onde o corte começa. Translação
+   pura: a frente fica paralela à fresta o caminho todo. */
+.capa {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -64px;
+  right: calc(var(--corte) - var(--alt) / 2);
+  background: var(--face-funda);
+  transform: translateX(-100%) skewX(45deg);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.varre:hover .capa,
+.varre:focus-visible .capa,
+.varre:active .capa {
+  transform: translateX(0) skewX(45deg);
+  transition: transform 0.75s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.varre[data-quadro] .capa {
+  transform: translateX(calc((var(--p) - 1) * 100%)) skewX(45deg);
+  transition: none;
+}
+
+/* ── o vazado: o traço duplo lido como borda ── */
+
+/* Fio de 2px por dentro do contorno. Nas diagonais, a linha de dentro é
+   deslocada 2px na perpendicular: no corte, 2 − 2√2 = −0,83px; no
+   triângulo, 2 + 2√2 = 4,83px. O meio é furado (evenodd), então a cena
+   aparece por dentro. No hover, corpo e triângulo se enchem. */
+.vazado {
+  color: var(--off);
+}
+
+.vazado[data-sobre="claro"] {
+  color: #0a0a0a;
+}
+
+.vazado .corpo,
+.vazado .seta {
+  background: transparent;
+}
+
+.vazado .corpo::before,
+.vazado .seta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  transition: background-color 0.2s ease;
+}
+
+.vazado .corpo::before {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    2px 2px,
+    calc(100% - var(--corte) - 0.83px) 2px,
+    calc(100% - 2px) calc(var(--corte) + 0.83px),
+    calc(100% - 2px) calc(100% - 2px),
+    2px calc(100% - 2px),
+    2px 2px
+  );
+}
+
+.vazado .seta::before {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 0,
+    4.83px 2px,
+    calc(100% - 2px) 2px,
+    calc(100% - 2px) calc(100% - 4.83px),
+    4.83px 2px
+  );
+}
+
+.vazado:hover,
+.vazado:focus-visible,
+.vazado[data-quadro="andando"] {
+  color: #ffffff;
+}
+
+.vazado:hover .corpo,
+.vazado:hover .seta,
+.vazado:focus-visible .corpo,
+.vazado:focus-visible .seta {
+  background: var(--fill);
+}
+
+/* ── o secundário da rodada 5 ── */
+
+.sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--off);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.sec:hover,
+.sec:focus-visible {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.sec:focus-visible {
+  outline: 2px solid var(--off);
+  outline-offset: 3px;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg {
+  display: block;
+  transition: transform 0.35s var(--curva);
+}
+
+.sec:hover .tri [data-tri="s"],
+.sec:focus-visible .tri [data-tri="s"] {
+  transform: translateY(3px);
+}
+
+.sec:hover .tri [data-tri="e"],
+.sec:focus-visible .tri [data-tri="e"] {
+  transform: translateX(3px);
+}
+
+/* ── 03 quadros ── */
+
+.quadros {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.quadrosLinha {
+  display: grid;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .quadrosLinha {
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.quadrosNome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.letra {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.quadrosTira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.quadro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  /* Folga para as pontas do Gira, que passam uns 9px para fora no meio. */
+  padding: 8px 8px 0 0;
+}
+
+/* Os quadros em escala menor, para os cinco caberem numa linha. */
+.quadro .botao {
+  zoom: 0.62;
+  pointer-events: none;
+}
+
+@media (min-width: 1300px) {
+  .quadro .botao {
+    zoom: 0.72;
+  }
+}
+
+.quadro figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fica o escurecer; o triângulo não se mexe. */
+  .gira:hover .seta,
+  .gira:focus-visible .seta,
+  .vira:hover .seta,
+  .vira:focus-visible .seta {
+    animation: none;
+  }
+
+  .salta:hover .seta,
+  .salta:focus-visible .seta {
+    transform: none;
+  }
+
+  /* A capa chega por opacidade, sem atravessar. */
+  .capa,
+  .varre:hover .capa,
+  .varre:focus-visible .capa,
+  .varre:active .capa {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .varre:hover .capa,
+  .varre:focus-visible .capa,
+  .varre:active .capa,
+  .varre[data-quadro] .capa {
+    opacity: 1;
+  }
+
+  .botao:active {
+    transform: none;
+  }
+}
