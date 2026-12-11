@@ -1,0 +1,462 @@
+/* /lab/acoes, rodada 8: o Vira da rodada 7, com detalhe e contraste.
+   A prancha vem de acoes-lab.module.css.
+
+   Geometria da rodada 7 (do desenho dele), num botão de 56px: triângulo de
+   22px com o ângulo reto no canto, corte de 27px, fresta de 3,5px.
+
+   Contraste (WCAG 2 · APCA):
+   branco / #d41f2c ........ 5,21:1 · Lc 79 (texto)
+   off-white / #d41f2c ..... 4,50:1 (o canto contra o corpo)
+   grafite / #d41f2c ....... 3,80:1 (o canto no cartão claro)
+   #d41f2c / #0a0a0a ....... 3,80:1 (o botão contra a hero)
+   #b8141f / #0a0a0a ....... 2,98:1 (o mesmo, escurecido no hover) */
+
+.raiz {
+  --vermelho: #fb3640;
+  --off: #f1eee8;
+  --face: #d41f2c;
+  --face-hover: #b8141f;
+  --alt: 56px;
+  --seta: 22px;
+  --fresta: 5px;
+  --corte: calc(var(--seta) + var(--fresta));
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── intro ── */
+
+.intro {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.introTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.introGrade {
+  display: grid;
+  gap: 12px 32px;
+}
+
+@media (min-width: 900px) {
+  .introGrade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.introGrade p {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.introGrade b {
+  color: var(--off);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── cenas ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 28px 22px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.74)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+/* ── o botão ── */
+
+.botao {
+  --fill: var(--face);
+  --fio-corpo: transparent;
+  --fio-seta: transparent;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  color: #ffffff;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease;
+}
+
+/* O canto é da cor oposta ao fundo: off-white na hero, grafite no claro. */
+.botao[data-sobre="escuro"] {
+  --foco: var(--off);
+  --seta-cor: var(--off);
+}
+
+.botao[data-sobre="claro"] {
+  --foco: #0a0a0a;
+  --seta-cor: #0a0a0a;
+}
+
+/* O fio do desenho. Suave: branco a 40% no corpo; no canto, o vermelho a
+   55% sobre o off-white (ou off-white a 40% sobre o grafite). Claro: cheio. */
+.botao[data-fio="suave"] {
+  --fio-corpo: rgb(255 255 255 / 0.4);
+}
+
+.botao[data-fio="suave"][data-sobre="escuro"] {
+  --fio-seta: rgb(212 31 44 / 0.55);
+}
+
+.botao[data-fio="suave"][data-sobre="claro"] {
+  --fio-seta: rgb(241 238 232 / 0.4);
+}
+
+.botao[data-fio="claro"] {
+  --fio-corpo: var(--off);
+}
+
+.botao[data-fio="claro"][data-sobre="escuro"] {
+  --fio-seta: var(--face);
+}
+
+.botao[data-fio="claro"][data-sobre="claro"] {
+  --fio-seta: var(--off);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.botao:active {
+  transform: translateY(1px);
+  transition-duration: 0.06s;
+}
+
+/* Hover: o vermelho escurece (Andercore, rodada 5), menos na opção 3. */
+.botao:hover,
+.botao:focus-visible,
+.botao[data-quadro="andando"] {
+  --fill: var(--face-hover);
+}
+
+.fica:hover,
+.fica:focus-visible,
+.fica[data-quadro] {
+  --fill: var(--face);
+}
+
+.corpo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--alt);
+  padding: 0 calc(var(--corte) + 12px) 0 22px;
+  background: var(--fill);
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  transition: background-color 0.2s ease;
+}
+
+/* O fio do corpo: anel de 1px entre os recuos de 4px e 5px. Nas diagonais,
+   o recuo é medido na perpendicular: a linha a b px do corte começa em
+   100% − corte + b − b√2 no topo e termina em corte − b + b√2 na direita
+   (b = 4 → 1,66px; b = 5 → 2,07px). */
+.corpo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fio-corpo);
+  pointer-events: none;
+  clip-path: polygon(
+    evenodd,
+    4px 4px,
+    calc(100% - var(--corte) - 1.66px) 4px,
+    calc(100% - 4px) calc(var(--corte) + 1.66px),
+    calc(100% - 4px) calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px 4px,
+    5px 5px,
+    calc(100% - var(--corte) - 2.07px) 5px,
+    calc(100% - 5px) calc(var(--corte) + 2.07px),
+    calc(100% - 5px) calc(100% - 5px),
+    5px calc(100% - 5px),
+    5px 5px
+  );
+}
+
+.conteudo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  text-wrap: balance;
+}
+
+/* O canto: triângulo retângulo, ângulo reto no canto do botão. */
+.seta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--seta);
+  height: var(--seta);
+  background: var(--seta-cor);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform-origin: 50% 50%;
+}
+
+/* O fio dentro do canto, como no desenho: anel entre os recuos de 4 e 5px.
+   Vértices do triângulo recuado b px: (b + b√2, b), (L − b, b),
+   (L − b, L − b − b√2). */
+.seta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fio-seta);
+  clip-path: polygon(
+    evenodd,
+    9.66px 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) calc(100% - 9.66px),
+    9.66px 4px,
+    12.07px 5px,
+    calc(100% - 5px) 5px,
+    calc(100% - 5px) calc(100% - 12.07px),
+    12.07px 5px
+  );
+}
+
+/* O Vira: meia volta em torno do eixo de simetria (a diagonal do canto até
+   o meio da fresta). O triângulo cai igual. Curva simétrica, de mecanismo. */
+.botao:hover .seta,
+.botao:focus-visible .seta {
+  animation: virar 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.botao[data-quadro] .seta {
+  animation: none;
+  transform: perspective(120px) rotate3d(1, -1, 0, calc(var(--p) * 180deg));
+}
+
+@keyframes virar {
+  from {
+    transform: perspective(120px) rotate3d(1, -1, 0, 0deg);
+  }
+  to {
+    transform: perspective(120px) rotate3d(1, -1, 0, 180deg);
+  }
+}
+
+/* ── o secundário da rodada 5 ── */
+
+.sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--off);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.sec:hover,
+.sec:focus-visible {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.sec:focus-visible {
+  outline: 2px solid var(--off);
+  outline-offset: 3px;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg {
+  display: block;
+  transition: transform 0.35s var(--curva);
+}
+
+.sec:hover .tri [data-tri="s"],
+.sec:focus-visible .tri [data-tri="s"] {
+  transform: translateY(3px);
+}
+
+.sec:hover .tri [data-tri="e"],
+.sec:focus-visible .tri [data-tri="e"] {
+  transform: translateX(3px);
+}
+
+/* ── 02 de perto ── */
+
+.perto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding: 36px 28px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.6), rgb(10 10 10 / 0.78)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.pertoQuadro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.pertoQuadro .botao {
+  zoom: 1.6;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .pertoQuadro .botao {
+    zoom: 1.15;
+  }
+}
+
+.pertoQuadro figcaption {
+  color: rgb(241 238 232 / 0.6);
+  font-size: var(--fs-13, 13px);
+}
+
+/* ── 03 quadros ── */
+
+.quadros {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.quadrosLinha {
+  display: grid;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .quadrosLinha {
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.quadrosNome {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.letra {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.quadrosTira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.quadro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 4px 0 0;
+}
+
+.quadro .botao {
+  zoom: 0.62;
+  pointer-events: none;
+}
+
+@media (min-width: 1300px) {
+  .quadro .botao {
+    zoom: 0.72;
+  }
+}
+
+.quadro figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  /* O canto não vira; fica o escurecer (onde houver). */
+  .botao:hover .seta,
+  .botao:focus-visible .seta {
+    animation: none;
+  }
+
+  /* Sem a virada, a opção 3 ficaria sem resposta: aqui ela escurece. */
+  .fica:hover,
+  .fica:focus-visible {
+    --fill: var(--face-hover);
+  }
+
+  .botao:active {
+    transform: none;
+  }
+}

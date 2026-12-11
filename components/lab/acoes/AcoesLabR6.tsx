@@ -63,6 +63,10 @@ export function AcoesLabR6() {
             <p className={s.sobre}>
               Laboratório · sistema de ações ·{" "}
               <a className={r.rodada} href="/lab/acoes">
+                rodada 8
+              </a>{" "}
+              ·{" "}
+              <a className={r.rodada} href="/lab/acoes?rodada=7">
                 rodada 7
               </a>{" "}
               · rodada 6 ·{" "}
