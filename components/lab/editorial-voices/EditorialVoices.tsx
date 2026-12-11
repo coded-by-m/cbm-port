@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
+import { GOOGLE_MAPS_URL } from "@/lib/contact";
 import { FEATURED, SECONDARY, type Voice } from "./voices";
 import s from "./editorial-voices.module.css";
 
@@ -105,9 +106,21 @@ export function EditorialVoices({
                 A experiência de quem já construiu com a gente.
               </h2>
             </div>
-            <p className={s.standfirst} data-ev-block>
-              Avaliações publicadas no Google, reproduzidas como foram escritas.
-            </p>
+            <div className={s.standfirst} data-ev-block>
+              <p>Avaliações publicadas no Google, reproduzidas como foram escritas.</p>
+              {/* 2026-12-11 (tráfego pago): quem desconfia confere na fonte. O
+                  perfil é o mesmo da faixa de prova e do `sameAs`. */}
+              <a
+                className={s.verTodas}
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cm-cta="lp-depoimentos-google"
+                data-cm-place="depoimentos">
+                Ver todas as avaliações no Google
+                <span className={s.sr}> (abre em outra aba)</span>
+              </a>
+            </div>
           </header>
 
           <figure className={s.featured}>

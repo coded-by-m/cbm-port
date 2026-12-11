@@ -116,6 +116,41 @@
   line-height: 1.55;
   color: var(--ev-soft);
 }
+.standfirst p {
+  margin: 0;
+}
+
+/* O link para o perfil: rótulo em caixa alta como o atalho da hero, sem
+   sublinhado e sem seta; o alvo tem 44px. */
+.verTodas {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ev-warm, currentColor);
+  transition: color 0.2s ease;
+}
+.verTodas:hover {
+  color: rgb(var(--cbm-red));
+}
+.verTodas:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /* ---------------- Voz principal ---------------- */
 
@@ -345,6 +380,10 @@
 .lightHead .headline {
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 600;
+  color: rgb(var(--cbm-base));
+}
+/* Na lâmina clara, o link vai na tinta escura dela. */
+.lightHead .verTodas {
   color: rgb(var(--cbm-base));
 }
 .lightHead .standfirst {
