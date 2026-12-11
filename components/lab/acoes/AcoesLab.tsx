@@ -21,7 +21,7 @@ import s from "./acoes-lab.module.css";
  * Nada daqui está na landing. Os links não levam a lugar nenhum (`#`).
  */
 
-const nada = (e: React.MouseEvent) => e.preventDefault();
+export const nada = (e: React.MouseEvent) => e.preventDefault();
 
 export function AcoesLab() {
   const [familia, setFamilia] = useState<Familia>("triangular");
@@ -372,7 +372,7 @@ export function AcoesLab() {
 
 /* ──────────────────────────── peças ──────────────────────────── */
 
-function Bloco({ n, titulo, regra, children }: { n: string; titulo: string; regra: string; children: ReactNode }) {
+export function Bloco({ n, titulo, regra, children }: { n: string; titulo: string; regra: string; children: ReactNode }) {
   return (
     <section className={s.bloco} aria-labelledby={`b${n}`}>
       <header className={s.blocoCabeca}>
@@ -389,7 +389,7 @@ function Bloco({ n, titulo, regra, children }: { n: string; titulo: string; regr
   );
 }
 
-function Opcao({
+export function Opcao({
   letra,
   nome,
   nota,
@@ -472,7 +472,7 @@ function LinkTri({ children }: { children: ReactNode }) {
   );
 }
 
-function Faq({ sinal }: { sinal: "mais" | "triVazado" | "triCheio" }) {
+export function Faq({ sinal }: { sinal: "mais" | "triVazado" | "triCheio" }) {
   const [aberta, setAberta] = useState(0);
   const perguntas = ["Quanto custa criar um site?", "Quanto tempo leva?", "O site será realmente meu?"];
   return (
@@ -496,7 +496,7 @@ function Faq({ sinal }: { sinal: "mais" | "triVazado" | "triCheio" }) {
   );
 }
 
-function Cookies({ atual }: { atual?: boolean }) {
+export function Cookies({ atual }: { atual?: boolean }) {
   return (
     <div className={s.cookies} data-atual={atual || undefined}>
       <p>

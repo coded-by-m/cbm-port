@@ -173,3 +173,56 @@ export function MarcadorRotulo({ tipo, className }: { tipo: Marcador; className?
     );
   return <Triangulo className={className} tamanho={10} cheio={tipo === "triCheio"} />;
 }
+
+/* ──────────────────────── rodada 2 (2026-12-11) ──────────────────────── */
+
+export type DirecaoTri = "e" | "s" | "n" | "w" | "ne";
+
+/**
+ * O triângulo como seta, medido. Lado de 10 unidades (altura 8,66: o
+ * equilátero da marca), caixa justa ao desenho, para o alinhamento em linha
+ * não depender de giro por CSS.
+ *
+ * Correção óptica: ▾ e ▴ têm a massa num dos lados, e centrados pela caixa
+ * parecem altos (▾) ou baixos (▴). A caixa ganha metade da distância entre o
+ * meio dela e o centroide, do lado leve.
+ *
+ * `canto` troca o ↗ girado pelo triângulo de canto (◥), que diz "sai daqui"
+ * sem parecer um play torto.
+ */
+const TRI: Record<DirecaoTri | "canto", { vb: string; pts: string; w: number; h: number }> = {
+  e: { vb: "0 0 8.66 10", pts: "0,0 8.66,5 0,10", w: 8.66, h: 10 },
+  w: { vb: "0 0 8.66 10", pts: "8.66,0 0,5 8.66,10", w: 8.66, h: 10 },
+  s: { vb: "0 -1.44 10 10.1", pts: "0,0 10,0 5,8.66", w: 10, h: 10.1 },
+  n: { vb: "0 0 10 10.1", pts: "0,8.66 10,8.66 5,0", w: 10, h: 10.1 },
+  ne: { vb: "0 0 9.66 9.66", pts: "9.66,0 0,2.589 7.071,9.66", w: 9.66, h: 9.66 },
+  canto: { vb: "0 0 9 9", pts: "0,0 9,0 9,9", w: 9, h: 9 },
+};
+
+export function TriSeta({
+  direcao,
+  canto,
+  lado = 8.5,
+  className,
+}: {
+  direcao: DirecaoTri;
+  canto?: boolean;
+  /** Lado do triângulo em px. 8,5 = altura da maiúscula do Satoshi a 12px. */
+  lado?: number;
+  className?: string;
+}) {
+  const t = TRI[direcao === "ne" && canto ? "canto" : direcao];
+  const k = lado / 10;
+  return (
+    <svg
+      className={className}
+      viewBox={t.vb}
+      width={+(t.w * k).toFixed(2)}
+      height={+(t.h * k).toFixed(2)}
+      aria-hidden
+      focusable="false"
+      data-tri={direcao}>
+      <polygon points={t.pts} fill="currentColor" />
+    </svg>
+  );
+}
