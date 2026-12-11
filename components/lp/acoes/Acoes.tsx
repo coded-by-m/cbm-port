@@ -25,8 +25,8 @@ import s from "./acoes.module.css";
 type Sobre = "escuro" | "claro";
 
 /** O link do WhatsApp de uma das mensagens da landing, com a origem da campanha. */
-export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento") {
-  return useCampaignHref(WA_LANDING[mensagem]);
+export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento", busca?: string | null) {
+  return useCampaignHref(WA_LANDING[mensagem], busca);
 }
 
 /** A seta diagonal da conversão: a mesma em todo CTA de contato. */
@@ -58,9 +58,12 @@ export function AcaoWhatsApp({
   servico,
   lugar,
   canal = false,
+  busca,
   className,
   children,
 }: {
+  /** Query de onde a campanha veio, se não for a desta página (ver `useCampaignHref`). */
+  busca?: string | null;
   /** `data-cm-cta` e `data-cm-id`: onde o clique aconteceu. */
   id: string;
   /** Posição no layout para a medição (`header`, `hero`, `sticky-bar`…). O padrão é `section`. */
@@ -75,7 +78,7 @@ export function AcaoWhatsApp({
   className?: string;
   children: ReactNode;
 }) {
-  const href = useWhatsAppHref(mensagem);
+  const href = useWhatsAppHref(mensagem, busca);
   return (
     <a
       className={`${s.acao} ${s.primaria}${className ? ` ${className}` : ""}`}

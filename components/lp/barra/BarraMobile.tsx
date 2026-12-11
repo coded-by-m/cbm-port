@@ -34,10 +34,16 @@ export function BarraMobile({
   heroCta = '[data-cm-cta="lp-hero"]',
   fim = "#orcamento",
   children = "Solicitar orçamento",
+  id = "lp-barra-mobile",
+  busca,
 }: {
   heroCta?: string;
   fim?: string;
   children?: string;
+  /** `data-cm-cta` do botão: muda fora da landing (o case usa o próprio). */
+  id?: string;
+  /** Query de onde a campanha veio, se não for a desta página. */
+  busca?: string | null;
 }) {
   const [passouHero, setPassouHero] = useState(false);
   const [fimVisivel, setFimVisivel] = useState(false);
@@ -112,7 +118,7 @@ export function BarraMobile({
 
   return (
     <div ref={barra} className={s.barra} data-visivel={visivel || undefined} aria-hidden={!visivel} data-barra-mobile="">
-      <AcaoWhatsApp id="lp-barra-mobile" lugar="sticky-bar" canal className={s.botao}>
+      <AcaoWhatsApp id={id} lugar="sticky-bar" canal busca={busca} className={s.botao}>
         {children}
       </AcaoWhatsApp>
     </div>

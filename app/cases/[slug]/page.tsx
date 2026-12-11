@@ -8,6 +8,7 @@ import { CaseScreens } from "@/components/case/CaseScreens";
 import { CaseResponsive } from "@/components/case/CaseResponsive";
 import { CaseReturnCTA } from "@/components/case/CaseReturnCTA";
 import { CaseBackButton } from "@/components/case/CaseBackButton";
+import { CaseDaLanding } from "@/components/case/CaseDaLanding";
 import { TrackProjectView } from "@/components/case/TrackProjectView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { OG, OG_SIZE, breadcrumbSchema, caseSchema, graph, webPageSchema } from "@/lib/seo";
@@ -119,7 +120,7 @@ export default function CasePage({
       data-cm-id={project.slug} style={{ background: cbm("page"), minHeight: "100vh" }}>
       <JsonLd data={schema} />
       <TrackProjectView slug={project.slug} />
-      <CaseBackButton />
+      <CaseDaLanding padrao={<CaseBackButton />} />
       <CaseHero project={project} />
       <CaseOverview project={project} />
       <CaseShowcase project={project} />

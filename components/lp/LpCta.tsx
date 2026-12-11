@@ -12,13 +12,15 @@ import { FillButton } from "@/components/ui/FillButton";
  * A leitura da URL acontece em `useEffect` de propósito: no servidor não há
  * `location`, e ler durante a renderização quebraria a hidratação.
  */
-export function useCampaignHref(message: string) {
+export function useCampaignHref(message: string, busca?: string | null) {
   const [href, setHref] = useState(() => waLink(message));
 
   useEffect(() => {
-    const campaign = readCampaign(window.location.search);
+    /* `busca`: a query de OUTRA página quando a campanha veio de lá (o case
+       aberto a partir da landing guarda a da landing). Sem ela, a desta. */
+    const campaign = readCampaign(busca ?? window.location.search);
     setHref(waLink(messageWithCampaign(message, campaign)));
-  }, [message]);
+  }, [message, busca]);
 
   return href;
 }

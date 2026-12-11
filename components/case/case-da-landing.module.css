@@ -1,0 +1,13 @@
+/* O WhatsApp do topo, só no desktop: no celular a barra de baixo faz o papel. */
+.topo {
+  position: fixed;
+  z-index: 50;
+  top: 20px;
+  right: 20px;
+}
+
+@media (max-width: 760px) {
+  .topo {
+    display: none;
+  }
+}

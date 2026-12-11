@@ -43,6 +43,7 @@ export function WhatsAppFab() {
 
   return (
     <div
+      data-whatsapp-fab=""
       className="fixed bottom-6 right-6 z-40 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-300"
       style={{
         opacity: shown ? 1 : 0,
