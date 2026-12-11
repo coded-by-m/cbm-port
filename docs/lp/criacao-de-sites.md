@@ -170,7 +170,7 @@ direção visual saiu da identidade da marca (`DESIGN-LANGUAGE.md`), não de ref
 | `app/criacao-de-sites/page.tsx` | Rota, metadados e ordem das oito seções |
 | `app/criacao-de-sites/page.module.css` | Só o link "Pular para o conteúdo" e o fundo da página |
 | `data/criacaoDeSites.ts` | Endereço, metadados, mensagem do WhatsApp e a copy da abertura |
-| `components/lab/hero`, `editorial-voices`, `vitrine/monumental`, `percepcao/a2`, `anatomia/c2`, `processo`, `perguntas`, `contato/v2` | As oito seções, na ordem. Cada uma guarda a própria copy em `dados.ts` e tem rota de comparação no `/lab` |
+| `components/lab/hero`, `editorial-voices`, `vitrine/faixas`, `percepcao/a2`, `anatomia/c2` (com `enxuta`), `processo`, `perguntas`, `contato/v2` | As oito seções, na ordem. Cada uma guarda a própria copy em `dados.ts` e tem rota de comparação no `/lab` |
 | `public/cases/machado/reel-hero-*` | Vídeo e pôster do palco da abertura (Machado local) |
 | `lib/analytics.ts`, `components/analytics/Analytics.tsx` | Taxonomia de eventos e consentimento (`docs/lp/medicao.md`) |
 | `components/lp/acoes` | Os dois botões do sistema de CTA (`AcaoWhatsApp`, `AcaoExplorar`); o link terciário é escrito por seção, como rótulo |

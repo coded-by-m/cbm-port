@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { HeroCena } from "@/components/lab/hero/HeroCena";
 import { EditorialVoices } from "@/components/lab/editorial-voices/EditorialVoices";
-import { AMonumental } from "@/components/lab/vitrine/monumental/AMonumental";
+import { AFaixas } from "@/components/lab/vitrine/faixas/AFaixas";
 import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/ArchitecturalContrast";
 import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechnology";
 import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
@@ -92,9 +92,9 @@ const DADOS_ESTRUTURADOS = graph(
  *
  *   01 Hero em cena (2026-12-10) .... /lab/hero  (a Monumental: /lab/hero?v=monumental)
  *   02 Depoimentos (em cena) ..... /lab/depoimentos?v=cena  (a lâmina V5: /lab/depoimentos)
- *   03 Projetos (Monumental) ...... /lab/vitrine?v=monumental
+ *   03 Projetos (Faixas, 2026-12-11) /lab/vitrine?v=faixas  (a Monumental: ?v=monumental)
  *   04 Percepção (A2) ............. /lab/percepcao
- *   05 Anatomia (C2) .............. /lab/anatomia
+ *   05 Anatomia (C2 enxuta, 12-11) /lab/anatomia?v=a  (a C2 inteira: /lab/anatomia)
  *   06 Processo (Masonry) ......... /lab/processo
  *   07 Perguntas .................. /lab/perguntas
  *   08 Encerramento e rodapé (V3) . /lab/contato
@@ -151,10 +151,10 @@ export default function LandingPage() {
         </div>
         <EditorialVoices cena />
         <div id="projetos" className={s.ancora}>
-          <AMonumental secao="projetos" />
+          <AFaixas secao="projetos" />
         </div>
         <ArchitecturalContrast secao="percepcao" />
-        <EditorialTechnology secao="anatomia" />
+        <EditorialTechnology secao="anatomia" enxuta />
         <div id="processo" className={s.ancora}>
           <EditorialMasonry secao="processo" />
         </div>
