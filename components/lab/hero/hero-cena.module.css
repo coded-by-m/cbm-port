@@ -188,17 +188,26 @@
     row-gap: clamp(14px, calc(var(--ph) * 0.014), 20px);
   }
 
-  .acoes .primario,
   .acoes .secundario {
     min-height: clamp(56px, calc(var(--ph) * 0.054), 76px);
     padding-inline: clamp(22px, calc(var(--pw) * 0.0122), 32px) clamp(20px, calc(var(--pw) * 0.0112), 30px);
     font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0068), var(--fs-16));
   }
 
+  /* A primária (com o canto, 2026-12-11) cresce pela altura: o canto, a
+     fresta e o fio acompanham --alt. O texto vai de 16 a 20px. */
+  .acoes .primario {
+    --alt: clamp(56px, calc(var(--ph) * 0.054), 76px);
+    min-height: var(--alt);
+    padding-inline: clamp(22px, calc(var(--pw) * 0.0122), 32px) calc(var(--corte) + clamp(12px, calc(var(--pw) * 0.0075), 20px));
+    font-size: clamp(var(--fs-16), calc(var(--pw) * 0.0092), var(--fs-20));
+  }
+
   .hero .topo .topoAcao {
-    min-height: clamp(44px, calc(var(--ph) * 0.045), 60px);
-    padding-inline: clamp(15px, calc(var(--pw) * 0.0088), 24px) clamp(14px, calc(var(--pw) * 0.0082), 22px);
-    font-size: clamp(var(--fs-12), calc(var(--pw) * 0.006), var(--fs-14));
+    --alt: clamp(44px, calc(var(--ph) * 0.045), 60px);
+    min-height: var(--alt);
+    padding-inline: clamp(15px, calc(var(--pw) * 0.0088), 24px) calc(var(--corte) + 10px);
+    font-size: clamp(var(--fs-14), calc(var(--pw) * 0.0072), var(--fs-16));
   }
 }
 
@@ -480,12 +489,16 @@
 
 /* Computador estreito: os botões apertam e, abaixo de 1240px, empilham. */
 @media (min-width: 1100px) and (max-width: 1439px) {
-  .acoes .primario,
   .acoes .secundario {
     gap: 9px;
     padding-inline: 16px 14px;
     font-size: var(--fs-12);
     letter-spacing: 0.1em;
+  }
+
+  .acoes .primario {
+    gap: 10px;
+    padding-inline: 18px calc(var(--corte) + 10px);
   }
 }
 

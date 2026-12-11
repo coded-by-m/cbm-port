@@ -10,7 +10,9 @@ import s from "./acoes.module.css";
  * As ações da landing `/criacao-de-sites`. As regras visuais estão em
  * `acoes.module.css`; aqui fica o que cada uma É:
  *
- *   <AcaoWhatsApp>  primária, conversão. Abre a conversa direto.
+ *   <AcaoWhatsApp>  primária, conversão. Abre a conversa direto. Desde
+ *                   2026-12-11 tem o canto da rodada 8 de /lab/acoes: o
+ *                   triângulo cortado a 45°, que vira no hover.
  *   <AcaoExplorar>  secundária, navegação dentro do site.
  *
  * O link complementar (terciário) não é componente: cada seção o escreve na
@@ -29,7 +31,7 @@ export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento", busca?: st
   return useCampaignHref(WA_LANDING[mensagem], busca);
 }
 
-/** A seta diagonal da conversão: a mesma em todo CTA de contato. */
+/** A seta diagonal dos CTAs de contato do encerramento (a primária usa o canto). */
 export function SetaDiagonal({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden focusable="false">
@@ -94,7 +96,7 @@ export function AcaoWhatsApp({
       data-cm-place={lugar}
       data-cm-label={typeof children === "string" ? children : undefined}
     >
-      <WhatsAppIcon size={tamanho === "sm" ? 14 : 16} />
+      <WhatsAppIcon size={tamanho === "sm" ? 16 : 18} />
       <span className={s.texto}>{children}</span>
       {canal ? (
         <>
@@ -106,7 +108,8 @@ export function AcaoWhatsApp({
       ) : (
         <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
       )}
-      <SetaDiagonal className={s.setaDiagonal} />
+      {/* A seta é o canto: o triângulo que sai do corte e vira no hover. */}
+      <span className={s.canto} aria-hidden />
     </a>
   );
 }

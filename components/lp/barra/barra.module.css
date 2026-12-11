@@ -38,21 +38,19 @@
   }
 
   .botao {
+    --alt: 52px;
     display: flex;
     width: 100%;
-    min-height: 52px;
   }
 }
 
-/* Rótulo + canal por extenso + seta medem 332px no tamanho cheio. Até
-   374px de tela o botão aperta o espaçamento; até 350px o canal por extenso
-   sai — o glifo do WhatsApp continua, e o nome do canal segue no texto para
-   leitor de tela. */
+/* Rótulo + canal por extenso + canto: até 374px de tela o botão aperta o
+   espaçamento; até 350px o canal por extenso sai — o glifo do WhatsApp
+   continua, e o nome do canal segue no texto para leitor de tela. */
 @media (max-width: 374px) {
   .botao {
     gap: 10px;
-    padding: 0 18px;
-    letter-spacing: 0.09em;
+    padding: 0 calc(var(--corte) + 8px) 0 16px;
   }
 }
 

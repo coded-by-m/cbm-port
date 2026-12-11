@@ -3,8 +3,10 @@
  *
  * Dois níveis de botão:
  *
- *   PRIMÁRIA    conversão. Vermelho oficial, tinta grafite (5,2:1), glifo do
- *               canal à esquerda e seta diagonal à direita. Sempre WhatsApp.
+ *   PRIMÁRIA    conversão. Vermelho fundo (#d41f2c) com texto branco
+ *               (5,21:1), glifo do canal à esquerda e, no lugar da seta, o
+ *               canto cortado que vira no hover (rodada 8 de /lab/acoes,
+ *               2026-12-11). Sempre WhatsApp.
  *   SECUNDÁRIA  exploração. Contorno de 1px, preenchimento que corre da
  *               esquerda no hover, seta de navegação (↓ âncora, → rota).
  *
@@ -65,42 +67,166 @@
 
 /* ── primária ─────────────────────────────────────────────────────────── */
 
+/* Rodada 8 de /lab/acoes (2026-12-11), do desenho dele: o botão é um
+   retângulo com o canto de cima à direita cortado a 45°, e o pedaço que sai
+   fica no lugar como triângulo, separado por uma fresta. O canto é a seta:
+   off-white sobre o fundo escuro, grafite sobre o claro, e vira em torno da
+   própria diagonal no hover. Um fio de 1px a 4px da borda (o traço duplo do
+   desenho) acompanha o corte. O vermelho não escurece no hover: na hero,
+   escurecido, ele cai para 3,0:1 contra o preto; quem responde é o canto.
+
+   Medidas na proporção do desenho, presas à altura (--alt): triângulo de
+   0,393 × altura (22px em 56px), fresta de 0,09 × altura na horizontal
+   (5px → 3,5px de verdade), corte = triângulo + fresta.
+
+   Contraste: branco / #d41f2c 5,21:1 · Lc 79 (texto); off-white / #d41f2c
+   4,50:1 e grafite / #d41f2c 3,80:1 (o canto contra o corpo).
+
+   O corpo é o ::before (para o canto e o recorte não dependerem do padding
+   que cada seção ajusta), o fio é o ::after, o canto é o <span>. */
 .primaria {
+  --p-face: #d41f2c;
+  --p-face-hover: #b8141f;
+  --p-canto: #f1eee8;
+  --p-fio: rgb(255 255 255 / 0.4);
+  --p-fio-canto: rgb(212 31 44 / 0.55);
+  --alt: 56px;
+  --seta: calc(var(--alt) * 0.393);
+  --fresta: calc(var(--alt) * 0.09);
+  --corte: calc(var(--seta) + var(--fresta));
+  --b1: 4px;
+  --b2: 5px;
+  --fill: var(--p-face);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  padding: 0 20px 0 22px;
+  box-sizing: border-box;
+  min-height: var(--alt);
+  max-width: 100%;
+  padding: 0 calc(var(--corte) + 12px) 0 22px;
   border: 0;
-  background: var(--a-sinal);
-  color: var(--a-sinal-tinta);
+  background: none;
+  color: #ffffff;
   font-weight: 700;
-  font-size: var(--fs-12);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--fs-16);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
   white-space: nowrap;
-  transition: background-color 0.18s ease;
+  transition: transform 0.1s ease;
+}
+
+.primaria[data-sobre="claro"] {
+  --p-canto: #0a0a0a;
+  --p-fio-canto: rgb(241 238 232 / 0.4);
 }
 
 .primaria[data-tamanho="sm"] {
+  --alt: 44px;
+  --b1: 3px;
+  --b2: 4px;
   gap: 9px;
-  min-height: 44px;
-  padding: 0 14px 0 15px;
-  font-size: var(--fs-12);
-  letter-spacing: 0.12em;
+  padding: 0 calc(var(--corte) + 10px) 0 15px;
+  font-size: var(--fs-14);
 }
 
-.primaria:hover {
-  background: var(--a-sinal-alto);
+/* O corpo, com o canto cortado. */
+.primaria::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  transition: background-color 0.2s ease;
+}
+
+/* O fio: anel de 1px entre os recuos b1 e b2. No corte, a linha recuada b px
+   na perpendicular começa em 100% − corte − 0,414·b no topo e termina em
+   corte + 0,414·b na direita (0,414 = √2 − 1). */
+.primaria::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p-fio);
+  pointer-events: none;
+  clip-path: polygon(
+    evenodd,
+    var(--b1) var(--b1),
+    calc(100% - var(--corte) - var(--b1) * 0.41421) var(--b1),
+    calc(100% - var(--b1)) calc(var(--corte) + var(--b1) * 0.41421),
+    calc(100% - var(--b1)) calc(100% - var(--b1)),
+    var(--b1) calc(100% - var(--b1)),
+    var(--b1) var(--b1),
+    var(--b2) var(--b2),
+    calc(100% - var(--corte) - var(--b2) * 0.41421) var(--b2),
+    calc(100% - var(--b2)) calc(var(--corte) + var(--b2) * 0.41421),
+    calc(100% - var(--b2)) calc(100% - var(--b2)),
+    var(--b2) calc(100% - var(--b2)),
+    var(--b2) var(--b2)
+  );
+}
+
+/* O canto: triângulo retângulo com o ângulo reto no canto do botão. */
+.canto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--seta);
+  height: var(--seta);
+  background: var(--p-canto);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+/* O fio dentro do canto, como no desenho. Triângulo recuado b px:
+   (2,414·b, b), (L − b, b), (L − b, L − 2,414·b). */
+.canto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--p-fio-canto);
+  clip-path: polygon(
+    evenodd,
+    calc(var(--b1) * 2.41421) var(--b1),
+    calc(100% - var(--b1)) var(--b1),
+    calc(100% - var(--b1)) calc(100% - var(--b1) * 2.41421),
+    calc(var(--b1) * 2.41421) var(--b1),
+    calc(var(--b2) * 2.41421) var(--b2),
+    calc(100% - var(--b2)) var(--b2),
+    calc(100% - var(--b2)) calc(100% - var(--b2) * 2.41421),
+    calc(var(--b2) * 2.41421) var(--b2)
+  );
+}
+
+/* O Vira: meia volta em torno do eixo de simetria do triângulo (do canto
+   ao meio da fresta). Ele cai igual, então tirar a animação quando o cursor
+   sai não dá salto. Curva simétrica, de mecanismo. */
+.primaria:hover .canto,
+.primaria:focus-visible .canto {
+  animation: canto-vira 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes canto-vira {
+  from {
+    transform: perspective(120px) rotate3d(1, -1, 0, 0deg);
+  }
+  to {
+    transform: perspective(120px) rotate3d(1, -1, 0, 180deg);
+  }
 }
 
 .primaria:active {
-  background: var(--a-sinal-baixo);
+  transform: translateY(1px);
+  transition-duration: 0.06s;
 }
 
-/* O rótulo quebra em duas linhas só quando não cabe (2026-12-11): com o piso
-   de 12px da escala, "Quero um site institucional" passa da largura do
-   cartão no celular. Com espaço sobrando o botão continua numa linha só. */
+/* O rótulo quebra em duas linhas só quando não cabe (2026-12-11): no
+   celular, "Quero um site institucional" passa da largura do cartão. Com
+   espaço sobrando o botão continua numa linha só. */
 .texto {
   flex: 1;
   min-width: 0;
@@ -114,36 +240,16 @@
 .canal {
   flex: none;
   font-weight: 500;
-  font-size: var(--fs-12);
-  letter-spacing: 0.16em;
+  font-size: var(--fs-14);
 }
 
-.setaDiagonal {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  transition: transform 0.22s var(--a-curva);
-}
-
-.primaria[data-tamanho="sm"] .setaDiagonal {
-  width: 12px;
-  height: 12px;
-}
-
-.primaria:hover .setaDiagonal,
-.primaria:focus-visible .setaDiagonal {
-  transform: translate(2px, -2px);
-}
-
-/* Telas de até 350px (320 e 344): a primária aperta espaçamento e corpo
-   para o rótulo mais longo ("Quero melhorar meu site", 305px no tamanho
-   cheio) caber nos 272px úteis sem cortar. Medido: 260px. */
+/* Telas de até 350px (320 e 344): a primária aperta o espaçamento para o
+   rótulo mais longo caber nos 272px úteis; se ainda não couber, quebra em
+   duas linhas (cabem nos 56px). */
 @media (max-width: 350px) {
   .primaria:not([data-tamanho="sm"]) {
     gap: 10px;
-    padding: 0 16px 0 18px;
-    font-size: var(--fs-12);
-    letter-spacing: 0.08em;
+    padding: 0 calc(var(--corte) + 8px) 0 16px;
   }
 }
 
@@ -226,18 +332,29 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primaria,
   .secundaria,
   .secundaria::before,
-  .seta,
-  .setaDiagonal {
+  .seta {
     transition-duration: 0.01ms;
   }
 
-  .primaria:hover .setaDiagonal,
-  .primaria:focus-visible .setaDiagonal,
   .secundaria:hover .seta,
   .secundaria:focus-visible .seta {
+    transform: none;
+  }
+
+  /* O canto não vira; no lugar, o vermelho escurece (#b8141f, 6,65:1). */
+  .primaria:hover .canto,
+  .primaria:focus-visible .canto {
+    animation: none;
+  }
+
+  .primaria:hover,
+  .primaria:focus-visible {
+    --fill: var(--p-face-hover);
+  }
+
+  .primaria:active {
     transform: none;
   }
 }
