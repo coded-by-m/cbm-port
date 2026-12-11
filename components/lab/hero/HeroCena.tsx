@@ -56,13 +56,16 @@ const dois = (n: number) => String(n).padStart(2, "0");
 const TOTAL = dois(NA_TELA.length);
 
 /**
- * O título em quatro partes que não se partem por dentro: "Um site · à
- * altura do · que você · construiu." O corpo é calculado no CSS: no
- * computador cabem duas partes por linha (duas linhas), no celular uma
- * (quatro linhas, bem maiores). Se a frase mudar em `HERO`, vira uma parte
- * só e o título quebra sozinho.
+ * O título em três partes que não se partem por dentro: "Site profissional
+ * que coloca · sua empresa um nível acima · da concorrência." O corpo é
+ * calculado no CSS: no computador e no tablet, uma parte por linha (três
+ * linhas); no celular as partes se desfazem e o título quebra por palavra.
+ * Se a frase mudar em `HERO`, vira uma parte só e o título quebra sozinho.
  */
-const PARTES = HERO.headline.match(/^(Um site) (à altura do) (que você) (construiu\.)$/)?.slice(1) ?? [HERO.headline];
+const PARTES =
+  HERO.headline.match(/^(Site profissional que coloca) (sua empresa um nível acima) (da concorrência\.)$/)?.slice(1) ?? [
+    HERO.headline,
+  ];
 
 const CENA = "/lab/hero/cena";
 /*

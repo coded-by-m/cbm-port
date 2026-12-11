@@ -120,12 +120,14 @@
   margin: 0;
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 700;
-  /* Medido neste peso e espaçamento: "Um site à altura do" tem 12,73 corpos
-     e "que você construiu." 13,33; a parte mais larga sozinha, 7,27. O
-     divisor é a linha mais larga com uma folga; o segundo
-     limite (10,5% da altura da cena) segura o título longe do subtítulo e
-     do cabeçalho em janela larga e baixa. */
-  font-size: clamp(30px, min(calc(var(--coluna) / 13.55), calc(var(--ph) * 0.105)), 132px);
+  /* Medido neste peso e espaçamento (2026-12-11, título do tráfego pago):
+     "Site profissional que coloca" tem 18,51 corpos, "sua empresa um nível
+     acima" 19,04 e "da concorrência." 11,30. O divisor é a linha mais larga
+     com uma folga. São três linhas onde antes eram duas, cada uma com 70% do
+     corpo antigo: o bloco ocupa a mesma altura e não sobe no subtítulo. O
+     segundo limite (7% da altura da cena, três linhas = os mesmos 21% das
+     duas linhas antigas) segura o título em janela larga e baixa. */
+  font-size: clamp(26px, min(calc(var(--coluna) / 19.4), calc(var(--ph) * 0.07)), 92px);
   line-height: 1.04;
   letter-spacing: -0.04em;
   color: #fff;
@@ -553,7 +555,7 @@
   }
 
   .titulo {
-    font-size: clamp(30px, calc((100vw - var(--recuo) * 2) / 13.55), 64px);
+    font-size: clamp(26px, calc((100vw - var(--recuo) * 2) / 19.4), 46px);
   }
 
   .sub {
@@ -647,10 +649,16 @@
     margin-bottom: 12px;
   }
 
-  /* Uma parte do título por linha: quatro linhas, bem maiores. */
+  /* No celular as partes se desfazem e o título quebra palavra a palavra.
+     O corpo sai da palavra mais larga, "concorrência." (9,33 corpos), com
+     folga: nenhuma palavra parte ao meio, de 320px para cima. */
   .titulo {
-    font-size: clamp(34px, calc((100vw - var(--recuo) * 2) / 7.5), 72px);
+    font-size: clamp(26px, calc((100vw - var(--recuo) * 2) / 9.6), 56px);
     line-height: 1;
+  }
+
+  .parte {
+    display: inline;
   }
 
   /* Os dois botões empilham na largura toda; a nota e o atalho vêm depois. */

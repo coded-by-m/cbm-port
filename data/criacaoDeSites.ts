@@ -58,10 +58,13 @@ export const HERO = {
      a frase normal. */
   eyebrow: "Criação de sites profissionais",
   place: "Florianópolis, com atendimento em todo o Brasil",
-  headline: "Um site à altura do que você construiu.",
-  /* Subheadline aprovada em 2026-12-09 (Final Refinement V3, decisão 01).
-     É a única linha do hero que mudou; a voz passa a ser "nós". */
-  sub: "Desenvolvemos sites personalizados que valorizam sua empresa, fortalecem sua credibilidade e facilitam a conquista de novos clientes.",
+  /* 2026-12-11 (preparação do tráfego pago): o título diz o que o anúncio
+     prometeu ("um nível acima da concorrência") e o subtítulo responde, na
+     primeira dobra, as três perguntas de quem vem da busca: o quê, em quanto
+     tempo e a partir de quanto. Antes: "Um site à altura do que você
+     construiu." / "Desenvolvemos sites personalizados que valorizam…". */
+  headline: "Site profissional que coloca sua empresa um nível acima da concorrência.",
+  sub: "Sites institucionais sob medida, prontos em cerca de 20 dias úteis, a partir de R$ 1.500. Você fala direto com quem desenvolve.",
   cta: "Solicitar orçamento",
   ctaNote: "Abre o WhatsApp com a mensagem pronta. Valor e prazo fechados antes de começar.",
   /**
