@@ -1,0 +1,744 @@
+/*
+ * /lab/acoes — prancha de opções do sistema de ações (2026-12-11).
+ * A prancha é neutra (grafite, cartões de contorno) para as peças em teste
+ * serem a única coisa com desenho na página.
+ */
+
+.pagina {
+  --l-fundo: #0a0a0a;
+  --l-cartao: #121212;
+  --l-linha: rgb(241 238 232 / 0.12);
+  --l-texto: #f1eee8;
+  --l-suave: rgb(241 238 232 / 0.62);
+  --l-papel: #efede8;
+  --l-vermelho: rgb(var(--cbm-red));
+  min-height: 100vh;
+  background: var(--l-fundo);
+  color: var(--l-texto);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-size: var(--fs-14, 14px);
+  line-height: 1.5;
+}
+
+.vermelho {
+  color: var(--l-vermelho);
+}
+
+.miudo {
+  color: var(--l-suave);
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+/* ── topo fixo com a escolha da família de setas ── */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(10 10 10 / 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--l-linha);
+}
+
+.topoInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.sobre {
+  margin: 0;
+  color: var(--l-suave);
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 2px 0 0;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.escolhaRotulo {
+  margin-right: 6px;
+  color: var(--l-suave);
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.escolhaBotao {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--l-linha);
+  background: none;
+  color: var(--l-texto);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.escolhaBotao:hover {
+  border-color: rgb(241 238 232 / 0.4);
+}
+
+.escolhaBotao[aria-checked="true"] {
+  background: var(--l-texto);
+  border-color: var(--l-texto);
+  color: var(--l-fundo);
+}
+
+.escolhaBotao:focus-visible {
+  outline: 2px solid var(--l-texto);
+  outline-offset: 3px;
+}
+
+/* ── corpo ── */
+
+.main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px) 120px;
+}
+
+.principio {
+  max-width: 760px;
+  padding: 20px 24px;
+  border: 1px solid var(--l-linha);
+  border-left: 2px solid var(--l-vermelho);
+}
+
+.principio p {
+  margin: 0;
+}
+
+.principio ul {
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.principio li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.principio li svg {
+  flex: none;
+  align-self: center;
+}
+
+.bloco {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.blocoCabeca {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--l-linha);
+}
+
+.blocoN {
+  flex: none;
+  color: var(--l-vermelho);
+  font-weight: 700;
+  font-size: var(--fs-14, 14px);
+  font-variant-numeric: tabular-nums;
+}
+
+.blocoTitulo {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.blocoRegra {
+  margin: 6px 0 0;
+  max-width: 760px;
+  color: var(--l-suave);
+}
+
+.subtitulo {
+  margin: 32px 0 14px;
+  font-size: var(--fs-12, 12px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--l-suave);
+}
+
+.subtitulo:first-of-type {
+  margin-top: 0;
+}
+
+/* ── grades e cartões ── */
+
+.grade2,
+.grade3,
+.grade4,
+.grade5 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .grade2,
+  .grade4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grade3,
+  .grade5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .grade3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grade4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grade5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.opcao {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--l-linha);
+  background: var(--l-cartao);
+}
+
+.opcao[data-hoje] {
+  background: transparent;
+  border-style: dashed;
+}
+
+.opcao[data-ativa] {
+  border-color: var(--l-texto);
+}
+
+.opcaoCabeca {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--l-linha);
+}
+
+.opcaoLetra {
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--l-vermelho);
+}
+
+.opcao[data-hoje] .opcaoLetra {
+  color: var(--l-suave);
+}
+
+.opcaoNome {
+  font-weight: 700;
+}
+
+.selo {
+  margin-left: auto;
+  padding: 3px 8px;
+  background: var(--l-texto);
+  color: var(--l-fundo);
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.palco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 26px 18px;
+  min-height: 150px;
+}
+
+.opcaoNota {
+  margin: 0;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--l-linha);
+  color: var(--l-suave);
+  font-size: var(--fs-13, 13px);
+}
+
+.pilha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* ── 01 setas ── */
+
+.setas {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.setaCasa {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--l-linha);
+}
+
+.setasMiudas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ── 02 marcador ── */
+
+.rotulos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--l-texto);
+}
+
+.rotulo[data-papel] {
+  color: #0a0a0a;
+}
+
+.marcador {
+  flex: none;
+  color: var(--l-vermelho);
+}
+
+.marcador[data-marcador="losango"] {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--l-vermelho);
+  transform: rotate(45deg);
+}
+
+.papelMini {
+  padding: 14px 16px;
+  background: var(--l-papel);
+}
+
+/* ── 03 primária ── */
+
+.superficies {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.superficie {
+  display: flex;
+  padding: 18px;
+  border: 1px solid var(--l-linha);
+}
+
+.superficie[data-papel] {
+  background: var(--l-papel);
+  border-color: transparent;
+}
+
+.primaria {
+  position: relative;
+  isolation: isolate;
+}
+
+.setaPrimaria {
+  flex: none;
+  transition: transform 0.22s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.primaria:hover .setaPrimaria,
+.primaria:focus-visible .setaPrimaria {
+  transform: translate(2px, -2px);
+}
+
+/* A: quina de cima cortada no ângulo do triângulo (60°): corte de 9px na
+   horizontal por 15,6px na vertical (tan 60° = 1,732). */
+.quina {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 15.6px, 100% 100%, 0 100%);
+}
+
+/* B: no hover, um vermelho mais claro entra com a borda inclinada a 60°. */
+.varreduraPrimaria {
+  overflow: hidden;
+}
+
+.primaria.varreduraPrimaria:hover {
+  background: var(--a-sinal);
+}
+
+.varreduraPrimaria::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40px;
+  z-index: -1;
+  background: var(--a-sinal-alto);
+  transform: translateX(-105%) skewX(-30deg);
+  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.varreduraPrimaria:hover::before,
+.varreduraPrimaria:focus-visible::before {
+  transform: translateX(0) skewX(-30deg);
+}
+
+/* ── 04 secundária ── */
+
+.h56 {
+  min-height: 56px;
+}
+
+.setaSecundaria {
+  flex: none;
+  transition: transform 0.46s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.h50 {
+  min-height: 50px;
+}
+
+.h56:hover .setaSecundaria[data-seta="e"],
+.h56:focus-visible .setaSecundaria[data-seta="e"],
+.h50:hover .setaSecundaria[data-seta="e"],
+.h50:focus-visible .setaSecundaria[data-seta="e"] {
+  transform: translateX(4px);
+}
+
+.h56:hover .setaSecundaria[data-seta="s"],
+.h56:focus-visible .setaSecundaria[data-seta="s"] {
+  transform: translateY(3px);
+}
+
+/* B: o preenchimento entra com a borda a 60° em vez de reta. Mais largo que
+   o botão (inset -40px) para o canto inclinado sair de cena por inteiro. */
+.h56.varreduraAngulo::before {
+  inset: 0 -40px;
+  transform: translateX(-105%) skewX(-30deg);
+  transform-origin: center;
+}
+
+.h56.varreduraAngulo:hover::before,
+.h56.varreduraAngulo:focus-visible::before {
+  transform: translateX(0) skewX(-30deg);
+}
+
+/* ── 05 terciária ── */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--l-texto);
+  font-size: var(--fs-12, 12px);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--l-texto);
+  outline-offset: 3px;
+}
+
+.linkPadrao {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.linkPadrao:hover {
+  color: var(--l-vermelho);
+}
+
+.linkTriForma {
+  display: inline-flex;
+  flex: none;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.linkTri:hover .linkTriForma,
+.linkTri:focus-visible .linkTriForma {
+  opacity: 1;
+  transform: none;
+}
+
+.linkFixo {
+  gap: 10px;
+}
+
+/* ── 06 indicadores ── */
+
+.faq {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--l-linha);
+}
+
+.faq li {
+  border-bottom: 1px solid var(--l-linha);
+}
+
+.faqBotao {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--l-texto);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faqBotao:focus-visible {
+  outline: 2px solid var(--l-texto);
+  outline-offset: 3px;
+}
+
+.faq li[data-aberta] .faqBotao {
+  color: var(--l-texto);
+}
+
+.faqMais {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: rgb(var(--cbm-red) / 0.72);
+}
+
+.faqMais span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.faqMais span[data-v] {
+  transform: rotate(90deg);
+}
+
+.faq li[data-aberta] .faqMais span[data-v] {
+  transform: rotate(0deg) scaleX(0);
+}
+
+.faqTri {
+  flex: none;
+  color: var(--l-vermelho);
+  transition: transform 0.3s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.alca {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 52px;
+  height: 52px;
+  background: #f1eee8;
+  color: #0a0a0a;
+}
+
+.topoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--l-texto);
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.topoLink:focus-visible {
+  outline: 2px solid var(--l-texto);
+  outline-offset: 3px;
+}
+
+.topoCaixa {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(241 238 232 / 0.4);
+  transition: border-color 0.2s ease;
+}
+
+.topoLink:hover .topoCaixa {
+  border-color: var(--l-texto);
+}
+
+/* ── 07 espaçamento ── */
+
+.amostraCaixa {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: var(--fs-12, 12px);
+  text-transform: uppercase;
+}
+
+/* ── 08 cookies ── */
+
+.cookies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid rgb(245 242 237 / 0.14);
+  background: rgb(var(--cbm-base) / 0.94);
+}
+
+.cookies p {
+  flex: 1 1 230px;
+  margin: 0;
+  font-size: var(--fs-13, 13px);
+  line-height: 1.45;
+  color: rgb(var(--cbm-gray-200));
+}
+
+.cookies a {
+  color: #f5f2ed;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cookies a:hover {
+  color: var(--l-vermelho);
+}
+
+.cookies[data-atual] a {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: #fb3640;
+  text-underline-offset: 3px;
+}
+
+.cookiesBotoes {
+  flex: 1 1 200px;
+  display: flex;
+  gap: 8px;
+}
+
+.cookiesBotoes button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgb(245 242 237 / 0.38);
+  border-radius: 0;
+  background: transparent;
+  color: #f5f2ed;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cookiesBotoes button[data-tipo="aceitar"] {
+  background: rgb(245 242 237 / 0.94);
+  border-color: rgb(245 242 237 / 0.94);
+  color: rgb(var(--cbm-base));
+}
+
+.cookies[data-atual] .cookiesBotoes button {
+  font-family: "Panchang", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina *,
+  .pagina *::before {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* No celular a barra fixa fica numa linha só de botões (o grupo já tem
+   aria-label; o rótulo visível é redundante ali). */
+@media (max-width: 520px) {
+  .escolhaRotulo {
+    display: none;
+  }
+  .topoInner {
+    padding-block: 10px;
+  }
+}
