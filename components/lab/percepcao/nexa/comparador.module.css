@@ -1,0 +1,121 @@
+/*
+ * Comparador de arrastar da Nexa (só no celular; ver NexaComparador.tsx).
+ * Cores e tipo da seção 04 (a2.module.css): rótulos em Satoshi caixa alta,
+ * fio de 1px, sinal vermelho só na alça.
+ */
+.comparador {
+  position: relative;
+}
+
+.legendas {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pc-soft, #aaa6a0);
+}
+
+.legendas b {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--pc-warm, #ebe6de);
+}
+
+.janela {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0d;
+  outline: 1px solid var(--pc-fio, rgb(245 242 237 / 0.12));
+  outline-offset: -1px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.camada {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A convencional fica por cima e aparece à direita do divisor. */
+.direita {
+  clip-path: inset(0 0 0 var(--pos, 50%));
+}
+
+.pagina {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  transform-origin: top left;
+  transform: scale(var(--escala, 0.4));
+  pointer-events: none;
+}
+
+/* As duas páginas são escritas a 1280px fixos (a paridade das molduras do
+   computador). Aqui as DUAS passam a 960px, juntas: a paridade continua, e
+   o hero centralizado da convencional centra na janela em vez de sair pela
+   direita. */
+.pagina > * {
+  width: 100%;
+}
+
+.divisor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.alca {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: rgb(var(--cbm-red));
+}
+
+.alca svg {
+  width: 20px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* O controle de verdade: fora da vista, mas no foco do teclado a alça
+   mostra o anel. */
+.controle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.comparador:has(.controle:focus-visible) .alca {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

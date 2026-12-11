@@ -7,6 +7,7 @@ import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { NexaQuadro } from "../nexa/NexaQuadro";
 import { NexaConvencional } from "../nexa/NexaConvencional";
 import { NexaEstrategico } from "../nexa/NexaEstrategico";
+import { NexaComparador } from "../nexa/NexaComparador";
 import { CONCLUSAO_LINHAS, COPY, DIFERENCAS, HEADLINE_LINHAS, NOTA_CONCEITUAL, VERSOES } from "../dados";
 import s from "./a2.module.css";
 
@@ -181,6 +182,25 @@ export function ArchitecturalContrast({
               <p className={s.painelResumo}>{v.resumo}</p>
             </article>
           ))}
+        </div>
+
+        {/* Abaixo de 768px (2026-12-11, tráfego pago): no lugar das duas telas
+            inteiras empilhadas, o hero das duas num comparador de arrastar,
+            com os dois resumos embaixo. As molduras acima somem por CSS. */}
+        <div className={s.celular}>
+          <NexaComparador
+            rotulos={{ convencional: VERSOES[0].rotulo, estrategico: VERSOES[1].rotulo }}
+          />
+          <dl className={s.resumos}>
+            {VERSOES.map((v) => (
+              <div key={v.id}>
+                <dt>
+                  <span className={s.resumoNumeral}>{v.index}</span> {v.rotulo}
+                </dt>
+                <dd>{v.resumo}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
