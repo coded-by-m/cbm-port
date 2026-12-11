@@ -7,6 +7,7 @@ import { AcoesLabR5 } from "@/components/lab/acoes/AcoesLabR5";
 import { AcoesLabR6 } from "@/components/lab/acoes/AcoesLabR6";
 import { AcoesLabR7 } from "@/components/lab/acoes/AcoesLabR7";
 import { AcoesLabR8 } from "@/components/lab/acoes/AcoesLabR8";
+import { AcoesLabR9 } from "@/components/lab/acoes/AcoesLabR9";
 
 export const metadata: Metadata = { title: "Laboratório · sistema de ações" };
 
@@ -15,7 +16,8 @@ export const metadata: Metadata = { title: "Laboratório · sistema de ações" 
  * landing `/criacao-de-sites`, com o triângulo da marca como princípio.
  * Herda o noindex de `app/lab/layout.tsx`. Nada daqui está na landing.
  *
- *   (padrão)    rodada 8, o Vira com detalhe e contraste
+ *   (padrão)    rodada 9, o que incomoda: letra, neon e vidro, um de cada vez
+ *   ?rodada=8   o Vira com detalhe e contraste (aplicado na landing)
  *   ?rodada=7   o canto vira a seta (do desenho dele)
  *   ?rodada=6   a seta vira a ponta inteira do botão (rejeitada)
  *   ?rodada=5   a 4 sem o slop: cada referência só com a regra dela
@@ -36,5 +38,6 @@ export default function AcoesLabPage({
   if (searchParams.rodada === "5") return <AcoesLabR5 />;
   if (searchParams.rodada === "6") return <AcoesLabR6 />;
   if (searchParams.rodada === "7") return <AcoesLabR7 />;
-  return <AcoesLabR8 />;
+  if (searchParams.rodada === "8") return <AcoesLabR8 />;
+  return <AcoesLabR9 />;
 }

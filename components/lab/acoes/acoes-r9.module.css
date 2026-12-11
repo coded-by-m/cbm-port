@@ -1,0 +1,259 @@
+/* /lab/acoes, rodada 9: o que incomoda. A prancha vem de
+   acoes-lab.module.css; os botões usam as classes de verdade da landing
+   (components/lp/acoes/acoes.module.css). Aqui ficam só as variações:
+   a letra, o neon e o vidro, uma de cada vez.
+
+   Os seletores começam em .raiz para ganhar da folha da landing sem depender
+   da ordem em que as duas carregam. Primária = .v[data-sobre]; secundária =
+   .v:not([data-sobre]). */
+
+.raiz {
+  --off: #f1eee8;
+  --vermelho: #fb3640;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── intro ── */
+
+.intro {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.introTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.introGrade {
+  display: grid;
+  gap: 12px 32px;
+}
+
+@media (min-width: 900px) {
+  .introGrade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.introGrade p {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.introGrade b {
+  color: var(--off);
+}
+
+/* ── cenas ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 12px;
+  padding: 28px 22px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.45), rgb(10 10 10 / 0.66)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+/* Na hero da landing as duas ações têm 56px (hero-cena.module.css). */
+.raiz .cena .v:not([data-sobre]) {
+  min-height: 56px;
+}
+
+/* ── 01 a letra ── */
+
+.raiz .v[data-sobre][data-letra="caixa"] {
+  font-size: var(--fs-14);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.raiz .v[data-sobre][data-letra="panchang"] {
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-12);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.raiz .v:not([data-sobre])[data-letra="frase"] {
+  font-size: var(--fs-16);
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+
+/* ── 02 neon ── */
+
+/* O tubo: um anel aceso no lugar do fio, com o brilho num invólucro (o
+   recorte do anel cortaria o próprio brilho). */
+.tubo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px rgb(255 96 104)) drop-shadow(0 0 4px rgb(251 54 64 / 0.85))
+    drop-shadow(0 0 10px rgb(251 54 64 / 0.5));
+  transition: filter 0.25s ease;
+}
+
+.tuboAnel {
+  position: absolute;
+  inset: 0;
+  background: #ffe4e6;
+  clip-path: polygon(
+    evenodd,
+    4px 4px,
+    calc(100% - var(--corte) - 1.66px) 4px,
+    calc(100% - 4px) calc(var(--corte) + 1.66px),
+    calc(100% - 4px) calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px 4px,
+    5.5px 5.5px,
+    calc(100% - var(--corte) - 2.28px) 5.5px,
+    calc(100% - 5.5px) calc(var(--corte) + 2.28px),
+    calc(100% - 5.5px) calc(100% - 5.5px),
+    5.5px calc(100% - 5.5px),
+    5.5px 5.5px
+  );
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: filter 0.25s ease;
+}
+
+.raiz .v[data-efeito^="neon"] {
+  --p-fio: transparent;
+}
+
+.raiz .v[data-efeito^="neon"]:hover .tubo,
+.raiz .v[data-efeito^="neon"]:focus-visible .tubo {
+  filter: drop-shadow(0 0 1px rgb(255 120 128)) drop-shadow(0 0 6px rgb(251 54 64 / 0.95))
+    drop-shadow(0 0 16px rgb(251 54 64 / 0.65));
+}
+
+/* N2: corpo grafite translúcido, o contorno inteiro é o tubo (anel de 0 a
+   2px; no corte, 2 − 2√2 = −0,83px) e o canto é vermelho aceso. */
+.raiz .v[data-efeito="neon-vazado"] {
+  --fill: rgb(10 10 10 / 0.55);
+  --p-canto: #ff4f58;
+  --p-fio-canto: transparent;
+}
+
+.raiz .v[data-efeito="neon-vazado"][data-sobre="claro"] {
+  --fill: #161616;
+}
+
+.raiz .v[data-efeito="neon-vazado"] .tuboAnel {
+  background: #ffd3d6;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    calc(100% - var(--corte)) 0,
+    100% var(--corte),
+    100% 100%,
+    0 100%,
+    0 0,
+    2px 2px,
+    calc(100% - var(--corte) - 0.83px) 2px,
+    calc(100% - 2px) calc(var(--corte) + 0.83px),
+    calc(100% - 2px) calc(100% - 2px),
+    2px calc(100% - 2px),
+    2px 2px
+  );
+}
+
+.raiz .v[data-efeito="neon-vazado"] .halo {
+  filter: drop-shadow(0 0 2px rgb(255 79 88 / 0.95)) drop-shadow(0 0 8px rgb(251 54 64 / 0.6));
+}
+
+.raiz .v[data-efeito="neon-vazado"]:hover .halo,
+.raiz .v[data-efeito="neon-vazado"]:focus-visible .halo {
+  filter: drop-shadow(0 0 3px rgb(255 100 108)) drop-shadow(0 0 12px rgb(251 54 64 / 0.8));
+}
+
+/* ── 03 vidro líquido ── */
+
+/* V1: o secundário vira vidro. Refração (Chromium) + desfoque + brilho na
+   borda; o preenchimento que corre no hover sai. */
+.raiz .v:not([data-sobre])[data-efeito="vidro-sec"] {
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.07);
+  -webkit-backdrop-filter: blur(4px) saturate(1.7);
+  backdrop-filter: url(#vidro-liquido) blur(3px) saturate(1.7) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 1px 0 0 rgb(255 255 255 / 0.2),
+    inset -1px 0 0 rgb(255 255 255 / 0.2),
+    0 10px 28px rgb(0 0 0 / 0.35);
+  transition: background-color 0.3s ease;
+}
+
+.raiz .v:not([data-sobre])[data-efeito="vidro-sec"]::before {
+  display: none;
+}
+
+.raiz .v:not([data-sobre])[data-efeito="vidro-sec"]:hover,
+.raiz .v:not([data-sobre])[data-efeito="vidro-sec"]:focus-visible {
+  color: var(--off);
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* V2: o principal vira vidro vermelho. */
+.raiz .v[data-sobre][data-efeito="vidro-prim"]::before {
+  background: rgb(212 31 44 / 0.58);
+  -webkit-backdrop-filter: blur(5px) saturate(1.8);
+  backdrop-filter: url(#vidro-liquido) blur(4px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tubo,
+  .halo {
+    transition: none;
+  }
+}

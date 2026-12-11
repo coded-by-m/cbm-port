@@ -69,7 +69,11 @@ export function AcoesLabR8() {
         <div className={s.topoInner}>
           <div>
             <p className={s.sobre}>
-              Laboratório · sistema de ações · rodada 8 ·{" "}
+              Laboratório · sistema de ações ·{" "}
+              <a className={r.rodada} href="/lab/acoes">
+                rodada 9
+              </a>{" "}
+              · rodada 8 ·{" "}
               {[7, 6, 5, 4, 3, 2, 1].map((n, i) => (
                 <span key={n}>
                   {i > 0 && " · "}
