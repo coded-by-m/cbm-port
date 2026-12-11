@@ -147,15 +147,15 @@
 .celular {
   margin: 0;
   background: rgb(var(--cbm-sunken));
-  box-shadow:
-    0 0 0 1px rgb(var(--cbm-gray-700) / 0.7),
-    0 36px 72px -28px rgb(0 0 0 / 0.9);
+  /* Reto e fechado, como o design system (border-radius 0, "angular, faz
+     parte da linguagem"): a imagem encosta num fio de 1 px, sem folga de
+     moldura e sem canto arredondado. */
+  border: 1px solid rgb(var(--cbm-gray-700));
+  border-radius: 0;
 }
 
 .computador {
   height: 100%;
-  padding: 5px;
-  border-radius: 10px;
 }
 
 /* Fechada, a janela mostra uma fatia do MEIO da primeira tela (o topo de
@@ -167,7 +167,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
-  border-radius: 6px;
   filter: grayscale(1) brightness(0.7);
   transition:
     filter 0.5s ease,
@@ -194,8 +193,8 @@
   bottom: 0;
   right: 2.5%;
   width: clamp(84px, 17%, 132px);
-  padding: 4px;
-  border-radius: 16px;
+  /* Separa o celular da tela do computador que ele cobre. */
+  box-shadow: 0 0 0 4px rgb(var(--cbm-base));
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -216,7 +215,6 @@
   aspect-ratio: 390 / 844;
   object-fit: cover;
   object-position: top center;
-  border-radius: 12px;
 }
 
 /* ── celular: acordeão em coluna, altura livre ────────────────────────── */
