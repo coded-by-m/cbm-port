@@ -14,10 +14,10 @@ import r from "./acoes-r3.module.css";
  * batam com a marca e sejam premium. As rodadas 1 e 2 continuam em
  * ?rodada=1 e ?rodada=2.
  *
- * Diagnóstico medido: grafite sobre o vermelho dá 5,24:1 e off-white sobre
- * o vermelho dá 3,18:1. Trocar a cor do texto piora; o que falta é corpo de
- * letra e forma de palavra (12px em caixa alta espaçada). Toda direção daqui
- * usa o mesmo rótulo: Satoshi 700, 16px, em frase.
+ * Diagnóstico medido: 12px em caixa alta espaçada tira a forma da palavra,
+ * e o grafite sobre o vermelho lê mal (5,24:1 no WCAG 2, mas Lc 41 no APCA).
+ * Toda direção usa Satoshi 700 em frase; o texto sobre o vermelho tem três
+ * saídas na barra do topo (SOBRE_VERMELHO).
  *
  * Cada direção tem uma animação só, tirada do triângulo:
  *   Chapa     o triângulo gira 120° no hover e cai no mesmo desenho
@@ -28,48 +28,60 @@ import r from "./acoes-r3.module.css";
  */
 
 type Direcao = "chapa" | "passagem" | "ponta" | "acende";
+type Vermelho = "grafite" | "branco" | "profundo";
+
+/**
+ * Texto sobre o vermelho, medido de duas formas: WCAG 2 (razão de contraste,
+ * a do AA) e APCA (Lc, a medida perceptual do rascunho do WCAG 3). A WCAG 2
+ * superestima texto escuro sobre cor saturada de luminância média, e é
+ * exatamente o caso do grafite sobre o #fb3640.
+ */
+const SOBRE_VERMELHO: Record<Vermelho, { nome: string; parado: string; hover: string }> = {
+  grafite: { nome: "Grafite 16px", parado: "5,24:1 · Lc 41", hover: "5,87:1 · Lc 45" },
+  branco: { nome: "Branco 19px", parado: "3,68:1 · Lc 68", hover: "4,45:1 · Lc 75" },
+  profundo: { nome: "Vermelho fundo", parado: "5,21:1 · Lc 79", hover: "5,76:1 · Lc 82" },
+};
+const CHAPA_CLARA = "16,7:1 · Lc 96";
 type Estado = "hover" | "press" | "foco";
 
-const DIRECOES: { id: Direcao; letra: string; nome: string; nota: string; repouso: string; hover: string }[] = [
+const DIRECOES: { id: Direcao; letra: string; nome: string; nota: string }[] = [
   {
     id: "chapa",
     letra: "1",
     nome: "Chapa",
     nota: "Chapa off-white com texto grafite: o contraste mais alto possível. O vermelho fica no triângulo, que no hover gira 120° em torno do centro e cai no mesmo desenho, porque o equilátero é simétrico (no meio do giro ele passa um instante por ◂). No cartão claro a chapa inverte para grafite.",
-    repouso: "16,7:1",
-    hover: "16,7:1",
   },
   {
     id: "passagem",
     letra: "2",
     nome: "Passagem",
     nota: "O vermelho continua sendo o botão, com o texto grafite a 16px. No hover o triângulo sai pela direita e entra de novo pela esquerda: uma passagem, uma vez por hover. O rótulo não se mexe.",
-    repouso: "5,24:1",
-    hover: "5,87:1",
   },
   {
     id: "ponta",
     letra: "3",
     nome: "Ponta viva",
     nota: "A ponta do botão é o equilátero da marca. No hover ela avança 8px, como quem aponta, e o corpo fica parado embaixo do cursor. Sem seta: a forma é a seta.",
-    repouso: "5,24:1",
-    hover: "5,87:1",
   },
   {
     id: "acende",
     letra: "4",
     nome: "Acende",
     nota: "Parado, vermelho. No hover um triângulo atravessa o botão da esquerda para a direita, com a ponta na frente, e deixa uma chapa clara atrás. O texto troca de cor exatamente na borda inclinada, porque são duas camadas recortadas pelo mesmo equilátero.",
-    repouso: "5,24:1",
-    hover: "16,7:1",
   },
 ];
 
 export function AcoesLabR3() {
   const [caixa, setCaixa] = useState<"frase" | "alta">("frase");
+  const [vermelho, setVermelho] = useState<Vermelho>("profundo");
+  const sv = SOBRE_VERMELHO[vermelho];
+  const contraste = (d: Direcao) =>
+    d === "chapa"
+      ? { parado: CHAPA_CLARA, hover: CHAPA_CLARA }
+      : { parado: sv.parado, hover: d === "acende" ? CHAPA_CLARA : sv.hover };
 
   return (
-    <div className={`${s.pagina} ${r.raiz}`} data-caixa={caixa}>
+    <div className={`${s.pagina} ${r.raiz}`} data-caixa={caixa} data-vermelho={vermelho}>
       <header className={s.topo}>
         <div className={s.topoInner}>
           <div>
@@ -84,6 +96,20 @@ export function AcoesLabR3() {
               </a>
             </p>
             <h1 className={s.titulo}>Botões, do zero</h1>
+          </div>
+          <div className={s.escolha} role="radiogroup" aria-label="Texto sobre o vermelho">
+            <span className={s.escolhaRotulo}>Sobre o vermelho</span>
+            {(Object.keys(SOBRE_VERMELHO) as Vermelho[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={vermelho === id}
+                className={s.escolhaBotao}
+                onClick={() => setVermelho(id)}>
+                {SOBRE_VERMELHO[id].nome}
+              </button>
+            ))}
           </div>
           <div className={s.escolha} role="radiogroup" aria-label="Caixa do texto dos botões">
             <span className={s.escolhaRotulo}>Rótulo</span>
@@ -112,18 +138,21 @@ export function AcoesLabR3() {
           <h2 className={r.diagTitulo}>Por que é difícil ler hoje</h2>
           <div className={r.diagGrade}>
             <p>
-              <b>O tamanho e a caixa, não a cor.</b> Em 12px, caixa alta e 0,14em de espaçamento, a palavra vira
+              <b>O tamanho e a caixa.</b> Em 12px, caixa alta e 0,14em de espaçamento, a palavra vira
               uma fileira de letras da mesma altura. O olho reconhece palavra pela silhueta das minúsculas (o que
               sobe e o que desce), e a caixa alta tira isso.
             </p>
             <p>
-              <b>Trocar a cor do texto piora.</b> Grafite sobre o vermelho dá <b>5,24:1</b> (passa no AA, mas o
-              vermelho saturado vibra contra o preto em letra miúda). Off-white sobre o vermelho dá <b>3,18:1</b>:
-              reprova para texto desse tamanho.
+              <b>E a cor também.</b> Grafite sobre o vermelho dá <b>5,24:1</b> na conta do WCAG 2, que aprova. Mas
+              essa conta superestima texto escuro sobre cor saturada de luminância média. No APCA, a medida
+              perceptual do rascunho do WCAG 3, o mesmo par dá <b>Lc 41</b>, quando 16px em negrito pede perto de
+              60. O branco dá <b>Lc 68</b>. O olho estava certo: grafite sobre esse vermelho lê mal.
             </p>
             <p>
-              <b>O que muda em todas as direções:</b> rótulo em Satoshi 700, 16px, em frase. A barra do topo
-              volta para os 12px em caixa alta, para comparar.
+              <b>Três saídas, na barra do topo:</b> grafite (como está, para comparar); branco a 19px, que mantém o
+              vermelho da marca e passa no AA como texto grande; ou um vermelho mais fundo só para o botão
+              (#D41F2C) com branco a 16px, que passa nas duas medidas. O vermelho da marca continua no triângulo e
+              nos detalhes.
             </p>
           </div>
         </section>
@@ -176,7 +205,8 @@ export function AcoesLabR3() {
               <Opcao key={d.id} letra={d.letra} nome={d.nome} nota={d.nota} recomendada={d.id === "acende"}>
                 <div className={r.sistema}>
                   <p className={r.contraste}>
-                    Contraste do rótulo: <b>{d.repouso}</b> parado · <b>{d.hover}</b> no hover
+                    Contraste do rótulo: <b>{contraste(d.id).parado}</b> parado · <b>{contraste(d.id).hover}</b> no
+                    hover
                   </p>
                   <p className={r.onde}>Na hero</p>
                   <div className={r.cena}>

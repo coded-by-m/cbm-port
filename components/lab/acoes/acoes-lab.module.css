@@ -735,6 +735,11 @@
 /* No celular a barra fixa fica numa linha só de botões (o grupo já tem
    aria-label; o rótulo visível é redundante ali). */
 @media (max-width: 520px) {
+  /* Com duas escolhas a barra passa de um quarto da tela: no celular ela
+     rola junto com a página. */
+  .topo {
+    position: static;
+  }
   .escolhaRotulo {
     display: none;
   }

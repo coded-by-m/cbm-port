@@ -12,8 +12,32 @@
   --vermelho-baixo: #ee303a;
   --tinta: #0e0e0e;
   --off: #f1eee8;
+  /* O vermelho do botão e o texto sobre ele mudam com a barra do topo; o
+     --vermelho da marca (triângulos, detalhes) não muda. */
+  --botao: var(--vermelho);
+  --botao-alto: var(--vermelho-alto);
+  --botao-baixo: var(--vermelho-baixo);
+  --botao-t: var(--tinta);
   /* Chegada confiante (ease-out exponencial); saída mais curta. */
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Branco a 19px sobre o vermelho da marca: 3,68:1 passa no AA como texto
+   grande (≥ 18,66px em negrito); Lc 68. O hover escurece, porque com texto
+   branco clarear tira contraste. */
+.raiz[data-vermelho="branco"] {
+  --botao-alto: #e52a35;
+  --botao-baixo: #d92330;
+  --botao-t: #ffffff;
+}
+
+/* Vermelho fundo só no botão: branco a 16px dá 5,21:1 e Lc 79. O botão
+   contra o fundo da página fica em 3,8:1 (limite de componente: 3:1). */
+.raiz[data-vermelho="profundo"] {
+  --botao: #d41f2c;
+  --botao-alto: #c81b28;
+  --botao-baixo: #bf1824;
+  --botao-t: #ffffff;
 }
 
 .rodada {
@@ -112,8 +136,8 @@
 }
 
 .amostra[data-chapa="vermelha"] {
-  background: var(--vermelho);
-  color: var(--tinta);
+  background: var(--botao);
+  color: var(--botao-t);
 }
 
 .amostra[data-chapa="clara"] {
@@ -342,18 +366,18 @@
 /* 2 · PASSAGEM ───────────────────────────────────────────────────────── */
 
 .passagem[data-nivel="pri"] {
-  background: var(--vermelho);
-  color: var(--tinta);
+  background: var(--botao);
+  color: var(--botao-t);
 }
 
 .passagem[data-nivel="pri"]:hover,
 .passagem[data-nivel="pri"][data-estado="hover"] {
-  background: var(--vermelho-alto);
+  background: var(--botao-alto);
 }
 
 .passagem[data-nivel="pri"]:active,
 .passagem[data-nivel="pri"][data-estado="press"] {
-  background: var(--vermelho-baixo);
+  background: var(--botao-baixo);
 }
 
 .passagem[data-nivel="sec"] {
@@ -430,7 +454,7 @@
 }
 
 .ponta[data-nivel="pri"] {
-  color: var(--tinta);
+  color: var(--botao-t);
   padding-right: calc(18px + var(--ponta));
 }
 
@@ -439,7 +463,7 @@
   position: absolute;
   inset: 0 -10px 0 0;
   z-index: -1;
-  background: var(--vermelho);
+  background: var(--botao);
   clip-path: polygon(
     0 0,
     calc(100% - 10px - var(--ponta)) 0,
@@ -455,7 +479,7 @@
 .ponta[data-nivel="pri"]:hover::before,
 .ponta[data-nivel="pri"]:focus-visible::before,
 .ponta[data-nivel="pri"][data-estado="hover"]::before {
-  background: var(--vermelho-alto);
+  background: var(--botao-alto);
   clip-path: polygon(
     0 0,
     calc(100% - 2px - var(--ponta)) 0,
@@ -470,7 +494,7 @@
 
 .ponta[data-nivel="pri"]:active::before,
 .ponta[data-nivel="pri"][data-estado="press"]::before {
-  background: var(--vermelho-baixo);
+  background: var(--botao-baixo);
 }
 
 /* Secundária: o mesmo contorno em traço. O corpo tem borda em três lados;
@@ -605,8 +629,17 @@
 }
 
 .acende[data-nivel="pri"] .base {
-  background: var(--vermelho);
-  color: var(--tinta);
+  background: var(--botao);
+  color: var(--botao-t);
+}
+
+/* Branco sobre o vermelho da marca só passa como texto grande: 19px nos
+   botões vermelhos (nas duas camadas do Acende, para o texto não mudar de
+   lugar quando acende). */
+[data-caixa="frase"][data-vermelho="branco"] .passagem[data-nivel="pri"] .rot,
+[data-caixa="frase"][data-vermelho="branco"] .ponta[data-nivel="pri"] .rot,
+[data-caixa="frase"][data-vermelho="branco"] .acende[data-nivel="pri"] .rot {
+  font-size: 19px;
 }
 
 .acende[data-nivel="pri"] .capa {
