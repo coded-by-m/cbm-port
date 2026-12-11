@@ -66,7 +66,7 @@ export function AcaoWhatsApp({
   busca?: string | null;
   /** `data-cm-cta` e `data-cm-id`: onde o clique aconteceu. */
   id: string;
-  /** Posição no layout para a medição (`header`, `hero`, `sticky-bar`…). O padrão é `section`. */
+  /** Posição no layout para a medição (`header`, `hero`, `sticky_mobile`, `antes_depois`, `investimento_*`, `cta_final`…). O padrão é `section`. */
   lugar?: string;
   /** Escreve "WhatsApp" ao lado da seta, onde o glifo sozinho não basta. */
   canal?: boolean;

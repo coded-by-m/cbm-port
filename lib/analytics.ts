@@ -15,9 +15,24 @@ export const META_PIXEL_ID =
 /**
  * Google Ads. Sem valor padrão: enquanto a conta não fornecer o ID e o rótulo
  * da conversão, nada é enviado e o site funciona igual.
+ *
+ * `GOOGLE_ADS_CONVERSION` é o `send_to` inteiro da conversão do clique no
+ * WhatsApp, "AW-XXXXXXXXX/ROTULO". Dá para colar aqui ou definir
+ * `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION` na Vercel; o par antigo
+ * (`NEXT_PUBLIC_GOOGLE_ADS_ID` + `_WA_LABEL`) continua valendo.
+ *
+ * TODO(Matheus): preencher com o "AW-XXXXXXXXX/ROTULO" da conversão
+ * "Clique no WhatsApp" quando a conta do Google Ads criar a ação.
  */
-export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined;
-export const GOOGLE_ADS_WA_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL || undefined;
+const ADS_CONVERSION_FIXA = "";
+const ADS_ID_ENV = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined;
+const ADS_WA_LABEL_ENV = process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL || undefined;
+export const GOOGLE_ADS_CONVERSION: string | undefined =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION ||
+  ADS_CONVERSION_FIXA ||
+  (ADS_ID_ENV && ADS_WA_LABEL_ENV ? `${ADS_ID_ENV}/${ADS_WA_LABEL_ENV}` : undefined);
+/** O ID da conta ("AW-…"), para carregar a tag junto com o GA4. */
+export const GOOGLE_ADS_ID = GOOGLE_ADS_CONVERSION?.split("/")[0] || ADS_ID_ENV;
 /** Rótulo da conversão "formulário recebido" (lead confirmado pelo servidor). */
 export const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || undefined;
 
@@ -360,9 +375,9 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
       // recebe `Contact`, não `Lead`. Lead, proposta e contrato são
       // registrados fora do site (docs/lp/criacao-de-sites.md, "Medição").
       window.fbq?.("track", "Contact", { content_name: location });
-      if (GOOGLE_ADS_ID && GOOGLE_ADS_WA_LABEL) {
+      if (GOOGLE_ADS_CONVERSION) {
         window.gtag?.("event", "conversion", {
-          send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_WA_LABEL}`,
+          send_to: GOOGLE_ADS_CONVERSION,
           transport_type: "beacon",
         });
       }

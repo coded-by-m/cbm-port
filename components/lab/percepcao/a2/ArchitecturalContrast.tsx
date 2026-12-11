@@ -209,7 +209,7 @@ export function ArchitecturalContrast({
           <div className={s.acao} data-sobe>
             {/* Primária do sistema de ações: abre o WhatsApp com a mensagem de
                 quem já tem site e quer melhorar (WA_LANDING.redesign). */}
-            <AcaoWhatsApp id="lp-percepcao" mensagem="redesign" servico="redesign">
+            <AcaoWhatsApp id="lp-percepcao" lugar="antes_depois" mensagem="redesign" servico="redesign">
               {COPY.cta}
             </AcaoWhatsApp>
             <p className={s.nota}>{NOTA_CONCEITUAL}</p>

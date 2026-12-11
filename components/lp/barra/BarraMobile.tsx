@@ -118,7 +118,7 @@ export function BarraMobile({
 
   return (
     <div ref={barra} className={s.barra} data-visivel={visivel || undefined} aria-hidden={!visivel} data-barra-mobile="">
-      <AcaoWhatsApp id={id} lugar="sticky-bar" canal busca={busca} className={s.botao}>
+      <AcaoWhatsApp id={id} lugar="sticky_mobile" canal busca={busca} className={s.botao}>
         {children}
       </AcaoWhatsApp>
     </div>

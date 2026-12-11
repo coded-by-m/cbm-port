@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { waLink } from "@/lib/contact";
-import { messageWithCampaign, readCampaign } from "@/lib/campaign";
+import { cameFromGoogle, messageWithCampaign, readCampaign } from "@/lib/campaign";
 import { FillButton } from "@/components/ui/FillButton";
 
 /**
@@ -18,8 +18,8 @@ export function useCampaignHref(message: string, busca?: string | null) {
   useEffect(() => {
     /* `busca`: a query de OUTRA página quando a campanha veio de lá (o case
        aberto a partir da landing guarda a da landing). Sem ela, a desta. */
-    const campaign = readCampaign(busca ?? window.location.search);
-    setHref(waLink(messageWithCampaign(message, campaign)));
+    const search = busca ?? window.location.search;
+    setHref(waLink(messageWithCampaign(message, readCampaign(search), cameFromGoogle(search))));
   }, [message, busca]);
 
   return href;

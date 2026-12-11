@@ -30,11 +30,27 @@ export function readCampaign(search: string): string | null {
 }
 
 /**
+ * A pessoa veio do Google Ads: tem `gclid` (o clique pago) ou
+ * `utm_source=google` na URL.
+ */
+export function cameFromGoogle(search: string): boolean {
+  if (!search) return false;
+  const p = new URLSearchParams(search);
+  return p.has("gclid") || p.get("utm_source")?.toLowerCase() === "google";
+}
+
+/**
  * Monta a mensagem do WhatsApp com a origem anexada.
  *
  * Sem campanha na URL, devolve a mensagem limpa — quem chegou por indicação
  * não precisa ver um código sem sentido no primeiro contato.
+ *
+ * Vindo do Google Ads (2026-12-11, preparação do tráfego pago), a mensagem
+ * diz isso em português, " (vim pelo Google)", no lugar do código da
+ * campanha: a conversa já começa sabendo de onde a pessoa veio, e a campanha
+ * exata o próprio Google Ads atribui pelo `gclid`.
  */
-export function messageWithCampaign(base: string, campaign: string | null) {
+export function messageWithCampaign(base: string, campaign: string | null, google = false) {
+  if (google) return `${base} (vim pelo Google)`;
   return campaign ? `${base} (origem: ${campaign})` : base;
 }

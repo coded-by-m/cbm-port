@@ -340,7 +340,7 @@ export function FinalStatementV3({
                 data-cm-role="whatsapp"
                 data-cm-id="lp-final"
                 data-cm-cta="lp-final"
-                data-cm-place="closing"
+                data-cm-place="cta_final"
                 data-cm-label={CONVERSA.cta}
               >
                 <span className={s.blocoCanal}>
