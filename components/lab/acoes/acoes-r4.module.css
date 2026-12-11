@@ -1,0 +1,819 @@
+/* /lab/acoes, rodada 4: botões com matéria. A prancha (cartões, grades,
+   topo) vem de acoes-lab.module.css; aqui, as quatro matérias.
+
+   Contraste do rótulo (WCAG 2 · APCA), sempre no pior ponto:
+     branco / #d8222f, alto da tecla ........... 5,01:1 · Lc 78
+     branco / #c71b28, meio da tecla ........... 5,81:1 · Lc 82
+     branco / vidro com 18% de luz vermelha .... 14,97:1 · Lc 104
+     grafite / #d6d0c6, pé da porcelana ........ 12,59:1 · Lc 79
+     grafite / #f1eee8, meio da porcelana ...... 16,67:1 · Lc 96 */
+
+.raiz {
+  --vermelho: #fb3640;
+  --tinta: #0e0e0e;
+  --off: #f1eee8;
+  /* A face da tecla: o vermelho fundo da rodada 3 (#d41f2c) virou
+     gradiente. O alto não passa de #d8222f, senão o branco cai abaixo de 5:1. */
+  --tecla-alto: #d8222f;
+  --tecla-pe: #b51522;
+  --porc: linear-gradient(180deg, #ffffff 0%, var(--off) 52%, #d6d0c6 100%);
+  --obsid: linear-gradient(180deg, #2c2b2a 0%, #161616 55%, #0b0b0b 100%);
+  /* Chegada confiante (ease-out exponencial). */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── de onde vem ── */
+
+.refs {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.refsTitulo {
+  margin: 0 0 8px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.refsLead {
+  max-width: 68ch;
+  margin: 0 0 18px;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.refsLista {
+  display: grid;
+  gap: 18px 28px;
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .refsLista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .refsLista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ref {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.ref dt {
+  font-weight: 700;
+}
+
+.ref dd {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.ref .refFora {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+/* ── 01 matérias ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contraste {
+  margin: 0 0 6px;
+  color: rgb(241 238 232 / 0.62);
+  font-size: var(--fs-13, 13px);
+}
+
+.contraste b {
+  color: #f1eee8;
+  font-variant-numeric: tabular-nums;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel,
+.escuro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 28px 22px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.74)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+.escuro {
+  background: #0e0e0e;
+  border: 1px solid rgb(241 238 232 / 0.1);
+}
+
+/* ── o botão: o que é comum às quatro ── */
+
+/* 4px é o canto de controle (Andercore): o mínimo para a peça ler como
+   objeto. A página continua reta; o botão é a única coisa com canto. */
+.b {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+.b[data-sobre="escuro"] {
+  --foco: var(--off);
+}
+
+.b[data-sobre="claro"] {
+  --foco: #0a0a0a;
+}
+
+.b:focus-visible,
+.b[data-estado="foco"] {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  text-wrap: balance;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg,
+.led svg {
+  display: block;
+}
+
+/* O secundário é igual nas quatro matérias até onde dá: vidro (Raycast,
+   Planes) com anel que acende. Muda só o que a matéria pede. */
+.b[data-nivel="sec"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.1));
+  color: var(--off);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 0 0 1px rgb(255 255 255 / 0.25),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.b[data-nivel="sec"]:hover,
+.b[data-nivel="sec"]:focus-visible,
+.b[data-nivel="sec"][data-estado="hover"],
+.b[data-nivel="sec"][data-estado="foco"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 0 0 1px rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2);
+}
+
+.b[data-nivel="sec"]:active,
+.b[data-nivel="sec"][data-estado="press"] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.3),
+    0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.b[data-nivel="sec"] .tri {
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.b[data-nivel="sec"]:hover .tri,
+.b[data-nivel="sec"]:focus-visible .tri,
+.b[data-nivel="sec"][data-estado="hover"] .tri,
+.b[data-nivel="sec"][data-estado="foco"] .tri {
+  opacity: 1;
+}
+
+/* 1 · TECLA ──────────────────────────────────────────────────────────── */
+
+/* A tecla iluminada da Raycast, em vermelho: anel escuro que descola a peça
+   da foto, um fio de luz em cima, sombra no pé (a espessura da tecla) e a
+   luz caindo colada embaixo dela. */
+.tecla[data-nivel="pri"] {
+  padding-right: 12px;
+  background: linear-gradient(180deg, var(--tecla-alto), var(--tecla-pe));
+  color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 10px 26px -12px rgb(251 54 64 / 0.7);
+}
+
+.tecla[data-nivel="pri"]:hover,
+.tecla[data-nivel="pri"]:focus-visible,
+.tecla[data-nivel="pri"][data-estado="hover"],
+.tecla[data-nivel="pri"][data-estado="foco"] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 14px 34px -10px rgb(251 54 64 / 0.9);
+}
+
+/* Pressionada: desce 1px, a luz de cima vira sombra e o brilho embaixo
+   encolhe. Mais escura, então o contraste só sobe. */
+.tecla[data-nivel="pri"]:active,
+.tecla[data-nivel="pri"][data-estado="press"] {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #c41b28, #ad1320);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 2px 5px rgb(70 0 8 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08),
+    0 6px 14px -10px rgb(251 54 64 / 0.6);
+}
+
+.tecla[data-nivel="pri"][data-sobre="claro"] {
+  box-shadow:
+    0 0 0 1px rgb(10 10 10 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 10px 22px -12px rgb(110 8 18 / 0.6);
+}
+
+.tecla[data-nivel="pri"][data-sobre="claro"]:hover,
+.tecla[data-nivel="pri"][data-sobre="claro"]:focus-visible {
+  box-shadow:
+    0 0 0 1px rgb(10 10 10 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 14px 28px -12px rgb(110 8 18 / 0.75);
+}
+
+/* O LED: uma janela funda na tecla (sombra por dentro, fio de luz na borda
+   de baixo) com o triângulo dentro. Em espera, aceso de leve; no hover,
+   aceso inteiro, com o halo do LED. */
+.led {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background-color: rgb(30 0 4 / 0.6);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.6),
+    inset 0 0 0 rgb(255 59 69 / 0),
+    0 1px 0 rgb(255 255 255 / 0.16);
+  color: #74202a;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.5s var(--curva);
+}
+
+.led svg {
+  transform: translateX(1px);
+  transition:
+    color 0.16s ease,
+    filter 0.5s var(--curva);
+}
+
+/* Aceso: o triângulo quase branco no miolo (como um LED de verdade) com o
+   halo vermelho, e a janela pega um pouco da luz. */
+.tecla:hover .led,
+.tecla:focus-visible .led,
+.tecla[data-estado="hover"] .led,
+.tecla[data-estado="press"] .led,
+.tecla[data-estado="foco"] .led {
+  background-color: rgb(60 2 8 / 0.6);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.6),
+    inset 0 0 14px rgb(255 59 69 / 0.5),
+    0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.tecla:hover .led svg,
+.tecla:focus-visible .led svg,
+.tecla[data-estado="hover"] .led svg,
+.tecla[data-estado="press"] .led svg,
+.tecla[data-estado="foco"] .led svg {
+  color: #ffb3b6;
+  filter: drop-shadow(0 0 2px rgb(255 90 98)) drop-shadow(0 0 7px rgb(255 59 69)) drop-shadow(0 0 14px rgb(255 59 69 / 0.7));
+}
+
+/* 2 · FEIXE ──────────────────────────────────────────────────────────── */
+
+/* Vidro escuro (os painéis da Raycast) com a borda vermelha acesa. A luz
+   de abertura da Andercore vira a seta: uma cunha ▸ de luz vermelha que
+   converge na ponta do triângulo, com um ponto quente ali. */
+.feixe {
+  overflow: hidden;
+}
+
+.feixe[data-nivel="pri"] {
+  padding-right: 18px;
+  background: linear-gradient(137deg, #221f20 5%, #131213 76%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 0 1px rgb(251 54 64 / 0.55),
+    0 10px 26px -12px rgb(251 54 64 / 0.6);
+}
+
+.feixe[data-nivel="pri"]:hover,
+.feixe[data-nivel="pri"]:focus-visible,
+.feixe[data-nivel="pri"][data-estado="hover"],
+.feixe[data-nivel="pri"][data-estado="foco"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 0 1px rgb(251 54 64 / 0.85),
+    0 14px 32px -10px rgb(251 54 64 / 0.8);
+}
+
+.feixe[data-nivel="pri"]:active,
+.feixe[data-nivel="pri"][data-estado="press"] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.5),
+    0 0 0 1px rgb(251 54 64 / 0.7),
+    0 6px 14px -10px rgb(251 54 64 / 0.6);
+}
+
+.feixe[data-nivel="pri"][data-sobre="claro"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 0 1px rgb(212 31 44 / 0.75),
+    0 10px 24px -12px rgb(0 0 0 / 0.55);
+}
+
+.feixe[data-nivel="pri"][data-sobre="claro"]:hover,
+.feixe[data-nivel="pri"][data-sobre="claro"]:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 0 1px #d41f2c,
+    0 14px 28px -12px rgb(0 0 0 / 0.65);
+}
+
+/* A luz desfocada inteira (o desfoque tem que vir antes do recorte, então
+   ele fica nesta camada e o recorte nos pseudo-elementos). */
+.luz {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(7px);
+  background: radial-gradient(22px 22px at calc(100% - 20px) 50%, rgb(255 96 104 / 0.9), transparent 100%);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+/* A cunha: base mais alta que o botão (sai pelos cantos), ponta logo depois
+   do triângulo, fraca à esquerda, onde está o texto. Parada, ela tem 45% do
+   tamanho; no hover abre até o tamanho inteiro por homotetia a partir da
+   ponta (a ponta fica, a base recua), como uma abertura de luz. A cor está
+   presa à caixa, não à cunha: abrir só revela mais do feixe. */
+.luz::before {
+  --s: 0.45;
+  --px: calc(100% - 12px);
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(251 54 64 / 0.12) 40%,
+    rgb(251 54 64 / 0.5) 78%,
+    rgb(255 110 116 / 0.95) 100%
+  );
+  clip-path: polygon(
+    calc(var(--px) * (1 - var(--s))) calc(50% - 50% * var(--s)),
+    calc(var(--px) * (1 - var(--s))) calc(50% + 50% * var(--s)),
+    var(--px) 50%
+  );
+  transition: clip-path 0.35s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.feixe:hover .luz::before,
+.feixe:focus-visible .luz::before,
+.feixe[data-estado="hover"] .luz::before,
+.feixe[data-estado="press"] .luz::before,
+.feixe[data-estado="foco"] .luz::before {
+  clip-path: polygon(0 0, 0 100%, var(--px) 50%);
+  transition: clip-path 0.7s var(--curva);
+}
+
+.feixe:hover .luz,
+.feixe:focus-visible .luz,
+.feixe[data-estado="hover"] .luz,
+.feixe[data-estado="press"] .luz,
+.feixe[data-estado="foco"] .luz {
+  opacity: 1;
+}
+
+/* No secundário a mesma cunha só existe no hover, em branco. */
+.feixe[data-nivel="sec"] {
+  padding-right: 18px;
+}
+
+.feixe[data-nivel="sec"] .luz {
+  background: radial-gradient(18px 18px at calc(100% - 20px) 50%, rgb(255 255 255 / 0.35), transparent 100%);
+  opacity: 0;
+}
+
+.feixe[data-nivel="sec"] .luz::before {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.22) 100%);
+}
+
+.feixe[data-nivel="sec"]:hover .luz,
+.feixe[data-nivel="sec"]:focus-visible .luz,
+.feixe[data-nivel="sec"][data-estado="hover"] .luz,
+.feixe[data-nivel="sec"][data-estado="foco"] .luz {
+  opacity: 1;
+}
+
+/* 3 · PORCELANA ──────────────────────────────────────────────────────── */
+
+/* A ação de metal claro da Planes, no off-white da marca: gradiente de
+   branco a #d6d0c6, fio de luz em cima, sombra no pé e uma luz vermelha
+   caindo embaixo (lá ela é azulada). */
+.porcelana {
+  overflow: hidden;
+}
+
+.porcelana[data-nivel="pri"] {
+  background: var(--porc);
+  color: var(--tinta);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 0 0 1px rgb(255 255 255 / 0.28),
+    0 12px 32px -12px rgb(251 54 64 / 0.65);
+}
+
+.porcelana[data-nivel="pri"] .tri {
+  color: var(--vermelho);
+}
+
+.porcelana[data-nivel="pri"]:hover,
+.porcelana[data-nivel="pri"]:focus-visible,
+.porcelana[data-nivel="pri"][data-estado="hover"],
+.porcelana[data-nivel="pri"][data-estado="foco"] {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 0 0 1px rgb(255 255 255 / 0.5),
+    0 16px 40px -12px rgb(251 54 64 / 0.85);
+}
+
+.porcelana[data-nivel="pri"]:active,
+.porcelana[data-nivel="pri"][data-estado="press"] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.18),
+    0 0 0 1px rgb(255 255 255 / 0.28),
+    0 6px 16px -10px rgb(251 54 64 / 0.6);
+}
+
+/* No cartão claro: obsidiana. A mesma peça em grafite, texto off-white
+   (12,4:1 no alto do gradiente), triângulo vermelho. */
+.porcelana[data-nivel="pri"][data-sobre="claro"] {
+  background: var(--obsid);
+  color: var(--off);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(0 0 0 / 0.5),
+    0 0 0 1px #0a0a0a,
+    0 12px 28px -14px rgb(0 0 0 / 0.6);
+}
+
+.porcelana[data-nivel="pri"][data-sobre="claro"]:hover,
+.porcelana[data-nivel="pri"][data-sobre="claro"]:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(0 0 0 / 0.5),
+    0 0 0 1px #0a0a0a,
+    0 16px 32px -14px rgb(0 0 0 / 0.7);
+}
+
+/* O brilho: uma faixa inclinada a 60° (o ângulo do equilátero) que
+   atravessa a face uma vez por entrada do cursor, por baixo do texto. Fica
+   presa ao metal; na saída volta sem animar. */
+.porcelana::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+      120deg,
+      transparent 44%,
+      rgb(255 255 255 / 0.95) 50%,
+      transparent 56%
+    )
+    100% 0 / 300% 100% no-repeat;
+  transition: none;
+}
+
+.porcelana[data-nivel="sec"]::after,
+.porcelana[data-sobre="claro"]::after {
+  background-image: linear-gradient(120deg, transparent 44%, rgb(255 255 255 / 0.22) 50%, transparent 56%);
+}
+
+.porcelana:hover::after,
+.porcelana:focus-visible::after {
+  background-position: 0% 0;
+  transition: background-position 1s cubic-bezier(0.3, 0.6, 0.25, 1);
+}
+
+/* 4 · VARREDURA ──────────────────────────────────────────────────────── */
+
+/* Três camadas com o mesmo miolo: a base (a Tecla), a brasa (só cor) e a
+   capa (a Porcelana). Capa e brasa são recortadas pelo mesmo ▸, que nasce
+   num ponto na borda esquerda e cresce por homotetia até 100×: a ponta
+   atravessa o botão na frente. A brasa é o mesmo ▸ alguns pixels à frente,
+   então aparece como um fio quente na frente da capa e some embaixo dela
+   quando a capa cobre tudo.
+
+   Vértices de um ▸ de lado 10 em relação ao centroide: (+5,774, 0) e
+   (−2,887, ±5). Vezes 100: a ponta chega a 577px. */
+.varredura {
+  --cx: 0px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.base,
+.capa {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 22px;
+}
+
+.capa,
+.brasa {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--cx) 50%, var(--cx) 50%, var(--cx) 50%);
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.varredura:hover .capa,
+.varredura:focus-visible .capa,
+.varredura:active .capa,
+.varredura[data-estado="hover"] .capa,
+.varredura[data-estado="press"] .capa,
+.varredura:hover .brasa,
+.varredura:focus-visible .brasa,
+.varredura:active .brasa,
+.varredura[data-estado="hover"] .brasa,
+.varredura[data-estado="press"] .brasa,
+.varredura[data-estado="foco"] .capa,
+.varredura[data-estado="foco"] .brasa {
+  clip-path: polygon(
+    calc(var(--cx) + 577px + var(--avanco, 0px)) 50%,
+    calc(var(--cx) - 289px + var(--avanco, 0px)) calc(50% - 500px),
+    calc(var(--cx) - 289px + var(--avanco, 0px)) calc(50% + 500px)
+  );
+  transition: clip-path 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* A brasa é o mesmo ▸ da capa, 7px à frente: um fio de largura constante
+   nos dois lados inclinados (3,5px na perpendicular). Quando a capa cobre o
+   botão, a brasa fica toda embaixo dela. */
+.brasa {
+  --avanco: 7px;
+  background: linear-gradient(90deg, #ff4a45, #ff7a52);
+}
+
+.varredura[data-nivel="pri"] {
+  background: linear-gradient(180deg, var(--tecla-alto), var(--tecla-pe));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 10px 26px -12px rgb(251 54 64 / 0.7);
+}
+
+.varredura[data-nivel="pri"]:hover,
+.varredura[data-nivel="pri"]:focus-visible,
+.varredura[data-nivel="pri"][data-estado="hover"],
+.varredura[data-nivel="pri"][data-estado="foco"] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 14px 34px -10px rgb(251 54 64 / 0.85);
+}
+
+.varredura[data-nivel="pri"]:active,
+.varredura[data-nivel="pri"][data-estado="press"] {
+  transform: translateY(1px);
+}
+
+.varredura[data-nivel="pri"][data-sobre="claro"] {
+  box-shadow:
+    0 0 0 1px rgb(10 10 10 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(70 0 8 / 0.35),
+    0 10px 22px -12px rgb(110 8 18 / 0.6);
+}
+
+.varredura[data-nivel="pri"] .base {
+  color: #ffffff;
+}
+
+.varredura[data-nivel="pri"] .capa {
+  background: var(--porc);
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: var(--tinta);
+}
+
+.varredura[data-nivel="pri"] .capa .tri {
+  color: var(--vermelho);
+}
+
+/* No cartão claro, o aceso é a obsidiana. */
+.varredura[data-nivel="pri"][data-sobre="claro"] .capa {
+  background: var(--obsid);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  color: var(--off);
+}
+
+/* Secundário: a mesma varredura, mas acende vidro claro, não porcelana. O
+   vermelho e a brasa ficam só na ação principal. */
+.varredura[data-nivel="sec"] .base,
+.varredura[data-nivel="sec"] .capa {
+  color: var(--off);
+}
+
+.varredura[data-nivel="sec"] .capa {
+  background: rgb(241 238 232 / 0.14);
+}
+
+/* ── 02 estados ── */
+
+.estados {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.estadosLinha {
+  display: grid;
+  gap: 14px 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .estadosLinha {
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.estadosNome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.letra {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.estadosBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+}
+
+/* Quatro estados em 2×2 quando cabem: com a largura destes botões, uma
+   fileira só quebraria em 3 + 1. */
+@media (min-width: 900px) {
+  .estadosBotoes {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+.estadoCasa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 8px 0;
+}
+
+.estadoCasa figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+}
+
+.estadoCasa .b {
+  pointer-events: none;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  /* A cunha muda sem abrir, o brilho sai: a luz muda, nada atravessa. */
+  .luz::before,
+  .feixe:hover .luz::before,
+  .feixe:focus-visible .luz::before {
+    transition: none;
+  }
+
+  .porcelana:hover::after,
+  .porcelana:focus-visible::after {
+    background-position: 100% 0;
+    transition: none;
+  }
+
+  /* O aceso continua existindo, mas chega por opacidade, sem o triângulo
+     crescendo. A brasa não aparece. */
+  .capa,
+  .varredura:hover .capa,
+  .varredura:focus-visible .capa,
+  .varredura:active .capa,
+  .varredura[data-estado="hover"] .capa,
+  .varredura[data-estado="press"] .capa,
+  .varredura[data-estado="foco"] .capa {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .varredura:hover .capa,
+  .varredura:focus-visible .capa,
+  .varredura:active .capa,
+  .varredura[data-estado="hover"] .capa,
+  .varredura[data-estado="press"] .capa,
+  .varredura[data-estado="foco"] .capa {
+    opacity: 1;
+  }
+
+  .brasa {
+    display: none;
+  }
+
+  .b:active,
+  .b[data-estado="press"] {
+    transform: none;
+  }
+}
