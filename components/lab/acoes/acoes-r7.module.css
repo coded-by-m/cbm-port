@@ -373,6 +373,33 @@
   background: var(--fill);
 }
 
+/* O vazado com o triângulo sólido (o pedido dele): só o corpo fica no fio. */
+.vazado.solida .seta {
+  background: var(--fill);
+}
+
+.vazado.solida .seta::before {
+  content: none;
+}
+
+/* "Só gira": o corpo não se enche nem escurece, e o texto não muda de cor.
+   Quem responde ao cursor é só o triângulo. */
+.vazado.fica:hover,
+.vazado.fica:focus-visible,
+.vazado.fica[data-quadro] {
+  --fill: var(--face);
+  color: var(--off);
+}
+
+.vazado.fica[data-sobre="claro"] {
+  color: #0a0a0a;
+}
+
+.vazado.fica:hover .corpo,
+.vazado.fica:focus-visible .corpo {
+  background: transparent;
+}
+
 /* ── o secundário da rodada 5 ── */
 
 .sec {
