@@ -17,7 +17,7 @@ import s from "./hero-cena.module.css";
  * na frente do piso, o nome do projeto; no canto, o contador; à direita, o
  * lugar em pé.
  *
- * A CENA é uma imagem só (`public/lab/hero/cena-*.webp`): a referência dele,
+ * A CENA é uma imagem só (`public/lab/hero/cena-*`, ver `CENA` abaixo): a referência dele,
  * limpa de todo o texto que vinha desenhado por cima e da marca do monitor,
  * com o celular renderizado à parte e pousado no piso. Tudo o que se lê aqui
  * é HTML. O passo a passo está em `scripts/hero-cena/`.
@@ -65,12 +65,40 @@ const TOTAL = dois(NA_TELA.length);
 const PARTES = HERO.headline.match(/^(Um site) (à altura do) (que você) (construiu\.)$/)?.slice(1) ?? [HERO.headline];
 
 const CENA = "/lab/hero/cena";
-/* No celular a cena é desenhada com 221vw, mas só 45% dela aparece: pedir
-   150vw faz o aparelho de densidade média baixar a de 1360 (55 KB) em vez
-   da de 2040 (113 KB), e o de densidade 3 a de 2040 em vez da de 2720. A
-   cena é luz e metal, sem letra: a diferença não se vê; as telas dos
-   aparelhos são imagens à parte e continuam na resolução cheia. */
-const CENA_SIZES = "(max-width: 599px) 150vw, (max-width: 1099px) 159vw, 100vw";
+/*
+ * A cena em <picture> (2026-12-11, preparação do tráfego pago), gerada por
+ * `scripts/hero-cena/variantes.py`:
+ *
+ *   · abaixo de 600px, o RECORTE do celular (`cena-m-*`): só o trecho que
+ *     aparece ali (45% da largura, 85% da altura). Antes o celular baixava a
+ *     cena inteira para mostrar menos da metade dela. O CSS pousa o recorte
+ *     exatamente nesse trecho do palco, então as telas continuam no lugar;
+ *   · do tablet para cima, a cena inteira em 828/1280/1920/2720.
+ *
+ * AVIF primeiro (cerca de 35% menor), WebP para quem não lê AVIF.
+ */
+const CENA_SM = "(max-width: 599px)";
+const cenaSet = (prefixo: string, larguras: number[], ext: "avif" | "webp") =>
+  larguras.map((w) => `${CENA}${prefixo}-${w}.${ext} ${w}w`).join(", ");
+const CENA_M = [828, 1233];
+const CENA_TODA = [828, 1280, 1920, 2720];
+/* No tablet a cena é desenhada com 159vw; no computador, no máximo a largura da janela. */
+const CENA_SIZES = "(max-width: 1099px) 159vw, 100vw";
+
+/**
+ * Espera a página terminar de carregar, mais 2,5 s, e o navegador folgar. A
+ * primeira troca é aos 5,2 s: sobra tempo, e as telas do segundo projeto não
+ * disputam banda com a primeira dobra nem num aparelho que carrega rápido.
+ */
+const depoisDaCarga = (fn: () => void) => {
+  const folga = () =>
+    setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(fn, { timeout: 2000 });
+      else fn();
+    }, 2500);
+  if (document.readyState === "complete") folga();
+  else window.addEventListener("load", folga, { once: true });
+};
 
 /**
  * As duas telas da cena. Larguras e proporções: as que `telas.py` imprime.
@@ -208,17 +236,23 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
     setPausado(pausadoRef.current);
   };
 
-  /* As telas seguintes já vêm a caminho: a cortina não espera a rede. */
+  /* As telas seguintes já vêm a caminho: a cortina não espera a rede. As do
+     segundo projeto só depois da carga da página — a primeira troca é aos
+     5,2 s, e antes disso elas disputariam a banda com a primeira dobra. */
   useEffect(() => {
     if (estatico) return;
     const prox = NA_TELA[(vez.atual + 1) % NA_TELA.length];
-    for (const a of [MONITOR, CELULAR]) {
-      const img = new Image();
-      img.sizes = a.sizes;
-      img.srcset = srcSet(prox, a);
-      img.src = arquivo(prox, a.nome);
-    }
-  }, [vez.atual, estatico]);
+    const buscar = () => {
+      for (const a of [MONITOR, CELULAR]) {
+        const img = new Image();
+        img.sizes = a.sizes;
+        img.srcset = srcSet(prox, a);
+        img.src = arquivo(prox, a.nome);
+      }
+    };
+    if (vez.anterior === null) depoisDaCarga(buscar);
+    else buscar();
+  }, [vez.atual, vez.anterior, estatico]);
 
   const p = NA_TELA[vez.atual];
   const antes = vez.anterior === null ? null : NA_TELA[vez.anterior];
@@ -294,18 +328,23 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
         {/* O palco tem sempre a proporção da cena (16:9): o que está dentro
             dele é posicionado em porcentagens da imagem. */}
         <div className={s.palco}>
-          <img
-            className={s.fundo}
-            src={`${CENA}-2040.webp`}
-            srcSet={`${CENA}-1360.webp 1360w, ${CENA}-2040.webp 2040w, ${CENA}-2720.webp 2720w`}
-            sizes={CENA_SIZES}
-            width={2720}
-            height={1530}
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-            draggable={false}
-          />
+          <picture>
+            <source media={CENA_SM} type="image/avif" srcSet={cenaSet("-m", CENA_M, "avif")} sizes="100vw" />
+            <source media={CENA_SM} type="image/webp" srcSet={cenaSet("-m", CENA_M, "webp")} sizes="100vw" />
+            <source type="image/avif" srcSet={cenaSet("", CENA_TODA, "avif")} sizes={CENA_SIZES} />
+            <img
+              className={s.fundo}
+              src={`${CENA}-1920.webp`}
+              srcSet={cenaSet("", CENA_TODA, "webp")}
+              sizes={CENA_SIZES}
+              width={2720}
+              height={1530}
+              alt=""
+              decoding="async"
+              fetchPriority="high"
+              draggable={false}
+            />
+          </picture>
 
           {/* O celular vem depois no HTML: ele passa na frente da quina do
               monitor (o recorte do monitor já vem furado ali). */}

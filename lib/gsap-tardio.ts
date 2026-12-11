@@ -19,6 +19,9 @@ type ScrollTriggerT = typeof import("gsap/ScrollTrigger").ScrollTrigger;
 
 let pedido: Promise<{ gsap: Gsap; ScrollTrigger: ScrollTriggerT }> | null = null;
 
+/** Folga depois da carga, sem interação (ver `quandoLivre`). */
+const ESPERA_MS = 2500;
+
 /**
  * Quando pedir: depois da carga da página, num momento ocioso — ou antes, na
  * primeira rolagem, toque ou tecla (quem já está descendo precisa das
@@ -37,10 +40,15 @@ function quandoLivre(): Promise<void> {
       pronto();
     };
     gatilhos.forEach((g) => window.addEventListener(g, ir, { once: true, passive: true }));
-    const depoisDaCarga = () => {
-      if ("requestIdleCallback" in window) window.requestIdleCallback(ir, { timeout: 1500 });
-      else setTimeout(ir, 200);
-    };
+    /* 2026-12-11: mais uma folga de 2,5 s depois da carga. Num aparelho
+       rápido a carga termina em ~0,2 s e o pedido caía dentro da janela do
+       LCP simulado (os 55 KB disputavam banda com a imagem da hero). Quem
+       rola antes disso recebe as entradas na hora, pelos gatilhos acima. */
+    const depoisDaCarga = () =>
+      setTimeout(() => {
+        if ("requestIdleCallback" in window) window.requestIdleCallback(ir, { timeout: 1500 });
+        else ir();
+      }, ESPERA_MS);
     if (document.readyState === "complete") depoisDaCarga();
     else window.addEventListener("load", depoisDaCarga, { once: true });
   });

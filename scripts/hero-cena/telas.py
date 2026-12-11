@@ -3,7 +3,7 @@
 Entra a cena limpa (limpa.png, de limpar.py) e o celular renderizado
 (celular.png + celular.json, de celular.py). Sai:
 
-  public/lab/hero/cena-{1360,2040,2720}.webp
+  scripts/hero-cena/cena-mestre.webp  (as variantes servidas: variantes.py)
       a cena com o celular pousado no piso (sombra e reflexo) e o primeiro
       projeto já pintado nas duas telas
   public/cases/<pasta>/hero-tela(.webp|@1.5x.webp|@2x.webp)  e  hero-tela-cor(...)
@@ -180,10 +180,10 @@ for i, pasta in enumerate(PASTAS):
                 tela.pousar(cena, t)
     print(pasta)
 
-os.makedirs(os.path.join(PUBLIC, 'lab', 'hero'), exist_ok=True)
-for w in (2720, 2040, 1360):
-    kb = webp(cena, os.path.join(PUBLIC, 'lab', 'hero', f'cena-{w}.webp'), w, 90)
-    print(f'cena-{w}.webp', kb//1024, 'KB')
+# A cena vai para o mestre (fora de public/); as variantes que o <picture>
+# serve saem de `variantes.py` (2026-12-11): rodar ele em seguida.
+kb = webp(cena, os.path.join(AQUI, 'cena-mestre.webp'), 2720, 90)
+print('cena-mestre.webp', kb//1024, 'KB  ->  agora rode variantes.py')
 print('telas:', total//1024, 'KB no total')
 print('MONITOR  caixa (left, top, width, height em %):', MONITOR.caixa, '| recortes', MONITOR.bw*3//2, 'e', MONITOR.bw*3//4, 'px, proporção', MONITOR.bw, '/', MONITOR.bh)
 print('CELULAR  caixa (left, top, width, height em %):', CELULAR.caixa, '| recortes', CELULAR.bw*2, 'e', CELULAR.bw, 'px, proporção', CELULAR.bw, '/', CELULAR.bh)

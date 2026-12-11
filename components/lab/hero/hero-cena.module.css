@@ -606,9 +606,18 @@
     --vy0: 0.15;
   }
 
+  /* Aqui o <picture> serve o recorte do celular (variantes.py): a imagem
+     cobre só o trecho visível do palco, de --vx0 a --vx1 e de --vy0 ao pé.
+     O degradê do alto é o mesmo de antes (15% → 26% do palco), refeito na
+     altura do recorte: 0 → (26 − 15) / 85 = 12,9%. */
   .fundo {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 26%);
-    mask-image: linear-gradient(to bottom, transparent 15%, #000 26%);
+    inset: auto;
+    left: calc(var(--vx0) * 100%);
+    top: calc(var(--vy0) * 100%);
+    width: calc((var(--vx1) - var(--vx0)) * 100%);
+    height: calc((1 - var(--vy0)) * 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12.9%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12.9%);
     -webkit-mask-composite: source-over;
     mask-composite: add;
   }

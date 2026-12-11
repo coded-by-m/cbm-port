@@ -78,8 +78,11 @@ export function CookieConsent() {
         }}
       >
         Usamos cookies para medir o uso do site.{" "}
+        {/* Sem prefetch: a faixa aparece na primeira tela de toda página, e o
+            Next baixaria a /privacidade junto com a primeira dobra. */}
         <Link
           href={PRIVACY_PATH}
+          prefetch={false}
           aria-label="Política de privacidade"
           className="focus-signal"
           style={{
