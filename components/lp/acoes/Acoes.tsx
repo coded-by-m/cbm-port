@@ -41,14 +41,17 @@ export function SetaDiagonal({ className }: { className?: string }) {
   );
 }
 
+/** O triângulo da marca (equilátero, como o do logotipo), apontando para onde
+ *  a ação leva: para baixo na âncora, para a direita na rota. Substituiu a
+ *  seta fina em 2026-12-11. */
 function SetaNavegacao({ seta }: { seta: "baixo" | "direita" }) {
   return seta === "baixo" ? (
-    <svg className={s.seta} data-seta="baixo" viewBox="0 0 10 10" width="10" height="10" aria-hidden focusable="false">
-      <path d="M5 0v9M1 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+    <svg className={s.seta} data-seta="baixo" viewBox="0 0 10 8.66" width="9" height="7.8" aria-hidden focusable="false">
+      <path d="M0 0h10L5 8.66z" fill="currentColor" />
     </svg>
   ) : (
-    <svg className={s.seta} data-seta="direita" viewBox="0 0 22 10" width="22" height="10" aria-hidden focusable="false">
-      <path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+    <svg className={s.seta} data-seta="direita" viewBox="0 0 8.66 10" width="7.8" height="9" aria-hidden focusable="false">
+      <path d="M0 0l8.66 5L0 10z" fill="currentColor" />
     </svg>
   );
 }

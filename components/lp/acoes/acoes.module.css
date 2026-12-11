@@ -9,7 +9,8 @@
  *               2026-12-11). Sempre WhatsApp.
  *   SECUNDÁRIA  exploração. Sobre o escuro, vidro líquido (2026-12-11);
  *               sobre o claro, contorno de 1px com preenchimento que corre
- *               da esquerda no hover. Seta de navegação (↓ âncora, → rota).
+ *               da esquerda no hover. No lugar da seta, o triângulo da marca
+ *               apontando para onde leva (▼ âncora, ▶ rota), 2026-12-11.
  *
  * O link complementar (terciário) não mora aqui: cada seção o escreve na
  * tipografia dos próprios rótulos, sem sublinhado e sem seta.
@@ -376,7 +377,7 @@
 
 .secundaria:hover .seta[data-seta="direita"],
 .secundaria:focus-visible .seta[data-seta="direita"] {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .secundaria:hover .seta[data-seta="baixo"],
