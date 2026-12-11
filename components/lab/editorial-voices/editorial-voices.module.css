@@ -419,13 +419,16 @@
   background: #070b10;
 }
 /* A luz fria que vem do alto na hero continua aqui, bem mais baixa; no pé,
-   o preto azulado se desfaz no grafite da seção seguinte. */
+   o preto azulado se desfaz no grafite da seção seguinte. Desde 2026-12-11
+   a seção vem depois dos projetos (grafite), então o topo também nasce do
+   grafite e escurece para o azulado, sem emenda. */
 .cena::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
+    linear-gradient(to top, transparent calc(100% - clamp(120px, 14vw, 260px)), rgb(var(--cbm-base))),
     linear-gradient(to bottom, transparent calc(100% - clamp(120px, 14vw, 260px)), rgb(var(--cbm-base))),
     radial-gradient(ellipse 62% 78% at 16% 0%, rgb(148 168 190 / 0.075), transparent 72%);
   pointer-events: none;

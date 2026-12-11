@@ -93,13 +93,19 @@ const DADOS_ESTRUTURADOS = graph(
  * /lab (cada uma tem a sua rota lá, para comparação e ajuste):
  *
  *   01 Hero em cena (2026-12-10) .... /lab/hero  (a Monumental: /lab/hero?v=monumental)
- *   02 Depoimentos (em cena) ..... /lab/depoimentos?v=cena  (a lâmina V5: /lab/depoimentos)
- *   03 Projetos (Faixas, 2026-12-11) /lab/vitrine?v=faixas  (a Monumental: ?v=monumental)
+ *      Faixa de prova (2026-12-11) .. components/lp/prova
+ *   02 Projetos (Faixas, 2026-12-11) /lab/vitrine?v=faixas  (a Monumental: ?v=monumental)
+ *   03 Depoimentos (em cena) ..... /lab/depoimentos?v=cena  (a lâmina V5: /lab/depoimentos)
+ *      Investimento (2026-12-11) .... components/lp/investimento
  *   04 Percepção (A2) ............. /lab/percepcao
  *   05 Anatomia (C2 enxuta, 12-11) /lab/anatomia?v=a  (a C2 inteira: /lab/anatomia)
  *   06 Processo (Masonry) ......... /lab/processo
  *   07 Perguntas .................. /lab/perguntas
  *   08 Encerramento e rodapé (V3) . /lab/contato
+ *
+ * Ordem do tráfego pago (2026-12-11): quem vem do anúncio vê o trabalho,
+ * depois quem já contratou, depois o preço; o argumento (antes/depois,
+ * anatomia, processo) e as perguntas vêm em seguida.
  *
  * Só as direções definidas entram; as alternativas ficam no /lab. As
  * âncoras dos links internos: #top (rodapé), #projetos e #investimento
@@ -153,12 +159,12 @@ export default function LandingPage() {
           <HeroCena />
         </div>
         <FaixaProva />
+        <div id="projetos" className={s.ancora}>
+          <AFaixas secao="projetos" />
+        </div>
         <EditorialVoices cena />
         <div id="investimento" className={s.ancora}>
           <Investimento />
-        </div>
-        <div id="projetos" className={s.ancora}>
-          <AFaixas secao="projetos" />
         </div>
         <ArchitecturalContrast secao="percepcao" />
         <EditorialTechnology secao="anatomia" enxuta />
