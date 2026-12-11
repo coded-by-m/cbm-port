@@ -10,6 +10,8 @@ import s from "./anatomia-lab.module.css";
  * Creative Playground da seção 05 — Anatomy of Excellence.
  *
  *   c2  "Editorial Technology"      mídia em primeiro plano, palco cortado
+ *   a   C2 enxuta (2026-12-10)      um só plano grande: o Insights; a
+ *                                   abordagem em texto, o atendimento numa linha
  *   c1  "Architectural Capability"  rigor de grade, chapa repartida, off-white
  *
  * A C2 é a direção DEFINIDA (aprovada em 06/12/2026) e por isso é a que
@@ -25,13 +27,14 @@ import s from "./anatomia-lab.module.css";
  * a seção — as capturas do Coded Insights — foi resolvida em 06/12/2026;
  * o que sobrou não impede nenhuma das duas direções de ser julgada.
  *
- * Parâmetros: `?v=c1|c2`, `?static=1` (sem motion), `?clean=1` (sem a barra).
+ * Parâmetros: `?v=c1|c2|a`, `?static=1` (sem motion), `?clean=1` (sem a barra).
  */
 
-export type Versao = "c1" | "c2";
+export type Versao = "c1" | "c2" | "a";
 
 const VERSOES: { id: Versao; rotulo: string; nota: string }[] = [
   { id: "c2", rotulo: "C2 · Editorial Technology", nota: "direção definida — mídia em primeiro plano, palco cortado" },
+  { id: "a", rotulo: "A · C2 enxuta", nota: "candidata — 3,4 telas viram ~2,2: só o Insights como plano grande" },
   { id: "c1", rotulo: "C1 · Architectural Capability", nota: "alternativa — rigor de grade, chapa repartida, off-white" },
 ];
 
@@ -77,7 +80,7 @@ export function AnatomiaLab({
       {v === "c1" ? (
         <ArchitecturalCapability estatico={estatico} />
       ) : (
-        <EditorialTechnology estatico={estatico} />
+        <EditorialTechnology key={v} estatico={estatico} enxuta={v === "a"} />
       )}
 
       <div className={s.respiro} aria-hidden />

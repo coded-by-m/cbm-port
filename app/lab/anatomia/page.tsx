@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Laboratório · anatomia da excelên
  * Creative Playground da seção 05 (Anatomy of Excellence). Herda o noindex
  * de `app/lab/layout.tsx`.
  *
- *   ?v=c1|c2    direção aberta (padrão: c2, a direção definida)
+ *   ?v=c1|c2|a  direção aberta (padrão: c2, a direção definida; a = C2 enxuta)
  *   ?static=1   sem motion (screenshot)
  *   ?clean=1    sem a barra e sem o dossiê de pendências
  */
@@ -20,7 +20,7 @@ export default function AnatomiaLabPage({
     const v = searchParams[k];
     return Array.isArray(v) ? v[0] : v;
   };
-  const inicial: Versao = um("v") === "c1" ? "c1" : "c2";
+  const inicial: Versao = um("v") === "c1" ? "c1" : um("v") === "a" ? "a" : "c2";
 
   return <AnatomiaLab inicial={inicial} estatico={um("static") === "1"} limpo={um("clean") === "1"} />;
 }

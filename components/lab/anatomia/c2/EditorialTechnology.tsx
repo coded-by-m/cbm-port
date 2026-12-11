@@ -25,7 +25,6 @@ import {
 } from "../pecas";
 import s from "./c2.module.css";
 
-
 /**
  * Seção 05, alternativa C2 — "Editorial Technology".
  *
@@ -50,14 +49,26 @@ import s from "./c2.module.css";
  *    vidro. As chapas de trás são mais escuras e ficam atrás; é isso. O
  *    briefing veda glassmorphism, glow e partículas, e a Linear consegue o
  *    efeito sem nenhum dos três.
+ *
+ * `enxuta` (2026-12-10, opção A do wireframe): a seção tinha 3,4 telas no
+ * desktop e 4,5 no celular. Mesma copy, mesmas peças, um só plano grande:
+ *   - a abordagem perde as peças (documentos, estrutura da Nord, prova
+ *     técnica) e vira texto em três colunas, na mesma linha de base;
+ *   - o Coded Insights fica como está: é o que nenhum concorrente mostra, e
+ *     passa a ser o único momento de mídia da seção;
+ *   - o atendimento deixa de ser a chapa off-white e vira uma linha no pé do
+ *     Insights, etiqueta, título e texto lado a lado.
  */
 export function EditorialTechnology({
   estatico = false,
   /* O nome da seção na medição: "anatomia-c2" no laboratório, o nome curto na landing. */
   secao = "anatomia-c2",
+  enxuta = false,
 }: {
   estatico?: boolean;
   secao?: string;
+  /** Opção A: um só plano grande (ver acima). */
+  enxuta?: boolean;
 }) {
   const raiz = useRef<HTMLElement>(null);
 
@@ -99,6 +110,16 @@ export function EditorialTechnology({
           ease: "power3.out",
           stagger: 0.1,
           scrollTrigger: quando(el.querySelector("[data-servicos]"), "top 84%"),
+        });
+
+        /* Enxuta: as três competências são só texto e sobem juntas. */
+        gsap.from(el.querySelectorAll("[data-competencia-texto]"), {
+          opacity: 0,
+          y: 22,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.1,
+          scrollTrigger: quando(el.querySelector("[data-competencias]"), "top 84%"),
         });
 
         gsap.from(el.querySelectorAll("[data-doc]"), {
@@ -179,10 +200,15 @@ export function EditorialTechnology({
       vivo = false;
       ctx?.revert();
     };
-  }, [estatico]);
+  }, [estatico, enxuta]);
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section={secao}>
+    <section
+      className={s.secao}
+      ref={raiz}
+      data-cm-section={secao}
+      data-enxuta={enxuta || undefined}
+    >
       {/* A grade técnica, à vista e atrás de tudo. */}
       <div className={s.grade} aria-hidden>
         {Array.from({ length: 11 }, (_, i) => (
@@ -250,28 +276,36 @@ export function EditorialTechnology({
         </header>
 
         {/* NÍVEL 01 — a mídia na frente, o texto embaixo dela. */}
-        <div className={s.competencias}>
+        <div className={s.competencias} data-competencias>
           {COMPETENCIAS.map((c, i) => (
-            <article className={s.competencia} key={c.id} data-competencia={c.id} data-recuo={i}>
-              <div className={s.compMidia}>
-                {c.id === "estrategia" && (
-                  <div data-docs>
-                    <PlacaDocumentos className={s.docsC2} />
-                    <DocumentosTexto />
-                  </div>
-                )}
-                {c.id === "design" && (
-                  <div data-nord>
-                    <EstruturaNord />
-                  </div>
-                )}
-                {c.id === "tecnologia" && (
-                  <div data-prova className={s.provaC2}>
-                    <SiteMedido />
-                    <ProvaTecnica />
-                  </div>
-                )}
-              </div>
+            <article
+              className={s.competencia}
+              key={c.id}
+              data-competencia={c.id}
+              data-competencia-texto={enxuta || undefined}
+              data-recuo={enxuta ? undefined : i}
+            >
+              {!enxuta && (
+                <div className={s.compMidia}>
+                  {c.id === "estrategia" && (
+                    <div data-docs>
+                      <PlacaDocumentos className={s.docsC2} />
+                      <DocumentosTexto />
+                    </div>
+                  )}
+                  {c.id === "design" && (
+                    <div data-nord>
+                      <EstruturaNord />
+                    </div>
+                  )}
+                  {c.id === "tecnologia" && (
+                    <div data-prova className={s.provaC2}>
+                      <SiteMedido />
+                      <ProvaTecnica />
+                    </div>
+                  )}
+                </div>
+              )}
 
               <header className={s.compCabeca}>
                 <span className={s.compIndex}>{c.index}</span>
@@ -337,29 +371,47 @@ export function EditorialTechnology({
           <div className={s.capacidadesFaixa} data-capacidades>
             <CapacidadesInsights />
           </div>
+
+          {/* Enxuta: o atendimento é a linha que fecha o Insights. */}
+          {enxuta && (
+            <div className={s.atendimentoLinha} data-atendimento>
+              <div className={s.atendimentoEtiqueta} data-humano>
+                <span className={s.compIndex}>{ATENDIMENTO.index}</span>
+                <span className={s.compRotulo}>{ATENDIMENTO.rotulo}</span>
+              </div>
+              <h3 className={s.atendimentoLinhaTitulo} data-humano>
+                {ATENDIMENTO.titulo}
+              </h3>
+              <p className={s.atendimentoLinhaTexto} data-humano>
+                {ATENDIMENTO.texto}
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
       {/* NÍVEL 03 — o contraponto humano. */}
-      <div className={s.atendimento} data-atendimento>
-        <div className={s.atendimentoInner}>
-          {/* Etiqueta pendurada numa coluna estreita à esquerda e o texto
+      {!enxuta && (
+        <div className={s.atendimento} data-atendimento>
+          <div className={s.atendimentoInner}>
+            {/* Etiqueta pendurada numa coluna estreita à esquerda e o texto
               na coluna larga: o arranjo do VYNN. Na C1 o mesmo bloco é uma
               pilha centrada na margem — mesma informação, outra voz. */}
-          <div className={s.atendimentoEtiqueta} data-humano>
-            <span className={s.compIndex}>{ATENDIMENTO.index}</span>
-            <span className={s.compRotulo}>{ATENDIMENTO.rotulo}</span>
-          </div>
-          <div className={s.atendimentoCorpo}>
-            <h3 className={s.atendimentoTitulo} data-humano>
-              {ATENDIMENTO.titulo}
-            </h3>
-            <p className={s.atendimentoTexto} data-humano>
-              {ATENDIMENTO.texto}
-            </p>
+            <div className={s.atendimentoEtiqueta} data-humano>
+              <span className={s.compIndex}>{ATENDIMENTO.index}</span>
+              <span className={s.compRotulo}>{ATENDIMENTO.rotulo}</span>
+            </div>
+            <div className={s.atendimentoCorpo}>
+              <h3 className={s.atendimentoTitulo} data-humano>
+                {ATENDIMENTO.titulo}
+              </h3>
+              <p className={s.atendimentoTexto} data-humano>
+                {ATENDIMENTO.texto}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
