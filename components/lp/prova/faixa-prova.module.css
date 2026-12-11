@@ -29,7 +29,7 @@
   gap: 12px;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(12px, 0.85vw, 14px);
+  font-size: clamp(var(--fs-12), 0.85vw, var(--fs-14));
   line-height: 1.4;
   letter-spacing: 0.18em;
   text-transform: uppercase;

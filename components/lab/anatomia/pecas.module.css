@@ -246,7 +246,7 @@
   display: none;
   margin: clamp(8px, 1vw, 12px) 0 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.02em;
   color: var(--ev-fraco);
 }

@@ -15,6 +15,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Escala tipográfica (2026-12-11, preparação do tráfego pago): terça maior,
+   razão 1,25 a partir de 16px, arredondada ao pixel. A landing
+   /criacao-de-sites usa só estes degraus; um corpo fluido é um clamp() que
+   vai de um degrau a outro. 12px é o piso: nenhum rótulo, nem em caixa alta,
+   fica abaixo dele. 76/95/119 são só para os momentos de display (o fecho,
+   a aspa grande). */
+:root {
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-25: 25px;
+  --fs-31: 31px;
+  --fs-39: 39px;
+  --fs-49: 49px;
+  --fs-61: 61px;
+  --fs-76: 76px;
+  --fs-95: 95px;
+  --fs-119: 119px;
+}
+
 body {
   margin: 0;
   background: rgb(var(--cbm-page));

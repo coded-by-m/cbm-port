@@ -89,7 +89,7 @@
   margin: 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fraco);
@@ -104,7 +104,7 @@
      vira parede — e passa a competir com as fotografias, que são o assunto.
      Medido na coluna de 754px: "Do primeiro contato" pede 710px a 50px de
      corpo e 799px a 56px. Daí o teto. */
-  font-size: clamp(30px, 3.5vw, 50px);
+  font-size: clamp(var(--fs-31), 3.5vw, var(--fs-49));
   line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--sinal);
@@ -117,7 +117,7 @@
   text-align: right;
   max-width: 40ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(13px, 0.95vw, 14.5px);
+  font-size: clamp(var(--fs-14), 0.95vw, var(--fs-14));
   line-height: 1.6;
   color: var(--tinta-media);
 }
@@ -208,7 +208,7 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 600;
-  font-size: clamp(21px, 1.95vw, 29px);
+  font-size: clamp(var(--fs-20), 1.95vw, var(--fs-31));
   line-height: 1.05;
   letter-spacing: -0.012em;
   color: var(--tinta);
@@ -221,7 +221,7 @@
   gap: 2px;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.08em;
   color: var(--tinta);
   white-space: nowrap;
@@ -239,7 +239,7 @@
 .desc {
   margin: var(--gap-titulo-desc) 0 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(14px, 1.02vw, 15.5px);
+  font-size: clamp(var(--fs-14), 1.02vw, var(--fs-16));
   line-height: 1.55;
   color: var(--tinta-media);
   max-width: 48ch;
@@ -281,14 +281,14 @@
   min-width: 8ch;
   font-family: "Panchang", sans-serif;
   font-weight: 600;
-  font-size: clamp(17px, 1.45vw, 22px);
+  font-size: clamp(var(--fs-16), 1.45vw, var(--fs-20));
   line-height: 1.1;
   color: var(--tinta);
 }
 .prazoTipo {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(13px, 1vw, 15px);
+  font-size: clamp(var(--fs-14), 1vw, var(--fs-16));
   line-height: 1.4;
   color: var(--fraco);
 }
@@ -302,7 +302,7 @@
 .ressalva {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-size: clamp(var(--fs-12), 0.85vw, var(--fs-14));
   line-height: 1.5;
   color: var(--fraco);
   text-align: right;
@@ -311,7 +311,7 @@
 .notaFoto {
   margin: clamp(26px, 2.8vw, 40px) 0 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   line-height: 1.5;
   color: var(--fraco);
   max-width: 72ch;
@@ -327,7 +327,7 @@
 @media (max-width: 1100px) {
   .secao { --alta: 1.08; }
   .cabeca { grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr); }
-  .headline { font-size: clamp(32px, 4.6vw, 48px); }
+  .headline { font-size: clamp(var(--fs-31), 4.6vw, var(--fs-49)); }
 }
 
 /* ---------------- Celular ---------------- */

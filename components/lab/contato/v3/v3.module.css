@@ -101,7 +101,7 @@
   margin: 0 0 clamp(18px, 1.8vw, 26px);
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 16px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -122,7 +122,7 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(34px, 6.2vw, 88px);
+  font-size: clamp(var(--fs-31), 6.2vw, var(--fs-95));
   line-height: 0.98;
   letter-spacing: -0.03em;
   color: var(--tinta);
@@ -158,7 +158,7 @@
   max-width: 15em;
   font-family: "Panchang", sans-serif;
   font-weight: 600;
-  font-size: clamp(19px, 1.95vw, 28px);
+  font-size: clamp(var(--fs-20), 1.95vw, var(--fs-31));
   line-height: 1.16;
   letter-spacing: -0.022em;
   color: var(--tinta);
@@ -168,7 +168,7 @@
   margin: clamp(14px, 1.5vw, 20px) 0 0;
   max-width: 40ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(15px, 1.12vw, 17px);
+  font-size: clamp(var(--fs-16), 1.12vw, var(--fs-16));
   line-height: 1.6;
   color: var(--tinta-2);
 }
@@ -204,7 +204,7 @@
   padding: clamp(18px, 1.9vw, 26px) clamp(20px, 2.2vw, 32px) 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   line-height: 1.2;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -217,7 +217,7 @@
   padding: 0 clamp(20px, 2.2vw, 32px) clamp(20px, 2.2vw, 30px);
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(27px, 3.9vw, 56px);
+  font-size: clamp(var(--fs-25), 3.9vw, var(--fs-61));
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -261,7 +261,7 @@
 .micro {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 13.5px;
+  font-size: var(--fs-14);
   line-height: 1.55;
   color: var(--tinta-2);
 }
@@ -305,7 +305,7 @@
 .secundarioPergunta {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(14.5px, 1.1vw, 16px);
+  font-size: clamp(var(--fs-14), 1.1vw, var(--fs-16));
   line-height: 1.5;
   color: var(--tinta-2);
 }
@@ -324,7 +324,7 @@
   color: var(--tinta);
   font-family: "Satoshi", sans-serif;
   font-weight: 600;
-  font-size: clamp(14.5px, 1.1vw, 16px);
+  font-size: clamp(var(--fs-14), 1.1vw, var(--fs-16));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -473,7 +473,7 @@
   cursor: text;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   line-height: 1.2;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -529,7 +529,7 @@
 
 .opcional {
   flex: none;
-  font-size: 10px;
+  font-size: var(--fs-12);
   letter-spacing: 0.14em;
   color: var(--tinta-3);
 }
@@ -550,7 +550,7 @@
   outline: none;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: clamp(18px, 1.72vw, 25px);
+  font-size: clamp(var(--fs-20), 1.72vw, var(--fs-25));
   line-height: 1.2;
   letter-spacing: -0.018em;
   color: var(--tinta);
@@ -578,7 +578,7 @@
 .area {
   resize: vertical;
   min-height: calc(1.45em * 2);
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: clamp(var(--fs-16), 1.3vw, var(--fs-20));
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
@@ -591,7 +591,7 @@
   gap: 9px;
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 13px;
+  font-size: var(--fs-14);
   line-height: 1.45;
   color: var(--sinal-papel);
 }
@@ -607,7 +607,7 @@
   color: var(--papel);
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1;
 }
 
@@ -618,7 +618,7 @@
   margin: 0;
   max-width: 72ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-size: clamp(var(--fs-14), 1.05vw, var(--fs-16));
   line-height: 1.55;
   color: var(--tinta-2);
 }
@@ -714,7 +714,7 @@
 .opcaoTexto {
   font-family: "Panchang", sans-serif;
   font-weight: 500;
-  font-size: clamp(14px, 1.22vw, 17px);
+  font-size: clamp(var(--fs-14), 1.22vw, var(--fs-16));
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--tinta);
@@ -783,7 +783,7 @@
 .privacidade {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 13px;
+  font-size: var(--fs-14);
   line-height: 1.55;
   color: var(--tinta-2);
 }
@@ -840,7 +840,7 @@
   color: var(--sinal-tinta);
   font-family: "Satoshi", sans-serif;
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: var(--fs-12);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -897,7 +897,7 @@
   margin: 0;
   padding: clamp(14px, 1.4vw, 18px) var(--celula-pad-x) 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 13.5px;
+  font-size: var(--fs-14);
   line-height: 1.55;
   color: var(--tinta);
 }
@@ -928,7 +928,7 @@
   max-width: 16em;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(26px, 3.6vw, 52px);
+  font-size: clamp(var(--fs-25), 3.6vw, var(--fs-49));
   line-height: 1.02;
   letter-spacing: -0.03em;
   color: var(--tinta);
@@ -938,7 +938,7 @@
   margin: clamp(14px, 1.5vw, 20px) 0 0;
   max-width: 48ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(15px, 1.12vw, 17px);
+  font-size: clamp(var(--fs-16), 1.12vw, var(--fs-16));
   line-height: 1.6;
   color: var(--tinta-2);
 }
@@ -963,7 +963,7 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(26px, 4.4vw, 62px);
+  font-size: clamp(var(--fs-25), 4.4vw, var(--fs-61));
   line-height: 1.02;
   letter-spacing: -0.028em;
   color: rgb(var(--cbm-white));
@@ -990,7 +990,7 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--fs-16);
   letter-spacing: -0.01em;
   color: rgb(var(--cbm-white));
   white-space: nowrap;
@@ -1019,7 +1019,7 @@
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
   font-weight: 400;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--claro-3);
@@ -1049,7 +1049,7 @@
 .copyright {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.1em;
   color: var(--claro-3);
 }
@@ -1060,7 +1060,7 @@
   gap: 10px;
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
-  font-size: 11px;
+  font-size: var(--fs-12);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--claro-3);
@@ -1094,7 +1094,7 @@
 
 @media (max-width: 1080px) {
   .headline {
-    font-size: clamp(32px, 6.6vw, 62px);
+    font-size: clamp(var(--fs-31), 6.6vw, var(--fs-61));
     max-width: 14ch;
   }
 
@@ -1111,7 +1111,7 @@
     grid-column: 1 / -1;
   }
   .blocoTexto {
-    font-size: clamp(27px, 5.4vw, 48px);
+    font-size: clamp(var(--fs-25), 5.4vw, var(--fs-49));
   }
 
   .linha {
@@ -1124,7 +1124,7 @@
     border-top: 1px solid var(--fio);
   }
   .input {
-    font-size: clamp(19px, 2.7vw, 25px);
+    font-size: clamp(var(--fs-20), 2.7vw, var(--fs-25));
   }
   .opcoes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1159,10 +1159,10 @@
     border-top: 1px solid var(--fio);
   }
   .input {
-    font-size: clamp(19px, 5.4vw, 24px);
+    font-size: clamp(var(--fs-20), 5.4vw, var(--fs-25));
   }
   .area {
-    font-size: 17px;
+    font-size: var(--fs-16);
   }
 
   .secundario {
@@ -1213,7 +1213,7 @@
 @media (max-width: 400px) {
   .blocoTexto {
     padding-inline: 20px;
-    font-size: clamp(22px, 7.2vw, 27px);
+    font-size: clamp(var(--fs-20), 7.2vw, var(--fs-25));
   }
   .blocoCanal {
     padding-inline: 20px;

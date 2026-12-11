@@ -90,7 +90,7 @@
   display: block;
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(28px, 10.6cqi, 84px);
+  font-size: clamp(var(--fs-31), 10.6cqi, var(--fs-76));
   line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -245,7 +245,7 @@
   }
 
   .nome {
-    font-size: clamp(28px, 9vw, 56px);
+    font-size: clamp(var(--fs-31), 9vw, var(--fs-61));
   }
 
   /* Só a faixa que ABRE anima; a que fecha encolhe na hora e o componente

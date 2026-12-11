@@ -67,7 +67,7 @@
   color: var(--texto);
   font-family: "Panchang", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(14px, calc(var(--pw) * 0.0102), 21px);
+  font-size: clamp(var(--fs-14), calc(var(--pw) * 0.0102), var(--fs-20));
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -101,7 +101,7 @@
   margin: 0 0 clamp(16px, calc(var(--ph) * 0.024), 30px);
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(11.5px, calc(var(--pw) * 0.0068), 15px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0068), var(--fs-16));
   line-height: 1.4;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -127,7 +127,7 @@
      corpo antigo: o bloco ocupa a mesma altura e não sobe no subtítulo. O
      segundo limite (7% da altura da cena, três linhas = os mesmos 21% das
      duas linhas antigas) segura o título em janela larga e baixa. */
-  font-size: clamp(26px, min(calc(var(--coluna) / 19.4), calc(var(--ph) * 0.07)), 92px);
+  font-size: clamp(var(--fs-25), min(calc(var(--coluna) / 19.4), calc(var(--ph) * 0.07)), var(--fs-95));
   line-height: 1.04;
   letter-spacing: -0.04em;
   color: #fff;
@@ -158,7 +158,7 @@
   margin: 0;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(16px, calc(var(--pw) * 0.0092), 23px);
+  font-size: clamp(var(--fs-16), calc(var(--pw) * 0.0092), var(--fs-25));
   line-height: 1.55;
   color: var(--texto-2);
 }
@@ -192,13 +192,13 @@
   .acoes .secundario {
     min-height: clamp(56px, calc(var(--ph) * 0.054), 76px);
     padding-inline: clamp(22px, calc(var(--pw) * 0.0122), 32px) clamp(20px, calc(var(--pw) * 0.0112), 30px);
-    font-size: clamp(12px, calc(var(--pw) * 0.0068), 15.5px);
+    font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0068), var(--fs-16));
   }
 
   .hero .topo .topoAcao {
     min-height: clamp(44px, calc(var(--ph) * 0.045), 60px);
     padding-inline: clamp(15px, calc(var(--pw) * 0.0088), 24px) clamp(14px, calc(var(--pw) * 0.0082), 22px);
-    font-size: clamp(11px, calc(var(--pw) * 0.006), 13.5px);
+    font-size: clamp(var(--fs-12), calc(var(--pw) * 0.006), var(--fs-14));
   }
 }
 
@@ -209,7 +209,7 @@
   margin: 0;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(13.5px, calc(var(--pw) * 0.0076), 17px);
+  font-size: clamp(var(--fs-14), calc(var(--pw) * 0.0076), var(--fs-16));
   line-height: 1.5;
   color: var(--texto-3);
 }
@@ -225,7 +225,7 @@
   color: var(--texto);
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(12px, calc(var(--pw) * 0.0068), 15px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0068), var(--fs-16));
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
@@ -359,13 +359,13 @@
 
 .etiquetaNome {
   font-weight: 700;
-  font-size: clamp(12px, calc(var(--pw) * 0.0074), 17px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0074), var(--fs-16));
   letter-spacing: 0.16em;
 }
 
 .etiquetaMeta {
   font-weight: 500;
-  font-size: clamp(10.5px, calc(var(--pw) * 0.0062), 14px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0062), var(--fs-14));
   letter-spacing: 0.14em;
   color: var(--texto-3);
 }
@@ -415,7 +415,7 @@
 
 .contadorVez {
   font-weight: 700;
-  font-size: clamp(40px, calc(var(--ph) * 0.064), 92px);
+  font-size: clamp(var(--fs-39), calc(var(--ph) * 0.064), var(--fs-95));
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: rgb(245 242 237 / 0.86);
@@ -424,7 +424,7 @@
 .contadorTotal {
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(12px, calc(var(--pw) * 0.007), 16px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.007), var(--fs-16));
   letter-spacing: 0.16em;
   line-height: 1;
   color: rgb(245 242 237 / 0.56);
@@ -451,7 +451,7 @@
   writing-mode: vertical-rl;
   font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(10.5px, calc(var(--pw) * 0.0066), 15px);
+  font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0066), var(--fs-16));
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -484,7 +484,7 @@
   .acoes .secundario {
     gap: 9px;
     padding-inline: 16px 14px;
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     letter-spacing: 0.1em;
   }
 }
@@ -550,12 +550,12 @@
   }
 
   .rotulo {
-    font-size: clamp(11px, 1.5vw, 13px);
+    font-size: clamp(var(--fs-12), 1.5vw, var(--fs-14));
     margin-bottom: clamp(14px, 3vw, 20px);
   }
 
   .titulo {
-    font-size: clamp(26px, calc((100vw - var(--recuo) * 2) / 19.4), 46px);
+    font-size: clamp(var(--fs-25), calc((100vw - var(--recuo) * 2) / 19.4), var(--fs-49));
   }
 
   .sub {
@@ -563,7 +563,7 @@
     width: auto;
     max-width: 52ch;
     margin-top: clamp(16px, 3.4vw, 24px);
-    font-size: clamp(16px, 2.3vw, 19px);
+    font-size: clamp(var(--fs-16), 2.3vw, var(--fs-20));
   }
 
   .acoes {
@@ -653,7 +653,7 @@
      O corpo sai da palavra mais larga, "concorrência." (9,33 corpos), com
      folga: nenhuma palavra parte ao meio, de 320px para cima. */
   .titulo {
-    font-size: clamp(26px, calc((100vw - var(--recuo) * 2) / 9.6), 56px);
+    font-size: clamp(var(--fs-25), calc((100vw - var(--recuo) * 2) / 9.6), var(--fs-61));
     line-height: 1;
   }
 
@@ -690,7 +690,7 @@
   .hero .topoAcao {
     gap: 8px;
     padding: 0 12px;
-    font-size: 10.5px;
+    font-size: var(--fs-12);
     letter-spacing: 0.1em;
   }
 
@@ -706,6 +706,14 @@
 @media (max-width: 419px) {
   .marcaNome {
     display: none;
+  }
+}
+
+/* Com o piso de 12px da escala, o eyebrow passava para duas linhas a 320px:
+   abaixo de 360px o espaçamento das letras aperta e ele volta a caber numa. */
+@media (max-width: 359px) {
+  .rotulo {
+    letter-spacing: 0.1em;
   }
 }
 

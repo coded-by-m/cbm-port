@@ -99,7 +99,7 @@
   margin: 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 16px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(22px, 2.7vw, 42px);
+  font-size: clamp(var(--fs-20), 2.7vw, var(--fs-39));
   line-height: 1.04;
   letter-spacing: -0.022em;
   color: var(--pc-warm);
@@ -138,7 +138,7 @@
   padding-left: clamp(18px, 1.8vw, 28px);
   border-left: 1px solid var(--pc-fio);
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(14px, 1.05vw, 16px);
+  font-size: clamp(var(--fs-14), 1.05vw, var(--fs-16));
   line-height: 1.55;
   color: var(--pc-soft);
 }
@@ -190,7 +190,7 @@
 .numeral {
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(26px, 2.7vw, 44px);
+  font-size: clamp(var(--fs-25), 2.7vw, var(--fs-49));
   line-height: 0.82;
   letter-spacing: -0.03em;
   color: var(--pc-warm);
@@ -211,7 +211,7 @@
   margin: 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: clamp(11px, 0.85vw, 13px);
+  font-size: clamp(var(--fs-12), 0.85vw, var(--fs-14));
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--pc-soft);
@@ -227,7 +227,7 @@
   margin: clamp(16px, 1.5vw, 22px) 0 0;
   max-width: 40ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(12.5px, 0.95vw, 14px);
+  font-size: clamp(var(--fs-12), 0.95vw, var(--fs-14));
   line-height: 1.6;
   color: var(--pc-soft);
 }
@@ -264,7 +264,7 @@
 .carimboRotulo {
   font-family: "Satoshi", sans-serif;
   font-weight: 700;
-  font-size: clamp(13px, 1.05vw, 16px);
+  font-size: clamp(var(--fs-14), 1.05vw, var(--fs-16));
   line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -294,7 +294,7 @@
      grupo e a borda da coluna — folga que some com a fonte de fallback antes
      de o Panchang carregar, e aí o fecho vira quatro linhas com "diferentes."
      órfã. Agora a folga é de 22px a 903px e cresce daí para cima. */
-  font-size: clamp(23px, 2.45vw, 42px);
+  font-size: clamp(var(--fs-25), 2.45vw, var(--fs-39));
   line-height: 1.08;
   letter-spacing: -0.022em;
   color: var(--pc-soft);
@@ -316,7 +316,7 @@
   margin: 0;
   max-width: 46ch;
   font-family: "Satoshi", sans-serif;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1.6;
   /* Sem o alpha de 0,88 que a deixava em 6,22:1. Esta é a linha que diz que a
      Nexa não existe: é a ressalva que sustenta a honestidade da seção, e
@@ -398,7 +398,7 @@
   .resumos dt {
     font-family: "Satoshi", sans-serif;
     font-weight: 500;
-    font-size: 12px;
+    font-size: var(--fs-12);
     line-height: 16px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -414,7 +414,7 @@
   .resumos dd {
     margin: 8px 0 0;
     font-family: "Satoshi", sans-serif;
-    font-size: 14px;
+    font-size: var(--fs-14);
     line-height: 1.6;
     color: var(--pc-soft);
   }
@@ -441,6 +441,6 @@
  */
 @media (max-width: 480px) {
   .headline {
-    font-size: clamp(19px, calc(6.4vw - 3.8px), 22px);
+    font-size: clamp(var(--fs-20), calc(6.4vw - 3.8px), var(--fs-20));
   }
 }
