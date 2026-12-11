@@ -7,8 +7,9 @@
  *               (5,21:1), glifo do canal à esquerda e, no lugar da seta, o
  *               canto cortado que vira no hover (rodada 8 de /lab/acoes,
  *               2026-12-11). Sempre WhatsApp.
- *   SECUNDÁRIA  exploração. Contorno de 1px, preenchimento que corre da
- *               esquerda no hover, seta de navegação (↓ âncora, → rota).
+ *   SECUNDÁRIA  exploração. Sobre o escuro, vidro líquido (2026-12-11);
+ *               sobre o claro, contorno de 1px com preenchimento que corre
+ *               da esquerda no hover. Seta de navegação (↓ âncora, → rota).
  *
  * O link complementar (terciário) não mora aqui: cada seção o escreve na
  * tipografia dos próprios rótulos, sem sublinhado e sem seta.
@@ -79,6 +80,7 @@
    0,393 × altura (22px em 56px), fresta de 0,09 × altura na horizontal
    (5px → 3,5px de verdade), corte = triângulo + fresta.
 
+   Letra: Panchang 600, 12px, caixa alta (a do título da hero).
    Contraste: branco / #d41f2c 5,21:1 · Lc 79 (texto); off-white / #d41f2c
    4,50:1 e grafite / #d41f2c 3,80:1 (o canto contra o corpo).
 
@@ -109,10 +111,14 @@
   border: 0;
   background: none;
   color: #ffffff;
-  font-weight: 700;
-  font-size: var(--fs-16);
+  /* A letra do título da hero (2026-12-11): a ação principal fala com a voz
+     da marca. Larga, então 12px em caixa alta já pesa como um 15px. */
+  font-family: "Panchang", "Satoshi", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-12);
   line-height: 1.2;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: transform 0.1s ease;
 }
@@ -128,7 +134,7 @@
   --b2: 4px;
   gap: 9px;
   padding: 0 calc(var(--corte) + 10px) 0 15px;
-  font-size: var(--fs-14);
+  letter-spacing: 0.03em;
 }
 
 /* O corpo, com o canto cortado. */
@@ -239,8 +245,11 @@
 /* O canal por extenso, em peso menor que o rótulo: informa, não compete. */
 .canal {
   flex: none;
+  font-family: "Satoshi", system-ui, sans-serif;
   font-weight: 500;
   font-size: var(--fs-14);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Telas de até 350px (320 e 344): a primária aperta o espaçamento para o
@@ -303,6 +312,61 @@
 
 .secundaria:active::before {
   transition-duration: 0.12s;
+}
+
+/* Vidro líquido sobre o escuro (2026-12-11, rodada 9 de /lab/acoes, V1): o
+   secundário refrata e desfoca a cena atrás, com brilho na borda; o
+   preenchimento que corre some. A refração é um filtro SVG por instância
+   (--vidro, posto pelo componente); só o Chromium usa filtro SVG em
+   backdrop-filter, então Safari e Firefox ficam com o desfoque. Sobre o
+   claro, continua o contorno. */
+.secundaria[data-sobre="escuro"] {
+  --vidro: blur(0px);
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.07);
+  -webkit-backdrop-filter: blur(4px) saturate(1.7);
+  backdrop-filter: var(--vidro) blur(3px) saturate(1.7) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 1px 0 0 rgb(255 255 255 / 0.2),
+    inset -1px 0 0 rgb(255 255 255 / 0.2),
+    0 10px 28px rgb(0 0 0 / 0.35);
+  transition: background-color 0.3s var(--a-curva);
+}
+
+.secundaria[data-sobre="escuro"]::before {
+  display: none;
+}
+
+.secundaria[data-sobre="escuro"]:hover,
+.secundaria[data-sobre="escuro"]:focus-visible {
+  color: var(--a-texto);
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* Quem pede menos transparência no sistema recebe uma chapa grafite. */
+@media (prefers-reduced-transparency: reduce) {
+  .secundaria[data-sobre="escuro"] {
+    background: #1c1c1c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .secundaria[data-sobre="escuro"]:hover,
+  .secundaria[data-sobre="escuro"]:focus-visible {
+    background: #262626;
+  }
+}
+
+/* O filtro da refração: fora do fluxo, sem tamanho. */
+.filtro {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .seta {

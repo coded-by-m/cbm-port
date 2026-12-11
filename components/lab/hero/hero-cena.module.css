@@ -195,19 +195,19 @@
   }
 
   /* A primária (com o canto, 2026-12-11) cresce pela altura: o canto, a
-     fresta e o fio acompanham --alt. O texto vai de 16 a 20px. */
+     fresta e o fio acompanham --alt. A letra (Panchang) vai de 12 a 14px. */
   .acoes .primario {
     --alt: clamp(56px, calc(var(--ph) * 0.054), 76px);
     min-height: var(--alt);
     padding-inline: clamp(22px, calc(var(--pw) * 0.0122), 32px) calc(var(--corte) + clamp(12px, calc(var(--pw) * 0.0075), 20px));
-    font-size: clamp(var(--fs-16), calc(var(--pw) * 0.0092), var(--fs-20));
+    font-size: clamp(var(--fs-12), calc(var(--pw) * 0.0068), var(--fs-14));
   }
 
   .hero .topo .topoAcao {
     --alt: clamp(44px, calc(var(--ph) * 0.045), 60px);
     min-height: var(--alt);
     padding-inline: clamp(15px, calc(var(--pw) * 0.0088), 24px) calc(var(--corte) + 10px);
-    font-size: clamp(var(--fs-14), calc(var(--pw) * 0.0072), var(--fs-16));
+    font-size: clamp(var(--fs-12), calc(var(--pw) * 0.006), var(--fs-14));
   }
 }
 

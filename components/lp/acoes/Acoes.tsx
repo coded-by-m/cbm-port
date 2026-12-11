@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useCampaignHref } from "@/components/lp/LpCta";
 import { WA_LANDING, type WaLandingKey } from "@/lib/contact";
@@ -13,7 +13,8 @@ import s from "./acoes.module.css";
  *   <AcaoWhatsApp>  primária, conversão. Abre a conversa direto. Desde
  *                   2026-12-11 tem o canto da rodada 8 de /lab/acoes: o
  *                   triângulo cortado a 45°, que vira no hover.
- *   <AcaoExplorar>  secundária, navegação dentro do site.
+ *   <AcaoExplorar>  secundária, navegação dentro do site. Sobre o escuro é
+ *                   vidro líquido (rodada 9 de /lab/acoes, V1).
  *
  * O link complementar (terciário) não é componente: cada seção o escreve na
  * tipografia dos próprios rótulos, sem sublinhado e sem seta (2026-12-10).
@@ -129,13 +130,26 @@ export function AcaoExplorar({
   className?: string;
   children: ReactNode;
 }) {
+  // Um filtro de refração por instância: id único, sem repetir na página.
+  const filtroId = `vidro-${useId().replace(/:/g, "")}`;
+  const vidro = sobre === "escuro";
   return (
     <a
       className={`${s.acao} ${s.secundaria}${className ? ` ${className}` : ""}`}
       href={href}
       data-sobre={sobre}
       data-cm-cta={id}
+      style={vidro ? ({ "--vidro": `url(#${filtroId})` } as CSSProperties) : undefined}
     >
+      {vidro && (
+        <svg className={s.filtro} width="0" height="0" aria-hidden focusable="false">
+          <filter id={filtroId} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves={2} seed={11} result="ruido" />
+            <feGaussianBlur in="ruido" stdDeviation="1.5" result="suave" />
+            <feDisplacementMap in="SourceGraphic" in2="suave" scale={26} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+      )}
       <span className={s.texto}>{children}</span>
       <SetaNavegacao seta={seta} />
     </a>
