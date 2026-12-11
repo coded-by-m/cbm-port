@@ -18,7 +18,7 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ABOUT } from "@/data/about";
 import { SERVICES } from "@/data/services";
-import { GITHUB_URL, GOOGLE_MAPS_URL, INSTAGRAM_URL, WHATSAPP_DISPLAY } from "@/lib/contact";
+import { EMAIL, GITHUB_URL, GOOGLE_MAPS_URL, INSTAGRAM_URL, WHATSAPP_DISPLAY } from "@/lib/contact";
 import type { CaseProject } from "@/types/case";
 import { faqAnswerText, isFilled, type FaqItem } from "@/data/servicePages";
 
@@ -78,6 +78,8 @@ export function organizationSchema(): Json {
     description:
       "Estúdio de web design e desenvolvimento em Florianópolis. Landing pages, sites institucionais e aplicações web feitos sob medida, da estratégia ao deploy.",
     telephone: WHATSAPP_DISPLAY.replace(/[^\d+]/g, ""),
+    // Publicado no encerramento e no rodapé da landing desde 2026-12-11.
+    email: EMAIL,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Florianópolis",
