@@ -232,7 +232,14 @@ export function TelaInsights({
       {/* No celular este quadro rola para o lado e o navegador o põe na
           ordem do teclado: sem papel e nome, o leitor de tela parava num
           elemento mudo. */}
-      <div className={s.telaQuadro} role="group" aria-label="Captura do painel Coded Insights. No celular, rola para o lado.">
+      {/* `tabIndex={0}` (2026-12-11): no celular a moldura rola para o lado;
+          quem navega pelo teclado precisa poder focá-la para rolar com as
+          setas (WCAG 2.1.1). No computador não há rolagem, e o foco só passa. */}
+      <div
+        className={s.telaQuadro}
+        role="group"
+        tabIndex={0}
+        aria-label="Captura do painel Coded Insights. No celular, rola para o lado.">
         {["tl", "tr", "bl", "br"].map((c) => (
           <span key={c} className={s.marca} data-canto={c} aria-hidden />
         ))}

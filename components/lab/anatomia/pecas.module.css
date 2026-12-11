@@ -237,6 +237,10 @@
   border: 1px solid var(--ev-fio);
   background: #0a0a0a;
 }
+.telaQuadro:focus-visible {
+  outline: 2px solid var(--ev-tinta, #f1eee8);
+  outline-offset: 3px;
+}
 .telaFoto {
   display: block;
   width: 100%;
