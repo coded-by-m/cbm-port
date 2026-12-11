@@ -1,0 +1,492 @@
+/* /lab/acoes, rodada 6: a seta vira a ponta. A prancha vem de
+   acoes-lab.module.css; a base do botão é a da rodada 5 (chapado, vermelho
+   fundo, hover escurece, sem brilho nem sombra).
+
+   A ponta é o equilátero da marca com a base vertical da altura do botão:
+   56px de base, 56 × √3/2 = 48,5px de profundidade, lados a ±30° da
+   horizontal. Branco / #d41f2c: 5,21:1 · Lc 79; no hover (#b8141f) 6,65:1. */
+
+.raiz {
+  --vermelho: #fb3640;
+  --off: #f1eee8;
+  --face: #d41f2c;
+  --face-hover: #b8141f;
+  --face-funda: #9e111c;
+  --fundo-ponta: 48.5px;
+  --meia: 28px;
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── intro ── */
+
+.intro {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.introTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.introGrade {
+  display: grid;
+  gap: 12px 32px;
+}
+
+@media (min-width: 900px) {
+  .introGrade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.introGrade p {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.introGrade b {
+  color: var(--off);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 01 movimentos ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 28px 22px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.74)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+/* ── o botão com ponta ── */
+
+.ponta {
+  --fill: var(--face);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: #ffffff;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease;
+}
+
+.ponta[data-sobre="escuro"] {
+  --foco: var(--off);
+}
+
+.ponta[data-sobre="claro"] {
+  --foco: #0a0a0a;
+}
+
+/* O anel de foco é o da landing e continua retangular, em volta de corpo e
+   ponta (o contorno não acompanha recorte). */
+.ponta:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.ponta:active {
+  transform: translateY(1px);
+  transition-duration: 0.06s;
+}
+
+/* Hover: o vermelho escurece (a regra da Andercore, da rodada 5). */
+.ponta:hover,
+.ponta:focus-visible,
+.ponta[data-quadro="andando"] {
+  --fill: var(--face-hover);
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  text-wrap: balance;
+}
+
+/* Corpo e ponta separados (Gira, Vira, Avança): a ponta precisa se mexer
+   sozinha. Ela entra 1px embaixo do corpo para não abrir fresta. */
+.corpo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 16px 0 22px;
+  background: var(--fill);
+  transition: background-color 0.2s ease;
+}
+
+.bico {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  display: block;
+  width: var(--fundo-ponta);
+  height: 56px;
+  margin-left: -1px;
+}
+
+.bico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--fill);
+  transition: fill 0.2s ease;
+}
+
+/* 1 · GIRA ───────────────────────────────────────────────────────────── */
+
+/* Centro de giro = centroide do triângulo: a 1/3 da base, na meia altura.
+   Um terço de volta e o equilátero cai no mesmo desenho; por isso, quando
+   o cursor sai e a animação é retirada, não há salto visível. */
+.gira .bico {
+  transform-origin: 33.333% 50%;
+}
+
+.gira:hover .bico,
+.gira:focus-visible .bico {
+  animation: girar 0.7s var(--curva);
+}
+
+.gira[data-quadro] .bico {
+  animation: none;
+  transform: rotate(calc(var(--p) * 120deg));
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(120deg);
+  }
+}
+
+/* 2 · VIRA ───────────────────────────────────────────────────────────── */
+
+/* Meia volta em torno do eixo horizontal do meio: o ▸ é simétrico de cima
+   para baixo, então cai igual. Curva simétrica, de mecanismo. */
+.vira .bico {
+  transform-origin: 50% 50%;
+}
+
+.vira:hover .bico,
+.vira:focus-visible .bico {
+  animation: virar 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.vira[data-quadro] .bico {
+  animation: none;
+  transform: perspective(240px) rotateX(calc(var(--p) * 180deg));
+}
+
+@keyframes virar {
+  from {
+    transform: perspective(240px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(240px) rotateX(180deg);
+  }
+}
+
+/* 3 · AVANÇA ─────────────────────────────────────────────────────────── */
+
+/* A ponta estica a partir da base: 48,5px → 56,5px (×1,165). Fica esticada
+   enquanto o cursor está em cima. */
+.avanca .bico {
+  transform-origin: 0 50%;
+  transition: transform 0.4s var(--curva);
+}
+
+.avanca:hover .bico,
+.avanca:focus-visible .bico {
+  transform: scaleX(1.165);
+}
+
+.avanca[data-quadro] .bico {
+  transform: scaleX(calc(1 + var(--p) * 0.165));
+  transition: none;
+}
+
+/* 4 · ATRAVESSA ──────────────────────────────────────────────────────── */
+
+/* Uma forma só: o corpo e a ponta num recorte. A ponta fica do tamanho de
+   uma linha, no meio da borda, mesmo quando o rótulo quebra. */
+.forma {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  background: var(--face);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--fundo-ponta)) 0,
+    calc(100% - var(--fundo-ponta)) calc(50% - var(--meia)),
+    100% 50%,
+    calc(100% - var(--fundo-ponta)) calc(50% + var(--meia)),
+    calc(100% - var(--fundo-ponta)) 100%,
+    0 100%
+  );
+}
+
+.base,
+.capa {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 calc(16px + var(--fundo-ponta)) 0 22px;
+}
+
+/* A capa é recortada pelo perfil do fim do botão (a ponta, com a borda reta
+   acima e abaixo dela), estendido para a esquerda. Parada, a ponta desse
+   perfil está na borda esquerda; acesa, na ponta do botão. O movimento é
+   uma translação pura, então os lados inclinados da frente ficam paralelos
+   aos da ponta o caminho todo e encaixam no fim. */
+.capa {
+  position: absolute;
+  inset: 0;
+  background: var(--face-funda);
+  clip-path: polygon(
+    -200% 0,
+    calc(0% - var(--fundo-ponta)) 0,
+    calc(0% - var(--fundo-ponta)) calc(50% - var(--meia)),
+    0% 50%,
+    calc(0% - var(--fundo-ponta)) calc(50% + var(--meia)),
+    calc(0% - var(--fundo-ponta)) 100%,
+    -200% 100%
+  );
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.atravessa:hover .capa,
+.atravessa:focus-visible .capa,
+.atravessa:active .capa {
+  clip-path: polygon(
+    -100% 0,
+    calc(100% - var(--fundo-ponta)) 0,
+    calc(100% - var(--fundo-ponta)) calc(50% - var(--meia)),
+    100% 50%,
+    calc(100% - var(--fundo-ponta)) calc(50% + var(--meia)),
+    calc(100% - var(--fundo-ponta)) 100%,
+    -100% 100%
+  );
+  transition: clip-path 0.75s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.atravessa[data-quadro] .capa {
+  clip-path: polygon(
+    calc((var(--p) - 2) * 100%) 0,
+    calc(var(--p) * 100% - var(--fundo-ponta)) 0,
+    calc(var(--p) * 100% - var(--fundo-ponta)) calc(50% - var(--meia)),
+    calc(var(--p) * 100%) 50%,
+    calc(var(--p) * 100% - var(--fundo-ponta)) calc(50% + var(--meia)),
+    calc(var(--p) * 100% - var(--fundo-ponta)) 100%,
+    calc((var(--p) - 2) * 100%) 100%
+  );
+  transition: none;
+}
+
+/* ── o secundário da rodada 5 ── */
+
+.sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--off);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.sec:hover,
+.sec:focus-visible {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.sec:focus-visible {
+  outline: 2px solid var(--off);
+  outline-offset: 3px;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg {
+  display: block;
+  transition: transform 0.35s var(--curva);
+}
+
+.sec:hover .tri [data-tri="s"],
+.sec:focus-visible .tri [data-tri="s"] {
+  transform: translateY(3px);
+}
+
+.sec:hover .tri [data-tri="e"],
+.sec:focus-visible .tri [data-tri="e"] {
+  transform: translateX(3px);
+}
+
+/* ── 02 quadros ── */
+
+.quadros {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.quadrosLinha {
+  display: grid;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .quadrosLinha {
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.quadrosNome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.letra {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.quadrosTira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+
+.quadro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  /* Folga para os cantos do Gira, que passam 4px para fora no meio. */
+  padding: 6px 4px 0;
+}
+
+/* Os quadros em escala menor, para os cinco caberem numa linha. */
+.quadro .ponta {
+  zoom: 0.62;
+  pointer-events: none;
+}
+
+@media (min-width: 1300px) {
+  .quadro .ponta {
+    zoom: 0.72;
+  }
+}
+
+.quadro figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fica o escurecer; a ponta não se mexe. */
+  .gira:hover .bico,
+  .gira:focus-visible .bico,
+  .vira:hover .bico,
+  .vira:focus-visible .bico {
+    animation: none;
+  }
+
+  .avanca:hover .bico,
+  .avanca:focus-visible .bico {
+    transform: none;
+  }
+
+  /* A capa chega por opacidade, sem atravessar. */
+  .capa,
+  .atravessa:hover .capa,
+  .atravessa:focus-visible .capa,
+  .atravessa:active .capa {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .atravessa:hover .capa,
+  .atravessa:focus-visible .capa,
+  .atravessa:active .capa,
+  .atravessa[data-quadro] .capa {
+    opacity: 1;
+  }
+
+  .ponta:active {
+    transform: none;
+  }
+}
