@@ -59,25 +59,25 @@ export function EditorialVoices({
           const marks = group.querySelectorAll("[data-ev-mark]");
           const blocks = group.querySelectorAll("[data-ev-block]");
           const stars = group.querySelectorAll("[data-ev-star]");
+          /* 2026-12-11 (tráfego pago): a entrada inteira cabe em 300ms e
+             dispara 15% de tela ANTES de o grupo aparecer (o equivalente a
+             um rootMargin positivo). Antes eram ~1,3s a partir de 86% da
+             tela: quem rola rápido via os depoimentos ainda apagados. */
           const tl = gsap.timeline({
-            scrollTrigger: entrada(group, "top 86%"),
-            defaults: { clearProps: "transform,opacity" },
+            scrollTrigger: entrada(group, "top 115%"),
+            defaults: { clearProps: "transform,opacity", duration: 0.3, ease: "power2.out" },
           });
-          // Régua desenha da esquerda, a aspa sobe, o texto chega atrás, e as
-          // estrelas acendem uma a uma por último: a nota é o fecho.
+          // Régua desenha da esquerda, a aspa sobe, o texto chega junto, e as
+          // estrelas acendem em sequência curta: tudo termina em 0,3s.
           if (rules.length) {
-            tl.from(rules, { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, 0);
+            tl.from(rules, { scaleX: 0, transformOrigin: "left center" }, 0);
           }
           if (marks.length) {
-            tl.from(marks, { yPercent: 35, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.05);
+            tl.from(marks, { yPercent: 25, opacity: 0 }, 0);
           }
-          tl.from(blocks, { y: 14, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.15);
+          tl.from(blocks, { y: 10, opacity: 0, duration: 0.24, stagger: 0.015 }, 0);
           if (stars.length) {
-            tl.from(
-              stars,
-              { scale: 0.3, opacity: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)", stagger: 0.05 },
-              0.55,
-            );
+            tl.from(stars, { scale: 0.5, opacity: 0, transformOrigin: "50% 50%", duration: 0.2, stagger: 0.01 }, 0);
           }
         });
       });
