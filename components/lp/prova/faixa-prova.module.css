@@ -1,0 +1,99 @@
+/*
+ * Faixa de prova: o pé da hero em cena. Mesmo fundo, mesma margem (`--recuo`)
+ * e o mesmo fio da hero (hero-cena.module.css); o rótulo é o do eyebrow dela
+ * (Satoshi 500 em caixa alta espaçada), a 12px no mínimo.
+ */
+.faixa {
+  --fundo: #070b10;
+  --texto-2: rgb(245 242 237 / 0.82);
+  --fio: rgb(245 242 237 / 0.13);
+  --recuo: clamp(16px, 3.8vw, 96px);
+  background: var(--fundo);
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px clamp(24px, 3.4vw, 56px);
+  margin: 0;
+  padding: clamp(18px, 1.8vw, 26px) var(--recuo);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 0.85vw, 14px);
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.google {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.google:hover {
+  color: #fff;
+}
+
+.google:focus-visible {
+  outline: 2px solid rgb(var(--cbm-red));
+  outline-offset: 4px;
+}
+
+.estrelas {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.estrelas svg {
+  width: 13px;
+  height: 13px;
+  fill: rgb(var(--cbm-red));
+}
+
+/* O mesmo vermelho, em ponto: separa sem fio vertical. */
+.ponto {
+  width: 7px;
+  height: 7px;
+  background: rgb(var(--cbm-red));
+  transform: rotate(45deg);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* No celular, uma afirmação por linha. */
+@media (max-width: 599px) {
+  .lista {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    /* Os dois itens já têm 44px de alvo; o respiro vem deles. */
+    padding-block: 8px;
+  }
+
+  .item:last-child {
+    min-height: 44px;
+  }
+}

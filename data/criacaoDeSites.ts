@@ -82,6 +82,18 @@ export const HERO = {
 } as const;
 
 /**
+ * Faixa de prova logo abaixo da hero (2026-12-11, preparação do tráfego
+ * pago). A nota é a média publicada no perfil do Google; o número de
+ * avaliações ficou de fora por decisão do Matheus. O selo de PageSpeed foi
+ * retirado pelo mesmo motivo: só entra o que ele confirmou.
+ */
+export const PROVA = {
+  nota: "5,0",
+  google: "5,0 no Google",
+  presenca: "Sites no ar em SC e no Brasil",
+} as const;
+
+/**
  * Seção Investimento (2026-12-11, preparação do tráfego pago), logo depois
  * dos depoimentos: quem vem do anúncio quer saber quanto custa antes de
  * qualquer outra coisa.

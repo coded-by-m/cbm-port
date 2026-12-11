@@ -8,6 +8,7 @@ import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechn
 import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
 import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
 import { Investimento } from "@/components/lp/investimento/Investimento";
+import { FaixaProva } from "@/components/lp/prova/FaixaProva";
 import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -151,6 +152,7 @@ export default function LandingPage() {
         <div id="top">
           <HeroCena />
         </div>
+        <FaixaProva />
         <EditorialVoices cena />
         <div id="investimento" className={s.ancora}>
           <Investimento />
