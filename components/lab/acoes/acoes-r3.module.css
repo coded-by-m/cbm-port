@@ -1,0 +1,737 @@
+/* /lab/acoes, rodada 3: botões refeitos do zero. A prancha (cartões,
+   grades, topo) vem de acoes-lab.module.css; aqui, os botões e os blocos
+   novos. Contrastes medidos (WCAG 2.x):
+     grafite #0e0e0e / vermelho #fb3640 ...... 5,24:1
+     grafite / vermelho do hover #ff4b54 ...... 5,87:1
+     off-white #f1eee8 / vermelho ............. 3,18:1 (reprova)
+     grafite / off-white ...................... 16,67:1 */
+
+.raiz {
+  --vermelho: #fb3640;
+  --vermelho-alto: #ff4b54;
+  --vermelho-baixo: #ee303a;
+  --tinta: #0e0e0e;
+  --off: #f1eee8;
+  /* Chegada confiante (ease-out exponencial); saída mais curta. */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── diagnóstico ── */
+
+.diagnostico {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.diagTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.diagGrade {
+  display: grid;
+  gap: 14px 32px;
+}
+
+@media (min-width: 900px) {
+  .diagGrade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.diagGrade p {
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.diagGrade b {
+  color: #f1eee8;
+}
+
+/* ── 01 o rótulo ── */
+
+.leitura {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.leituraLinha {
+  display: grid;
+  gap: 12px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .leituraLinha {
+    grid-template-columns: 330px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.leituraSpec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.leituraLetra {
+  min-width: 2.6em;
+  color: var(--vermelho);
+  font-weight: 700;
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.leituraChapas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.amostra {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 22px;
+  font-family: "Satoshi", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.amostra[data-chapa="vermelha"] {
+  background: var(--vermelho);
+  color: var(--tinta);
+}
+
+.amostra[data-chapa="clara"] {
+  background: var(--off);
+  color: var(--tinta);
+}
+
+.amostra[data-chapa="grafite"] {
+  border: 1px solid rgb(241 238 232 / 0.45);
+  color: var(--off);
+}
+
+[data-spec="hoje"] .amostra {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-spec="a"] .amostra {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-spec="b"] .amostra {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+}
+
+[data-spec="c"] .amostra {
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+/* ── 02 direções ── */
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contraste {
+  margin: 0 0 6px;
+  color: rgb(241 238 232 / 0.62);
+  font-size: var(--fs-13, 13px);
+}
+
+.contraste b {
+  color: #f1eee8;
+  font-variant-numeric: tabular-nums;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cena,
+.papel,
+.escuro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 24px 18px;
+}
+
+.cena {
+  min-height: 150px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.58), rgb(10 10 10 / 0.76)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+.escuro {
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+/* ── o botão: o que é comum às quatro direções ── */
+
+.b {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  border-radius: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.12s ease;
+}
+
+.b[data-sobre="escuro"] {
+  --t: var(--off);
+  --chapa: var(--off);
+  --chapa-t: var(--tinta);
+  --chapa-alta: #ffffff;
+  --borda: rgb(241 238 232 / 0.45);
+  --foco: var(--off);
+}
+
+.b[data-sobre="claro"] {
+  --t: #0a0a0a;
+  --chapa: var(--tinta);
+  --chapa-t: var(--off);
+  --chapa-alta: #262626;
+  /* 0,5: o contorno sobre o off-white precisa de 3:1 para ler como limite. */
+  --borda: rgb(10 10 10 / 0.5);
+  --foco: #0a0a0a;
+}
+
+.b:focus-visible,
+.b[data-estado="foco"] {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Pressionado: o botão afunda meio por cento. Resposta, não movimento. */
+.b:active,
+.b[data-estado="press"] {
+  transform: scale(0.985);
+  transition-duration: 0.06s;
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+[data-caixa="alta"] .rot {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg {
+  display: block;
+}
+
+/* Centro de giro = centroide do triângulo (a caixa de cada direção está em
+   formas.tsx): ▸ a 1/3 da base; ▾ a 4,33 de 10,1 do topo da caixa. */
+.tri [data-tri="e"] {
+  transform-origin: 33.333% 50%;
+}
+
+.tri [data-tri="s"] {
+  transform-origin: 50% 42.9%;
+}
+
+/* 1 · CHAPA ──────────────────────────────────────────────────────────── */
+
+.chapa[data-nivel="pri"] {
+  background: var(--chapa);
+  color: var(--chapa-t);
+}
+
+.chapa[data-nivel="pri"] .tri {
+  color: var(--vermelho);
+}
+
+.chapa[data-nivel="pri"]:hover,
+.chapa[data-nivel="pri"][data-estado="hover"] {
+  background: var(--chapa-alta);
+}
+
+.chapa[data-nivel="sec"] {
+  border: 1px solid var(--borda);
+  color: var(--t);
+}
+
+.chapa[data-nivel="sec"]:hover,
+.chapa[data-nivel="sec"][data-estado="hover"] {
+  border-color: var(--t);
+  background: color-mix(in srgb, var(--t) 8%, transparent);
+}
+
+/* A simetria do equilátero: girado 120°, ele é o mesmo desenho. O giro
+   acontece uma vez por entrada do cursor e termina onde começou. */
+.chapa:hover .tri svg,
+.chapa:focus-visible .tri svg {
+  animation: girar 0.75s var(--curva);
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(120deg);
+  }
+}
+
+/* 2 · PASSAGEM ───────────────────────────────────────────────────────── */
+
+.passagem[data-nivel="pri"] {
+  background: var(--vermelho);
+  color: var(--tinta);
+}
+
+.passagem[data-nivel="pri"]:hover,
+.passagem[data-nivel="pri"][data-estado="hover"] {
+  background: var(--vermelho-alto);
+}
+
+.passagem[data-nivel="pri"]:active,
+.passagem[data-nivel="pri"][data-estado="press"] {
+  background: var(--vermelho-baixo);
+}
+
+.passagem[data-nivel="sec"] {
+  border: 1px solid var(--borda);
+  color: var(--t);
+}
+
+.passagem[data-nivel="sec"]:hover,
+.passagem[data-nivel="sec"][data-estado="hover"] {
+  border-color: var(--t);
+}
+
+/* A janela da passagem: do tamanho do triângulo, com folga para o traço. */
+.passagem .tri {
+  overflow: hidden;
+  padding: 3px;
+  margin: -3px;
+}
+
+.passagem:hover .tri [data-tri="e"],
+.passagem:focus-visible .tri [data-tri="e"] {
+  animation: passarE 0.62s;
+}
+
+.passagem:hover .tri [data-tri="s"],
+.passagem:focus-visible .tri [data-tri="s"] {
+  animation: passarS 0.62s;
+}
+
+/* Sai acelerando, volta freando. O corte em 40% acontece com o triângulo
+   fora da janela, então não se vê o salto. */
+@keyframes passarE {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.2);
+  }
+  40% {
+    transform: translateX(160%);
+  }
+  40.01% {
+    transform: translateX(-160%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes passarS {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.2);
+  }
+  40% {
+    transform: translateY(160%);
+  }
+  40.01% {
+    transform: translateY(-160%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 3 · PONTA VIVA ─────────────────────────────────────────────────────── */
+
+/* Profundidade da ponta para 56px de altura: (56/2) / tan 60° = 16,2px. Os
+   dois cortes a 60° se encontram em 60°: a ponta é um equilátero. O desenho
+   mora no ::before, 10px mais largo que o botão, para a ponta ter onde
+   avançar sem o elemento (e o alvo do cursor) se mexer. */
+.ponta {
+  --ponta: 16.2px;
+}
+
+.ponta[data-nivel="pri"] {
+  color: var(--tinta);
+  padding-right: calc(18px + var(--ponta));
+}
+
+.ponta[data-nivel="pri"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px 0 0;
+  z-index: -1;
+  background: var(--vermelho);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px - var(--ponta)) 0,
+    calc(100% - 10px) 50%,
+    calc(100% - 10px - var(--ponta)) 100%,
+    0 100%
+  );
+  transition:
+    clip-path 0.3s var(--curva),
+    background-color 0.2s ease;
+}
+
+.ponta[data-nivel="pri"]:hover::before,
+.ponta[data-nivel="pri"]:focus-visible::before,
+.ponta[data-nivel="pri"][data-estado="hover"]::before {
+  background: var(--vermelho-alto);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2px - var(--ponta)) 0,
+    calc(100% - 2px) 50%,
+    calc(100% - 2px - var(--ponta)) 100%,
+    0 100%
+  );
+  transition:
+    clip-path 0.5s var(--curva),
+    background-color 0.2s ease;
+}
+
+.ponta[data-nivel="pri"]:active::before,
+.ponta[data-nivel="pri"][data-estado="press"]::before {
+  background: var(--vermelho-baixo);
+}
+
+/* Secundária: o mesmo contorno em traço. O corpo tem borda em três lados;
+   a ponta é um SVG de traço fino. No hover, as bordas de cima e de baixo
+   crescem 8px (::after) e a ponta anda os mesmos 8px, no mesmo tempo:
+   o contorno continua fechado e a ponta continua equilátera. */
+.ponta[data-nivel="sec"] {
+  margin-right: var(--ponta);
+  padding-right: 10px;
+  border: 1px solid var(--borda);
+  border-right: 0;
+  color: var(--t);
+}
+
+.pontaTraco {
+  position: absolute;
+  top: -1px;
+  right: calc(-1 * var(--ponta));
+  width: var(--ponta);
+  height: calc(100% + 2px);
+  overflow: visible;
+  color: var(--borda);
+  transition:
+    transform 0.3s var(--curva),
+    color 0.2s ease;
+}
+
+.ponta[data-nivel="sec"]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 100%;
+  width: 0;
+  border-block: 1px solid var(--t);
+  transition: width 0.3s var(--curva);
+}
+
+.ponta[data-nivel="sec"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px calc(-1 * var(--ponta)) -1px -1px;
+  z-index: -1;
+  background: color-mix(in srgb, var(--t) 8%, transparent);
+  clip-path: polygon(0 0, calc(100% - var(--ponta)) 0, 100% 50%, calc(100% - var(--ponta)) 100%, 0 100%);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    clip-path 0.3s var(--curva);
+}
+
+.ponta[data-nivel="sec"]:hover,
+.ponta[data-nivel="sec"]:focus-visible,
+.ponta[data-nivel="sec"][data-estado="hover"] {
+  border-color: var(--t);
+}
+
+.ponta[data-nivel="sec"]:hover .pontaTraco,
+.ponta[data-nivel="sec"]:focus-visible .pontaTraco,
+.ponta[data-nivel="sec"][data-estado="hover"] .pontaTraco {
+  color: var(--t);
+  transform: translateX(8px);
+  transition:
+    transform 0.5s var(--curva),
+    color 0.2s ease;
+}
+
+.ponta[data-nivel="sec"]:hover::after,
+.ponta[data-nivel="sec"]:focus-visible::after,
+.ponta[data-nivel="sec"][data-estado="hover"]::after {
+  width: 8px;
+  transition: width 0.5s var(--curva);
+}
+
+.ponta[data-nivel="sec"]:hover::before,
+.ponta[data-nivel="sec"]:focus-visible::before,
+.ponta[data-nivel="sec"][data-estado="hover"]::before {
+  opacity: 1;
+  clip-path: polygon(0 0, calc(100% - var(--ponta) + 8px) 0, calc(100% + 8px) 50%, calc(100% - var(--ponta) + 8px) 100%, 0 100%);
+  transition:
+    opacity 0.2s ease,
+    clip-path 0.5s var(--curva);
+}
+
+/* 4 · ACENDE ─────────────────────────────────────────────────────────── */
+
+/* Duas camadas com o mesmo miolo: a base (parado) e a capa (aceso). A capa
+   é recortada por um ▸ que nasce num ponto na borda esquerda do botão e
+   cresce por homotetia (cada vértice anda em linha reta até 100× a sua
+   distância do centro). A ponta atravessa o botão da esquerda para a
+   direita e a frente visível são os dois lados inclinados do equilátero,
+   não uma borda reta: lê como triângulo, não como cortina. O texto da capa
+   tem outra cor, então a troca acontece exatamente na borda.
+
+   Vértices de um ▸ de lado 10 em relação ao centroide: (+5,774, 0) e
+   (−2,887, ±5). Vezes 100: a ponta chega a 577px, o que cobre botões de
+   até ~520px (a quina fica 48,5px atrás da ponta). */
+.acende {
+  --cx: 0px;
+  padding: 0;
+}
+
+.base,
+.capa {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 22px;
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--cx) 50%, var(--cx) 50%, var(--cx) 50%);
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.acende:hover .capa,
+.acende:focus-visible .capa,
+.acende:active .capa,
+.acende[data-estado="hover"] .capa,
+.acende[data-estado="press"] .capa {
+  clip-path: polygon(
+    calc(var(--cx) + 577px) 50%,
+    calc(var(--cx) - 289px) calc(50% - 500px),
+    calc(var(--cx) - 289px) calc(50% + 500px)
+  );
+  transition: clip-path 0.65s cubic-bezier(0.33, 0.9, 0.3, 1);
+}
+
+.acende[data-nivel="pri"] .base {
+  background: var(--vermelho);
+  color: var(--tinta);
+}
+
+.acende[data-nivel="pri"] .capa {
+  background: var(--chapa);
+  color: var(--chapa-t);
+}
+
+.acende .capa .tri {
+  color: var(--vermelho);
+}
+
+.acende[data-nivel="sec"] {
+  border: 1px solid var(--borda);
+}
+
+.acende[data-nivel="sec"] .base {
+  min-height: 54px;
+  color: var(--t);
+}
+
+.acende[data-nivel="sec"] .capa {
+  inset: -1px;
+  background: var(--t);
+  color: var(--chapa-t);
+}
+
+/* No cartão claro a secundária acende em grafite: --t já é o grafite lá. */
+.acende[data-nivel="sec"][data-sobre="claro"] .capa {
+  color: var(--off);
+}
+
+/* ── 03 estados ── */
+
+.estados {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.estadosLinha {
+  display: grid;
+  gap: 14px 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .estadosLinha {
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.estadosNome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.estadosBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+}
+
+.estadoCasa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 6px 0;
+}
+
+.estadoCasa figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+}
+
+.estadoCasa .b {
+  pointer-events: none;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .chapa:hover .tri svg,
+  .chapa:focus-visible .tri svg,
+  .passagem:hover .tri svg,
+  .passagem:focus-visible .tri svg {
+    animation: none;
+  }
+
+  .ponta[data-nivel="pri"]::before,
+  .ponta[data-nivel="pri"]:hover::before,
+  .pontaTraco,
+  .ponta[data-nivel="sec"]::after,
+  .ponta[data-nivel="sec"]::before {
+    transition-duration: 0.01ms;
+  }
+
+  /* O aceso continua existindo, mas chega por troca de opacidade, sem o
+     triângulo crescendo. */
+  .capa,
+  .acende:hover .capa,
+  .acende:focus-visible .capa,
+  .acende:active .capa,
+  .acende[data-estado="hover"] .capa,
+  .acende[data-estado="press"] .capa {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .acende:hover .capa,
+  .acende:focus-visible .capa,
+  .acende:active .capa,
+  .acende[data-estado="hover"] .capa,
+  .acende[data-estado="press"] .capa {
+    opacity: 1;
+  }
+
+  .b:active,
+  .b[data-estado="press"] {
+    transform: none;
+  }
+}
