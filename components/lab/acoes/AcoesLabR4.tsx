@@ -98,7 +98,11 @@ export function AcoesLabR4() {
         <div className={s.topoInner}>
           <div>
             <p className={s.sobre}>
-              Laboratório · sistema de ações · rodada 4 ·{" "}
+              Laboratório · sistema de ações ·{" "}
+              <a className={r.rodada} href="/lab/acoes">
+                rodada 5
+              </a>{" "}
+              · rodada 4 ·{" "}
               <a className={r.rodada} href="/lab/acoes?rodada=3">
                 rodada 3
               </a>{" "}

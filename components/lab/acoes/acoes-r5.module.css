@@ -1,0 +1,495 @@
+/* /lab/acoes, rodada 5: a rodada 4 sem o slop. A prancha (cartões, topo)
+   vem de acoes-lab.module.css.
+
+   Sem luz colorida, sem desfoque, sem gradiente, sem brilho que passa.
+   Matéria só na borda da tecla (Raycast): um fio de luz de 1px em cima e um
+   lábio de 2px no pé. Reto, como o resto da landing.
+
+   Contraste do rótulo (WCAG 2 · APCA):
+     branco / #d41f2c, face ................ 5,21:1 · Lc 79
+     branco / #b8141f, hover ............... 6,65:1 · Lc 86
+     branco / #9e111c, varredura acesa ..... 8,23:1 · Lc 91
+     grafite / #f1eee8, porcelana .......... 16,67:1 · Lc 96
+     off-white / branco 20% no grafite ..... 9,67:1 · Lc 89 */
+
+.raiz {
+  --vermelho: #fb3640;
+  --tinta: #0e0e0e;
+  --off: #f1eee8;
+  --face: #d41f2c;
+  /* Hover: o vermelho escurece (Andercore, o "pressed crimson" deles). */
+  --face-hover: #b8141f;
+  --face-press: #a8121d;
+  --face-funda: #9e111c;
+  --labio: #96131e;
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodada {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ── abertura: o que saiu e o que ficou ── */
+
+.abertura {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 1000px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.saiu,
+.regras {
+  padding: 22px 24px 24px;
+  border: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.secTitulo {
+  margin: 0 0 14px;
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.saiuLista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgb(241 238 232 / 0.72);
+}
+
+.saiuLista b {
+  color: var(--off);
+}
+
+.regrasLista {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.regrasLista dt {
+  font-weight: 700;
+}
+
+.regrasLista dd {
+  margin: 4px 0 0;
+  color: rgb(241 238 232 / 0.72);
+}
+
+/* ── 01 peças ── */
+
+.grade {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 1100px) {
+  .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contraste {
+  margin: 0 0 6px;
+  color: rgb(241 238 232 / 0.62);
+  font-size: var(--fs-13, 13px);
+}
+
+.contraste b {
+  color: var(--off);
+  font-variant-numeric: tabular-nums;
+}
+
+.onde {
+  margin: 6px 0 0;
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-13, 13px);
+}
+
+.cena,
+.papel,
+.escuro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 26px 20px;
+}
+
+.cena {
+  min-height: 160px;
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.74)),
+    url("/lab/hero/cena-1920.webp") center 40% / cover;
+}
+
+.papel {
+  background: #efede8;
+}
+
+.escuro {
+  background: #0e0e0e;
+  border: 1px solid rgb(241 238 232 / 0.1);
+}
+
+/* ── o botão ── */
+
+.b {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 22px;
+  border-radius: 0;
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+.b[data-sobre="escuro"] {
+  --foco: var(--off);
+}
+
+.b[data-sobre="claro"] {
+  --foco: #0a0a0a;
+}
+
+.b:focus-visible,
+.b[data-estado="foco"] {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.b:active,
+.b[data-estado="press"] {
+  transform: translateY(1px);
+  transition-duration: 0.06s;
+}
+
+.rot {
+  min-width: 0;
+  padding-block: 8px;
+  text-wrap: balance;
+}
+
+.tri {
+  display: inline-flex;
+  flex: none;
+}
+
+.tri svg {
+  display: block;
+  transition: transform 0.35s var(--curva);
+}
+
+/* O triângulo anda 3px para onde aponta (Tecla, Porcelana e o secundário). */
+.b:not(.varredura):hover .tri [data-tri="e"],
+.b:not(.varredura):focus-visible .tri [data-tri="e"],
+.b:not(.varredura)[data-estado="hover"] .tri [data-tri="e"],
+.b:not(.varredura)[data-estado="foco"] .tri [data-tri="e"] {
+  transform: translateX(3px);
+}
+
+.b:hover .tri [data-tri="s"],
+.b:focus-visible .tri [data-tri="s"] {
+  transform: translateY(3px);
+}
+
+/* Secundário, igual nas três (Andercore): fumaça branca a 20%, borda branca
+   a 10%, sem desfoque; no hover a fumaça baixa para 15%. */
+.b[data-nivel="sec"] {
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--off);
+}
+
+.b[data-nivel="sec"]:hover,
+.b[data-nivel="sec"]:focus-visible,
+.b[data-nivel="sec"][data-estado="hover"],
+.b[data-nivel="sec"][data-estado="foco"] {
+  background: rgb(255 255 255 / 0.15);
+}
+
+/* A borda da tecla (Raycast), comum à Tecla e à Varredura. No escuro, um
+   anel preto de 1px descola a face da foto. */
+.tecla,
+.varredura {
+  background: var(--face);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -2px 0 var(--labio);
+}
+
+.tecla[data-sobre="escuro"],
+.varredura[data-sobre="escuro"] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -2px 0 var(--labio);
+}
+
+/* Pressionada: o lábio some e o fio de luz apaga. */
+.tecla:active,
+.tecla[data-estado="press"],
+.varredura:active,
+.varredura[data-estado="press"] {
+  box-shadow: inset 0 1px 2px rgb(60 0 6 / 0.35);
+}
+
+.tecla[data-sobre="escuro"]:active,
+.tecla[data-sobre="escuro"][data-estado="press"],
+.varredura[data-sobre="escuro"]:active,
+.varredura[data-sobre="escuro"][data-estado="press"] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 1px 2px rgb(60 0 6 / 0.35);
+}
+
+/* 1 · TECLA ──────────────────────────────────────────────────────────── */
+
+.tecla:hover,
+.tecla:focus-visible,
+.tecla[data-estado="hover"],
+.tecla[data-estado="foco"] {
+  background: var(--face-hover);
+}
+
+.tecla:active,
+.tecla[data-estado="press"] {
+  background: var(--face-press);
+}
+
+/* 2 · VARREDURA ──────────────────────────────────────────────────────── */
+
+/* O escurecer do hover, desenhado pelo triângulo: duas camadas com o mesmo
+   miolo, e a de cima (vermelho fundo) é recortada por um ▸ que nasce num
+   ponto na borda esquerda e cresce por homotetia até 100×, a ponta na
+   frente. Vértices do ▸ de lado 10 em relação ao centroide: (+5,774, 0) e
+   (−2,887, ±5); vezes 100, a ponta chega a 577px. */
+.varredura {
+  --cx: 0px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.base,
+.capa {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 22px;
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  background: var(--face-funda);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -2px 0 #760c15;
+  clip-path: polygon(var(--cx) 50%, var(--cx) 50%, var(--cx) 50%);
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.varredura:hover .capa,
+.varredura:focus-visible .capa,
+.varredura:active .capa,
+.varredura[data-estado="hover"] .capa,
+.varredura[data-estado="press"] .capa,
+.varredura[data-estado="foco"] .capa {
+  clip-path: polygon(
+    calc(var(--cx) + 577px) 50%,
+    calc(var(--cx) - 289px) calc(50% - 500px),
+    calc(var(--cx) - 289px) calc(50% + 500px)
+  );
+  transition: clip-path 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* 3 · PORCELANA ──────────────────────────────────────────────────────── */
+
+/* A face clara da Raycast no off-white, com a mesma borda; hover em branco,
+   pressionado um tom abaixo. */
+.porcelana {
+  background: var(--off);
+  color: var(--tinta);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 #c9c2b6;
+}
+
+.porcelana .tri {
+  color: var(--vermelho);
+}
+
+.porcelana:hover,
+.porcelana:focus-visible,
+.porcelana[data-estado="hover"],
+.porcelana[data-estado="foco"] {
+  background: #ffffff;
+}
+
+.porcelana:active,
+.porcelana[data-estado="press"] {
+  background: #e2ddd4;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 1px 2px rgb(0 0 0 / 0.14);
+}
+
+/* No cartão claro: a mesma peça em grafite. */
+.porcelana[data-sobre="claro"] {
+  background: #161616;
+  color: var(--off);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -2px 0 #000000;
+}
+
+.porcelana[data-sobre="claro"]:hover,
+.porcelana[data-sobre="claro"]:focus-visible {
+  background: #262626;
+}
+
+.porcelana[data-sobre="claro"]:active {
+  background: #0e0e0e;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+/* ── 02 estados ── */
+
+.estados {
+  display: grid;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+}
+
+.estadosLinha {
+  display: grid;
+  gap: 14px 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(241 238 232 / 0.12);
+}
+
+@media (min-width: 1000px) {
+  .estadosLinha {
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.estadosNome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.letra {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.estadosBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+}
+
+/* Quatro estados em 2×2 quando cabem; numa fileira só quebraria em 3 + 1. */
+@media (min-width: 900px) {
+  .estadosBotoes {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+.estadoCasa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 6px 0;
+}
+
+.estadoCasa figcaption {
+  color: rgb(241 238 232 / 0.5);
+  font-size: var(--fs-12, 12px);
+}
+
+.estadoCasa .b {
+  pointer-events: none;
+}
+
+/* ── movimento reduzido ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .tri svg {
+    transition: none;
+  }
+
+  .b .tri [data-tri] {
+    transform: none !important;
+  }
+
+  /* O escurecer continua, por opacidade, sem o triângulo atravessando. */
+  .capa,
+  .varredura:hover .capa,
+  .varredura:focus-visible .capa,
+  .varredura:active .capa,
+  .varredura[data-estado="hover"] .capa,
+  .varredura[data-estado="press"] .capa,
+  .varredura[data-estado="foco"] .capa {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .varredura:hover .capa,
+  .varredura:focus-visible .capa,
+  .varredura:active .capa,
+  .varredura[data-estado="hover"] .capa,
+  .varredura[data-estado="press"] .capa,
+  .varredura[data-estado="foco"] .capa {
+    opacity: 1;
+  }
+
+  .b:active,
+  .b[data-estado="press"] {
+    transform: none;
+  }
+}

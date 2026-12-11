@@ -3,6 +3,7 @@ import { AcoesLab } from "@/components/lab/acoes/AcoesLab";
 import { AcoesLabR2 } from "@/components/lab/acoes/AcoesLabR2";
 import { AcoesLabR3 } from "@/components/lab/acoes/AcoesLabR3";
 import { AcoesLabR4 } from "@/components/lab/acoes/AcoesLabR4";
+import { AcoesLabR5 } from "@/components/lab/acoes/AcoesLabR5";
 
 export const metadata: Metadata = { title: "Laboratório · sistema de ações" };
 
@@ -11,7 +12,8 @@ export const metadata: Metadata = { title: "Laboratório · sistema de ações" 
  * landing `/criacao-de-sites`, com o triângulo da marca como princípio.
  * Herda o noindex de `app/lab/layout.tsx`. Nada daqui está na landing.
  *
- *   (padrão)    rodada 4, botões com matéria (referências do Refero)
+ *   (padrão)    rodada 5, a 4 sem o slop: cada referência só com a regra dela
+ *   ?rodada=4   botões com matéria (referências do Refero), com os efeitos
  *   ?rodada=3   botões do zero, leitura e contraste sobre o vermelho
  *   ?rodada=2   triângulo medido, alça, topo, o que sai
  *   ?rodada=1   todas as opções da primeira volta
@@ -24,5 +26,6 @@ export default function AcoesLabPage({
   if (searchParams.rodada === "1") return <AcoesLab />;
   if (searchParams.rodada === "2") return <AcoesLabR2 />;
   if (searchParams.rodada === "3") return <AcoesLabR3 />;
-  return <AcoesLabR4 />;
+  if (searchParams.rodada === "4") return <AcoesLabR4 />;
+  return <AcoesLabR5 />;
 }
