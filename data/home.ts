@@ -109,7 +109,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Em quanto tempo fica pronto?",
-    a: "Landing page a partir de 5 dias úteis. Site institucional a partir de 15 dias úteis, porque tem mais páginas e conteúdo. O prazo final depende do escopo e é fechado no orçamento, antes de começar.",
+    a: "Em média, 10 dias úteis para landing page e 20 dias úteis para site institucional, porque este tem mais páginas e conteúdo. O prazo final depende do escopo e é fechado no orçamento, antes de começar.",
   },
   HOSPEDAGEM_INCLUSA,
   CONTRATO_NF,

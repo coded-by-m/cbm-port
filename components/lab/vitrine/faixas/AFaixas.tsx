@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { AcaoExplorar } from "@/components/lp/acoes/Acoes";
+import { AcaoExplorar, SetaNavegacao } from "@/components/lp/acoes/Acoes";
 import { COPY, PECAS, procedencia, type Peca } from "../data";
 import { palavraDe } from "../monumental/muro";
 import m from "../monumental/monumental.module.css";
@@ -164,9 +164,7 @@ function Faixa({
               onClick={(e) => e.stopPropagation()}
             >
               {p.externo ? "Ver site no ar" : "Ver projeto"}
-              <svg className={s.seta} width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden>
-                <path d={p.externo ? "M4 16 16 4M4 4h12v12" : "M2 10h16M11 3l7 7-7 7"} stroke="currentColor" strokeWidth="2" />
-              </svg>
+              <SetaNavegacao seta="direita" className={s.seta} />
               <span className={m.leitor}>
                 {" "}
                 {p.nome}

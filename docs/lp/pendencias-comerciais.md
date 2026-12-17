@@ -224,6 +224,10 @@ caminho; `/api/lead` responde 503. Nada é simulado.
 
 ### Divergências comerciais em outras rotas e documentos (identificadas, **não alteradas**)
 
+> **2026-12-17: o prazo foi resolvido.** O Matheus confirmou 10 e 20 dias úteis para o site todo. A
+> fonte é `PUBLIC_DEADLINE` (`data/servicePages.ts`); home, calculadora e guias foram alinhadas. As
+> linhas de prazo da tabela abaixo ficam como histórico; as demais divergências continuam abertas.
+
 A copy aprovada da landing diz: prazo de 10 e 20 dias úteis; código-fonte "mediante solicitação,
 após a quitação"; 60 dias de ajustes pontuais dentro do escopo; nada de revisões ilimitadas, de
 funcionalidade extra gratuita ou de CMS em todo projeto; voz no plural.

@@ -226,7 +226,7 @@ export default function QuantoCustaPage() {
           </p>
         ))}
         <p style={PROSE_P}>
-          Landing page a partir de 5 dias úteis. Site institucional a partir de 15 dias úteis. O prazo
+          Landing page em cerca de 10 dias úteis. Site institucional em cerca de 20 dias úteis. O prazo
           final depende do escopo e é fechado no orçamento.
         </p>
 

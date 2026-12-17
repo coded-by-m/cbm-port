@@ -40,7 +40,7 @@ export const META = {
   description:
     "Sites institucionais e landing pages sob medida. Design exclusivo, desenvolvimento personalizado e atendimento direto em todo o Brasil. Solicite seu orçamento.",
   /** Texto alternativo da imagem social (public/og/criacao-de-sites.jpg). */
-  ogAlt: "Um site à altura do que você construiu. Coded by M: criação de sites profissionais.",
+  ogAlt: "Seu site, um nível acima da concorrência. Coded by M: criação de sites profissionais, com o site da Machado Plataformas no monitor e no celular.",
 };
 
 /* ── Abertura (seção 01) ─────────────────────────────────────────────────── */
@@ -129,6 +129,16 @@ export const INVESTIMENTO = {
     "Domínio e hospedagem no primeiro ano",
     "Configuração e publicação do site",
     "60 dias para ajustes pontuais",
+  ],
+  /**
+   * O que pesa na hora de ver o preço, em uma linha cada (2026-12-17). As
+   * respostas completas ficam só no FAQ (02 e 04); antes a seção repetia as
+   * perguntas inteiras.
+   */
+  condicoes: [
+    { nome: "Pagamento", texto: "Pix, débito ou cartão em até 6 vezes sem juros." },
+    { nome: "Mensalidade", texto: "Nenhuma obrigatória. Suporte e atualizações são opcionais." },
+    { nome: "Coded Insights", texto: "Conforme o plano contratado, confirmado na proposta." },
   ],
   /** O texto vem da resposta 02 do FAQ (`PERGUNTAS`), lido pelo componente. */
   pagamentoRotulo: "Formas de pagamento",

@@ -1,4 +1,4 @@
-import { PUBLIC_PRICE } from "@/data/servicePages";
+import { PUBLIC_DEADLINE, PUBLIC_PRICE } from "@/data/servicePages";
 
 /**
  * Seção 07 — Essential Clarity. Perguntas frequentes.
@@ -74,7 +74,7 @@ export type Pergunta = {
 const APROVADA = "Copy aprovada em 2026-12-09 (Final Refinement V3, decisão 07), ao pé da letra.";
 
 /** Os prazos médios desta seção e da 06. São os aprovados para a landing. */
-export const PRAZO = { landing: "10 dias úteis", institucional: "20 dias úteis" } as const;
+export const PRAZO = PUBLIC_DEADLINE;
 
 export const PERGUNTAS: readonly Pergunta[] = [
   {

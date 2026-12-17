@@ -95,8 +95,8 @@ export const LP_OU_ROWS: {
   },
   {
     criterio: "Prazo na Coded by M",
-    landing: [{ type: "text", text: "a partir de 5 dias úteis" }],
-    institucional: [{ type: "text", text: "a partir de 15 dias úteis" }],
+    landing: [{ type: "text", text: "cerca de 10 dias úteis" }],
+    institucional: [{ type: "text", text: "cerca de 20 dias úteis" }],
   },
   {
     criterio: "Investimento na Coded by M",

@@ -230,8 +230,10 @@
   justify-items: center;
   min-height: 44px;
   color: var(--texto);
-  font: 600 10px/1.3 Panchang, Satoshi, sans-serif;
-  letter-spacing: .015em;
+  /* 2026-12-17: era Panchang a 10px, pequena demais. Satoshi 700, como os
+     outros links da página; a 12px a Panchang quebrava em duas linhas. */
+  font: 700 13px/1.3 "Satoshi", system-ui, sans-serif;
+  letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;

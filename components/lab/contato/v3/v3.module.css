@@ -181,8 +181,8 @@
 
 /*
  * O CTA monumental: um bloco grafite inteiro que é o link. Variante
- * específica da primária — forma própria, mesmas regras: canal dito, seta
- * diagonal, vermelho oficial, anel de foco de 2px.
+ * específica da primária — forma própria, mesmas regras: canal dito, triângulo
+ * da marca, vermelho oficial, anel de foco de 2px.
  */
 .bloco {
   position: relative;
@@ -234,8 +234,8 @@
 }
 
 .blocoSetaIcone {
-  width: clamp(30px, 3.4vw, 48px);
-  height: clamp(30px, 3.4vw, 48px);
+  width: clamp(18px, 2vw, 28px);
+  height: auto;
   transition: transform 260ms var(--curva);
 }
 
@@ -246,7 +246,7 @@
 
 .bloco:hover .blocoSetaIcone,
 .bloco:focus-visible .blocoSetaIcone {
-  transform: translate(5px, -5px);
+  transform: translateX(5px);
 }
 
 .bloco:active .blocoSeta {
@@ -857,8 +857,8 @@
 }
 
 .enviarSeta {
-  width: 15px;
-  height: 15px;
+  width: 9px;
+  height: auto;
   flex: none;
   transition: transform 220ms var(--curva);
 }
@@ -873,7 +873,7 @@
 
 .enviar:hover .enviarSeta,
 .enviar:focus-visible .enviarSeta {
-  transform: translate(2px, -2px);
+  transform: translateX(3px);
 }
 
 .enviar:focus-visible {

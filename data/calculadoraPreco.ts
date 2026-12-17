@@ -2,11 +2,11 @@
  * Página /calculadora-preco-site.
  *
  * Os pisos saem de PUBLIC_PRICE (landing R$ 800, institucional R$ 1.500).
- * Os prazos são os já publicados na FAQ da home: 5 e 15 dias úteis.
+ * Os prazos saem de PUBLIC_DEADLINE (10 e 20 dias úteis, em média).
  * Não há outro valor. O FAQ visível e o FAQPage saem do mesmo array.
  */
 
-import { PUBLIC_PRICE, type FaqItem } from "@/data/servicePages";
+import { PUBLIC_DEADLINE, PUBLIC_PRICE, type FaqItem } from "@/data/servicePages";
 
 export const CALC_PATH = "/calculadora-preco-site";
 
@@ -18,9 +18,9 @@ export const CALC_CRUMB = CALC_H1;
 export const CALC_TITLE = `${CALC_H1} · Coded by M`;
 
 const LANDING_PRECO = `a partir de ${PUBLIC_PRICE.landing.display}`;
-const LANDING_PRAZO = "a partir de 5 dias úteis";
+const LANDING_PRAZO = `prazo médio de ${PUBLIC_DEADLINE.landing}`;
 const INSTITUCIONAL_PRECO = `a partir de ${PUBLIC_PRICE.institucional.display}`;
-const INSTITUCIONAL_PRAZO = "a partir de 15 dias úteis";
+const INSTITUCIONAL_PRAZO = `prazo médio de ${PUBLIC_DEADLINE.institucional}`;
 
 export const CALC_ESCOPO = "O valor final depende do escopo.";
 

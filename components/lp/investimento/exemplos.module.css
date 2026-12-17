@@ -59,10 +59,10 @@
 .condicoes li { margin-bottom: 8px; }
 .condicoes li::marker { color: var(--red); }
 .condicoes p { margin-bottom: 14px; color: #d1ccc6; }
-.condicoes details { border-top: 1px solid var(--rule); }
-.condicoes summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; font-weight: 700; }
-.condicoes summary::after { content: "+"; color: var(--red); font-size: 22px; line-height: 1; }
-.condicoes details[open] summary::after { content: "−"; }
+.condicoes dl { margin: 0; }
+.condicoes dl > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.condicoes dt { font-weight: 700; }
+.condicoes dd { margin: 0; color: #d1ccc6; text-wrap: pretty; }
 @media (max-width: 800px) {
   .condicoes, .exemplo { grid-template-columns: minmax(0, 1fr); }
   .escolha :is(a,button) { padding: 16px clamp(10px, 3.3vw, 18px) 18px; font-size: 15px; line-height: 1.35; }

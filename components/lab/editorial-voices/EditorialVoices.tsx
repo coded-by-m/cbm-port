@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
+import { SetaNavegacao } from "@/components/lp/acoes/Acoes";
 import { GOOGLE_MAPS_URL } from "@/lib/contact";
 import { FEATURED, SECONDARY, type Voice } from "./voices";
 import s from "./editorial-voices.module.css";
@@ -161,11 +162,7 @@ function GoogleReviews({ mobile = false }: { mobile?: boolean }) {
       data-cm-cta="lp-depoimentos-google"
       data-cm-place="depoimentos">
       {mobile ? "Ver avaliações no Google" : "Ver todas as avaliações no Google"}
-      {mobile && (
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
-          <path d="M4 16 16 4M4 4h12v12" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      )}
+      {mobile && <SetaNavegacao seta="direita" />}
       <span className={s.sr}> (abre em outra aba)</span>
     </a>
   );

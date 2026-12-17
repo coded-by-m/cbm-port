@@ -163,7 +163,7 @@ export const ESCOLHER_ROWS: { criterio: string; parts: readonly CopyPart[] }[] =
     parts: [
       {
         type: "text",
-        text: "Prazo informado no orçamento: landing page a partir de 5 dias úteis, site institucional a partir de 15 dias úteis.",
+        text: "Prazo informado no orçamento: em média, 10 dias úteis para landing page e 20 dias úteis para site institucional.",
       },
     ],
   },

@@ -103,11 +103,12 @@
 
   .google::after {
     content: "";
-    width: 12px;
-    height: 12px;
-    margin-left: -5px;
+    width: 7.8px;
+    height: 9px;
+    margin-left: -3px;
     background: currentColor;
-    clip-path: polygon(16% 0, 100% 0, 100% 84%, 86% 84%, 86% 24%, 10% 100%, 0 90%, 76% 14%, 16% 14%);
+    /* O triângulo da marca, para a direita (o mesmo de SetaNavegacao). */
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
   .ponto {

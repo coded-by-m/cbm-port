@@ -87,6 +87,15 @@ export const PUBLIC_PRICE = {
 } as const;
 
 /**
+ * Prazos médios publicados (Matheus, 2026-12-17: valem 10 e 20 no site todo;
+ * as guias, a home e a calculadora diziam "a partir de 5" e "de 15").
+ */
+export const PUBLIC_DEADLINE = {
+  landing: "10 dias úteis",
+  institucional: "20 dias úteis",
+} as const;
+
+/**
  * Respostas que valem para qualquer projeto. Uma constante só, para a home, as
  * guias e a landing dizerem a mesma coisa.
  */

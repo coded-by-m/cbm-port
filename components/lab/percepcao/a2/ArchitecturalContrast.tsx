@@ -213,6 +213,7 @@ export function ArchitecturalContrast({
             <AcaoWhatsApp id="lp-percepcao" lugar="antes_depois" mensagem="redesign" servico="redesign">
               {COPY.cta}
             </AcaoWhatsApp>
+            <p className={s.oferta}>{COPY.ctaNota}</p>
             <p className={s.nota}>{NOTA_CONCEITUAL}</p>
           </div>
         </footer>

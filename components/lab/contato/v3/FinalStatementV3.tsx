@@ -6,7 +6,7 @@ import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { SetaDiagonal, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
+import { SetaNavegacao, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
 import { trackEvent } from "@/lib/analytics";
 import { LEGAL, SITE_NAME } from "@/lib/site";
 import { EMAIL, EMAIL_HREF } from "@/lib/contact";
@@ -49,7 +49,7 @@ type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "suc
  *    grafite sobre off-white — a seção clara entre o FAQ escuro e o rodapé
  *    grafite. Embaixo dela, numa grade assimétrica de 5 + 7 colunas, o texto
  *    de apoio à esquerda e, à direita, um bloco grafite inteiro que é o
- *    link: "Vamos conversar.", o canal dito por extenso e a seta diagonal
+ *    link: "Vamos conversar.", o canal dito por extenso e o triângulo da marca
  *    numa célula vermelha. Um clique abre o WhatsApp. Sem campo, sem escolha
  *    de serviço, sem etapa.
  *
@@ -351,7 +351,7 @@ export function FinalStatementV3({
                 <span className={s.blocoTexto}>{CONVERSA.cta}</span>
                 <span className={s.sr}> (abre em nova aba)</span>
                 <span className={s.blocoSeta} aria-hidden>
-                  <SetaDiagonal className={s.blocoSetaIcone} />
+                  <SetaNavegacao seta="direita" className={s.blocoSetaIcone} />
                 </span>
               </a>
               <p className={s.micro}>{CONVERSA.microcopy}</p>
@@ -654,7 +654,7 @@ export function FinalStatementV3({
                         </div>
                         <button type="submit" className={s.enviar} disabled={enviando}>
                           <span className={s.enviarTexto}>{enviando ? "Enviando…" : CONVERSA.enviar}</span>
-                          <SetaDiagonal className={s.enviarSeta} />
+                          <SetaNavegacao seta="direita" className={s.enviarSeta} />
                         </button>
                       </div>
 
@@ -825,9 +825,7 @@ function Rodape({ waHref }: { waHref: string }) {
           </p>
           <a className={s.topo} href="#top">
             <span className={s.topoSeta} aria-hidden>
-              <svg viewBox="0 0 24 24" fill="none" width="100%" height="100%">
-                <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
-              </svg>
+              <SetaNavegacao seta="cima" />
             </span>
             Voltar ao topo
           </a>

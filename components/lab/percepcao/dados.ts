@@ -28,6 +28,8 @@ export const COPY = {
   /* Era "Solicitar orçamento" → formulário. Desde 2026-12-09 a seção fala com
      quem já tem site: o CTA abre o WhatsApp com a mensagem de redesign. */
   cta: "Quero melhorar meu site",
+  /* 2026-12-17: a avaliação gratuita vivia escondida na pergunta 07 do FAQ. */
+  ctaNota: "Avaliamos seu site atual de graça e mostramos o que pode melhorar.",
 } as const;
 
 /**

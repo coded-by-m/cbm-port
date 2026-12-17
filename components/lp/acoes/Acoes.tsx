@@ -29,7 +29,7 @@ export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento", busca?: st
   return useCampaignHref(WA_LANDING[mensagem], busca);
 }
 
-/** A seta diagonal dos CTAs de contato do encerramento. */
+/** A seta diagonal antiga. Só a HeroEstudio (laboratório) ainda a usa. */
 export function SetaDiagonal({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden focusable="false">
@@ -40,14 +40,22 @@ export function SetaDiagonal({ className }: { className?: string }) {
 
 /** O triângulo da marca (equilátero, como o do logotipo), apontando para onde
  *  a ação leva: para baixo na âncora, para a direita na rota. Substituiu a
- *  seta fina em 2026-12-11. */
-export function SetaNavegacao({ seta }: { seta: "baixo" | "direita" }) {
+ *  seta fina em 2026-12-11 e, em 2026-12-17, as que restavam na página. Com
+ *  `className`, quem chama decide tamanho e movimento. */
+export function SetaNavegacao({ seta, className }: { seta: "baixo" | "cima" | "direita"; className?: string }) {
+  if (seta === "cima") {
+    return (
+      <svg className={className ?? s.seta} data-seta="cima" viewBox="0 0 10 8.66" width="9" height="7.8" aria-hidden focusable="false">
+        <path d="M0 8.66h10L5 0z" fill="currentColor" />
+      </svg>
+    );
+  }
   return seta === "baixo" ? (
-    <svg className={s.seta} data-seta="baixo" viewBox="0 0 10 8.66" width="9" height="7.8" aria-hidden focusable="false">
+    <svg className={className ?? s.seta} data-seta="baixo" viewBox="0 0 10 8.66" width="9" height="7.8" aria-hidden focusable="false">
       <path d="M0 0h10L5 8.66z" fill="currentColor" />
     </svg>
   ) : (
-    <svg className={s.seta} data-seta="direita" viewBox="0 0 8.66 10" width="7.8" height="9" aria-hidden focusable="false">
+    <svg className={className ?? s.seta} data-seta="direita" viewBox="0 0 8.66 10" width="7.8" height="9" aria-hidden focusable="false">
       <path d="M0 0l8.66 5L0 10z" fill="currentColor" />
     </svg>
   );
