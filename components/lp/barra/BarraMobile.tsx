@@ -6,9 +6,6 @@ import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { CONSENT_EVENT, getConsent, showConsentBanner } from "@/lib/analytics";
 import s from "./barra.module.css";
 
-/** O mesmo nome que a seção 08 dispara ao abrir e fechar o formulário. */
-const EVENTO_FORMULARIO = "cbm:formulario";
-
 /**
  * Barra de conversão do celular (2026-12-09). Só existe até 760px de largura:
  * no desktop não há barra nem botão flutuante.
@@ -21,10 +18,9 @@ const EVENTO_FORMULARIO = "cbm:formulario";
  *      barra seria a mesma ação duas vezes);
  *   2. o botão final ainda não chegou até a metade na tela. Depois dele,
  *      o rodapé fica livre;
- *   3. o formulário secundário está fechado;
- *   4. nenhum campo de texto tem foco (teclado virtual aberto);
- *   5. não há banner de consentimento disputando o mesmo espaço;
- *   6. nenhum botão de investimento ou redesign está visível.
+ *   3. nenhum campo de texto tem foco (teclado virtual aberto);
+ *   4. não há banner de consentimento disputando o mesmo espaço;
+ *   5. nenhum botão de investimento ou redesign está visível.
  *
  * IntersectionObserver limita a leitura da posição do botão ao encerramento.
  * `position: fixed`,
@@ -50,7 +46,6 @@ export function BarraMobile({
   const [passouHero, setPassouHero] = useState(false);
   const [fimVisivel, setFimVisivel] = useState(false);
   const [ofertaVisivel, setOfertaVisivel] = useState(false);
-  const [formAberto, setFormAberto] = useState(false);
   const [digitando, setDigitando] = useState(false);
   const [semDecisao, setSemDecisao] = useState(true);
 
@@ -116,8 +111,6 @@ export function BarraMobile({
   }, [heroCta, fim]);
 
   useEffect(() => {
-    const aoFormulario = (e: Event) =>
-      setFormAberto(Boolean((e as CustomEvent<{ aberto: boolean }>).detail?.aberto));
     const ehCampo = (el: EventTarget | null) =>
       el instanceof HTMLElement &&
       (el.matches("textarea, select, [contenteditable='true']") ||
@@ -127,12 +120,10 @@ export function BarraMobile({
     const aoConsentir = () => setSemDecisao(false);
 
     setSemDecisao(getConsent() === null);
-    window.addEventListener(EVENTO_FORMULARIO, aoFormulario);
     window.addEventListener(CONSENT_EVENT, aoConsentir);
     document.addEventListener("focusin", aoFocar);
     document.addEventListener("focusout", aoSair);
     return () => {
-      window.removeEventListener(EVENTO_FORMULARIO, aoFormulario);
       window.removeEventListener(CONSENT_EVENT, aoConsentir);
       document.removeEventListener("focusin", aoFocar);
       document.removeEventListener("focusout", aoSair);
@@ -140,7 +131,7 @@ export function BarraMobile({
   }, []);
 
   const bannerVisivel = showConsentBanner(usePathname(), semDecisao);
-  const visivel = passouHero && !fimVisivel && !ofertaVisivel && !formAberto && !digitando && !bannerVisivel;
+  const visivel = passouHero && !fimVisivel && !ofertaVisivel && !digitando && !bannerVisivel;
   const barra = useRef<HTMLDivElement>(null);
 
   /* Enquanto a barra está na tela, a rolagem reserva a altura dela: um

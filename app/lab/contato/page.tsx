@@ -24,7 +24,7 @@ const VERSOES = [
   {
     id: "v3",
     rotulo: "V3 · Conversational Edition",
-    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário recolhido (?aberto=1 abre, ?form=0 mostra a página sem o recebimento configurado)",
+    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário de uma linha com nome e WhatsApp (?form=0 mostra a página sem o recebimento configurado)",
   },
   {
     id: "v2",
@@ -45,7 +45,7 @@ type VersaoId = (typeof VERSOES)[number]["id"];
  * de `app/lab/layout.tsx`.
  *
  *   ?v=v3|v2|v1                                 troca de composição (V3 é o padrão)
- *   ?aberto=1 · ?form=0                         só na V3: formulário aberto; sem recebimento configurado (formulário oculto)
+ *   ?form=0                                     só na V3: sem recebimento configurado (formulário oculto)
  *   ?estado=erro|sem-backend|enviando|sucesso   força um estado
  *   ?static=1                                   sem a revelação de entrada
  *   ?clean=1                                    sem o dossiê e sem as barras
@@ -118,7 +118,6 @@ export default function ContatoLabPage({
       {versao === "v3" ? (
         <FinalStatementV3
           estatico={estatico}
-          abertoInicial={um("aberto") === "1" || estado !== "inicial"}
           formulario={um("form") !== "0"}
           estadoInicial={estado === "sem-backend" ? "indisponivel" : estado}
         />

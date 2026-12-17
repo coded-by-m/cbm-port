@@ -4,14 +4,14 @@
  * Duas superfícies, uma virada:
  *
  *   OFF-WHITE  o encerramento. Manchete em grafite, a conversa numa grade de
- *              5 + 7, o caminho secundário e, recolhido, o formulário.
+ *              5 + 7 e o formulário de uma linha.
  *   GRAFITE    o rodapé, e — dentro do off-white — o bloco do CTA. O bloco é
  *              a mesma matéria do rodapé trazida para cima: o olho encontra
  *              o grafite duas vezes, primeiro como ação, depois como fim.
  *
  * O off-white é o #efede8 das seções 05, 06 e das chapas do FAQ. O vermelho
  * oficial aparece em quatro pontos: "visto", o losango do eyebrow, a célula
- * da seta e a régua de foco/erro do formulário. Texto vermelho pequeno sobre
+ * da seta e o triângulo do envio. Texto vermelho pequeno sobre
  * o papel usa `--sinal-papel` (5,3:1); o oficial dá 3,4:1 e só escreve em
  * corpo de display.
  *
@@ -45,7 +45,6 @@
   --gutter: clamp(20px, 2.4vw, 32px);
   --celula-pad-y: clamp(16px, 1.5vw, 21px);
   --celula-pad-x: clamp(16px, 1.7vw, 24px);
-  --celula-gap: clamp(10px, 1vw, 13px);
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
@@ -291,142 +290,44 @@
   outline-offset: 2px;
 }
 
-/* ──────────────────────── O caminho secundário ──────────────────────── */
+/* ──────────────────────── O formulário: uma linha ──────────────────────── */
 
-.secundario {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px clamp(16px, 2vw, 32px);
-  padding-block: clamp(10px, 1.1vw, 16px);
+.pedido {
+  padding-block: clamp(26px, 2.8vw, 40px) 0;
 }
 
-.secundarioPergunta {
+.pedidoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 clamp(16px, 1.6vw, 22px);
+  font-weight: 400;
+}
+
+.pedidoPergunta {
+  margin: 0;
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: clamp(var(--fs-20), 1.95vw, var(--fs-25));
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  color: var(--tinta);
+}
+
+.pedidoApoio {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-14), 1.1vw, var(--fs-16));
+  font-size: var(--fs-16);
   line-height: 1.5;
   color: var(--tinta-2);
 }
 
-/* Terciária do sistema: link tipográfico. O mais/menos é o mesmo do FAQ. */
-.gatilho {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--tinta);
-  font-family: "Satoshi", sans-serif;
-  font-weight: 600;
-  font-size: clamp(var(--fs-14), 1.1vw, var(--fs-16));
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.gatilhoTexto {
-  text-decoration: underline;
-  text-decoration-color: var(--fio-forte);
-  text-underline-offset: 6px;
-  transition: text-decoration-color 0.25s ease;
-}
-
-.gatilho:hover .gatilhoTexto {
-  text-decoration-color: var(--tinta);
-}
-
-.gatilho:focus-visible {
-  outline: 2px solid var(--tinta);
-  outline-offset: 4px;
-}
-
-.sinal {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  flex: none;
-  border: 1px solid var(--fio-forte);
-  transition: border-color 0.2s ease;
-}
-
-.gatilho:hover .sinal {
-  border-color: var(--tinta);
-}
-
-.sinalBarra {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 11px;
-  height: 1.5px;
-  background: var(--sinal-papel);
-  transform: translate(-50%, -50%);
-  transition: transform 260ms var(--curva);
-}
-
-.sinalBarraV {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.gatilho[aria-expanded="true"] .sinalBarraV {
-  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
-}
-
-/* ──────────────────────── A região recolhível ──────────────────────── */
-
-/*
- * A altura é CSS, como no FAQ: `grid-template-rows: 0fr → 1fr`. Fechada, a
- * região some de verdade (`visibility: hidden`): fora da tabulação e do
- * leitor de tela. O formulário continua montado, então os dados ficam.
- */
-.caixa {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 420ms var(--curva),
-    visibility 0s linear 420ms;
-}
-
-.caixa[data-aberto] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition:
-    grid-template-rows 420ms var(--curva),
-    visibility 0s;
-}
-
-.caixaInterna {
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* ──────────────────────── O formulário ──────────────────────── */
-
-.grade {
-  display: grid;
-}
-
+/* Uma peça só: contorno único, fios entre as células e o envio na ponta. */
 .linha {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.linha[data-colunas="1"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.linha[data-colunas="1-2"] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-}
-
-.linha > .celula + .celula {
-  border-left: 1px solid var(--fio);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) clamp(160px, 17vw, 236px);
+  border: 1px solid var(--fio-forte);
 }
 
 .celula {
@@ -435,111 +336,40 @@
   padding: var(--celula-pad-y) var(--celula-pad-x);
   display: flex;
   flex-direction: column;
-  gap: var(--celula-gap);
+  gap: 8px;
   transition: background-color 180ms ease;
 }
 
-/* A régua de estado: zero fechada, 2px no foco e no erro. Engrossar é o
-   sinal que não depende de enxergar o vermelho. */
-.celula::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 0;
-  background: var(--sinal);
-  transition: height 180ms var(--curva);
+.celula + .celula {
+  border-left: 1px solid var(--fio-forte);
 }
 
 /* O campo de texto não tem contorno próprio (`.input { outline: none }`):
-   quem mostra o foco é a célula, com o mesmo anel de 2px dos rádios. */
+   quem mostra o foco é a célula, com o anel de 2px do sistema. */
 .celula:focus-within {
   background: rgb(20 20 20 / 0.035);
   outline: 2px solid var(--tinta);
   outline-offset: -2px;
 }
 
-.celula:focus-within::after,
+/* A régua de erro: engrossar é o sinal que não depende de ver o vermelho. */
 .celula[data-erro]::after {
-  height: 2px;
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--sinal-papel);
 }
 
 .rotulo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   margin: 0;
-  cursor: text;
   font-family: "Satoshi", sans-serif;
-  font-weight: 500;
-  font-size: var(--fs-12);
+  font-weight: 700;
+  font-size: var(--fs-14);
   line-height: 1.2;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
   color: var(--tinta-2);
-  transition: color 160ms ease;
 }
 
-.celula:focus-within .rotulo {
-  color: var(--tinta);
-}
-
-.num {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  flex: none;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
-}
-
-/* Vazio, contorno; preenchido, chapa cheia. Forma, não só cor. */
-.num::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: none;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
-}
-
-.celula[data-preenchido] .num::before,
-.tipo[data-preenchido] .num::before {
-  background: var(--sinal);
-  border-color: var(--sinal);
-}
-
-.celula[data-erro] .num::before {
-  background: none;
-  border-color: var(--sinal-papel);
-}
-
-.nome {
-  min-width: 0;
-}
-
-.obrigatorio {
-  color: var(--sinal-papel);
-  flex: none;
-}
-
-.opcional {
-  flex: none;
-  font-size: var(--fs-12);
-  letter-spacing: 0.14em;
-  color: var(--tinta-3);
-}
-
-/*
- * O valor é a tipografia da linha, em escala compacta. A conta é a mesma da
- * V2: o placeholder mais longo ("Como podemos te chamar") ocupa 12,05 × o
- * corpo. Um terço da medida de 1144px menos os recuos dá 333px úteis:
- * 333 / 12,05 = 27,6px de teto. 25px deixa a folga da fonte substituta.
- */
 .input {
   width: 100%;
   margin: 0;
@@ -550,8 +380,8 @@
   outline: none;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: clamp(var(--fs-20), 1.72vw, var(--fs-25));
-  line-height: 1.2;
+  font-size: clamp(18px, 1.72vw, var(--fs-25));
+  line-height: 1.3;
   letter-spacing: -0.018em;
   color: var(--tinta);
   caret-color: var(--sinal);
@@ -575,15 +405,56 @@
   caret-color: var(--sinal);
 }
 
-.area {
-  resize: vertical;
-  min-height: calc(1.45em * 2);
-  font-size: clamp(var(--fs-16), 1.3vw, var(--fs-20));
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+/* Grafite, e não vermelho: o vermelho cheio é da conversa, logo acima. */
+.enviar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  margin: 0;
+  padding: 0 clamp(18px, 1.9vw, 26px);
+  border: 0;
+  border-radius: 0;
+  background: var(--grafite);
+  color: var(--claro);
+  font-family: "Panchang", sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-14);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* ─────────── Erro e aviso ─────────── */
+.enviarSeta {
+  width: 12px;
+  height: auto;
+  flex: none;
+  color: var(--sinal-alto);
+  transition: transform 220ms var(--curva);
+}
+
+.enviar:hover {
+  background: #2a2a2a;
+}
+
+.enviar:hover .enviarSeta,
+.enviar:focus-visible .enviarSeta {
+  transform: translateX(4px);
+}
+
+.enviar:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.enviar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
 
 .erro {
   display: flex;
@@ -591,8 +462,9 @@
   gap: 9px;
   margin: 0;
   font-family: "Satoshi", sans-serif;
+  font-weight: 500;
   font-size: var(--fs-14);
-  line-height: 1.45;
+  line-height: 1.35;
   color: var(--sinal-papel);
 }
 
@@ -611,281 +483,6 @@
   line-height: 1;
 }
 
-.aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0;
-  max-width: 72ch;
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-14), 1.05vw, var(--fs-16));
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.avisoMarca {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  margin-top: 7px;
-  background: var(--sinal);
-  transform: rotate(45deg);
-}
-
-/* ─────────── Tipo de projeto ─────────── */
-
-/* Sem recuo embaixo: a última linha das opções É o fio que fecha a faixa
-   (o `.fio` seguinte). Erro e aviso, quando existem, entram como uma linha
-   própria entre as opções e esse fio. */
-.tipo {
-  position: relative;
-  display: grid;
-  gap: var(--celula-gap);
-  padding: var(--celula-pad-y) var(--celula-pad-x) 0;
-}
-
-.tipo > .erro,
-.tipo > .aviso {
-  margin-top: calc(var(--celula-gap) * -1);
-  padding-block: 14px;
-  border-top: 1px solid var(--fio);
-  margin-inline: calc(var(--celula-pad-x) * -1);
-  padding-inline: var(--celula-pad-x);
-  max-width: none;
-}
-
-.tipo::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 0;
-  background: var(--sinal);
-  transition: height 180ms var(--curva);
-}
-
-.tipo[data-erro]::after {
-  height: 2px;
-}
-
-.tipo .rotulo {
-  cursor: default;
-}
-
-/* Quatro opções de borda a borda; os fios entre elas continuam a grade. */
-.opcoes {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin-inline: calc(var(--celula-pad-x) * -1);
-  background: var(--fio);
-  border-top: 1px solid var(--fio);
-}
-
-.opcao {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 10px var(--celula-pad-x);
-  background: var(--papel);
-  cursor: pointer;
-  transition: background-color 160ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.opcao:hover {
-  background: var(--papel-2);
-}
-
-.opcaoMarca {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border: 1px solid var(--tinta-2);
-  transform: rotate(45deg);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease;
-}
-
-.opcaoTexto {
-  font-family: "Panchang", sans-serif;
-  font-weight: 500;
-  font-size: clamp(var(--fs-14), 1.22vw, var(--fs-16));
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.opcao[data-escolhido] {
-  background: var(--papel-2);
-}
-
-.opcao[data-escolhido] .opcaoMarca {
-  background: var(--sinal);
-  border-color: var(--sinal);
-}
-
-.opcao[data-escolhido] .opcaoTexto {
-  font-weight: 700;
-}
-
-.opcao::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0;
-  background: var(--sinal);
-  transition: height 180ms var(--curva);
-}
-
-.opcao[data-escolhido]::after {
-  height: 3px;
-}
-
-.opcao:focus-within {
-  outline: 2px solid var(--tinta);
-  outline-offset: -2px;
-}
-
-@supports selector(:has(*)) {
-  .opcao:focus-within {
-    outline: 0;
-  }
-  .opcao:has(:focus-visible) {
-    outline: 2px solid var(--tinta);
-    outline-offset: -2px;
-  }
-}
-
-/* ─────────── Pé: privacidade | envio ─────────── */
-
-.pe {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 40px);
-  padding: clamp(18px, 1.9vw, 26px) 0 0 var(--celula-pad-x);
-}
-
-.peTexto {
-  display: grid;
-  gap: 6px;
-  max-width: 62ch;
-}
-
-.peNota,
-.privacidade {
-  margin: 0;
-  font-family: "Satoshi", sans-serif;
-  font-size: var(--fs-14);
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.peNota {
-  color: var(--tinta);
-}
-
-/* Sublinhado: o link não depende de cor para se distinguir do texto. */
-.privacidadeLink,
-/* É um <button> com cara de link: abre o WhatsApp por script, para o
-   resumo (nome, empresa) nunca ficar no endereço de um link. */
-.statusLink {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--tinta);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.sucesso:focus {
-  outline: none;
-}
-
-.privacidadeLink:hover,
-.statusLink:hover {
-  color: var(--sinal-papel);
-}
-
-.privacidadeLink:focus-visible,
-.statusLink:focus-visible {
-  outline: 2px solid var(--tinta);
-  outline-offset: 3px;
-}
-
-/* O envio é a primária do sistema, um degrau acima em altura. */
-.enviar {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 64px;
-  min-width: min(100%, 320px);
-  margin: 0;
-  padding: 0 24px 0 26px;
-  border: 0;
-  border-radius: 0;
-  background: var(--sinal);
-  color: var(--sinal-tinta);
-  font-family: "Satoshi", sans-serif;
-  font-weight: 700;
-  font-size: var(--fs-12);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    opacity 180ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.enviarTexto {
-  flex: 1;
-  text-align: left;
-}
-
-.enviarSeta {
-  width: 9px;
-  height: auto;
-  flex: none;
-  transition: transform 220ms var(--curva);
-}
-
-.enviar:hover {
-  background: var(--sinal-alto);
-}
-
-.enviar:active {
-  background: #ee303a;
-}
-
-.enviar:hover .enviarSeta,
-.enviar:focus-visible .enviarSeta {
-  transform: translateX(3px);
-}
-
-.enviar:focus-visible {
-  outline: 2px solid var(--tinta);
-  outline-offset: 3px;
-}
-
-.enviar:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
 .status:empty {
   display: none;
 }
@@ -895,11 +492,40 @@
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  padding: clamp(14px, 1.4vw, 18px) var(--celula-pad-x) 0;
+  padding-top: 14px;
+  font-family: "Satoshi", sans-serif;
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+.privacidade {
+  margin: 14px 0 0;
   font-family: "Satoshi", sans-serif;
   font-size: var(--fs-14);
   line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+/* Dentro de uma frase o link precisa de mais que a cor: peso e sublinha. */
+.privacidadeLink,
+.statusLink {
+  font-weight: 500;
   color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--fio-forte);
+  text-underline-offset: 3px;
+}
+
+.privacidadeLink:hover,
+.statusLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.privacidadeLink:focus-visible,
+.statusLink:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
 }
 
 .armadilha {
@@ -911,36 +537,20 @@
   white-space: nowrap;
 }
 
-/* ──────────────────────── Sucesso ──────────────────────── */
-
 .sucesso {
-  padding: clamp(28px, 3.4vw, 52px) var(--celula-pad-x) clamp(8px, 1vw, 16px);
-  border-top: 1px solid var(--fio);
+  display: grid;
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 34px) var(--celula-pad-x);
+  border: 1px solid var(--fio-forte);
+}
+.sucesso:focus {
+  outline: none;
 }
 
-.sucesso .losango {
-  display: block;
-  margin-bottom: clamp(16px, 1.6vw, 22px);
-}
-
-.sucessoTitulo {
-  margin: 0;
-  max-width: 16em;
-  font-family: "Panchang", sans-serif;
+.numero {
   font-weight: 700;
-  font-size: clamp(var(--fs-25), 3.6vw, var(--fs-49));
-  line-height: 1.02;
-  letter-spacing: -0.03em;
   color: var(--tinta);
-}
-
-.sucessoCorpo {
-  margin: clamp(14px, 1.5vw, 20px) 0 0;
-  max-width: 48ch;
-  font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-16), 1.12vw, var(--fs-16));
-  line-height: 1.6;
-  color: var(--tinta-2);
+  white-space: nowrap;
 }
 
 /* ──────────────────────── Rodapé ──────────────────────── */
@@ -1114,22 +724,6 @@
     font-size: clamp(var(--fs-25), 5.4vw, var(--fs-49));
   }
 
-  .linha {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* O terceiro campo (WhatsApp) desce e ocupa a linha: fio em cima, não ao lado. */
-  .linha:not([data-colunas]) > .celula:nth-child(3) {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid var(--fio);
-  }
-  .input {
-    font-size: clamp(var(--fs-20), 2.7vw, var(--fs-25));
-  }
-  .opcoes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .rodapeGrade {
     grid-template-columns: 1fr;
     align-items: start;
@@ -1214,54 +808,17 @@
     text-decoration-color: var(--fio-forte);
   }
 
-  .linha,
-  .linha[data-colunas="1-2"] {
-    grid-template-columns: 1fr;
+  .pedido { padding-top: 24px; }
+  .pedidoPergunta { font-size: clamp(17px, 4.6vw, 23px); }
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .linha > .celula + .celula,
-  .linha:not([data-colunas]) > .celula:nth-child(3) {
-    grid-column: auto;
+  .celula { padding-block: 13px; gap: 5px; }
+  .celula + .celula {
     border-left: 0;
-    border-top: 1px solid var(--fio);
+    border-top: 1px solid var(--fio-forte);
   }
-  .input {
-    font-size: clamp(18px, 5vw, 22px);
-  }
-  .rotulo:has(.opcional) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 8px;
-    letter-spacing: .08em;
-  }
-  .opcional {
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 13px;
-  }
-  .area {
-    font-size: var(--fs-16);
-    min-height: 4.35em;
-  }
-
-  .secundario {
-    display: grid;
-    gap: 0;
-    padding-block: 16px 4px;
-  }
-  .gatilho {
-    justify-content: space-between;
-    font-size: 16px;
-    text-align: left;
-  }
-
-  .pe {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding-left: 0;
-  }
-  .enviar {
-    width: 100%;
-  }
+  .enviar { min-height: 60px; }
 
   .manifesto {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1308,37 +865,10 @@
   }
 }
 
-@media (max-width: 520px) {
-  .opcoes {
-    grid-template-columns: 1fr;
-  }
-  .opcao {
-    min-height: 52px;
-  }
-}
-
-@media (max-width: 400px) {
-  .enviar {
-    gap: 10px;
-    padding: 0 20px 0 22px;
-    letter-spacing: 0.1em;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .caixa,
-  .caixa[data-aberto],
   .celula,
-  .celula::after,
-  .tipo::after,
-  .num::before,
-  .rotulo,
-  .opcao,
-  .opcao::after,
-  .opcaoMarca,
   .blocoSeta,
   .blocoSetaIcone,
-  .sinalBarra,
   .enviar,
   .enviarSeta,
   .topoSeta {

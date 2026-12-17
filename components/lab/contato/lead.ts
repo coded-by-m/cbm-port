@@ -1,7 +1,7 @@
 import { getConsent } from "@/lib/analytics";
 import { currentAttribution } from "@/lib/attribution";
 import { readCampaign } from "@/lib/campaign";
-import type { Dados } from "./logica";
+import type { Contato } from "./logica";
 
 /**
  * Envio do formulário para `/api/lead`. Resolve só quando o SERVIDOR confirma
@@ -27,7 +27,7 @@ export function novaChave(): string {
 }
 
 export async function enviarLead(
-  dados: Dados,
+  dados: Contato,
   meta: { armadilha: string; tempo: number; chave: string },
 ): Promise<{ repetido: boolean; teste: boolean }> {
   const busca = typeof window === "undefined" ? "" : window.location.search;

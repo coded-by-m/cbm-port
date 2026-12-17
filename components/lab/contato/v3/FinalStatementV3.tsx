@@ -10,32 +10,15 @@ import { SetaNavegacao, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
 import { trackEvent } from "@/lib/analytics";
 import { LEGAL, SITE_NAME } from "@/lib/site";
 import { EMAIL, EMAIL_HREF } from "@/lib/contact";
-import {
-  BLOCO,
-  CAMPOS,
-  CONDICIONAIS,
-  CONVERSA,
-  FALHA,
-  DESCRICAO_NUM_COM_SITE,
-  DESCRICAO_NUM_SEM_SITE,
-  MANIFESTO,
-  PLACEHOLDER_NEUTRO,
-  PRIVACIDADE,
-  REDES,
-  SERVICOS,
-  SUCESSO,
-  type CampoId,
-} from "../dados";
+import { BLOCO, CONVERSA, FALHA, MANIFESTO, PEDIDO, PRIVACIDADE, REDES } from "../dados";
 import { LeadError, enviarLead, novaChave } from "../lead";
-import { VAZIO, mascaraWhatsapp, validar, type Dados } from "../logica";
+import { mascaraWhatsapp, validarContato, type Contato, type ErrosContato } from "../logica";
 import s from "./v3.module.css";
-
-
-/** O que a barra do celular escuta para sumir enquanto o formulário está aberto. */
-export const EVENTO_FORMULARIO = "cbm:formulario";
 
 /** Mesmo limite de `app/api/lead/route.ts`. */
 const TEMPO_MINIMO = 2500;
+
+const VAZIO: Contato = { nome: "", whatsapp: "" };
 
 type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "sucesso";
 
@@ -53,22 +36,17 @@ type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "suc
  *    numa célula vermelha. Um clique abre o WhatsApp. Sem campo, sem escolha
  *    de serviço, sem etapa.
  *
- * 2. O FORMULÁRIO É A ALTERNATIVA, E COMEÇA FECHADO. "Preencher formulário"
- *    é um botão com `aria-expanded` que abre a região logo abaixo, na mesma
- *    seção — sem página nova, sem modal. Fechado, o formulário sai da árvore
- *    de acessibilidade e da tabulação (`visibility: hidden`), mas continua
- *    montado: o que a pessoa escreveu fica lá se ela fechar e abrir de novo.
+ * 2. O FORMULÁRIO É UMA LINHA (2026-12-17). Para quem prefere ser chamado:
+ *    nome, WhatsApp e Enviar, sempre à vista logo abaixo da conversa. Os
+ *    campos de empresa, tipo de projeto, site e descrição saíram — nada
+ *    deles é necessário para chamar a pessoa. Antes ele ficava recolhido e
+ *    pedia um briefing.
  *
- * 3. MESMA LEI ARQUITETÔNICA, MENOS ALTURA. Cada campo ainda é uma célula
- *    separada por fios, o rótulo é permanente e o valor é a tipografia da
- *    linha. O que mudou é a escala: três campos por linha em vez de dois, e
- *    o corpo do valor desce de 40 para 26px.
- *
- * 4. O FORMULÁRIO É UM CANAL PRÓPRIO (2026-12-09, decisão 08). Ele envia para
+ * 3. O FORMULÁRIO É UM CANAL PRÓPRIO (2026-12-09, decisão 08). Ele envia para
  *    `/api/lead`, que grava o pedido no banco e avisa o responsável. Só
- *    depois da confirmação do servidor aparece "Seu próximo projeto começa
- *    aqui." Nada abre o WhatsApp sozinho e nenhum caminho simula sucesso: se
- *    o envio falhar, os dados ficam nos campos e a mensagem de erro oferece
+ *    depois da confirmação do servidor aparece "Recebi seu contato." Nada
+ *    abre o WhatsApp sozinho e nenhum caminho simula sucesso: se o envio
+ *    falhar, os dados ficam nos campos e a mensagem de erro oferece
  *    um link comum para a conversa. Sem o recebimento configurado
  *    (`formulario={false}`), a alternativa nem aparece — sobra o WhatsApp.
  *
@@ -77,36 +55,29 @@ type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "suc
 export function FinalStatementV3({
   formulario = false,
   estatico = false,
-  abertoInicial = false,
   estadoInicial = "inicial",
   secao = "contato-08",
 }: {
   /** O recebimento está configurado (banco + aviso)? Sem ele o formulário não aparece. */
   formulario?: boolean;
   estatico?: boolean;
-  /** Só o playground usa: abre o formulário de saída para inspeção. */
-  abertoInicial?: boolean;
   estadoInicial?: Estado;
   secao?: string;
 }) {
   const raiz = useRef<HTMLElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const regiao = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, "");
-  const regiaoId = `c08v3-${uid}-formulario`;
-  const campoId = (c: CampoId) => `c08v3-${uid}-${c}`;
-  const erroId = (c: CampoId) => `c08v3-${uid}-${c}-erro`;
+  const campoId = (c: keyof Contato) => `c08v3-${uid}-${c}`;
+  const erroId = (c: keyof Contato) => `c08v3-${uid}-${c}-erro`;
 
-  const [aberto, setAberto] = useState(abertoInicial);
-  const [dados, setDados] = useState<Dados>(VAZIO);
-  const [erros, setErros] = useState<Partial<Record<CampoId, string>>>({});
+  const [dados, setDados] = useState<Contato>(VAZIO);
+  const [erros, setErros] = useState<ErrosContato>({});
   const [estado, setEstado] = useState<Estado>(estadoInicial);
   const [jaTentou, setJaTentou] = useState(false);
 
   const armadilha = useRef<HTMLInputElement>(null);
   const blocoSucesso = useRef<HTMLDivElement>(null);
   const abertoEm = useRef(Date.now());
-  const jaAbriu = useRef(abertoInicial);
   const comecou = useRef(false);
   /* Chave de idempotência da tentativa atual. Reenviar o MESMO conteúdo
      (a rede caiu depois de o servidor gravar) usa a mesma chave e não cria
@@ -115,10 +86,6 @@ export function FinalStatementV3({
 
   const waConversa = useWhatsAppHref("orcamento");
 
-  const servico = dados.servico;
-  const placeholderDescricao = SERVICOS.find((x) => x.id === servico)?.placeholder ?? PLACEHOLDER_NEUTRO;
-  const mostraSite = servico === "redesign";
-  const aviso = servico ? CONDICIONAIS[servico] : undefined;
   const enviando = estado === "enviando";
   const sucesso = estado === "sucesso";
 
@@ -171,37 +138,7 @@ export function FinalStatementV3({
     if (estado === "sucesso") blocoSucesso.current?.focus({ preventScroll: true });
   }, [estado]);
 
-  /* A barra do celular some enquanto o formulário está aberto. */
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent(EVENTO_FORMULARIO, { detail: { aberto } }));
-  }, [aberto]);
-
-  function alternar() {
-    const abrir = !aberto;
-    setAberto(abrir);
-    if (!abrir) return;
-    /* O relógio da armadilha de tempo conta da PRIMEIRA abertura: quem
-       recolhe e reabre com os campos já preenchidos não volta ao zero. */
-    if (!jaAbriu.current) {
-      jaAbriu.current = true;
-      abertoEm.current = Date.now();
-    }
-    comecou.current = false;
-    trackEvent("form_open", { form_id: "orcamento", section: secao });
-    /* A região abre logo abaixo do botão; se ela nascer fora da tela, a
-       página acompanha. Depois do quadro em que a altura já existe. */
-    requestAnimationFrame(() => {
-      const alvo = regiao.current;
-      if (!alvo) return;
-      const { top } = alvo.getBoundingClientRect();
-      if (top > window.innerHeight * 0.55) {
-        const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollBy({ top: top - window.innerHeight * 0.3, behavior: suave ? "smooth" : "auto" });
-      }
-    });
-  }
-
-  /** `form_start`: a primeira vez que um campo recebe foco, por abertura. */
+  /** `form_start`: a primeira vez que um campo recebe foco. */
   function aoFocar() {
     if (comecou.current) return;
     comecou.current = true;
@@ -210,17 +147,17 @@ export function FinalStatementV3({
 
   /* Depois da primeira tentativa, um campo que ficou bom apaga o próprio
      erro na hora. Só APAGA: nunca cria erro novo enquanto se digita. */
-  function atualiza(mudanca: Partial<Dados>) {
+  function atualiza(mudanca: Partial<Contato>) {
     const proximos = { ...dados, ...mudanca };
     setDados(proximos);
     chave.current = "";
     if (estado === "erro" || estado === "limite" || estado === "indisponivel") setEstado("inicial");
     if (!jaTentou) return;
-    const restantes = validar(proximos);
+    const restantes = validarContato(proximos);
     setErros((atuais) => {
-      const novos: Partial<Record<CampoId, string>> = {};
+      const novos: ErrosContato = {};
       let resolveu = false;
-      for (const campo of Object.keys(atuais) as CampoId[]) {
+      for (const campo of Object.keys(atuais) as (keyof Contato)[]) {
         const erro = atuais[campo];
         if (!erro) continue;
         if (restantes[campo]) novos[campo] = erro;
@@ -230,19 +167,16 @@ export function FinalStatementV3({
     });
   }
 
-  function focarPrimeiro(problemas: Partial<Record<CampoId, string>>) {
-    const primeiro = (Object.keys(problemas) as CampoId[])[0];
-    const alvo = form.current?.querySelector<HTMLElement>(
-      primeiro === "servico" ? `[name="c08v3-servico-${uid}"]` : `#${campoId(primeiro)}`,
-    );
-    alvo?.focus();
+  function focarPrimeiro(problemas: ErrosContato) {
+    const [primeiro] = Object.keys(problemas) as (keyof Contato)[];
+    form.current?.querySelector<HTMLElement>(`#${campoId(primeiro)}`)?.focus();
   }
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     if (enviando) return;
     setJaTentou(true);
-    const problemas = validar(dados);
+    const problemas = validarContato(dados);
     setErros(problemas);
     if (Object.keys(problemas).length > 0) {
       setEstado("inicial");
@@ -266,7 +200,7 @@ export function FinalStatementV3({
     setEstado("enviando");
     try {
       /* Armadilha de tempo: o servidor recusa o que chega menos de 2,5 s
-         depois da abertura. Uma pessoa rápida (preenchimento automático)
+         depois de a seção montar. Uma pessoa rápida (preenchimento automático)
          não é descartada em silêncio — o envio espera o resto do intervalo
          com o botão já em "Enviando". */
       const falta = TEMPO_MINIMO - (Date.now() - abertoEm.current);
@@ -283,11 +217,7 @@ export function FinalStatementV3({
          lead novo; e envio de teste (`[TESTE]`) nunca conta. Nenhum dos
          dois vai para o GA4, a Meta ou o Ads. */
       if (!repetido && !teste) {
-        trackEvent("generate_lead", {
-          form_id: "orcamento",
-          section: secao,
-          service_type: dados.servico || undefined,
-        });
+        trackEvent("generate_lead", { form_id: "orcamento", section: secao });
       }
     } catch (falha) {
       const codigo = falha instanceof LeadError ? falha.code : "failed";
@@ -369,330 +299,143 @@ export function FinalStatementV3({
 
           <span className={s.fio} data-fio aria-hidden />
 
-          {/* ─────────── O caminho secundário ─────────── */}
+          {/* ─────────── O formulário: uma linha ─────────── */}
           {formulario && (
-            <>
-              <div className={s.secundario} data-entra>
-                <p className={s.secundarioPergunta}>{CONVERSA.secundarioPergunta}</p>
-                <button
-                  type="button"
-                  className={s.gatilho}
-                  aria-expanded={aberto}
-                  aria-controls={regiaoId}
-                  onClick={alternar}
-                >
-                  <span className={s.gatilhoTexto}>
-                    {aberto ? CONVERSA.secundarioFechar : CONVERSA.secundarioAcao}
-                  </span>
-                  <span className={s.sinal} aria-hidden>
-                    <span className={s.sinalBarra} />
-                    <span className={`${s.sinalBarra} ${s.sinalBarraV}`} />
-                  </span>
-                </button>
-              </div>
-
-              {/* ─────────── O formulário, recolhido por padrão ─────────── */}
-              <div
-                className={s.caixa}
-                id={regiaoId}
-                ref={regiao}
-                role="region"
-                aria-label="Formulário de solicitação"
-                data-aberto={aberto || undefined}
-              >
-                <div className={s.caixaInterna}>
-                  {sucesso ? (
-                    <div className={s.sucesso} role="status" tabIndex={-1} ref={blocoSucesso}>
-                      <span className={s.losango} aria-hidden />
-                      <p className={s.sucessoTitulo}>{SUCESSO.titulo}</p>
-                      <p className={s.sucessoCorpo}>{SUCESSO.corpo}</p>
+            <div className={s.pedido} data-entra>
+              {sucesso ? (
+                <div className={s.sucesso} role="status" tabIndex={-1} ref={blocoSucesso}>
+                  <p className={s.pedidoPergunta}>{PEDIDO.sucesso.titulo}</p>
+                  <p className={s.pedidoApoio}>
+                    {PEDIDO.sucesso.antes}
+                    {dados.whatsapp && <strong className={s.numero}> {dados.whatsapp}</strong>}.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h3 className={s.pedidoTopo} id={`c08v3-${uid}-pergunta`}>
+                    <span className={s.pedidoPergunta}>{PEDIDO.pergunta}</span>{" "}
+                    <span className={s.pedidoApoio}>{PEDIDO.apoio}</span>
+                  </h3>
+                  <form
+                    ref={form}
+                    onSubmit={enviar}
+                    onFocus={aoFocar}
+                    noValidate
+                    aria-labelledby={`c08v3-${uid}-pergunta`}
+                    /* O formulário relata os próprios eventos (lib/analytics.ts):
+                       nem o listener global nem a captura automática do tracker
+                       contam o `submit` — tentativa inválida não é lead. */
+                    data-cm-manual=""
+                    data-cm-ignore=""
+                  >
+                    <div className={s.armadilha} aria-hidden>
+                      {/* Nome neutro de propósito: "site", "url" ou "email" seriam
+                          preenchidos sozinhos pelo navegador. */}
+                      <label htmlFor={`c08v3-${uid}-campo-z`}>Não preencha este campo</label>
+                      <input
+                        ref={armadilha}
+                        id={`c08v3-${uid}-campo-z`}
+                        name="campo-z"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
                     </div>
-                  ) : (
-                    <form
-                      ref={form}
-                      className={s.grade}
-                      onSubmit={enviar}
-                      onFocus={aoFocar}
-                      noValidate
-                      aria-describedby={`c08v3-${uid}-status`}
-                      /* O formulário relata os próprios eventos (lib/analytics.ts):
-                         nem o listener global nem a captura automática do tracker
-                         contam o `submit` — tentativa inválida não é lead. */
-                      data-cm-manual=""
-                      data-cm-ignore=""
-                    >
-                      <div className={s.armadilha} aria-hidden>
-                        {/* Nome neutro de propósito: "site", "url" ou "email" seriam
-                            preenchidos sozinhos pelo navegador. */}
-                        <label htmlFor={`c08v3-${uid}-campo-z`}>Não preencha este campo</label>
+
+                    <div className={s.linha}>
+                      <Celula rotulo={PEDIDO.nome.rotulo} id={campoId("nome")} erroId={erroId("nome")} erro={erros.nome}>
                         <input
-                          ref={armadilha}
-                          id={`c08v3-${uid}-campo-z`}
-                          name="campo-z"
-                          type="text"
-                          tabIndex={-1}
-                          autoComplete="off"
-                        />
-                      </div>
-
-                      <span className={s.fio} aria-hidden />
-
-                      {/* Linha 1 — Nome | Empresa | WhatsApp */}
-                      <div className={s.linha}>
-                        <Celula
-                          campo={CAMPOS.nome}
                           id={campoId("nome")}
-                          erroId={erroId("nome")}
-                          preenchido={dados.nome.trim().length > 0}
-                          erro={erros.nome}
-                          mostraErro={jaTentou}
-                        >
-                          <input
-                            id={campoId("nome")}
-                            className={s.input}
-                            type="text"
-                            name="nome"
-                            autoComplete="name"
-                            enterKeyHint="next"
-                            placeholder={CAMPOS.nome.placeholder}
-                            value={dados.nome}
-                            disabled={enviando}
-                            aria-required
-                            aria-invalid={jaTentou && !!erros.nome}
-                            aria-describedby={jaTentou && erros.nome ? erroId("nome") : undefined}
-                            onChange={(e) => atualiza({ nome: e.target.value })}
-                            onBlur={() => jaTentou && setErros(validar(dados))}
-                          />
-                        </Celula>
+                          className={s.input}
+                          type="text"
+                          name="nome"
+                          autoComplete="name"
+                          enterKeyHint="next"
+                          maxLength={120}
+                          placeholder={PEDIDO.nome.placeholder}
+                          value={dados.nome}
+                          disabled={enviando}
+                          aria-required
+                          aria-invalid={!!erros.nome}
+                          aria-describedby={erros.nome ? erroId("nome") : undefined}
+                          onChange={(e) => atualiza({ nome: e.target.value })}
+                          onBlur={() => jaTentou && setErros(validarContato(dados))}
+                        />
+                      </Celula>
 
-                        <Celula
-                          campo={CAMPOS.empresa}
-                          id={campoId("empresa")}
-                          erroId={erroId("empresa")}
-                          preenchido={dados.empresa.trim().length > 0}
-                          erro={erros.empresa}
-                          mostraErro={jaTentou}
-                        >
-                          <input
-                            id={campoId("empresa")}
-                            className={s.input}
-                            type="text"
-                            name="empresa"
-                            autoComplete="organization"
-                            enterKeyHint="next"
-                            placeholder={CAMPOS.empresa.placeholder}
-                            value={dados.empresa}
-                            disabled={enviando}
-                            aria-required
-                            aria-invalid={jaTentou && !!erros.empresa}
-                            aria-describedby={jaTentou && erros.empresa ? erroId("empresa") : undefined}
-                            onChange={(e) => atualiza({ empresa: e.target.value })}
-                            onBlur={() => jaTentou && setErros(validar(dados))}
-                          />
-                        </Celula>
-
-                        <Celula
-                          campo={CAMPOS.whatsapp}
-                          id={campoId("whatsapp")}
-                          erroId={erroId("whatsapp")}
-                          preenchido={dados.whatsapp.trim().length > 0}
-                          erro={erros.whatsapp}
-                          mostraErro={jaTentou}
-                        >
-                          <input
-                            id={campoId("whatsapp")}
-                            className={s.input}
-                            type="tel"
-                            inputMode="tel"
-                            name="whatsapp"
-                            autoComplete="tel-national"
-                            enterKeyHint="next"
-                            placeholder="(48) 99999-9999"
-                            value={dados.whatsapp}
-                            disabled={enviando}
-                            aria-required
-                            aria-invalid={jaTentou && !!erros.whatsapp}
-                            aria-describedby={jaTentou && erros.whatsapp ? erroId("whatsapp") : undefined}
-                            onChange={(e) => atualiza({ whatsapp: mascaraWhatsapp(e.target.value) })}
-                            onBlur={() => jaTentou && setErros(validar(dados))}
-                          />
-                        </Celula>
-                      </div>
-
-                      <span className={s.fio} aria-hidden />
-
-                      {/* Linha 2 — Tipo de projeto, as quatro opções lado a lado.
-                          Nenhuma vem marcada. `radiogroup` com `aria-labelledby`
-                          em vez de fieldset/legend: a legend não aceita ser item
-                          de grade. */}
-                      <div
-                        className={s.tipo}
-                        data-preenchido={dados.servico ? "" : undefined}
-                        data-erro={jaTentou && erros.servico ? "" : undefined}
+                      <Celula
+                        rotulo={PEDIDO.whatsapp.rotulo}
+                        id={campoId("whatsapp")}
+                        erroId={erroId("whatsapp")}
+                        erro={erros.whatsapp}
                       >
-                        <p className={s.rotulo} id={`${campoId("servico")}-rot`}>
-                          <span className={s.num} aria-hidden>
-                            {CAMPOS.servico.num}
+                        <input
+                          id={campoId("whatsapp")}
+                          className={s.input}
+                          type="tel"
+                          inputMode="tel"
+                          name="whatsapp"
+                          autoComplete="tel-national"
+                          enterKeyHint="send"
+                          placeholder={PEDIDO.whatsapp.placeholder}
+                          value={dados.whatsapp}
+                          disabled={enviando}
+                          aria-required
+                          aria-invalid={!!erros.whatsapp}
+                          aria-describedby={erros.whatsapp ? erroId("whatsapp") : undefined}
+                          onChange={(e) => atualiza({ whatsapp: mascaraWhatsapp(e.target.value) })}
+                          onBlur={() => jaTentou && setErros(validarContato(dados))}
+                        />
+                      </Celula>
+
+                      <button type="submit" className={s.enviar} disabled={enviando}>
+                        {enviando ? PEDIDO.enviando : PEDIDO.enviar}
+                        <SetaNavegacao seta="direita" className={s.enviarSeta} />
+                      </button>
+                    </div>
+
+                    <div className={s.status} aria-live="polite">
+                      {(estado === "erro" || estado === "limite" || estado === "indisponivel") && (
+                        <p className={s.statusMsg} role="alert">
+                          <span className={s.erroMarca} aria-hidden>
+                            !
                           </span>
-                          <span className={s.nome}>{CAMPOS.servico.rotulo}</span>
-                          <span className={s.obrigatorio}>
-                            <span aria-hidden>*</span>
-                            <span className={s.sr}>obrigatório</span>
+                          <span>
+                            {FALHA[estado].antes}{" "}
+                            {/* Link comum para a conversa, com a mensagem padrão:
+                                nada do que foi digitado vai no endereço, e o
+                                WhatsApp só abre se a pessoa clicar. */}
+                            <a
+                              className={s.statusLink}
+                              href={waConversa}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-cm-role="whatsapp"
+                              data-cm-id="lp-contato-form-falha"
+                              data-cm-cta="lp-contato-form-falha"
+                              data-cm-place="form"
+                              data-cm-label={FALHA[estado].link}
+                            >
+                              {FALHA[estado].link}
+                              <span className={s.sr}> (abre em nova aba)</span>
+                            </a>
+                            .
                           </span>
                         </p>
+                      )}
+                    </div>
 
-                        <div
-                          className={s.opcoes}
-                          role="radiogroup"
-                          aria-labelledby={`${campoId("servico")}-rot`}
-                          aria-required
-                          aria-invalid={jaTentou && !!erros.servico}
-                          aria-describedby={jaTentou && erros.servico ? erroId("servico") : undefined}
-                        >
-                          {SERVICOS.map((op) => {
-                            const escolhido = dados.servico === op.id;
-                            return (
-                              <label key={op.id} className={s.opcao} data-escolhido={escolhido ? "" : undefined}>
-                                <input
-                                  type="radio"
-                                  className={s.sr}
-                                  name={`c08v3-servico-${uid}`}
-                                  value={op.id}
-                                  checked={escolhido}
-                                  disabled={enviando}
-                                  onChange={() =>
-                                    atualiza({ servico: op.id, site: op.id === "redesign" ? dados.site : "" })
-                                  }
-                                />
-                                {/* Losango cheio, peso e régua: três sinais de
-                                    escolha, nenhum deles só cor. */}
-                                <span className={s.opcaoMarca} aria-hidden />
-                                <span className={s.opcaoTexto}>{op.rotulo}</span>
-                              </label>
-                            );
-                          })}
-                        </div>
-
-                        {jaTentou && erros.servico && (
-                          <p className={s.erro} id={erroId("servico")}>
-                            <span className={s.erroMarca} aria-hidden>
-                              !
-                            </span>
-                            {erros.servico}
-                          </p>
-                        )}
-
-                        {aviso && (
-                          <p className={s.aviso} role="status">
-                            <span className={s.avisoMarca} aria-hidden />
-                            {aviso}
-                          </p>
-                        )}
-                      </div>
-
-                      <span className={s.fio} aria-hidden />
-
-                      {/* Linha 3 — opcionais: site atual (só no redesign) e descrição */}
-                      <div className={s.linha} data-colunas={mostraSite ? "1-2" : "1"}>
-                        {mostraSite && (
-                          <Celula
-                            campo={CAMPOS.site}
-                            id={campoId("site")}
-                            erroId={erroId("site")}
-                            preenchido={dados.site.trim().length > 0}
-                            mostraErro={false}
-                          >
-                            <input
-                              id={campoId("site")}
-                              className={s.input}
-                              type="url"
-                              inputMode="url"
-                              name="site"
-                              autoComplete="url"
-                              placeholder="www.suaempresa.com.br"
-                              value={dados.site}
-                              disabled={enviando}
-                              onChange={(e) => atualiza({ site: e.target.value })}
-                            />
-                          </Celula>
-                        )}
-                        <Celula
-                          campo={{
-                            ...CAMPOS.descricao,
-                            num: mostraSite ? DESCRICAO_NUM_COM_SITE : DESCRICAO_NUM_SEM_SITE,
-                          }}
-                          id={campoId("descricao")}
-                          erroId={erroId("descricao")}
-                          preenchido={dados.descricao.trim().length > 0}
-                          mostraErro={false}
-                        >
-                          <textarea
-                            id={campoId("descricao")}
-                            className={`${s.input} ${s.area}`}
-                            name="descricao"
-                            rows={2}
-                            placeholder={placeholderDescricao}
-                            value={dados.descricao}
-                            disabled={enviando}
-                            onChange={(e) => atualiza({ descricao: e.target.value })}
-                          />
-                        </Celula>
-                      </div>
-
-                      <span className={s.fio} aria-hidden />
-
-                      {/* Pé — privacidade à esquerda, envio à direita */}
-                      <div className={s.pe}>
-                        <div className={s.peTexto}>
-                          <p className={s.privacidade}>
-                            {PRIVACIDADE.antes}
-                            <Link className={s.privacidadeLink} href={PRIVACIDADE.href}>
-                              {PRIVACIDADE.link}
-                            </Link>
-                            {PRIVACIDADE.depois}
-                          </p>
-                        </div>
-                        <button type="submit" className={s.enviar} disabled={enviando}>
-                          <span className={s.enviarTexto}>{enviando ? "Enviando…" : CONVERSA.enviar}</span>
-                          <SetaNavegacao seta="direita" className={s.enviarSeta} />
-                        </button>
-                      </div>
-
-                      <div className={s.status} id={`c08v3-${uid}-status`} aria-live="polite">
-                        {(estado === "erro" || estado === "limite" || estado === "indisponivel") && (
-                          <p className={s.statusMsg} role="alert">
-                            <span className={s.erroMarca} aria-hidden>
-                              !
-                            </span>
-                            <span>
-                              {FALHA[estado].antes}{" "}
-                              {/* Link comum para a conversa, com a mensagem padrão:
-                                  nada do que foi digitado vai no endereço, e o
-                                  WhatsApp só abre se a pessoa clicar. */}
-                              <a
-                                className={s.statusLink}
-                                href={waConversa}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-cm-role="whatsapp"
-                                data-cm-id="lp-contato-form-falha"
-                                data-cm-cta="lp-contato-form-falha"
-                                data-cm-place="form"
-                                data-cm-label={FALHA[estado].link}
-                              >
-                                {FALHA[estado].link}
-                                <span className={s.sr}> (abre em nova aba)</span>
-                              </a>
-                              .
-                            </span>
-                          </p>
-                        )}
-                      </div>
-                    </form>
-                  )}
-                </div>
-              </div>
-            </>
+                    <p className={s.privacidade}>
+                      {PRIVACIDADE.antes}
+                      <Link className={s.privacidadeLink} href={PRIVACIDADE.href}>
+                        {PRIVACIDADE.link}
+                      </Link>
+                      {PRIVACIDADE.depois}
+                    </p>
+                  </form>
+                </>
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -706,41 +449,25 @@ export function FinalStatementV3({
 
 /** Rótulo permanente e pequeno; quem tem escala é o valor. */
 function Celula({
-  campo,
+  rotulo,
   id,
   erroId,
   erro,
-  preenchido,
-  mostraErro,
   children,
 }: {
-  campo: { num: string; rotulo: string; obrigatorio: boolean };
+  rotulo: string;
   id: string;
   erroId: string;
   erro?: string;
-  preenchido: boolean;
-  mostraErro: boolean;
   children: React.ReactNode;
 }) {
-  const comErro = mostraErro && !!erro;
   return (
-    <div className={s.celula} data-preenchido={preenchido ? "" : undefined} data-erro={comErro ? "" : undefined}>
+    <div className={s.celula} data-erro={erro ? "" : undefined}>
       <label className={s.rotulo} htmlFor={id}>
-        <span className={s.num} aria-hidden>
-          {campo.num}
-        </span>
-        <span className={s.nome}>{campo.rotulo}</span>
-        {campo.obrigatorio ? (
-          <span className={s.obrigatorio}>
-            <span aria-hidden>*</span>
-            <span className={s.sr}>obrigatório</span>
-          </span>
-        ) : (
-          <span className={s.opcional}>opcional</span>
-        )}
+        {rotulo}
       </label>
       {children}
-      {comErro && (
+      {erro && (
         <p className={s.erro} id={erroId}>
           <span className={s.erroMarca} aria-hidden>
             !

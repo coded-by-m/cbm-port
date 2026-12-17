@@ -24,25 +24,25 @@ const rotuloServico = (id: string) => SERVICOS.find((x) => x.id === id)?.rotulo 
 
 function texto(l: LeadGravado): string {
   const origem = [l.utm_source, l.utm_medium, l.utm_campaign, l.utm_content, l.utm_term].filter(Boolean).join(" / ");
-  const linhas = [
-    l.teste ? "ENVIO DE TESTE: não é um contato real.\n" : "",
+  const linhas: (string | null)[] = [
+    l.teste ? "ENVIO DE TESTE: não é um contato real.\n" : null,
     l.canal === "whatsapp"
       ? "Conversa de WhatsApp registrada como lead."
-      : "Nova solicitação pelo formulário de /criacao-de-sites.",
+      : "Pedido de retorno pelo formulário de /criacao-de-sites.",
     "",
     `Nome: ${l.nome}`,
-    `Empresa: ${l.empresa}`,
+    l.empresa ? `Empresa: ${l.empresa}` : null,
     `WhatsApp: ${l.whatsapp}  ·  https://wa.me/55${l.whatsapp}`,
-    `Tipo de projeto: ${rotuloServico(l.servico)}`,
-    l.site ? `Site atual: ${l.site}` : "",
-    l.descricao ? `Sobre o projeto: ${l.descricao}` : "",
+    l.servico ? `Tipo de projeto: ${rotuloServico(l.servico)}` : null,
+    l.site ? `Site atual: ${l.site}` : null,
+    l.descricao ? `Sobre o projeto: ${l.descricao}` : null,
     "",
     `Campanha: ${origem || l.origem || "sem campanha na URL"}`,
-    l.gclid || l.gbraid || l.wbraid ? "Clique de anúncio identificado (com consentimento)." : "",
+    l.gclid || l.gbraid || l.wbraid ? "Clique de anúncio identificado (com consentimento)." : null,
     `Recebido em: ${new Date(l.criado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`,
     `Identificador: ${l.id}`,
   ];
-  return linhas.filter((x, i) => x !== "" || linhas[i - 1] !== "").join("\n");
+  return linhas.filter((x) => x !== null).join("\n");
 }
 
 async function porEmail(l: LeadGravado): Promise<string | null> {
@@ -64,7 +64,7 @@ async function porEmail(l: LeadGravado): Promise<string | null> {
       body: JSON.stringify({
         from: process.env.LEAD_NOTIFY_FROM || "Coded by M <onboarding@resend.dev>",
         to: para,
-        subject: `${l.teste ? "[TESTE] " : ""}Nova solicitação: ${l.empresa} · ${rotuloServico(l.servico)}`.slice(0, 180),
+        subject: `${l.teste ? "[TESTE] " : ""}Chamar no WhatsApp: ${l.nome}`.slice(0, 180),
         text: texto(l),
       }),
       signal: AbortSignal.timeout(PRAZO_MS),

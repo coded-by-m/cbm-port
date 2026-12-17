@@ -208,7 +208,7 @@ caminho; `/api/lead` responde 503. Nada é simulado.
 | Banco Postgres (a integração Neon já está instalada no time da Vercel; falta criar o banco) | Matheus | `docs/lp/leads.md`, §3 |
 | Aviso ao responsável: conta no Resend com domínio verificado **ou** URL de webhook | Matheus | `docs/lp/leads.md`, §3 |
 | `CRON_SECRET` para o reenvio diário de avisos pendentes | Matheus | `docs/lp/leads.md`, §3 |
-| Texto da política de privacidade citando o formulário (proposta pronta, **não aplicada**) | Matheus | `docs/lp/leads.md`, §8 |
+| Texto da política de privacidade citando o formulário (aplicado em 2026-12-17, aguarda a leitura dele) | Matheus | `docs/lp/leads.md`, §8 |
 | Variáveis do GA4 e do Google Ads na Vercel; ações de conversão; importação offline | Matheus (contas reais) | `docs/lp/medicao.md`, §7 |
 | Validação e pedido de indexação no Search Console, depois do deploy | Matheus | `docs/lp/search-console.md` |
 

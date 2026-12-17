@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { SERVICOS } from "@/components/lab/contato/dados";
-import { digitos, validar, type Dados } from "@/components/lab/contato/logica";
+import { digitos, validarContato, type Contato } from "@/components/lab/contato/logica";
 import { avisar } from "@/lib/leads/avisar";
 import { registrarAviso, registrarLead, tentativaPermitida } from "@/lib/leads/banco";
 import { leadsProntos, salDoIp } from "@/lib/leads/config";
@@ -12,7 +11,7 @@ import { atribuicaoDe, chaveValida, ehTeste, impressaoDe, limpar, resumoDoIp, um
  * próprio, independente do WhatsApp.
  *
  * O QUE ESTA ROTA GARANTE
- *   - validação no servidor, com a MESMA regra do cliente (`validar`);
+ *   - validação no servidor, com a MESMA regra do cliente (`validarContato`);
  *   - recusa de origem estranha, corpo grande demais e JSON inválido;
  *   - campo-armadilha e tempo mínimo de preenchimento (robôs);
  *   - limite por IP guardado no banco (vale para todas as instâncias);
@@ -78,23 +77,17 @@ export async function POST(req: Request) {
   const tempo = typeof corpo.tempo === "number" ? corpo.tempo : 0;
   if (tempo < TEMPO_MINIMO_MS) return resposta(400, { ok: false, error: "invalid" });
 
-  const servicoId = umaLinha(corpo.servico, 20);
-  const dados: Dados = {
+  const dados: Contato = {
     nome: umaLinha(corpo.nome, 120),
-    empresa: umaLinha(corpo.empresa, 160),
     whatsapp: umaLinha(corpo.whatsapp, 24),
-    servico: (SERVICOS.find((x) => x.id === servicoId)?.id ?? "") as Dados["servico"],
-    // O endereço do site só existe no redesign; fora dele é descartado.
-    site: servicoId === "redesign" ? umaLinha(corpo.site, 200) : "",
-    descricao: limpar(corpo.descricao, 2000),
   };
-  const erros = validar(dados);
+  const erros = validarContato(dados);
   if (Object.keys(erros).length > 0) {
     return resposta(422, { ok: false, error: "validation", fields: Object.keys(erros) });
   }
 
   const whatsapp = digitos(dados.whatsapp);
-  const teste = ehTeste(dados.nome, dados.empresa);
+  const teste = ehTeste(dados.nome, "");
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "desconhecido";
 
   let gravado: Awaited<ReturnType<typeof registrarLead>>;
@@ -106,13 +99,15 @@ export async function POST(req: Request) {
       canal: "formulario",
       // Sem chave válida do navegador, a duplicidade fica só por conta do conteúdo.
       chave: chaveValida(corpo.chave) ? corpo.chave : randomUUID(),
-      impressao: impressaoDe({ ...dados, whatsapp }),
+      impressao: impressaoDe({ nome: dados.nome, whatsapp, empresa: "", servico: "", site: "", descricao: "" }),
       nome: dados.nome,
-      empresa: dados.empresa,
       whatsapp,
-      servico: dados.servico,
-      descricao: dados.descricao,
-      site: dados.site,
+      // O formulário não pergunta (2026-12-17). As colunas continuam para as
+      // conversas registradas pelo terminal (scripts/leads.mts).
+      empresa: "",
+      servico: "",
+      descricao: "",
+      site: "",
       pagina: "/criacao-de-sites",
       origem: umaLinha(corpo.origem, 64),
       ...atribuicaoDe(corpo),

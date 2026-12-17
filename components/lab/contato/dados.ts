@@ -56,15 +56,37 @@ export const CONVERSA = {
   cta: "Vamos conversar.",
   canal: "Pelo WhatsApp",
   microcopy: BLOCO.microcopy,
-  secundarioPergunta: "Prefere enviar uma solicitação?",
-  secundarioAcao: "Preencher formulário",
-  secundarioFechar: "Fechar formulário",
-  /** Texto aprovado do botão de envio (decisão 08). */
-  enviar: "Enviar solicitação",
+} as const;
+
+/**
+ * O formulário curto (2026-12-17): só nome e WhatsApp, numa linha, sempre à
+ * vista abaixo do bloco da conversa. O resto se pergunta na própria conversa.
+ */
+export const PEDIDO = {
+  pergunta: "Prefere que eu chame você?",
+  apoio: "Deixe seu número.",
+  enviar: "Enviar",
+  enviando: "Enviando…",
+  nome: {
+    rotulo: "Nome",
+    placeholder: "Seu nome",
+    vazio: "Escreva seu nome.",
+  },
+  whatsapp: {
+    rotulo: "WhatsApp",
+    placeholder: "(48) 99999-9999",
+    vazio: "Escreva seu número com DDD.",
+    invalido: "Confira o número: faltam dígitos.",
+  },
+  sucesso: {
+    titulo: "Recebi seu contato.",
+    /** O número volta na tela: é a chance de perceber um dígito trocado. */
+    antes: "Vou chamar você pelo WhatsApp, no número",
+  },
 } as const;
 
 export const PRIVACIDADE = {
-  antes: "Utilizamos seus dados para responder à sua solicitação, conforme nossa ",
+  antes: "Uso seus dados para responder ao seu pedido, conforme a ",
   link: "Política de Privacidade",
   href: PRIVACY_PATH,
   depois: ".",
@@ -82,16 +104,16 @@ export const SUCESSO = {
  */
 export const FALHA = {
   erro: {
-    antes: "Não conseguimos enviar agora. Seus dados continuam aqui: tente de novo ou",
-    link: "fale conosco pelo WhatsApp",
+    antes: "O envio não funcionou. Seus dados continuam aqui: tente de novo ou",
+    link: "me chame no WhatsApp",
   },
   limite: {
-    antes: "Recebemos muitas tentativas seguidas. Aguarde alguns minutos ou",
-    link: "fale conosco pelo WhatsApp",
+    antes: "Foram muitas tentativas seguidas. Aguarde alguns minutos ou",
+    link: "me chame no WhatsApp",
   },
   indisponivel: {
-    antes: "O formulário está indisponível no momento. Seus dados continuam aqui; enquanto isso,",
-    link: "fale conosco pelo WhatsApp",
+    antes: "O formulário está fora do ar no momento. Enquanto isso,",
+    link: "me chame no WhatsApp",
   },
 } as const;
 
@@ -246,13 +268,6 @@ export const DEPENDENCIAS = [
     medida: "RESEND_API_KEY + LEAD_NOTIFY_TO, ou LEAD_NOTIFY_WEBHOOK_URL",
     por_que:
       "Depois de gravar, o servidor avisa por e-mail (Resend) e/ou webhook. Se o aviso falhar, o lead continua gravado e o cron diário (CRON_SECRET) tenta de novo. Sem nenhum canal de aviso o formulário também não aparece: guardar sem avisar deixaria a pessoa sem resposta.",
-  },
-  {
-    id: "privacidade",
-    o_que: "Política de Privacidade",
-    medida: "incluir o formulário em data/privacidade.ts",
-    por_que:
-      "A política precisa dizer que o formulário guarda nome, empresa, WhatsApp e a descrição do projeto, por quanto tempo e quem processa (banco e e-mail). O texto proposto está em docs/lp/leads.md e aguarda aprovação.",
   },
   {
     id: "legal",

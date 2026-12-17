@@ -26,8 +26,7 @@ Regra que organiza tudo: **clique é intenção; lead é confirmação; contrato
 | `portfolio_click` | Clique no link de um case (`data-cm-portfolio`) | Interesse em um projeto | GA4 · Insights (`custom_event` `portfolio.click`) |
 | `faq_expand` | Abrir uma pergunta | Dúvida | GA4 · Insights (`custom_event` `faq.expand`) |
 | `whatsapp_click` | Clique em link que abre o WhatsApp | **Intenção de contato — não é lead** | GA4 · Insights · Meta `Contact` · Google Ads (conversão de clique, se o rótulo existir) |
-| `form_open` | Expandir o formulário | Interesse no formulário | GA4 · Insights (`custom_event` `form.open`) |
-| `form_start` | Primeiro foco em um campo, uma vez por abertura | Começou a preencher | GA4 · Insights (`form_start` canônico) |
+| `form_start` | Primeiro foco em um campo, uma vez por página | Começou a preencher | GA4 · Insights (`form_start` canônico) |
 | `form_error` | Envio com campo inválido, ou falha do servidor | Atrito | GA4 · Insights (`custom_event` `form.error`) |
 | `generate_lead` | **Só depois de o servidor confirmar que GRAVOU o pedido** | **Lead recebido** | GA4 · Insights (`form_submit`, `form_role=lead`) · Meta `Lead` · Google Ads (conversão de lead, se o rótulo existir) |
 | `project_view` / `project_open` | Projeto visto / site do cliente aberto | Prova conferida | GA4 · Insights |
@@ -68,7 +67,7 @@ A diferença entre as quatro coisas que costumam ser confundidas:
 | `cta_location` | `data-cm-place` | `header`, `hero`, `sticky_mobile`, `investimento_institucional`, `investimento_lp`, `antes_depois`, `cta_final`, `form`, `footer`, `section` (2026-12-11: `sticky-bar` virou `sticky_mobile` e `closing` virou `cta_final`) |
 | `section_id` | `data-cm-section` mais próximo | `hero`, `testimonials`, `projetos`, `percepcao`, `anatomia`, `processo`, `perguntas`, `contato` |
 | `contact_channel` | destino | `whatsapp`, `form` |
-| `service_type` | `data-cm-service` ou a opção escolhida no formulário | `redesign`, `institucional`, `landing`, `nao-sei` |
+| `service_type` | `data-cm-service` (o formulário não pergunta o tipo desde 2026-12-17) | `redesign`, `institucional`, `landing`, `nao-sei` |
 | `project_id` | `data-cm-portfolio` / `data-cm-project` | `nord-arch`, `machado-plataformas`, `stige` |
 | `faq_id` | o índice da pergunta | `01` … `11` |
 | `cta_dest`, `form_id`, `error_fields` | o próprio componente | `whatsapp`, `orcamento`, `empresa.whatsapp` |
@@ -227,7 +226,7 @@ O que fazer, na ordem:
    `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` e, com o formulário ligado, `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`.
    Variável `NEXT_PUBLIC_` só entra no site no build seguinte.
 2. **GA4 › Eventos-chave:** marcar `generate_lead` (lead do formulário) e, separado,
-   `whatsapp_click` (intenção). Não marcar `cta_click`, `form_start`, `form_open` nem
+   `whatsapp_click` (intenção). Não marcar `cta_click`, `form_start` nem
    `portfolio_click`.
 3. **GA4 › Medição otimizada:** desligar "Interações com formulário" (ela criaria `form_start` e
    `form_submit` próprios, em dobro).
@@ -284,7 +283,7 @@ eventos próprios (os automáticos continuam). Vale trocar por `codedInsights.tr
 janela.
 
 Metas a criar no painel: `whatsapp_click` (intenção), `form_submit` com `form_role = lead` (lead
-do formulário), `custom_event` com `name = form.open`, `faq.expand` e `portfolio.click`.
+do formulário), `custom_event` com `name = faq.expand` e `portfolio.click`.
 
 ### Proposta mínima de integração (não implementada — precisa de aprovação)
 

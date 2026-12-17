@@ -184,9 +184,7 @@ export type TrackName =
   | "section_view"
   /** Uma pergunta do FAQ foi aberta. */
   | "faq_expand"
-  /** O formulário secundário foi aberto ("Preencher formulário"). */
-  | "form_open"
-  /** Primeira interação com um campo do formulário. Uma vez por abertura. */
+  /** Primeira interação com um campo do formulário. Uma vez por página. */
   | "form_start"
   /** O envio foi barrado pela validação, ou o servidor recusou. */
   | "form_error"
@@ -321,7 +319,7 @@ export function insightsEventFor(
     if (section) properties.section_role = section;
     return { name: "form_start", properties, urgency: "normal" };
   }
-  if (name === "faq_expand" || name === "form_open" || name === "form_error") {
+  if (name === "faq_expand" || name === "form_error") {
     const properties: Record<string, string> = { name: name.replace("_", ".") };
     const id = insightToken(name === "faq_expand" ? params.faq_id : params.form_id);
     if (id) properties.element_id = id;
@@ -456,7 +454,7 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
     gtagEvent("faq_expand", compact({ faq_id: insightToken(params.faq_id), section_id: insightToken(params.section) }));
     return;
   }
-  if (name === "form_open" || name === "form_start" || name === "form_error") {
+  if (name === "form_start" || name === "form_error") {
     gtagEvent(
       name,
       compact({

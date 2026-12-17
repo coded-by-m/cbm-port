@@ -196,7 +196,6 @@ test("o lead só existe quando generate_lead é chamado: clique e abertura não 
   const meta = [];
   globalThis.window.fbq = (...args) => meta.push(args);
   withAds.trackEvent("whatsapp_click", { location: "lp-final" });
-  withAds.trackEvent("form_open", { form_id: "orcamento", section: "contato" });
   withAds.trackEvent("form_start", { form_id: "orcamento", section: "contato" });
   withAds.trackEvent("form_error", { form_id: "orcamento", section: "contato", error_fields: "nome.whatsapp" });
   assert.equal(calls.filter((c) => c[1] === "generate_lead").length, 0);
@@ -223,7 +222,7 @@ test("o lead só existe quando generate_lead é chamado: clique e abertura não 
 
 test("sem consentimento, formulário e FAQ não chegam ao GA4", () => {
   const calls = stubWindow("denied");
-  withAds.trackEvent("form_open", { form_id: "orcamento" });
+  withAds.trackEvent("form_start", { form_id: "orcamento" });
   withAds.trackEvent("faq_expand", { faq_id: "03", section: "perguntas" });
   withAds.trackEvent("generate_lead", { form_id: "orcamento" });
   withAds.trackEvent("section_view", { section: "hero" });
@@ -236,9 +235,9 @@ test("o Insights recebe FAQ e formulário como eventos nomeados, e o lead como f
     properties: { name: "faq.expand", element_id: "03", section_role: "perguntas" },
     urgency: "normal",
   });
-  assert.deepEqual(withAds.insightsEventFor("form_open", { form_id: "orcamento", section: "contato" }), {
+  assert.deepEqual(withAds.insightsEventFor("form_error", { form_id: "orcamento", section: "contato" }), {
     name: "custom_event",
-    properties: { name: "form.open", element_id: "orcamento", section_role: "contato" },
+    properties: { name: "form.error", element_id: "orcamento", section_role: "contato" },
     urgency: "normal",
   });
   assert.deepEqual(withAds.insightsEventFor("generate_lead", { form_id: "orcamento", section: "contato" }), {
@@ -273,7 +272,6 @@ test("tudo que vai ao Insights usa só nomes e propriedades que o coletor aceita
     ["whatsapp_click", { location: "lp-hero", section: "hero", cta_text: "Solicitar orçamento", service_type: "redesign" }],
     ["cta_click", { cta_id: "lp-hero-projetos", cta_dest: "anchor", section: "hero", cta_text: "Conhecer projetos" }],
     ["faq_expand", { faq_id: "03", section: "perguntas" }],
-    ["form_open", { form_id: "orcamento", section: "contato" }],
     ["form_start", { form_id: "orcamento", section: "contato" }],
     ["form_error", { form_id: "orcamento", section: "contato", error_fields: "nome.whatsapp" }],
     ["generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" }],

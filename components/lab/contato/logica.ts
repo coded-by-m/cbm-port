@@ -1,4 +1,4 @@
-import { CAMPOS, SERVICOS, type CampoId, type ServicoId } from "./dados";
+import { CAMPOS, PEDIDO, SERVICOS, type CampoId, type ServicoId } from "./dados";
 
 /**
  * A lógica do formulário da seção 08, fora do componente.
@@ -37,7 +37,11 @@ export function digitos(v: string) {
 
 /** (48) 99991-6638 enquanto digita. Não bloqueia a digitação: só formata. */
 export function mascaraWhatsapp(v: string) {
-  const d = digitos(v).slice(0, 11);
+  let d = digitos(v);
+  // Número colado ou preenchido pelo navegador com o código do país: sem isto
+  // o corte em 11 dígitos guardaria "55 48…" como se 55 fosse o DDD.
+  if (d.startsWith("55") && (d.length === 13 || (d.length === 12 && v.includes("+")))) d = d.slice(2);
+  d = d.slice(0, 11);
   if (d.length <= 2) return d;
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
@@ -57,6 +61,21 @@ export function validar(d: Dados): Partial<Record<CampoId, string>> {
   else if (tel.length < 10 || tel.length > 11) erros.whatsapp = CAMPOS.whatsapp.invalido;
 
   if (!d.servico) erros.servico = CAMPOS.servico.vazio;
+  return erros;
+}
+
+/** O formulário curto da landing: o que a página envia e o servidor grava. */
+export type Contato = { nome: string; whatsapp: string };
+
+export type ErrosContato = Partial<Record<keyof Contato, string>>;
+
+/** A MESMA regra na página e em `app/api/lead/route.ts`. */
+export function validarContato(d: Contato): ErrosContato {
+  const erros: ErrosContato = {};
+  if (d.nome.trim().length < 2) erros.nome = PEDIDO.nome.vazio;
+  const tel = digitos(d.whatsapp);
+  if (!tel) erros.whatsapp = PEDIDO.whatsapp.vazio;
+  else if (tel.length < 10 || tel.length > 11) erros.whatsapp = PEDIDO.whatsapp.invalido;
   return erros;
 }
 

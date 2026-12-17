@@ -5,17 +5,21 @@ Refinement V3.
 
 O formulário do encerramento deixou de ser um gerador de mensagem para o WhatsApp. Ele é um canal
 próprio: o pedido é **gravado num Postgres** e o responsável é **avisado**. O WhatsApp continua
-sendo o canal principal da página; o formulário é a alternativa, recolhida.
+sendo o canal principal da página; o formulário é a alternativa.
+
+**Desde 2026-12-17 ele é uma linha**: nome, WhatsApp e Enviar, sempre à vista abaixo do bloco da
+conversa. Empresa, tipo de projeto, site e descrição saíram da página; as colunas continuam no banco
+para as conversas registradas pelo terminal (seção 5).
 
 Não é um CRM. É uma tabela, uma rota e um comando de terminal.
 
 ## 1. O que acontece em um envio
 
-1. A pessoa abre o formulário, preenche e clica em **Enviar solicitação**.
+1. A pessoa escreve nome e WhatsApp e clica em **Enviar**.
 2. O navegador valida (mesma regra do servidor) e envia para `POST /api/lead`.
 3. O servidor confere origem, tamanho, campo-armadilha e tempo mínimo; valida de novo; aplica o
    limite por IP; e grava o lead.
-4. **Só depois de gravado** ele responde `ok`. A página mostra "Seu próximo projeto começa aqui." e
+4. **Só depois de gravado** ele responde `ok`. A página mostra "Recebi seu contato.", repete o número e
    dispara `generate_lead`.
 5. O servidor avisa o responsável por e-mail e/ou webhook. Se o aviso falhar, o lead **continua
    gravado**, a falha fica registrada nele, e um cron diário tenta de novo.
@@ -75,7 +79,7 @@ Passo a passo sugerido:
 
 | Proteção | Como |
 |---|---|
-| Validação | No navegador e no servidor, pela mesma função (`validar`) |
+| Validação | No navegador e no servidor, pela mesma função (`validarContato`) |
 | Origem | O `Origin` do pedido precisa ser o do próprio site (403 fora disso) |
 | Tamanho | Corpo acima de 8 KB é recusado (413) |
 | Robôs | Campo-armadilha invisível e tempo mínimo de 2,5 s |
@@ -133,7 +137,7 @@ pessoal. Detalhes em `docs/lp/medicao.md`, seção 6.
 
 ## 6. Envio de teste
 
-Um lead cujo **nome ou empresa começa com `[TESTE]`** percorre o caminho inteiro (é gravado e
+Um lead cujo **nome começa com `[TESTE]`** percorre o caminho inteiro (é gravado e
 avisado, com `[TESTE]` no assunto), mas:
 
 - **não** dispara `generate_lead` (GA4, Meta, Google Ads e Insights não o contam);
@@ -143,6 +147,15 @@ avisado, com `[TESTE]` no assunto), mas:
 É assim que se confere a produção sem contaminar os indicadores.
 
 ## 7. O que foi testado, e como
+
+**Formulário de uma linha (2026-12-17)**, contra um PostgreSQL 17.5 real e um servidor no lugar do
+Resend, em 1440, 900, 390 e 320 px: envio vazio e número curto barrados, foco no primeiro erro,
+número colado com +55 reconhecido, rede caída com os dados preservados, gravação, e-mail de aviso,
+confirmação com o número e nenhuma aba aberta sozinha; na rota, validação, armadilha, tempo mínimo e
+origem estranha recusados.
+
+O que segue é o registro da versão anterior (2026-12-09, formulário recolhido com seis campos). A
+gravação, o aviso e as proteções são as mesmas.
 
 Contra um **PostgreSQL 17.5 real** rodando localmente e um servidor falso no lugar do Resend e do
 webhook (os dois caminhos de aviso foram exercitados; a **entrega por um Resend de verdade não
@@ -172,20 +185,8 @@ Não testado: a integração real com o Neon (o driver e o SQL foram exercitados
 mas não atrás do pooler do Neon), o cron da Vercel disparando de fato e o Resend real. Os três
 dependem das contas da seção 3 e devem ser conferidos com um envio `[TESTE]` depois de configurar.
 
-## 8. Privacidade (proposta de texto — **não aplicada**, aguarda aprovação)
+## 8. Privacidade
 
-A Política de Privacidade (`data/privacidade.ts`) ainda não descreve o formulário. Antes de ligar o
-recebimento em produção ela precisa dizer, em linguagem direta:
-
-> **Formulário de solicitação.** Quando você envia o formulário da página de criação de sites,
-> guardamos o que você escreveu — nome, empresa, WhatsApp, tipo de projeto e, se informados, o
-> endereço do site atual e a descrição do projeto — para responder à sua solicitação e preparar a
-> proposta. Junto vão a campanha de origem da visita (parâmetros `utm`) e, apenas se você aceitou
-> os cookies, o identificador do clique no anúncio, usado para medir o resultado das campanhas. Os
-> dados ficam em um banco de dados contratado por nós (Neon) e chegam ao responsável por e-mail
-> (Resend). Não vendemos nem compartilhamos esses dados com terceiros para outras finalidades.
-> Mantemos o registro enquanto durar a negociação e a relação comercial; para pedir a exclusão,
-> fale conosco pelo WhatsApp.
-
-Os nomes dos operadores (Neon, Resend) só valem se forem esses os escolhidos. O prazo de guarda é
-uma decisão do responsável.
+A política (`data/privacidade.ts`) descreve o formulário desde 2026-12-17: o que ele guarda, para quê,
+e que o banco é da Neon e o e-mail sai pela Resend. Se os fornecedores forem outros, trocar lá antes
+de publicar.
