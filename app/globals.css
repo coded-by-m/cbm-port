@@ -34,6 +34,18 @@
   --fs-76: 76px;
   --fs-95: 95px;
   --fs-119: 119px;
+
+  /* O eixo da landing /criacao-de-sites (2026-12-17): depois da hero, toda
+     seção começa e termina na mesma linha. Coluna de 1240px com o recuo por
+     dentro, ou seja, 1144px de conteúdo (148px de margem a 1440). */
+  --lp-medida: 1240px;
+  --lp-pad: clamp(24px, 5vw, 48px);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --lp-pad: clamp(16px, 3.8vw, 30px);
+  }
 }
 
 body {

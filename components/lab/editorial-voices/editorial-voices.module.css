@@ -397,14 +397,15 @@
  * A hero (`HeroCena`) é preta azulada, sangra a tela inteira e escala com
  * ela; a lâmina off-white colada no pé dela lia como outro site. Aqui a
  * composição é a mesma (título 1–5, voz principal 7–12, duas vozes embaixo),
- * mas com o que é da hero: o fundo (#070b10), a margem (`--recuo` dela), o
+ * mas com o que é da hero: o fundo (#070b10), o
  * título em Panchang 700 fechado, os rótulos em 700, e nenhuma chapa clara.
- * Acima de 1440px tudo cresce junto (`--ev-u`), como a hero cresce: em 2K a
- * seção não vira uma ilha estreita no meio da tela.
+ * Desde 2026-12-17 a margem é a do eixo da landing (`--lp-medida`), como a
+ * de todas as seções depois da hero, e por isso ela parou de crescer acima
+ * de 1440px.
  */
 .cena {
-  --ev-u: clamp(1px, calc(100vw / 1440), 1.7px);
-  --ev-recuo: clamp(16px, 3.8vw, 96px);
+  --ev-u: 1px;
+  --ev-recuo: var(--lp-pad);
   --ev-white: #ffffff;
   --ev-warm: #f5f2ed;
   --ev-soft: rgb(245 242 237 / 0.68);
@@ -434,7 +435,8 @@
   pointer-events: none;
 }
 .cena .inner {
-  max-width: none;
+  box-sizing: border-box;
+  max-width: var(--lp-medida);
   padding: var(--ev-pad-y) var(--ev-recuo);
 }
 .cena .top {
@@ -451,14 +453,16 @@
   height: calc(7 * var(--ev-u));
 }
 /* A linha mais larga ("quem já construiu") mede ~12,5 corpos: o corpo sai
-   da largura das 5 colunas para o título fechar em 3 linhas. */
+   da largura das 5 colunas (458px no eixo cheio) para o título fechar em 3
+   linhas. */
 .cena .headline {
-  font-size: clamp(var(--fs-31), 2.78vw, calc(39 * var(--ev-u)));
+  font-size: clamp(28px, calc(3.2vw - 4px), 36px);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
 .cena .standfirst {
   padding-top: calc(18 * var(--ev-u));
+  text-wrap: balance;
   font-weight: 500;
   font-size: calc(16 * var(--ev-u));
 }

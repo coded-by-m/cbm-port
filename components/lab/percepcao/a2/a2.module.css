@@ -11,8 +11,8 @@
   --pc-fio: rgb(245 242 237 / 0.12);
   --pc-sinal: rgb(var(--cbm-red));
   --pc-gutter: clamp(16px, 2.2vw, 32px);
-  --pc-pad: clamp(24px, 5vw, 80px);
-  --pc-medida: 1760px;
+  --pc-pad: var(--lp-pad);
+  --pc-medida: var(--lp-medida);
   --papel: #efede8;
   --papel-tinta: #141414;
   /* O secundário da lâmina tem de pesar o MESMO que o secundário do lado
@@ -386,7 +386,6 @@
 
 @media (max-width: 767px) {
   .secao {
-    --pc-pad: clamp(16px, 3.8vw, 30px);
   }
   .cabeca {
     padding: 46px 0 24px;

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { PRAZO } from "@/components/lab/perguntas/dados";
-import { INVESTIMENTO } from "@/data/criacaoDeSites";
 import { PUBLIC_PRICE } from "@/data/servicePages";
 import { ofertas, type Oferta } from "./ofertas";
 import s from "./exemplos.module.css";
@@ -49,7 +48,6 @@ export function SeletorProjeto({ lab, limpo }: { lab?: Oferta["id"]; limpo?: boo
         >
           {item.id === "institucional" ? "Orçar meu site" : "Orçar landing page"}
         </AcaoWhatsApp>
-        {item.id === "institucional" && <small>{INVESTIMENTO.lancamento}</small>}
       </div>
     </article>
   </>;

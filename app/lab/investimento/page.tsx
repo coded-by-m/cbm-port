@@ -43,7 +43,6 @@ function Objetivos() {
         <p>{item.exemplo}</p>
         <Preco item={item} />
         <Acao item={item} claro={i === 0} />
-        {i === 0 && <small>{INVESTIMENTO.lancamento}</small>}
       </article>
     ))}
   </div>;
@@ -66,7 +65,6 @@ function Comparativo() {
         </tr>
       ))}</tbody>
     </table>
-    <p className={s.aviso}>Site institucional · {INVESTIMENTO.lancamento}</p>
     <div className={s.botoes}>{ofertas.map(o => <Acao key={o.id} item={o} />)}</div>
   </>;
 }

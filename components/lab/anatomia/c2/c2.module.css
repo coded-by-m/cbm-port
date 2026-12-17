@@ -474,8 +474,8 @@
 /* ---------------- Enxuta (opção A, 2026-12-10) ---------------- */
 
 .secao[data-enxuta] {
-  --c-medida: 1240px;
-  --c-pad: clamp(24px, 5vw, 48px);
+  --c-medida: var(--lp-medida);
+  --c-pad: var(--lp-pad);
   --c-soft: #c5c1bb;
   --c-fio: rgb(245 242 237 / .22);
   border-top: 1px solid var(--c-fio);
@@ -689,7 +689,6 @@
    numerada até o atendimento, inclusive no cabeçalho do painel. */
 @media (max-width: 767px) {
   .secao[data-enxuta] {
-    --c-pad: clamp(16px, 3.8vw, 30px);
     --c-fio: rgb(245 242 237 / 0.17);
     --c-soft: #d0cdc7;
   }

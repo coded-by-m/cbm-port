@@ -84,6 +84,13 @@ test("LP com recusa ou sem ID não inicia Ads", () => {
   assert.deepEqual(calls, []);
 });
 
+test("o aviso de cookies aparece na LP enquanto o Ads não está configurado", () => {
+  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", true), true);
+  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", false), false);
+  assert.equal(lpAds.showConsentBanner("/criacao-de-sites", true), false);
+  assert.equal(lpAds.showConsentBanner("/", true), true);
+});
+
 test("sem as variáveis, nenhuma conversão sai e o GA4 continua", () => {
   const calls = stubWindow("granted");
   withoutAds.trackEvent("whatsapp_click", { location: "lp-hero" });

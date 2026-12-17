@@ -26,8 +26,8 @@
   --papel-tinta: #141414;
   --papel-fraco: #5a5751; /* 6,1:1 no papel */
 
-  --pad: clamp(24px, 5vw, 48px);
-  --medida: 1240px;
+  --pad: var(--lp-pad);
+  --medida: var(--lp-medida);
   --coluna-gap: clamp(32px, 4.5vw, 72px);
   /* Curto e confortável: a linha fechada tem a altura de um toque
      tranquilo (56px no celular) sem virar lista de menu. */
@@ -383,7 +383,6 @@
 
 @media (max-width: 760px) {
   .secao {
-    --pad: clamp(16px, 3.8vw, 30px);
     --linha-pad: 16px;
     --tinta-fraca: #d0cdc7;
     --tinta-muda: #c5c1bb;

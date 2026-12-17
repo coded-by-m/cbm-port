@@ -120,8 +120,6 @@ export const INVESTIMENTO = {
       { nome: "Indústria", linha: "Para apresentar a fábrica, os produtos e a capacidade técnica." },
     ],
   },
-  /** Condição de lançamento do institucional (Matheus, 2026-12-11). */
-  lancamento: "Condição de lançamento até 31/03/2027",
   inclusoRotulo: "Incluso nos dois",
   inclusos: [
     "Design criado do zero, sem modelo pronto",

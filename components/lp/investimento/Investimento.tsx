@@ -30,7 +30,6 @@ const CARTOES: {
   preco: string;
   prazo: string;
   texto: string;
-  selo?: string;
   mensagem: WaLandingKey;
   cta: string;
   lugar: string;
@@ -42,7 +41,6 @@ const CARTOES: {
     preco: PUBLIC_PRICE.institucional.display,
     prazo: PRAZO.institucional,
     texto: texto("institucional"),
-    selo: INVESTIMENTO.lancamento,
     mensagem: "institucional",
     cta: "Quero um site institucional",
     lugar: "investimento_institucional",
@@ -99,7 +97,6 @@ export function Investimento({ secao = "investimento" }: { secao?: string }) {
                 <h3 id={`investimento-${c.id}`} className={s.nome}>
                   {c.nome}
                 </h3>
-                {c.selo && <p className={s.selo}>{c.selo}</p>}
               </header>
 
               <p className={s.preco}>

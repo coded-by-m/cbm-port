@@ -46,8 +46,13 @@ function isLanding(pathname: string | null) {
   return pathname === "/criacao-de-sites" || pathname === "/criacao-de-sites/";
 }
 
+/**
+ * O aviso aparece em toda página enquanto não há escolha. Na landing ele só dá
+ * lugar ao modo sem cookies quando o Google Ads estiver configurado: sem o Ads,
+ * tirar o aviso deixaria o GA4 e a Meta sem dados (Matheus, 2026-12-17).
+ */
 export function showConsentBanner(pathname: string | null, undecided: boolean) {
-  return undecided && !isLanding(pathname);
+  return undecided && !(GOOGLE_ADS_ID && isLanding(pathname));
 }
 
 /** Lê o consentimento salvo (só no client). */

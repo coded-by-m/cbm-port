@@ -19,8 +19,9 @@ import { cbm } from "@/lib/palette";
  * na mesma linha quando cabem (cerca de 64px de altura) e quebram em duas no
  * celular (cerca de 90px).
  *
- * Na landing, as preferências ficam no rodapé. Sem escolha, só o Ads
- * pode iniciar em modo sem cookies entre as ferramentas de terceiros.
+ * Na landing ele também aparece, até o Google Ads ser configurado; a partir
+ * daí as preferências ficam no rodapé e, sem escolha, só o Ads pode iniciar,
+ * em modo sem cookies (ver showConsentBanner, lib/analytics.ts).
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);

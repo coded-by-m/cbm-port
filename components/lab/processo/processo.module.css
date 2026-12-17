@@ -28,8 +28,8 @@
   --alta: 0.78;
   --larga: 0.5625;
 
-  --pad: clamp(24px, 5vw, 48px);
-  --medida: 1240px;
+  --pad: var(--lp-pad);
+  --medida: var(--lp-medida);
   --col-gap: clamp(20px, 1.7vw, 28px);
   --gap-foto-titulo: clamp(12px, 1vw, 16px);
   --gap-titulo-desc: clamp(8px, 0.7vw, 12px);
@@ -357,7 +357,6 @@
    A numeração segue o alinhamento da seção de serviços. */
 @media (max-width: 760px) {
   .secao[data-cm-section="processo"] {
-    --pad: clamp(16px, 3.8vw, 30px);
     --alta: .45;
     --larga: .365;
     --gap-foto-titulo: 14px;

@@ -42,7 +42,6 @@
 .preco { border-top: 1px solid var(--rule); padding: 16px 0 20px; margin-top: auto; font-size: 14px; }
 .preco strong { display: block; font-size: clamp(31px, 4vw, 46px); margin: 2px 0 8px; }
 .secao .acao { width: 100%; font-size: clamp(10px, 2.9vw, 12px); padding-right: 10px; --bloco: 48px; --alt: 52px; }
-.oferta small, .secao .aviso { display: block; margin-top: 12px; font-size: 14px; color: var(--red); font-weight: 700; }
 .botoes { margin-top: 18px; }
 .tabela { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .tabela :is(th,td) { padding: 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }

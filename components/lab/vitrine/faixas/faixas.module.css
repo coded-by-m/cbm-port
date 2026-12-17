@@ -7,6 +7,18 @@
  * abaixo dela se mexe quando outra faixa abre.
  */
 
+/* O eixo da landing (--lp-medida, globals.css) vale para o título, as faixas
+   e a saída. A margem é a mesma conta da coluna centrada das outras seções. */
+.projetos[data-cm-section] {
+  --recuo: max(var(--lp-pad), calc((100% - var(--lp-medida)) / 2 + var(--lp-pad)));
+}
+
+@media (max-width: 900px) {
+  .projetos[data-cm-section] {
+    --recuo: var(--lp-pad);
+  }
+}
+
 .faixas {
   --curva: cubic-bezier(0.22, 0.7, 0.18, 1);
   --borda: rgb(var(--cbm-gray-800));
