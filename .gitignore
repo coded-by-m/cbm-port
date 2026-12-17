@@ -55,5 +55,8 @@ landing-media/
 
 .vercel
 
+# credenciais locais
+.env*.local
+
 # Exportações de conversão offline (scripts/leads.mts): geradas sob demanda
 exportacoes-ads/

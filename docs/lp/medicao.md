@@ -218,7 +218,7 @@ de ambiente**. Hoje, em produção:
 - **Nenhuma conversão é enviada ao Google Ads** (faltam `NEXT_PUBLIC_GOOGLE_ADS_ID` e os rótulos).
   Uma campanha ligada agora mediria cliques no anúncio e nada depois deles.
 - O GA4 e o Meta Pixel funcionam (os ids têm valor padrão no código), só depois do aceite.
-- O formulário não aparece (falta o banco e o canal de aviso — `docs/lp/leads.md`).
+- O formulário não aparece (falta o canal de aviso; o banco existe desde 2026-12-17 — `docs/lp/leads.md`).
 
 O que fazer, na ordem:
 

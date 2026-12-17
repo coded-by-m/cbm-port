@@ -46,7 +46,7 @@ endereço).
 
 ## 3. O que precisa ser configurado (dependências externas)
 
-**Nada disto foi criado por mim: são contas e credenciais do responsável.** Enquanto faltarem, o
+**O banco existe desde 2026-12-17; falta o aviso, que depende da conta do responsável no Resend.** Enquanto faltar, o
 formulário **não aparece** na página (sobra o WhatsApp) e `/api/lead` responde `503
 not_configured`. Um formulário que guarda e não avisa — ou avisa e não guarda — seria um retorno
 falso.
@@ -62,10 +62,11 @@ falso.
 
 Passo a passo sugerido:
 
-1. **Banco.** O time da Vercel já tem a integração do **Neon** instalada (plano gratuito, nenhum
-   banco criado). Em *Storage › Create Database › Neon*, criar um banco e ligar ao projeto
-   `codedbym-site`: a própria integração cria `DATABASE_URL`. Usar a URL **com pooler**. As tabelas
-   são criadas sozinhas no primeiro envio (ou com `npm run leads -- preparar`).
+1. **Banco. Feito em 2026-12-17.** `codedbym-leads`, no Neon da conta da Vercel, plano gratuito, região
+   `iad1` (a mesma das funções do site). Ligado ao projeto `codedbym-site` **só em produção**: a
+   integração criou `DATABASE_URL`, já com pooler. As tabelas estão criadas. Para operar pelo
+   terminal sem gravar a credencial em arquivo, numa pasta ligada ao projeto (`vercel link`):
+   `vercel env run -e production -- npm run leads -- listar`.
 2. **Aviso por e-mail.** Criar uma conta no Resend, gerar uma chave de API e definir
    `RESEND_API_KEY` e `LEAD_NOTIFY_TO` (o e-mail que deve receber os avisos). Com o remetente padrão
    `onboarding@resend.dev`, o Resend só entrega **para o e-mail da própria conta** — o que é
@@ -181,9 +182,11 @@ foi testada**, porque não existe conta):
   confirma depois da resposta do servidor.
 - **21 testes unitários** das regras (`scripts/leads.test.mts`, `scripts/attribution.test.mts`).
 
-Não testado: a integração real com o Neon (o driver e o SQL foram exercitados num Postgres real,
-mas não atrás do pooler do Neon), o cron da Vercel disparando de fato e o Resend real. Os três
-dependem das contas da seção 3 e devem ser conferidos com um envio `[TESTE]` depois de configurar.
+**Neon real (2026-12-17)**, pelo pooler, com o site rodando localmente: tabelas criadas, um envio
+`[TESTE]` gravado, o mesmo envio repetido reconhecido como duplicado, e o teste apagado depois.
+
+Não testado: o cron da Vercel disparando de fato e o Resend real. Devem ser conferidos em produção
+com um envio `[TESTE]` depois de configurar o aviso.
 
 ## 8. Privacidade
 
