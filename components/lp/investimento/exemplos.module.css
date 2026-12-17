@@ -1,0 +1,71 @@
+.fundo {
+  --red: #ff4851;
+  --ink: #101010;
+  --paper: #efede8;
+  --rule: #ffffff36;
+  --display: "Panchang", sans-serif;
+  font: 500 16px/1.45 "Satoshi", sans-serif;
+  color: var(--paper);
+  background: #0a0a0a;
+}
+.fundo :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.secao { max-width: 1180px; padding: clamp(36px, 5vw, 76px) clamp(16px, 4vw, 56px); margin: auto; }
+.secao h2 { margin: 14px 0 clamp(24px, 3vw, 42px); font: 700 clamp(23px, 4.1vw, 48px)/1.12 var(--display); letter-spacing: -.028em; text-wrap: balance; max-width: 19em; }
+.rotulo { display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+.secao > .rotulo::before { content: ""; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); }
+.condicoes, .exemplo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.exemplo h3 + p { margin: 10px 0 20px; text-wrap: pretty; }
+.exemplo small { display: block; margin-top: 12px; font-size: 14px; color: var(--red); font-weight: 700; }
+.exemplo .acao { width: 100%; padding-right: 10px; --bloco: 48px; --alt: 52px; }
+.exemplo h3, .condicoes h3, .custo strong { margin: 0; font: 700 clamp(19px, 2.2vw, 29px)/1.12 var(--display); letter-spacing: -.028em; text-wrap: balance; }
+.condicoes :is(p,ul), .exemplo :is(p,figure) { margin: 0; }
+.instrucao { color: #d1ccc6; margin: -8px 0 14px; }
+.escolha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+.escolha :is(a,button) {
+  display: grid;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  text-align: left;
+  font-weight: 500;
+  color: #e3dfd9;
+  padding: clamp(14px, 2.4vw, 28px);
+  gap: 8px;
+}
+.escolha b { font-size: clamp(16px, 2vw, 22px); line-height: 1.2; }
+.escolha span { text-wrap: pretty; }
+.escolha .custo { border-top: 1px solid #8887; padding-top: 12px; margin-top: 6px; font-size: 14px; }
+.custo strong { display: block; font-size: clamp(16px, 5.1vw, 32px); margin-top: 3px; }
+.escolha :is(a,button):last-child { border-left: 1px solid var(--rule); }
+.escolha :is(a,button):not(:is([aria-current],[aria-pressed=true])):hover { background: #222; }
+.escolha :is(a,button):is([aria-current],[aria-pressed=true]) { background: var(--paper); color: var(--ink); box-shadow: inset 0 -4px var(--red); }
+.exemplo { grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(24px, 4vw, 54px); }
+.exemplo img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.exemplo figcaption { margin-top: 10px; font-size: 14px; color: #ccc7bf; }
+.condicoes { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 28px; gap: 32px; }
+.condicoes h3 { font-size: 17px; margin-bottom: 16px; }
+.condicoes ul { padding-left: 16px; list-style: square; }
+.condicoes li { margin-bottom: 8px; }
+.condicoes li::marker { color: var(--red); }
+.condicoes p { margin-bottom: 14px; color: #d1ccc6; }
+.condicoes details { border-top: 1px solid var(--rule); }
+.condicoes summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; font-weight: 700; }
+.condicoes summary::after { content: "+"; color: var(--red); font-size: 22px; line-height: 1; }
+.condicoes details[open] summary::after { content: "−"; }
+@media (max-width: 800px) {
+  .condicoes, .exemplo { grid-template-columns: minmax(0, 1fr); }
+  .escolha :is(a,button) { padding: 16px clamp(10px, 3.3vw, 18px) 18px; font-size: 15px; line-height: 1.35; }
+  .escolha :is(a,button) span:last-child { font-size: 13px; }
+  .instrucao { font-size: 15px; }
+}

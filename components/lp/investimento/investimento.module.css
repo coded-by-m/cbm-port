@@ -301,9 +301,102 @@
   }
 }
 
-@media (max-width: 420px) {
-  .acao {
+@media (max-width: 719px) {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    padding: 44px clamp(16px, 3.8vw, 28px) 48px;
+  }
+  .eyebrow {
+    margin-bottom: 16px;
+    letter-spacing: 0.2em;
+  }
+  .h2 {
+    font-size: clamp(21px, 6.5vw, 36px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .paraQuem {
+    order: 1;
+  }
+  .cartoes {
+    margin-top: 24px;
+    gap: 14px;
+  }
+  .cartao {
+    padding: 22px clamp(16px, 5vw, 30px) 20px;
+  }
+  .nome {
+    font-size: clamp(19px, 5.5vw, 29px);
+  }
+  .selo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    font-size: clamp(12.5px, 3.9vw, 14px);
+  }
+  .selo::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+  .preco {
+    margin: 18px 0 12px;
+    gap: 3px;
+  }
+  .valor {
+    font-size: clamp(35px, 10.6vw, 54px);
+  }
+  .texto {
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+  .prazo {
+    justify-content: space-between;
+    margin: 16px 0 18px;
+    padding-block: 12px;
+    gap: 6px;
+  }
+  .prazo dt {
+    letter-spacing: 0.14em;
+  }
+  .prazo dd {
+    text-align: right;
+  }
+  .cartao .acao {
     align-self: stretch;
-    justify-content: center;
+    --bloco: 52px;
+    --alt: 52px;
+    font-size: clamp(10px, 2.65vw, 12px);
+    letter-spacing: 0;
+    padding-right: 8px;
+  }
+  .rotulo {
+    letter-spacing: 0.16em;
+    color: var(--i-warm);
+  }
+  .inclusos {
+    gap: 0;
+    margin-top: 8px;
+  }
+  .inclusos li {
+    gap: 10px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--i-fio);
+    text-wrap: pretty;
+  }
+  .pagamento {
+    gap: 12px;
+    line-height: 1.45;
+  }
+  .segmentoLinha {
+    font-size: 15px;
+    text-wrap: pretty;
   }
 }

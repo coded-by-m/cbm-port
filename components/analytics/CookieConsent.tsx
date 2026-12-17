@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONSENT_EVENT, getConsent, setConsent } from "@/lib/analytics";
+import { CONSENT_EVENT, getConsent, setConsent, showConsentBanner } from "@/lib/analytics";
 import { PRIVACY_PATH } from "@/data/privacidade";
 import { cbm } from "@/lib/palette";
 
@@ -19,9 +19,8 @@ import { cbm } from "@/lib/palette";
  * na mesma linha quando cabem (cerca de 64px de altura) e quebram em duas no
  * celular (cerca de 90px).
  *
- * Aparece já na entrada, sem esperar a rolagem: a conversão do Google Ads só
- * é medida com consentimento, e quem clica no WhatsApp sem rolar ficaria de
- * fora.
+ * Na landing, as preferências ficam no rodapé. Sem escolha, só o Ads
+ * pode iniciar em modo sem cookies entre as ferramentas de terceiros.
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -35,7 +34,7 @@ export function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, hide);
   }, []);
 
-  if (!visible) return null;
+  if (!showConsentBanner(pathname, visible)) return null;
 
   const decide = (value: "granted" | "denied") => {
     setConsent(value);

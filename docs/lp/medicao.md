@@ -124,7 +124,8 @@ dados. A conferência nas contas é o passo 8 da seção 7.
 
 | Situação | GA4 / Google Ads / Meta | Coded Insights | Contato comercial |
 |---|---|---|---|
-| Sem decisão (banner aberto) | Nada carrega, nenhum pedido sai | Mede (primeira parte, sem cookie) | Funciona |
+| Sem decisão na LP | Apenas Ads, se configurado, com os quatro sinais de consentimento negados e `ads_data_redaction` ativo | Mede sem cookie | Funciona |
+| Sem decisão nas demais páginas | Nenhuma tag é iniciada e o site não dispara conversões | Mede sem cookie | Funciona |
 | Recusou | Nada carrega | Mede | Funciona |
 | Aceitou | Scripts carregam; eventos saem | Mede | Funciona |
 | Revogou depois de aceitar | Eventos param na hora; os scripts já carregados só somem na próxima carga | Mede | Funciona |

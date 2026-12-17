@@ -1,0 +1,70 @@
+.lab {
+  --fundo: #101010;
+  --texto: #f5f2ed;
+  --borda: #444;
+  background: var(--fundo);
+  color: var(--texto);
+  padding: 0 5vw;
+  min-height: 100svh;
+  font: 600 14px/1.4 Satoshi, sans-serif;
+}
+.lab[data-sobre="claro"] { --fundo: #f5f2ed; --texto: #101010; --borda: #bbb; }
+.lab header, .lab section, .lab div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lab header, .lab section {
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: auto;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.lab header button, .lab a { min-height: 44px; padding: 12px 0; }
+.lab header button { border: 1px solid var(--borda); padding-inline: 12px; }
+.lab header button:hover { border-color: currentColor; }
+.lab header button[aria-pressed=true] { background: var(--texto); color: var(--fundo); }
+.lab a:hover { text-decoration: underline; }
+.lab h1 { font: 600 16px Panchang, sans-serif; }
+.lab h2 { text-transform: uppercase; letter-spacing: .09em; font-size: 13px; }
+.lab section { min-height: 26svh; }
+.lab [data-opcao="1"] button:last-child > span:last-child {
+  background: var(--tinta);
+  color: var(--contraste);
+}
+.lab [data-opcao="2"] button:last-child > span:first-child {
+  background: transparent;
+  border-bottom: 1px solid var(--linha);
+}
+.lab [data-opcao="2"] button:last-child > span:first-child::before { display: none; }
+@media (max-width: 960px) {
+  .lab section { flex-direction: column; justify-content: center; gap: 22px; }
+}
+@media (max-width: 730px) {
+  .lab section div, .lab section button { width: 100%; }
+  .lab h1 { font-size: 13px; }
+}
+
+.lab [data-atalho] div {
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: 4px;
+}
+.lab [data-atalho] button:last-child {
+  grid-column: 2;
+  outline-color: var(--texto);
+}
+.lab [data-atalho="1"] button:last-child::before { display: none; }
+.lab [data-atalho="1"] button:last-child span::after { transform: scaleX(1); }
+.lab [data-atalho="0"] button:last-child::before {
+  width: 1px;
+  height: 22px;
+  border: 0;
+  background: currentColor;
+}
+@media (max-width: 730px) {
+  .lab [data-atalho] div { grid-template-columns: minmax(0,1fr); row-gap: 10px; }
+  .lab [data-atalho] button:last-child { grid-column: 1; }
+}

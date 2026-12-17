@@ -13,7 +13,7 @@ export const PRIVACY_TITLE = "Política de privacidade";
 export const PRIVACY_DESCRIPTION =
   "Quais dados o site da Coded by M coleta, para quê, com quem são compartilhados e como exercer seus direitos pela LGPD.";
 
-export const PRIVACY_UPDATED = "17 de novembro de 2026";
+export const PRIVACY_UPDATED = "12 de dezembro de 2026";
 
 export const PRIVACY_LEAD =
   "Esta página explica quais dados o site da Coded by M coleta, para quê, e o que você pode decidir sobre eles.";
@@ -30,12 +30,13 @@ export const PRIVACY_SECTIONS: { heading: string; paragraphs: string[] }[] = [
     heading: "O que é coletado com o seu consentimento",
     paragraphs: [
       "Se você aceitar os cookies, o site carrega o Google Analytics, o Google Ads e o Meta Pixel. Essas ferramentas registram as páginas visitadas, de qual anúncio você veio e os cliques nos botões, no WhatsApp e nos links de projetos. Com isso, meço quais páginas e anúncios funcionam e ajusto as campanhas.",
-      "Se você recusar ou não decidir, nenhuma dessas ferramentas é carregada.",
+      "Se você recusar, o site bloqueia a medição pelo Google Ads, pelo Google Analytics e pelo Meta Pixel. Enquanto você não decidir, o Google Analytics e o Meta Pixel ficam desativados.",
     ],
   },
   {
     heading: "O que é coletado sem cookies",
     paragraphs: [
+      "Na página de criação de sites, enquanto você não escolher suas preferências, o Google Ads pode receber sinais de visita, clique no WhatsApp e pedido de orçamento confirmado. Esses sinais ajudam a estimar resultados de anúncios sem ler ou gravar cookies de publicidade. A tag é configurada para remover identificadores de clique em anúncios. Você pode recusar essa medição nas preferências de cookies.",
       "O site usa o Coded Insights, uma ferramenta própria de métricas, para contar visitas e cliques com base no legítimo interesse de entender como o site é usado. Ela não usa cookies e não recebe seu telefone ou e-mail.",
     ],
   },

@@ -1019,8 +1019,8 @@
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
   font-weight: 400;
-  font-size: var(--fs-12);
-  letter-spacing: 0.16em;
+  font-size: var(--fs-14);
+  letter-spacing: 0.075em;
   text-transform: uppercase;
   color: var(--claro-3);
   text-decoration: none;
@@ -1049,7 +1049,7 @@
 .copyright {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
   letter-spacing: 0.1em;
   color: var(--claro-3);
 }
@@ -1060,8 +1060,8 @@
   gap: 10px;
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
-  font-size: var(--fs-12);
-  letter-spacing: 0.16em;
+  font-size: var(--fs-14);
+  letter-spacing: 0.075em;
   text-transform: uppercase;
   color: var(--claro-3);
   text-decoration: none;
@@ -1144,8 +1144,75 @@
 
 @media (max-width: 760px) {
   .secao {
+    --pad: clamp(16px, 3.8vw, 30px);
     --celula-pad-x: 16px;
     --celula-pad-y: 16px;
+  }
+  .claro { padding-block: 44px 28px; }
+  .abertura { padding-bottom: 22px; }
+  .eyebrow { margin-bottom: 16px; font-weight: 700; }
+  .headline {
+    max-width: none;
+    font-size: clamp(22px, 7.15vw, 50px);
+    line-height: 1.08;
+  }
+  .hGrupo { display: block; }
+  .conversa {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 20px 0;
+  }
+  .apoio { padding-bottom: 18px; }
+  .apoioFrase {
+    font-size: clamp(17px, 4.6vw, 23px);
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+  .apoioTexto {
+    margin-top: 10px;
+    line-height: 1.44;
+    text-wrap: pretty;
+  }
+  .acao { gap: 12px; }
+  .bloco {
+    min-height: 104px;
+    grid-template-columns: minmax(0, 1fr) clamp(68px, 20vw, 102px);
+  }
+  .blocoCanal {
+    padding: 16px 0 0 16px;
+    gap: 8px;
+    letter-spacing: .12em;
+    color: var(--claro);
+  }
+  .blocoTexto {
+    padding: 12px 4px 16px 16px;
+    font-size: clamp(19px, 5.4vw, 32px);
+    line-height: 1.06;
+  }
+  .blocoSeta {
+    width: 100%;
+    padding-left: 12px;
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .micro { line-height: 1.45; text-wrap: pretty; }
+  .micro + .micro {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    padding-block: 5px;
+    margin: 0;
+    border-top: 1px solid var(--fio);
+  }
+  .email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--fio-forte);
   }
 
   .linha,
@@ -1159,14 +1226,33 @@
     border-top: 1px solid var(--fio);
   }
   .input {
-    font-size: clamp(var(--fs-20), 5.4vw, var(--fs-25));
+    font-size: clamp(18px, 5vw, 22px);
+  }
+  .rotulo:has(.opcional) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    letter-spacing: .08em;
+  }
+  .opcional {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
   }
   .area {
     font-size: var(--fs-16);
+    min-height: 4.35em;
   }
 
   .secundario {
-    padding-block: 12px;
+    display: grid;
+    gap: 0;
+    padding-block: 16px 4px;
+  }
+  .gatilho {
+    justify-content: space-between;
+    font-size: 16px;
+    text-align: left;
   }
 
   .pe {
@@ -1179,16 +1265,47 @@
   }
 
   .manifesto {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding-block: 32px;
   }
-  .assinatura {
-    justify-self: start;
+  .manifestoTexto p {
+    font-size: clamp(16px, 5vw, 32px);
+    line-height: 1.13;
   }
+  .assinatura svg {
+    display: block;
+    width: clamp(52px, 16vw, 94px);
+    height: auto;
+  }
+  .rodapeGrade {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 20px 10px;
+    gap: 8px;
+  }
+  .redes, .legais {
+    column-gap: 18px;
+  }
+  .legais {
+    border-top: 1px solid var(--fio-escuro);
+    padding-top: 8px;
+  }
+  .rodapeLink {
+    font-size: 15px;
+    text-transform: none;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  .legais .rodapeLink {
+    font-size: 14px;
+    color: var(--claro-3);
+  }
+  .copyright { letter-spacing: .015em; font-size: 13px; }
   .rodapeFim {
     flex-direction: column;
     align-items: flex-start;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 }
 
@@ -1199,28 +1316,9 @@
   .opcao {
     min-height: 52px;
   }
-  /* A célula da seta estreita, e o texto do bloco ganha a largura. */
-  .blocoSeta {
-    width: 76px;
-  }
 }
 
-/* ──────────────────────── Movimento reduzido ──────────────────────── */
-
-/* Telas estreitas: "conversar." precisa caber ao lado da célula da seta.
-   Medido em 320px: 272px de bloco − 72px de seta − 40px de recuo = 160px
-   para uma palavra que mede 146px a 23px. */
 @media (max-width: 400px) {
-  .blocoTexto {
-    padding-inline: 20px;
-    font-size: clamp(var(--fs-20), 7.2vw, var(--fs-25));
-  }
-  .blocoCanal {
-    padding-inline: 20px;
-  }
-  .blocoSeta {
-    width: 72px;
-  }
   .enviar {
     gap: 10px;
     padding: 0 20px 0 22px;

@@ -473,26 +473,83 @@
 
 /* ---------------- Enxuta (opção A, 2026-12-10) ---------------- */
 
-/* Sem as peças, a abordagem não precisa do respiro que a mídia pedia: o
-   cabeçalho encosta mais nos serviços, e as três competências ficam na
-   mesma linha de base, separadas por fio — escalonar texto sem causa (a
-   altura da mídia era a causa) seria mosaico decorativo. */
-.secao[data-enxuta] .cabeca2 {
-  padding: clamp(56px, 5.5vw, 92px) 0 clamp(32px, 3.4vw, 52px);
-}
-.secao[data-enxuta] .competencias {
-  gap: 0;
+.secao[data-enxuta] {
+  --c-medida: 1240px;
+  --c-pad: clamp(24px, 5vw, 48px);
+  --c-soft: #c5c1bb;
+  --c-fio: rgb(245 242 237 / .22);
   border-top: 1px solid var(--c-fio);
 }
+
+.secao[data-enxuta] :is(.h2, .h2Grande, .insightsTitulo) {
+  max-width: 19em;
+  font-size: clamp(23px, 2.7vw, 41px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.secao[data-enxuta] .h2 { max-width: 24em; }
+
+.secao[data-enxuta] :is(.servicoTexto, .subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto, .capacidadesFaixa li) {
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.55;
+}
+
+.secao[data-enxuta] :is(.microcopy, .reservaNotaC2) {
+  font-size: 14px;
+  max-width: 80ch;
+}
+
+/* Uma faixa contínua para comparar os três serviços no mesmo nível. */
+.secao[data-enxuta] .servicos {
+  align-items: stretch;
+  color: var(--papel-tinta);
+  background: var(--papel);
+  gap: 0;
+}
+
+.secao[data-enxuta] .servico {
+  padding: clamp(22px, 2vw, 32px);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.secao[data-enxuta] .servico + .servico { border-left: 1px solid #ccc9c2; }
+.secao[data-enxuta] .servicoIndex { color: var(--c-sinal-papel); }
+.secao[data-enxuta] .servicoFio { background: #ccc9c2; }
+.secao[data-enxuta] .servicoNome {
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+.secao[data-enxuta] .servicoTexto { color: #45423e; max-width: 44ch; }
+
+.secao[data-enxuta] .cabeca2 {
+  padding: clamp(56px, 5.5vw, 92px) 0 clamp(28px, 3vw, 44px);
+}
+.secao[data-enxuta] .competencias {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
 .secao[data-enxuta] .competencia {
-  padding: clamp(22px, 2.2vw, 34px) clamp(18px, 2vw, 32px) 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(0, 4.5fr) minmax(0, 5fr);
+  gap: var(--c-gutter);
+  align-items: center;
+  padding-block: clamp(24px, 2.4vw, 36px);
+  border-top: 1px solid var(--c-fio);
 }
-.secao[data-enxuta] .competencia + .competencia {
-  padding-left: clamp(18px, 2vw, 32px);
-  border-left: 1px solid var(--c-fio);
-}
+.secao[data-enxuta] .competencia :is(.compCabeca, .compTitulo) { margin: 0; }
+.secao[data-enxuta] .compCabeca { justify-content: flex-start; }
+.secao[data-enxuta] .compFio { display: none; }
+.secao[data-enxuta] .compIndex { color: var(--c-sinal); }
+.secao[data-enxuta] .compRotulo { letter-spacing: .12em; }
+.secao[data-enxuta] .compTitulo { text-wrap: balance; line-height: 1.2; }
+.secao[data-enxuta] .compTexto { max-width: 50ch; }
 .secao[data-enxuta] .insights {
-  margin-top: clamp(56px, 5.5vw, 92px);
+  margin-top: clamp(16px, 2vw, 36px);
 }
 .secao[data-enxuta] .capacidadesFaixa {
   padding-bottom: 0;
@@ -502,7 +559,7 @@
    estreita, título e texto lado a lado. */
 .atendimentoLinha {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 2.5fr) minmax(0, 4.5fr) minmax(0, 5fr);
   column-gap: var(--c-gutter);
   row-gap: 14px;
   align-items: start;
@@ -510,13 +567,18 @@
   padding: clamp(28px, 3vw, 44px) 0 clamp(56px, 6vw, 92px);
   border-top: 1px solid var(--c-fio);
 }
+.atendimentoLinha .atendimentoEtiqueta {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
 .atendimentoLinhaTitulo {
   margin: 0;
   max-width: 18ch;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(var(--fs-20), 2vw, var(--fs-31));
-  line-height: 1.06;
+  font-size: clamp(var(--fs-20), 1.55vw, var(--fs-25));
+  line-height: 1.2;
   letter-spacing: -0.024em;
   color: var(--c-warm);
 }
@@ -602,23 +664,118 @@
 }
 
 @media (max-width: 900px) {
-  .secao[data-enxuta] .competencia,
-  .secao[data-enxuta] .competencia + .competencia {
-    padding: clamp(18px, 4.6vw, 24px) 0;
+  .secao[data-enxuta] .servico {
+    display: block;
+    padding: 20px;
+  }
+  .secao[data-enxuta] .servico + .servico {
     border-left: 0;
+    border-top: 1px solid #ccc9c2;
   }
-  .secao[data-enxuta] .competencia + .competencia {
-    border-top: 1px solid var(--c-fio);
+  .secao[data-enxuta] .servicoTopo { margin-bottom: 10px; }
+  .secao[data-enxuta] .servicoNome { margin-bottom: 6px; }
+  .secao[data-enxuta] .servicoTexto { max-width: none; }
+  .secao[data-enxuta] .competencia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  .secao[data-enxuta] .competencias {
-    gap: 0;
-  }
+  .secao[data-enxuta] .compTexto { max-width: 62ch; }
   .atendimentoLinha {
     grid-template-columns: minmax(0, 1fr);
   }
-  .atendimentoLinha .atendimentoEtiqueta {
-    flex-direction: row;
+}
+
+/* Landing mobile: os serviços formam uma lista e a abordagem continua
+   numerada até o atendimento, inclusive no cabeçalho do painel. */
+@media (max-width: 767px) {
+  .secao[data-enxuta] {
+    --c-pad: clamp(16px, 3.8vw, 30px);
+    --c-fio: rgb(245 242 237 / 0.17);
+    --c-soft: #d0cdc7;
+  }
+  .secao[data-enxuta] .cabeca {
+    padding: 44px 0 22px;
+  }
+  .secao[data-enxuta] .eyebrow {
+    letter-spacing: .18em;
+  }
+  .secao[data-enxuta] .cabeca .eyebrow {
+    margin-bottom: 14px;
+  }
+  .secao[data-enxuta] :is(.h2, .h2Grande, .insightsTitulo) {
+    font-size: clamp(20px, 6.1vw, 34px);
+    line-height: 1.1;
+  }
+  .secao[data-enxuta] :is(.servicoTexto, .subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto) {
+    line-height: 1.44;
+    text-wrap: pretty;
+  }
+  .secao[data-enxuta] .servico {
+    display: grid;
+    grid-row: auto;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: baseline;
-    gap: 12px;
+    gap: 8px 10px;
+    padding: 18px clamp(14px, 4vw, 24px);
+  }
+  .secao[data-enxuta] .servicoTopo {
+    margin: 0;
+  }
+  .secao[data-enxuta] .servicoIndex {
+    font: 700 13px/1 "Panchang", sans-serif;
+    letter-spacing: -.02em;
+  }
+  .secao[data-enxuta] .servicoFio {
+    display: none;
+  }
+  .secao[data-enxuta] .servicoNome {
+    margin: 0;
+    font-size: clamp(16px, 5vw, 23px);
+  }
+  .secao[data-enxuta] .servicoTexto {
+    grid-column: 1 / -1;
+  }
+  .secao[data-enxuta] .cabeca2 {
+    padding: 42px 0 22px;
+    row-gap: 14px;
+  }
+  .secao[data-enxuta] .subheadline {
+    border: 0;
+    padding: 0;
+  }
+  .secao[data-enxuta] .competencia {
+    padding-block: 20px;
+    gap: 9px;
+  }
+  .secao[data-enxuta] :is(.compTitulo, .atendimentoLinhaTitulo) {
+    font-size: clamp(18px, 4.85vw, 23px);
+    max-width: 22em;
+    text-wrap: balance;
+  }
+  .secao[data-enxuta] .compIndex {
+    min-width: 30px;
+    font-size: 14px;
+  }
+  .secao[data-enxuta] .compRotulo {
+    color: var(--c-white);
+  }
+  .secao[data-enxuta] .insights {
+    margin-top: 10px;
+    padding-top: 32px;
+  }
+  .secao[data-enxuta] .insightsCabeca {
+    row-gap: 12px;
+    padding-bottom: 20px;
+  }
+  .secao[data-enxuta] .microcopy {
+    border: 0;
+    padding: 0;
+    color: #b9b6b1;
+  }
+  .atendimentoLinha {
+    margin-top: 22px;
+    padding: 24px 0 44px;
+    row-gap: 10px;
   }
 }

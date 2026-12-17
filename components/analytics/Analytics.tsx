@@ -9,6 +9,8 @@ import {
   META_PIXEL_ID,
   CONSENT_EVENT,
   getConsent,
+  configureGoogle,
+  googleMode,
   contactKind,
   safeLabel,
   trackContact,
@@ -20,16 +22,11 @@ import {
 } from "@/lib/analytics";
 import { currentAttribution } from "@/lib/attribution";
 
-/**
- * Carrega GA4, Google Ads e Meta Pixel APENAS após consentimento (LGPD).
- *
- * Os <Script> só entram no DOM quando o consentimento é "granted" — antes disso
- * nenhum request de rastreamento sai. Reage à mudança de consentimento sem
- * reload (via CONSENT_EVENT) e dispara page_view em navegações client-side
- * (o App Router não faz isso sozinho).
- */
 export function Analytics() {
-  const [consent, setConsentState] = useState<ConsentValue | null>(null);
+  // undefined enquanto a escolha salva ainda não foi lida, null se não há escolha.
+  const [consent, setConsentState] = useState<ConsentValue | null>();
+  const [googleSource, setGoogleSource] = useState<string>();
+  const configured = useRef<"full" | "cookieless" | null>(null);
   const pathname = usePathname();
   const firstRun = useRef(true);
 
@@ -41,6 +38,15 @@ export function Analytics() {
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
   }, []);
+
+  useEffect(() => {
+    if (consent === undefined) return;
+    const mode = googleMode(pathname, consent);
+    if (mode === "off" || configured.current === mode) return;
+    configureGoogle(mode, configured.current !== null);
+    configured.current = mode;
+    setGoogleSource((src) => src ?? (mode === "full" ? GA_ID : GOOGLE_ADS_ID));
+  }, [pathname, consent]);
 
   // page_view em troca de rota (o primeiro é enviado pelo próprio init).
   useEffect(() => {
@@ -58,7 +64,7 @@ export function Analytics() {
   // identificador de clique (gclid/gbraid/wbraid) só é guardado com
   // consentimento; se ele for retirado, o que estava guardado é apagado.
   useEffect(() => {
-    currentAttribution(consent === "granted");
+    if (consent !== undefined) currentAttribution(consent === "granted");
   }, [consent, pathname]);
 
   // Contato e formulário → Coded Insights sempre (first-party, sem cookie).
@@ -205,25 +211,18 @@ export function Analytics() {
     return () => window.clearInterval(id);
   }, [consent]);
 
-  if (consent !== "granted") return null;
+  const googleScript = googleSource && (
+    <Script
+      id="ga-src"
+      src={`https://www.googletagmanager.com/gtag/js?id=${googleSource}`}
+      strategy="afterInteractive"
+    />
+  );
+  if (consent !== "granted") return googleScript ?? null;
 
   return (
     <>
-      {/* Google Analytics 4 */}
-      <Script
-        id="ga-src"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-          ${GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ""}
-        `}
-      </Script>
+      {googleScript}
 
       {/* Meta Pixel */}
       <Script id="meta-pixel" strategy="afterInteractive">

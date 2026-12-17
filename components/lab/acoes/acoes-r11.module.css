@@ -1,0 +1,130 @@
+.lab {
+  background: #0b0b0b;
+  color: #f5f2ed;
+  font: 600 14px/1.4 Satoshi, sans-serif;
+  min-height: 100svh;
+  padding: 0 4vw 36px;
+}
+.lab header,.barra,.par {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lab header,.barra { min-height: 70px; }
+.lab header button,.barra button,.lab a { min-height: 44px; padding: 12px 0; }
+.lab header button,.barra button { border-bottom: 1px solid #777; }
+.lab header button[aria-pressed=true],.lab header button:hover,.barra button:hover,.lab a:hover { color: #ff646c; }
+.lab h1,.cena p,.grade button > span:first-child {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cena {
+  padding: clamp(32px,4vw,70px);
+  background: linear-gradient(90deg,#090909fa,#090909bc 43%,#09090922 86%),url("/lab/hero/cena-1920.webp") center 45% / cover;
+  border: 1px solid #333;
+}
+.cena p { color: #cbc8c4; }
+.cena h2 {
+  font: 600 clamp(28px,3.1vw,56px)/1.14 Panchang,sans-serif;
+  letter-spacing: -.045em;
+  max-width: 17em;
+  margin: 18px 0 34px;
+  text-wrap: balance;
+}
+.par { justify-content: start; flex-wrap: wrap; }
+.par button { min-height: 56px; }
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1px;
+  background: #333;
+  border: 1px solid #333;
+}
+.grade button {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 16px 10px 38px;
+  background: #101010;
+}
+.grade button > span:first-child { justify-self: start; color: #aaa; margin-left: 6px; }
+.grade button[aria-pressed=true] { background: #191919; box-shadow: inset 0 -2px #fb3640; }
+.grade button[aria-pressed=true] > span:first-child { color: #f5f2ed; }
+.lab button:focus-visible,.lab a:focus-visible { outline: 2px solid #f5f2ed; outline-offset: 3px; z-index: 1; }
+.fenda {
+  display: flex;
+  min-height: 56px;
+  color: #101010;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  --cor: #ff474f;
+}
+.lab[data-alta=true] .fenda { font-size: 13px; letter-spacing: .075em; text-transform: uppercase; }
+.fenda[data-letra="1"] {
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.fenda[data-letra="2"] {
+  font: 600 12px/1.3 Panchang, sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+@media (max-width: 389px), (min-width: 961px) and (max-width: 1150px) {
+  .lab .fenda[data-letra] > span:last-child { padding: 0 6px 0 20px; }
+  .fenda[data-letra="1"] { font-size: 13px; letter-spacing: .055em; }
+  .fenda[data-letra="2"] { font-size: 10px; letter-spacing: -.01em; }
+}
+.fenda > span {
+  display: grid;
+  place-items: center;
+  background: var(--cor);
+  transition: transform 180ms ease-out;
+}
+.fenda > span:first-child {
+  width: 62px;
+  flex: none;
+  padding-right: 10px;
+  clip-path: polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);
+}
+.fenda > span:last-child {
+  flex: 1;
+  margin-left: -12px;
+  padding: 0 22px 0 28px;
+  clip-path: polygon(16px 0,100% 0,100% 100%,0 100%);
+}
+.fenda[data-tipo="1"] > span:last-child { background: #f5f2ed; }
+.fenda[data-tipo="2"] > span:last-child {
+  position: relative;
+  color: #f5f2ed;
+  background: #111c;
+  box-shadow: inset 0 0 0 1px #f5f2ed;
+}
+.fenda[data-tipo="2"] > span:last-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 18px;
+  background: #f5f2ed;
+  clip-path: polygon(0 0,100% 0,2px 100%,0 100%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lab button:hover .fenda > span:first-child { transform: translateX(-5px); }
+  .lab button:active .fenda > span:first-child { transform: translateX(3px); }
+}
+@media(max-width:960px) {
+  .grade { grid-template-columns: 1fr; }
+  .grade button { padding: 14px 8px 22px; gap: 12px; }
+}
+@media(max-width:680px) {
+  .lab header { font-size: 12px; }
+  .lab h1 { letter-spacing: .04em; }
+  .cena { padding: 28px 12px; background-image: linear-gradient(#090909ad,#090909df),url("/lab/hero/cena-m-828.webp"); }
+  .cena h2 { font-size: clamp(20px,5.8vw,30px); }
+  .par button { width: 100%; justify-content: center; }
+  .fenda > span:last-child { padding: 0 12px 0 22px; }
+}

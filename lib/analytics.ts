@@ -5,7 +5,7 @@
  * viver no código. Env vars (NEXT_PUBLIC_*) permitem sobrescrever por ambiente
  * sem editar o código.
  *
- * Os scripts só carregam APÓS consentimento (LGPD) — ver components/analytics.
+ * Na LP, só o Ads pode iniciar sem decisão, em modo sem cookies.
  */
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Q83X8CQL3X";
@@ -42,6 +42,14 @@ export const CONSENT_EVENT = "cbm-consent-change";
 
 export type ConsentValue = "granted" | "denied";
 
+function isLanding(pathname: string | null) {
+  return pathname === "/criacao-de-sites" || pathname === "/criacao-de-sites/";
+}
+
+export function showConsentBanner(pathname: string | null, undecided: boolean) {
+  return undecided && !isLanding(pathname);
+}
+
 /** Lê o consentimento salvo (só no client). */
 export function getConsent(): ConsentValue | null {
   if (typeof window === "undefined") return null;
@@ -49,10 +57,43 @@ export function getConsent(): ConsentValue | null {
     const v = window.localStorage.getItem(CONSENT_KEY);
     return v === "granted" || v === "denied" ? v : null;
   } catch {
-    // Armazenamento bloqueado (modo restrito, política do navegador): sem
-    // decisão registrada, nada de terceiros carrega.
+    // Sem decisão registrada, nunca presumir aceite.
     return null;
   }
+}
+
+export function googleMode(pathname: string | null, consent: ConsentValue | null) {
+  if (consent === "granted") return "full";
+  if (consent === null && GOOGLE_ADS_ID && isLanding(pathname)) return "cookieless";
+  return "off";
+}
+
+// Enfileira os padrões antes de carregar gtag.js. O mesmo script atende Ads e GA4.
+export function configureGoogle(mode: "full" | "cookieless", initialized: boolean) {
+  window.dataLayer ??= [];
+  window.gtag ??= function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  };
+  const gtag = window.gtag;
+  const storage = mode === "full" ? "granted" : "denied";
+  gtag("consent", initialized ? "update" : "default", {
+    ad_storage: storage,
+    analytics_storage: storage,
+    ad_user_data: storage,
+    ad_personalization: "denied",
+  });
+  if (!initialized) {
+    gtag("set", "ads_data_redaction", true);
+    gtag("js", new Date());
+    if (GOOGLE_ADS_ID) gtag("config", GOOGLE_ADS_ID);
+  }
+  if (mode === "full") gtag("config", GA_ID);
+}
+
+function adsConversion(destination: string | undefined) {
+  if (!destination || googleMode(window.location?.pathname, getConsent()) === "off") return;
+  window.gtag?.("event", "conversion", { send_to: destination, transport_type: "beacon" });
 }
 
 /**
@@ -369,18 +410,13 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
         service_type: insightToken(params.service_type),
       }),
     );
-    if (name === "whatsapp_click" && getConsent() === "granted") {
+    if (name === "whatsapp_click") {
       // Um clique no WhatsApp não é um lead: a pessoa pode não enviar a
       // mensagem. Por isso o GA4 recebe só `whatsapp_click` (acima) e a Meta
       // recebe `Contact`, não `Lead`. Lead, proposta e contrato são
       // registrados fora do site (docs/lp/criacao-de-sites.md, "Medição").
-      window.fbq?.("track", "Contact", { content_name: location });
-      if (GOOGLE_ADS_CONVERSION) {
-        window.gtag?.("event", "conversion", {
-          send_to: GOOGLE_ADS_CONVERSION,
-          transport_type: "beacon",
-        });
-      }
+      if (getConsent() === "granted") window.fbq?.("track", "Contact", { content_name: location });
+      adsConversion(GOOGLE_ADS_CONVERSION);
     }
     return;
   }
@@ -439,12 +475,9 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
     if (getConsent() === "granted") {
       // Aqui sim é `Lead`: o servidor confirmou o recebimento.
       window.fbq?.("track", "Lead", { content_name: "form" });
-      if (GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
-        window.gtag?.("event", "conversion", {
-          send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`,
-          transport_type: "beacon",
-        });
-      }
+    }
+    if (GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
+      adsConversion(`${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`);
     }
     return;
   }

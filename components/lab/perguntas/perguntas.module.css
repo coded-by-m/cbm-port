@@ -10,7 +10,7 @@
 .secao {
   --tinta: #ebe6de; /* branco quente — as perguntas */
   --tinta-forte: rgb(var(--cbm-white)); /* off-white — a manchete e as cifras */
-  --tinta-fraca: #aaa6a0; /* cinza claro — as respostas, 7,9:1 no grafite */
+  --tinta-fraca: #c5c1bb;
   /* Eyebrow. Era #6f6b65 e dava 3,54:1 em 11px — reprova. Esta é a mesma
      família quente, só mais clara. Letra miúda não tem desconto de
      contraste. */
@@ -18,7 +18,7 @@
   /* A numeração é o índice de onze linhas e precisa ser lida de relance,
      não garimpada: um degrau acima do eyebrow. */
   --tinta-index: #b1aca3;
-  --fio: rgb(245 242 237 / 0.13);
+  --fio: rgb(245 242 237 / .22);
   --sinal: rgb(var(--cbm-red));
 
   /* As duas chapas da pergunta 01 — o mesmo papel das seções 05 e 06. */
@@ -227,7 +227,7 @@
  * 2. TRAÇO DE 1,5px. Em 1px, no grafite, o vermelho sumia em tela comum e
  *    serrilhava em tela retina. 1,5px é o mínimo que desenha firme nos
  *    dois.
- * 3. O VERMELHO SOBE EM VEZ DE GRITAR. Parado, o sinal é vermelho a 72%:
+ * 3. O VERMELHO SOBE EM VEZ DE GRITAR. Parado, o sinal é vermelho a 92%:
  *    onze deles em fila a 100% viram pontilhado festivo. No hover e na
  *    linha aberta ele vai a 100% — o acento passa a marcar o estado, que é
  *    o trabalho dele.
@@ -237,10 +237,10 @@
   align-self: start;
   font-size: clamp(var(--fs-16), 1.35vw, var(--fs-20));
   line-height: 1.35;
-  width: 12px;
+  width: 16px;
   height: 1.35em;
   flex: none;
-  color: rgb(var(--cbm-red) / 0.72);
+  color: rgb(var(--cbm-red) / .92);
   transition: color 160ms ease;
 }
 .gatilho:hover .sinal,
@@ -298,7 +298,7 @@
   padding-left: calc(17px + clamp(14px, 1.6vw, 24px));
   max-width: 62ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-14), 1.05vw, var(--fs-16));
+  font-size: var(--fs-16);
   line-height: 1.62;
   color: var(--tinta-fraca);
 }
@@ -382,11 +382,18 @@
 /* ---------------- Celular ---------------- */
 
 @media (max-width: 760px) {
-  .secao { --linha-pad: 17px; }
+  .secao {
+    --pad: clamp(16px, 3.8vw, 30px);
+    --linha-pad: 16px;
+    --tinta-fraca: #d0cdc7;
+    --tinta-muda: #c5c1bb;
+    --fio: rgb(245 242 237 / .17);
+    padding-block: 44px;
+  }
 
   .split {
-    grid-template-columns: 1fr;
-    gap: clamp(28px, 7vw, 40px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
   .cabeca { padding-top: 0; }
   /* Grudar é comportamento de desktop. Em coluna única a manchete fica
@@ -398,16 +405,80 @@
      que esta manchete não pode ter. A 25px os três grupos cabem na
      largura do aparelho e a manchete fecha em três linhas, do mesmo
      jeito que no desktop. 6,5vw mantém a conta de pé de 320px a 600px. */
-  .headline { font-size: clamp(var(--fs-20), 6.5vw, var(--fs-31)); }
+  .headline {
+    font-size: clamp(var(--fs-20), 6.5vw, var(--fs-31));
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .eyebrow { font-weight: 700; }
+  .lista { border-top: 1px solid var(--fio); }
+  .gatilho {
+    min-height: 56px;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 10px;
+    align-items: center;
+  }
+  .index {
+    font: 600 12px/1 "Panchang", sans-serif;
+    letter-spacing: -.02em;
+  }
+  .pergunta {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .sinal {
+    align-self: center;
+    width: 24px;
+    height: 24px;
+    color: var(--tinta);
+  }
+  .sinalBarra { inset-inline: 4px; height: 2px; }
+  .sinalBarraV { inset-inline: 50% auto; width: 2px; height: 16px; }
+  .item[data-aberta] .sinal {
+    background: var(--sinal);
+    color: #101010;
+  }
+  .item[data-aberta] .index { color: #ff555d; }
 
   /* O recuo da resposta sai: em 320px, 2ch mais a calha comem a linha. */
   .resposta,
   .valores { padding-left: 0; margin-left: 0; }
-  .resposta { max-width: none; }
+  .resposta {
+    max-width: none;
+    line-height: 1.48;
+    text-wrap: pretty;
+    margin-bottom: 10px;
+  }
 
-  /* As duas chapas empilham. Lado a lado em 320px, "R$ 1.500" não caberia
-     sem apertar o número — e o número é o que a pessoa veio ver. */
-  .valores { grid-template-columns: 1fr; }
+  .valores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    margin-bottom: 14px;
+  }
+  .valor {
+    padding: 14px clamp(10px, 3.4vw, 18px);
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+  }
+  .valorRotulo {
+    color: var(--papel-tinta);
+    font-size: clamp(13px, 3.7vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .valorCifra { gap: 5px; }
+  .valorNumero {
+    font-size: clamp(16px, 5.3vw, 28px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+}
+
+@media (max-width: 319px) {
+  .valores { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------------- Movimento reduzido ---------------- */

@@ -23,6 +23,7 @@ import {
   TelaInsights,
   SiteMedido,
 } from "../pecas";
+import { PainelInsights } from "./PainelInsights";
 import s from "./c2.module.css";
 
 /**
@@ -54,8 +55,7 @@ import s from "./c2.module.css";
  * desktop e 4,5 no celular. Mesma copy, mesmas peças, um só plano grande:
  *   - a abordagem perde as peças (documentos, estrutura da Nord, prova
  *     técnica) e vira texto em três colunas, na mesma linha de base;
- *   - o Coded Insights fica como está: é o que nenhum concorrente mostra, e
- *     passa a ser o único momento de mídia da seção;
+ *   - o Coded Insights apresenta os dados e dá acesso às capturas originais;
  *   - o atendimento deixa de ser a chapa off-white e vira uma linha no pé do
  *     Insights, etiqueta, título e texto lado a lado.
  */
@@ -153,37 +153,40 @@ export function EditorialTechnology({
           scrollTrigger: quando(el.querySelector("[data-prova]"), "top 88%"),
         });
 
-        /* Insights: as três chapas sobem em sequência, a da frente por
-           último. A exploração é controlada — um deslocamento curto com
-           scrub, não um carrossel nem um vídeo em loop. */
-        const palco = el.querySelector<HTMLElement>("[data-palco]");
-        gsap.from(el.querySelectorAll("[data-chapa]"), {
-          opacity: 0,
-          y: 54,
-          duration: 1.1,
-          ease: "power3.out",
-          stagger: 0.13,
-          scrollTrigger: quando(palco, "top 86%"),
-        });
-        if (palco) {
-          gsap.fromTo(
-            palco,
-            { "--explora": 0 },
-            {
-              "--explora": 1,
-              ease: "none",
-              scrollTrigger: { trigger: palco, start: "top 70%", end: "bottom 40%", scrub: 0.7 },
-            },
-          );
+        if (!enxuta) {
+
+          /* Insights: as três chapas sobem em sequência, a da frente por
+             último. A exploração é controlada — um deslocamento curto com
+             scrub, não um carrossel nem um vídeo em loop. */
+          const palco = el.querySelector<HTMLElement>("[data-palco]");
+          gsap.from(el.querySelectorAll("[data-chapa]"), {
+            opacity: 0,
+            y: 54,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.13,
+            scrollTrigger: quando(palco, "top 86%"),
+          });
+          if (palco) {
+            gsap.fromTo(
+              palco,
+              { "--explora": 0 },
+              {
+                "--explora": 1,
+                ease: "none",
+                scrollTrigger: { trigger: palco, start: "top 70%", end: "bottom 40%", scrub: 0.7 },
+              },
+            );
+          }
+          gsap.from(el.querySelectorAll("[data-capacidade]"), {
+            opacity: 0,
+            y: 12,
+            duration: 0.6,
+            ease: "power2.out",
+            stagger: 0.08,
+            scrollTrigger: quando(el.querySelector("[data-capacidades]"), "top 92%"),
+          });
         }
-        gsap.from(el.querySelectorAll("[data-capacidade]"), {
-          opacity: 0,
-          y: 12,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.08,
-          scrollTrigger: quando(el.querySelector("[data-capacidades]"), "top 92%"),
-        });
 
         gsap.from(el.querySelectorAll("[data-humano]"), {
           opacity: 0,
@@ -205,16 +208,18 @@ export function EditorialTechnology({
   return (
     <section
       className={s.secao}
+      id={enxuta ? "servicos" : undefined}
       ref={raiz}
       data-cm-section={secao}
       data-enxuta={enxuta || undefined}
     >
-      {/* A grade técnica, à vista e atrás de tudo. */}
-      <div className={s.grade} aria-hidden>
-        {Array.from({ length: 11 }, (_, i) => (
-          <span key={i} className={s.gradeFio} data-eixo={i === 5 || undefined} />
-        ))}
-      </div>
+      {!enxuta && (
+        <div className={s.grade} aria-hidden>
+          {Array.from({ length: 11 }, (_, i) => (
+            <span key={i} className={s.gradeFio} data-eixo={i === 5 || undefined} />
+          ))}
+        </div>
+      )}
 
       {/* ---------------- Bloco 1 — O que construímos ---------------- */}
       <div className={s.inner}>
@@ -225,7 +230,7 @@ export function EditorialTechnology({
           </p>
           <h2 className={s.h2}>
             <span className={s.linha} data-linha>
-              <span>{BLOCO_1.headline}</span>
+              <span>{BLOCO_1.headline.replace("A solução", "A solução")}</span>
             </span>
           </h2>
         </header>
@@ -236,8 +241,8 @@ export function EditorialTechnology({
               className={s.servico}
               key={v.id}
               data-servico
-              data-destaque={v.destaque || undefined}
-              data-recuo={i}
+              data-destaque={(!enxuta && v.destaque) || undefined}
+              data-recuo={enxuta ? undefined : i}
             >
               <header className={s.servicoTopo}>
                 <span className={s.servicoIndex}>{v.index}</span>
@@ -261,7 +266,7 @@ export function EditorialTechnology({
             {/* O espaço entre as linhas não aparece (cada linha é um bloco),
                 mas existe no texto: sem ele o título chega ao leitor de tela
                 e ao buscador com as palavras coladas. */}
-            {HEADLINE_2_LINHAS.map((l, i) => (
+            {(enxuta ? [BLOCO_2.headline] : HEADLINE_2_LINHAS).map((l, i) => (
               <Fragment key={l}>
                 {i > 0 && " "}
                 <span className={s.linha} data-linha>
@@ -320,7 +325,7 @@ export function EditorialTechnology({
       </div>
 
       {/* NÍVEL 02 — Coded Insights, em plano cinematográfico. */}
-      <div className={s.insights}>
+      <div className={s.insights} id={enxuta ? "coded-insights" : undefined}>
         <div className={s.inner}>
           {/* Headline à esquerda, descrição à direita na mesma base: é o
               arranjo que a Linear usa antes de toda demonstração. */}
@@ -329,7 +334,7 @@ export function EditorialTechnology({
               <header className={s.compCabeca} data-sobe>
                 <span className={s.compIndex}>{INSIGHTS.index}</span>
                 <span className={s.compFio} aria-hidden />
-                <span className={s.compRotulo}>{INSIGHTS.rotulo}</span>
+                <span className={s.compRotulo}>{enxuta ? INSIGHTS.nome : INSIGHTS.rotulo}</span>
               </header>
               <h3 className={s.insightsTitulo}>
                 <span className={s.linha} data-linha>
@@ -344,36 +349,44 @@ export function EditorialTechnology({
           </div>
         </div>
 
-        {/* O palco: sangra pelas duas bordas e é cortado embaixo. */}
-        <div className={s.palco} data-palco>
-          {/* A tela de conversões vai ao centro, na frente. É ela que
-              responde à manchete ("seus resultados à vista") NA PARTE QUE
-              SOBREVIVE AO CORTE: 304 conversões, 9,3%, 341 eventos e a
-              meta em 95% do alvo ficam todos no terço de cima da captura.
-              A visão geral, que seria a escolha óbvia, guarda os números
-              embaixo e perderia para a própria moldura. As outras duas
-              entram como vislumbres cortados pelas bordas — é o que diz
-              que o painel continua para fora do quadro. */}
-          <div className={s.chapas}>
-            {[INSIGHTS_TELAS[0], INSIGHTS_TELAS[2], INSIGHTS_TELAS[1]].map((tela, i) => (
-              <div className={s.chapa} key={tela.id} data-chapa data-plano={i}>
-                {/* Sem `prioritaria`: na landing esta seção fica a milhares de
-                    pixels da primeira tela. O carregamento tardio do navegador
-                    busca a imagem antes de ela entrar na tela. */}
-                <TelaInsights tela={tela} />
+        {enxuta ? (
+          <div className={s.inner}>
+            <PainelInsights />
+          </div>
+        ) : (
+          <>
+            {/* O palco: sangra pelas duas bordas e é cortado embaixo. */}
+            <div className={s.palco} data-palco>
+              {/* A tela de conversões vai ao centro, na frente. É ela que
+                  responde à manchete ("seus resultados à vista") NA PARTE QUE
+                  SOBREVIVE AO CORTE: 304 conversões, 9,3%, 341 eventos e a
+                  meta em 95% do alvo ficam todos no terço de cima da captura.
+                  A visão geral, que seria a escolha óbvia, guarda os números
+                  embaixo e perderia para a própria moldura. As outras duas
+                  entram como vislumbres cortados pelas bordas — é o que diz
+                  que o painel continua para fora do quadro. */}
+              <div className={s.chapas}>
+                {[INSIGHTS_TELAS[0], INSIGHTS_TELAS[2], INSIGHTS_TELAS[1]].map((tela, i) => (
+                  <div className={s.chapa} key={tela.id} data-chapa data-plano={i}>
+                    {/* Sem `prioritaria`: na landing esta seção fica a milhares de
+                        pixels da primeira tela. O carregamento tardio do navegador
+                        busca a imagem antes de ela entrar na tela. */}
+                    <TelaInsights tela={tela} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+            <div className={s.inner}>
+              <p className={s.reservaNotaC2}>{NOTA_PROCEDENCIA_INSIGHTS}</p>
+              <div className={s.capacidadesFaixa} data-capacidades>
+                <CapacidadesInsights />
+              </div>
+            </div>
+          </>
+        )}
 
-        <div className={s.inner}>
-          <p className={s.reservaNotaC2}>{NOTA_PROCEDENCIA_INSIGHTS}</p>
-          <div className={s.capacidadesFaixa} data-capacidades>
-            <CapacidadesInsights />
-          </div>
-
-          {/* Enxuta: o atendimento é a linha que fecha o Insights. */}
-          {enxuta && (
+        {enxuta && (
+          <div className={s.inner}>
             <div className={s.atendimentoLinha} data-atendimento>
               <div className={s.atendimentoEtiqueta} data-humano>
                 <span className={s.compIndex}>{ATENDIMENTO.index}</span>
@@ -386,8 +399,8 @@ export function EditorialTechnology({
                 {ATENDIMENTO.texto}
               </p>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* NÍVEL 03 — o contraponto humano. */}

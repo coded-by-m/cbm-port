@@ -1,21 +1,7 @@
 /*
  * Seção 04 — A2, "Architectural Contrast".
  *
- * A página lida como um corte de projeto: a grade de doze colunas à vista em
- * fios de 1px, e uma lâmina off-white mineral que entra pela direita e
- * sangra na borda. A comparação fica a cavaleiro da fronteira.
- *
- * Três decisões que carregam a direção:
- *
- * 1. A LÂMINA SANGRA. Se ela parasse na margem, viraria um cartão grande, e
- *    o briefing pede intervenção delimitada pelo grid — não caixa.
- * 2. A LÂMINA FICA SOB A TELA 02. A tela convencional é branca e sumiria no
- *    off-white; sobre grafite ela salta como retângulo colado, que é como
- *    ela se comporta de verdade. A estratégica é escura e sobre o off-white
- *    vira peça com plinto. Cada uma ganha o fundo que a mostra melhor — e a
- *    diferença continua evidente, que é o que prova o ponto.
- * 3. A GRADE PASSA POR TRÁS DE TUDO E PARA NA LÂMINA. É o que dá a leitura
- *    de prancha em vez de fundo decorado.
+ * O painel off-white se estende do centro da comparação até a borda direita.
  */
 
 .secao {
@@ -42,36 +28,6 @@
   color: var(--pc-warm);
   overflow-x: clip;
   isolation: isolate;
-}
-
-/* ---------------- A grade à vista ---------------- */
-
-.grade {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  max-width: var(--pc-medida);
-  margin: 0 auto;
-  padding: 0 var(--pc-pad);
-  pointer-events: none;
-}
-.gradeFio {
-  justify-self: end;
-  width: 1px;
-  height: 100%;
-  background: rgb(245 242 237 / 0.07);
-}
-/* O eixo central faz trabalho de verdade: é nele que a lâmina encosta, e
-   acima e abaixo da comparação ele é a continuação visível da aresta dela —
-   uma linha só, feita de dois materiais. Então ele se lê, e os outros dez
-   continuam sussurro de construção.
-   Estava em 0,1 contra 0,07: três pontos de diferença não se enxergam, e a
-   grade virava onze fios iguais sem motivo. Nenhuma das referências desenha
-   onze linhas de altura inteira — elas desenham poucas, onde algo acontece. */
-.gradeFio[data-eixo] {
-  background: rgb(245 242 237 / 0.2);
 }
 
 .inner {
@@ -149,8 +105,7 @@
   position: relative;
   z-index: 1;
 }
-/* Metade direita, sangrando até a borda da janela. O `left: 50%` é o eixo
-   central da grade: a lâmina encosta no fio do meio. */
+/* Metade direita da comparação. */
 .lamina {
   position: absolute;
   left: 50%;
@@ -328,9 +283,6 @@
 /* ---------------- Telas estreitas ---------------- */
 
 @media (max-width: 900px) {
-  .grade {
-    display: none;
-  }
   .headline,
   .subheadline,
   .conclusao,
@@ -386,6 +338,11 @@
     display: block;
     padding: 0 var(--pc-pad) clamp(8px, 2vw, 16px);
   }
+  .aviso {
+    margin: 0 0 12px;
+    font: 500 14px/1.4 "Satoshi", sans-serif;
+    color: var(--pc-soft);
+  }
   .resumos {
     display: grid;
     gap: 18px;
@@ -420,27 +377,78 @@
   }
 }
 
-/* ---------------- Celular estreito ---------------- */
-
-/*
- * A manchete tem quebra guiada em três grupos (HEADLINE_LINHAS), e grupo
- * guiado que não cabe racha por dentro — é assim que nasce linha órfã.
- *
- * Medido, com a manchete nos 22px do piso antigo: o grupo mais largo ("O
- * primeiro julgamento") pede 341px. A coluna tem 342px a 390px de janela —
- * UM pixel de folga, o desenho de três linhas por um fio. A 360px ele já não
- * cabe e viram quatro linhas; a 321px, cinco, com "do" pendurado sozinho.
- *
- * A medida abaixo é a largura da coluna dividida pelos 15,5px que o grupo
- * ocupa por pixel de corpo, menos 12px de folga: o maior grupo passa a caber
- * inteiro de 360px para cima, e a 321px ele quebra no único ponto bom que
- * tem — "O primeiro" / "julgamento". Teto de 22px para não mexer em nada
- * acima de 430px, piso de 19px para a manchete não encolher abaixo do
- * display. Acima de 480px o padding passa a crescer com a janela e a conta
- * linear deixaria de valer: por isso a query para aqui.
- */
-@media (max-width: 480px) {
+@media (max-width: 767px) {
+  .secao {
+    --pc-pad: clamp(16px, 3.8vw, 30px);
+  }
+  .cabeca {
+    padding: 46px 0 24px;
+    row-gap: 16px;
+  }
+  .eyebrow {
+    letter-spacing: 0.2em;
+  }
   .headline {
-    font-size: clamp(var(--fs-20), calc(6.4vw - 3.8px), var(--fs-20));
+    font-size: clamp(18px, 5.7vw, 34px);
+    line-height: 1.12;
+  }
+  .subheadline {
+    border: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: var(--pc-warm);
+  }
+  .resumos {
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .resumos dt {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pc-white);
+  }
+  .resumoNumeral {
+    color: var(--pc-sinal);
+  }
+  .resumos dd {
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: #ccc8c1;
+  }
+  .carimbo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--pc-fio);
+  }
+  .carimbo > li,
+  .carimbo > li + li {
+    border: 0;
+    padding: 0;
+  }
+  .carimboRotulo {
+    font-size: clamp(12px, 3.3vw, 15px);
+    letter-spacing: 0.045em;
+  }
+  .pe {
+    padding: 30px 0 46px;
+    row-gap: 20px;
+  }
+  .conclusao {
+    font-size: clamp(20px, 6.5vw, 34px);
+    text-wrap: balance;
+  }
+  .acao > a {
+    align-self: stretch;
+  }
+  .nota {
+    font-size: 14px;
+    line-height: 1.45;
   }
 }

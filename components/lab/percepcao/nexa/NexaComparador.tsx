@@ -10,12 +10,8 @@ import s from "./comparador.module.css";
  *
  * Abaixo de 768px as duas telas inteiras, empilhadas, viravam duas páginas
  * minúsculas de quase 600px cada. Aqui é uma janela só, com o HERO das duas
- * versões sobreposto, e um divisor que se arrasta: à esquerda a estratégica,
- * à direita a convencional. Invertido em relação às molduras do computador
- * de propósito: o texto da estratégica mora no terço esquerdo da página
- * dela, e o da convencional é centralizado. Com a estratégica à esquerda,
- * o título dela já aparece inteiro na abertura (divisor a 54%); do outro
- * lado, a convencional mostra o seu pela metade, e arrastar completa.
+ * versões sobreposto. A estratégica abre inteira. No modo de comparação,
+ * a convencional fica à esquerda, na mesma ordem dos resumos.
  *
  * MESMA REDUÇÃO NAS DUAS, como nas molduras do computador: o argumento da
  * seção depende disso. A diferença é a largura de projeto: 960px em vez de
@@ -38,8 +34,9 @@ const INERTE = { inert: "" } as unknown as Record<string, never>;
 
 export function NexaComparador({ rotulos }: { rotulos: { convencional: string; estrategico: string } }) {
   const janela = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState(54);
-  const arrastando = useRef(false);
+  const [pos, setPos] = useState(0);
+  const comparando = pos > 0 && pos < 100;
+  const inicio = useRef<{ x: number; y: number; id: number } | null>(null);
 
   useLayoutEffect(() => {
     const j = janela.current;
@@ -55,30 +52,31 @@ export function NexaComparador({ rotulos }: { rotulos: { convencional: string; e
     const j = janela.current;
     if (!j) return;
     const r = j.getBoundingClientRect();
-    setPos(Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100)));
+    setPos(Math.round(Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100))));
   }, []);
 
   const descer = (e: PointerEvent<HTMLDivElement>) => {
-    arrastando.current = true;
+    if (!e.isPrimary || e.button !== 0) return;
+    inicio.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
     e.currentTarget.setPointerCapture(e.pointerId);
-    mover(e.clientX);
   };
-  const andar = (e: PointerEvent<HTMLDivElement>) => {
-    if (arrastando.current) mover(e.clientX);
-  };
-  const soltar = () => {
-    arrastando.current = false;
+  const moverOuSoltar = (e: PointerEvent<HTMLDivElement>) => {
+    const p = inicio.current;
+    if (!p || p.id !== e.pointerId) return;
+    if (e.type !== "pointermove") inicio.current = null;
+    if (e.type === "pointercancel") return;
+    const dx = Math.abs(e.clientX - p.x);
+    const dy = Math.abs(e.clientY - p.y);
+    const toque = e.type === "pointerup" && comparando && dx < 5 && dy < 5;
+    if (toque || (dx >= 5 && dx > dy)) mover(e.clientX);
   };
 
   return (
     <div className={s.comparador} data-nosnippet="" data-cm-ignore="">
-      <div className={s.legendas} aria-hidden>
-        <span>
-          <b>02</b> Estratégica
-        </span>
-        <span>
-          Convencional <b>01</b>
-        </span>
+      <div className={s.legendas} role="group" aria-label="Exibição da Nexa Engenharia">
+        <button type="button" aria-pressed={pos === 100} onClick={() => setPos(100)}>Convencional</button>
+        <button type="button" aria-pressed={comparando} onClick={() => setPos(50)}>Comparar</button>
+        <button type="button" aria-pressed={pos === 0} onClick={() => setPos(0)}>Estratégica</button>
       </div>
 
       <div
@@ -86,29 +84,30 @@ export function NexaComparador({ rotulos }: { rotulos: { convencional: string; e
         className={s.janela}
         style={{ "--pos": `${pos}%`, aspectRatio: `${LARGURA} / ${ALTURA}` } as CSSProperties}
         onPointerDown={descer}
-        onPointerMove={andar}
-        onPointerUp={soltar}
-        onPointerCancel={soltar}>
-        <div className={s.camada} role="img" aria-label={`Tela da Nexa Engenharia — ${rotulos.estrategico.toLowerCase()}`}>
+        onPointerMove={moverOuSoltar}
+        onPointerUp={moverOuSoltar}
+        onPointerCancel={moverOuSoltar}>
+        <div className={s.camada} role="img" aria-hidden={pos === 0} aria-label={`Tela da Nexa Engenharia — ${rotulos.convencional.toLowerCase()}`}>
           <div className={s.pagina} aria-hidden {...INERTE}>
-            <NexaEstrategico />
+            <NexaConvencional />
           </div>
         </div>
         <div
           className={`${s.camada} ${s.direita}`}
           role="img"
-          aria-label={`Tela da Nexa Engenharia — ${rotulos.convencional.toLowerCase()}`}>
+          aria-hidden={pos === 100}
+          aria-label={`Tela da Nexa Engenharia — ${rotulos.estrategico.toLowerCase()}`}>
           <div className={s.pagina} aria-hidden {...INERTE}>
-            <NexaConvencional />
+            <NexaEstrategico />
           </div>
         </div>
-        <div className={s.divisor} aria-hidden>
+        {comparando && <div className={s.divisor} aria-hidden>
           <span className={s.alca}>
             <svg viewBox="0 0 20 12" aria-hidden>
               <path d="M6 1 1 6l5 5M14 1l5 5-5 5" />
             </svg>
           </span>
-        </div>
+        </div>}
       </div>
 
       <input
@@ -119,8 +118,8 @@ export function NexaComparador({ rotulos }: { rotulos: { convencional: string; e
         step={1}
         value={Math.round(pos)}
         onChange={(e) => setPos(Number(e.target.value))}
-        aria-label="Comparar as duas versões: à esquerda a estratégica, à direita a convencional"
-        aria-valuetext={`${Math.round(pos)}% da versão estratégica à vista`}
+        aria-label="Comparar versões. Convencional à esquerda e estratégica à direita"
+        aria-valuetext={`${pos}% da versão convencional à vista`}
       />
     </div>
   );

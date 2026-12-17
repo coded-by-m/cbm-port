@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useCampaignHref } from "@/components/lp/LpCta";
 import { WA_LANDING, type WaLandingKey } from "@/lib/contact";
@@ -10,11 +10,8 @@ import s from "./acoes.module.css";
  * As ações da landing `/criacao-de-sites`. As regras visuais estão em
  * `acoes.module.css`; aqui fica o que cada uma É:
  *
- *   <AcaoWhatsApp>  primária, conversão. Abre a conversa direto. Desde
- *                   2026-12-11 tem o canto da rodada 8 de /lab/acoes: o
- *                   triângulo cortado a 45°, que vira no hover.
- *   <AcaoExplorar>  secundária, navegação dentro do site. Sobre o escuro é
- *                   vidro líquido (rodada 9 de /lab/acoes, V1).
+ *   <AcaoWhatsApp>  primária, conversão. Fenda Bicolor, rodada 12 de /lab/acoes.
+ *   <AcaoExplorar>  secundária, navegação dentro do site. Fenda vazada.
  *
  * O link complementar (terciário) não é componente: cada seção o escreve na
  * tipografia dos próprios rótulos, sem sublinhado e sem seta (2026-12-10).
@@ -32,7 +29,7 @@ export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento", busca?: st
   return useCampaignHref(WA_LANDING[mensagem], busca);
 }
 
-/** A seta diagonal dos CTAs de contato do encerramento (a primária usa o canto). */
+/** A seta diagonal dos CTAs de contato do encerramento. */
 export function SetaDiagonal({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden focusable="false">
@@ -44,7 +41,7 @@ export function SetaDiagonal({ className }: { className?: string }) {
 /** O triângulo da marca (equilátero, como o do logotipo), apontando para onde
  *  a ação leva: para baixo na âncora, para a direita na rota. Substituiu a
  *  seta fina em 2026-12-11. */
-function SetaNavegacao({ seta }: { seta: "baixo" | "direita" }) {
+export function SetaNavegacao({ seta }: { seta: "baixo" | "direita" }) {
   return seta === "baixo" ? (
     <svg className={s.seta} data-seta="baixo" viewBox="0 0 10 8.66" width="9" height="7.8" aria-hidden focusable="false">
       <path d="M0 0h10L5 8.66z" fill="currentColor" />
@@ -87,7 +84,7 @@ export function AcaoWhatsApp({
   const href = useWhatsAppHref(mensagem, busca);
   return (
     <a
-      className={`${s.acao} ${s.primaria}${className ? ` ${className}` : ""}`}
+      className={`${s.acao} ${s.bicolor}${className ? ` ${className}` : ""}`}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -100,20 +97,10 @@ export function AcaoWhatsApp({
       data-cm-place={lugar}
       data-cm-label={typeof children === "string" ? children : undefined}
     >
-      <WhatsAppIcon size={tamanho === "sm" ? 16 : 18} />
+      <span className={s.simbolo}><WhatsAppIcon size={tamanho === "sm" ? 16 : 20} /></span>
       <span className={s.texto}>{children}</span>
-      {canal ? (
-        <>
-          <span className={s.canal} data-canal="" aria-hidden>
-            WhatsApp
-          </span>
-          <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
-        </>
-      ) : (
-        <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
-      )}
-      {/* A seta é o canto: o triângulo que sai do corte e vira no hover. */}
-      <span className={s.canto} aria-hidden />
+      {canal && <span className={s.canal} data-canal="" aria-hidden>WhatsApp</span>}
+      <span className={s.leitor}> pelo WhatsApp (abre em nova aba)</span>
     </a>
   );
 }
@@ -133,28 +120,15 @@ export function AcaoExplorar({
   className?: string;
   children: ReactNode;
 }) {
-  // Um filtro de refração por instância: id único, sem repetir na página.
-  const filtroId = `vidro-${useId().replace(/:/g, "")}`;
-  const vidro = sobre === "escuro";
   return (
     <a
-      className={`${s.acao} ${s.secundaria}${className ? ` ${className}` : ""}`}
+      className={`${s.acao} ${s.explorar}${className ? ` ${className}` : ""}`}
       href={href}
       data-sobre={sobre}
       data-cm-cta={id}
-      style={vidro ? ({ "--vidro": `url(#${filtroId})` } as CSSProperties) : undefined}
     >
-      {vidro && (
-        <svg className={s.filtro} width="0" height="0" aria-hidden focusable="false">
-          <filter id={filtroId} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves={2} seed={11} result="ruido" />
-            <feGaussianBlur in="ruido" stdDeviation="1.5" result="suave" />
-            <feDisplacementMap in="SourceGraphic" in2="suave" scale={26} xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
-      )}
-      <span className={s.texto}>{children}</span>
-      <SetaNavegacao seta={seta} />
+      <span className={s.rotulo}>{children}</span>
+      <span className={s.ponta}><SetaNavegacao seta={seta} /></span>
     </a>
   );
 }

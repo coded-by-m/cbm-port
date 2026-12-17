@@ -3,19 +3,14 @@
  *
  * Dois níveis de botão:
  *
- *   PRIMÁRIA    conversão. Vermelho fundo (#d41f2c) com texto branco
- *               (5,21:1), glifo do canal à esquerda e, no lugar da seta, o
- *               canto cortado que vira no hover (rodada 8 de /lab/acoes,
- *               2026-12-11). Sempre WhatsApp.
- *   SECUNDÁRIA  exploração. Sobre o escuro, vidro líquido (2026-12-11);
- *               sobre o claro, contorno de 1px com preenchimento que corre
- *               da esquerda no hover. No lugar da seta, o triângulo da marca
- *               apontando para onde leva (▼ âncora, ▶ rota), 2026-12-11.
+ *   PRIMÁRIA    Fenda Bicolor, glifo vermelho e rótulo em Panchang.
+ *   SECUNDÁRIA  Fenda vazada. O triângulo aponta para baixo na âncora
+ *               e para a direita na rota.
  *
  * O link complementar (terciário) não mora aqui: cada seção o escreve na
  * tipografia dos próprios rótulos, sem sublinhado e sem seta.
  *
- * O que é igual nas duas: canto reto, Satoshi, anel de foco de 2px a 3px de
+ * O que é igual nas duas: canto reto, anel de foco de 2px a 3px de
  * distância, alvo de toque de 44px no mínimo, nenhuma animação que se repete.
  * O verde do WhatsApp não aparece: o canal é dito pelo glifo e pelo texto, a
  * cor é da Coded by M.
@@ -68,6 +63,116 @@
 }
 
 /* ── primária ─────────────────────────────────────────────────────────── */
+
+/* Fenda Bicolor, opção 03 da rodada 12. */
+.bicolor {
+  --face: #f5f2ed;
+  --vermelho: #ff474f;
+  --icone: #101010;
+  --bloco: 62px;
+  --diagonal: 16px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alt, 56px);
+  max-width: 100%;
+  padding-right: 22px;
+  color: #101010;
+  font: 600 12px/1.3 Panchang, Satoshi, sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.bicolor[data-tamanho="sm"] {
+  --bloco: 49px;
+  --diagonal: 12px;
+  min-height: var(--alt, 44px);
+  padding-right: 15px;
+}
+
+.bicolor::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--bloco) - var(--diagonal) + 4px);
+  z-index: -1;
+  /* A borda da cor avança no mesmo ângulo da fenda. */
+  background: linear-gradient(106deg, var(--vermelho) 49.9%, var(--face) 50.1%)
+    right center / 220% 100% no-repeat;
+  clip-path: polygon(var(--diagonal) 0,100% 0,100% 100%,0 100%);
+}
+
+.bicolor[data-sobre="claro"] {
+  --face: #101010;
+  --icone: #f5f2ed;
+  /* Mantém o texto claro legível durante toda a passagem. */
+  --vermelho: #c91c29;
+  color: #f5f2ed;
+}
+
+.bicolor:is(:hover, :focus-visible, :active)::before {
+  background-position: left center;
+}
+
+.simbolo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--bloco);
+  align-self: stretch;
+  margin-right: 16px;
+  padding-right: 10px;
+  color: #101010;
+  background: #ff474f;
+  clip-path: polygon(0 0,100% 0,calc(100% - var(--diagonal)) 100%,0 100%);
+}
+
+.bicolor .canal { margin-left: 12px; }
+
+.bicolor:is(:hover, :focus-visible, :active) .simbolo {
+  background-color: var(--face);
+  color: var(--icone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bicolor::before { transition: background-position 280ms var(--a-curva); }
+  .simbolo {
+    transition: transform 240ms var(--a-curva), background-color 180ms ease-out;
+  }
+  .bicolor[data-sobre="claro"] .simbolo {
+    transition: transform 240ms var(--a-curva), background-color 180ms ease-out, color 0s 55ms;
+  }
+  .simbolo svg { transition: transform 240ms var(--a-curva); }
+  .bicolor:is(:hover, :focus-visible) .simbolo { transform: translateX(-5px); }
+  .bicolor:is(:hover, :focus-visible) .simbolo svg { transform: scale(1.1); }
+  .bicolor:active .simbolo {
+    transform: translateX(2px);
+    transition-duration: 90ms;
+  }
+  .bicolor:active .simbolo svg { transform: scale(.96); }
+}
+
+@media (max-width: 680px) {
+  .bicolor { padding-right: 12px; }
+  .simbolo { margin-right: 10px; }
+}
+
+@media (max-width: 389px) {
+  .bicolor { padding-right: 6px; }
+  .simbolo { margin-right: 8px; }
+}
+
+@media (max-width: 530px) {
+  .bicolor[data-tamanho="sm"] {
+    --bloco: 44px;
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .bicolor { --bloco: 48px; }
+  .simbolo { margin-right: 6px; }
+}
 
 /* Rodada 8 de /lab/acoes (2026-12-11), do desenho dele: o botão é um
    retângulo com o canto de cima à direita cortado a 45°, e o pedaço que sai
@@ -265,6 +370,117 @@
 
 /* ── secundária ───────────────────────────────────────────────────────── */
 
+/* Fenda vazada. Os dois contornos acompanham o corte de 16px da primária. */
+.explorar {
+  --linha: rgb(245 242 237 / .6);
+  --face: rgb(12 12 12 / .64);
+  --tinta: #f5f2ed;
+  --contraste: #101010;
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 56px;
+  color: var(--tinta);
+  font: 600 11px/1.3 Panchang, Satoshi, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  text-align: center;
+}
+
+.explorar[data-sobre="claro"] {
+  --linha: rgb(16 16 16 / .6);
+  --face: rgb(245 242 237 / .8);
+  --tinta: #101010;
+  --contraste: #f5f2ed;
+}
+
+.rotulo, .ponta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: var(--face);
+  clip-path: polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);
+}
+
+.rotulo {
+  flex: 1;
+  min-width: 0;
+  padding: 8px calc(var(--recuo-texto, 17px) + 8px) 8px var(--recuo-texto, 17px);
+  text-wrap: balance;
+}
+
+.ponta {
+  flex: 0 0 var(--ponta, 56px);
+  background: var(--contraste);
+  margin-left: -12px;
+  padding-left: 12px;
+  clip-path: polygon(16px 0,100% 0,100% 100%,0 100%);
+}
+
+.rotulo::before, .ponta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--linha);
+  clip-path: polygon(evenodd, 0 0,100% 0,calc(100% - 16px) 100%,0 100%,0 0,
+    1px 1px,calc(100% - 1.35px) 1px,calc(100% - 16.75px) calc(100% - 1px),1px calc(100% - 1px),1px 1px);
+}
+
+.ponta::before { transform: rotate(180deg); }
+.explorar:is(:hover, :focus-visible, :active) .rotulo {
+  background-color: var(--contraste);
+}
+
+/* A inversão começa na fenda e acompanha a diagonal de cada peça.
+   O texto e a seta mudam de cor exatamente onde a faixa passa. */
+.rotulo::after, .ponta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.rotulo::after {
+  clip-path: polygon(100% 0, 100% 0, calc(100% - 16px) 100%, calc(100% - 16px) 100%);
+}
+.ponta::after {
+  clip-path: polygon(16px 0, 16px 0, 0 100%, 0 100%);
+}
+.explorar:is(:hover, :focus-visible, :active) .rotulo::after {
+  clip-path: polygon(-1px 0, 100% 0, 100% 100%, -17px 100%);
+}
+.explorar:is(:hover, :focus-visible, :active) .ponta::after {
+  clip-path: polygon(0 0, calc(100% + 17px) 0, calc(100% + 1px) 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rotulo { transition: background-color 180ms ease-out; }
+  .rotulo::after { transition: clip-path 300ms var(--a-curva); }
+  .ponta::after { transition: clip-path 180ms var(--a-curva); }
+  .explorar .seta { transition: transform 240ms var(--a-curva); }
+  .explorar:is(:hover,:focus-visible) .seta[data-seta="baixo"] { transform: translateY(3px); }
+  .explorar:is(:hover,:focus-visible) .seta[data-seta="direita"] { transform: translateX(3px); }
+}
+
+@media (max-width: 767px) {
+  .bicolor, .explorar {
+    font: 700 clamp(14px, 4vw, 15px)/1.3 "Satoshi", system-ui, sans-serif;
+    letter-spacing: .045em;
+  }
+
+  .bicolor[data-tamanho="sm"] { font-size: 14px; }
+}
+
+@media (max-width: 389px) {
+  .explorar { --recuo-texto: 10px; --ponta: 48px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .explorar[data-sobre] { --face: var(--contraste); }
+}
+
+/* Rodadas anteriores do laboratório. */
 /* As medidas são as do "Ver projeto" da seção 03, que já era o contorno
    aprovado: o sistema adota o que existia em vez de inventar outro. */
 .secundaria {

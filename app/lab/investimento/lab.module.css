@@ -1,0 +1,78 @@
+.lab {
+  --red: #ff4851;
+  --ink: #101010;
+  --paper: #efede8;
+  --rule: #ffffff36;
+  --display: "Panchang", sans-serif;
+  min-height: 100vh;
+  font: 500 16px/1.45 "Satoshi", sans-serif;
+  color: var(--paper);
+  background: #0a0a0a;
+}
+.nav { display: flex; align-items: stretch; }
+.nav { justify-content: center; border-bottom: 1px solid var(--rule); background: #151515; }
+.nav > span { align-self: center; margin-right: 36px; color: #bcb8b3; }
+.nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+  min-height: 54px;
+  padding: 6px 20px;
+  font-weight: 700;
+  color: #c9c5bf;
+  gap: 8px;
+}
+.nav a[aria-current] { box-shadow: inset 0 -3px var(--red); color: #fff; }
+.nav b, .rotulo span { color: var(--red); }
+.lab :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.secao { max-width: 1180px; padding: clamp(36px, 5vw, 76px) clamp(16px, 4vw, 56px); margin: auto; }
+.rotulo, .secao h1, .secao h2, .oferta p { margin: 0; }
+.secao :is(h1, h2, strong) { font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: -.028em; text-wrap: balance; }
+.secao h1 { margin: 14px 0 clamp(24px, 3vw, 42px); font-size: clamp(23px, 4.1vw, 48px); max-width: 19em; }
+.secao h2 { font-size: clamp(19px, 2.2vw, 29px); }
+.rotulo { display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+.secao > .rotulo::before { content: ""; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); }
+.dupla, .botoes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.oferta { display: flex; flex-direction: column; padding: clamp(20px, 3vw, 36px); background: #161616; border: 1px solid var(--rule); }
+.oferta:first-child { --red: #b51e28; --rule: #14141435; color: var(--ink); background: var(--paper); }
+.oferta h2 { margin-top: 18px; }
+.oferta h2 + p { margin: 10px 0 20px; text-wrap: pretty; }
+.preco { border-top: 1px solid var(--rule); padding: 16px 0 20px; margin-top: auto; font-size: 14px; }
+.preco strong { display: block; font-size: clamp(31px, 4vw, 46px); margin: 2px 0 8px; }
+.secao .acao { width: 100%; font-size: clamp(10px, 2.9vw, 12px); padding-right: 10px; --bloco: 48px; --alt: 52px; }
+.oferta small, .secao .aviso { display: block; margin-top: 12px; font-size: 14px; color: var(--red); font-weight: 700; }
+.botoes { margin-top: 18px; }
+.tabela { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.tabela :is(th,td) { padding: 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.tabela thead td { width: 22%; }
+.tabela th[scope=col] { background: var(--paper); font: 700 clamp(16px,1.7vw,22px)/1.2 var(--display); color: var(--ink); }
+.tabela tr > :last-child { border-left: 1px solid #7776; }
+.tabela tbody tr:first-child td { background: var(--paper); color: var(--ink); padding-top: 0; }
+.tabela strong { display: block; font-size: clamp(18px, 2.8vw, 32px); }
+.tabela th[scope=row] { padding-left: 0; color: #cbc7c0; }
+@media (min-width: 801px) {
+  .oferta {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+}
+@media (max-width: 800px) {
+  .nav > span { display: none; }
+  .nav a { padding-inline: 4px; font-size: 13px; flex-direction: column; gap: 0; flex: 1 1 auto; }
+  .dupla, .botoes { grid-template-columns: minmax(0, 1fr); }
+  .botoes { gap: 10px; }
+  .tabela tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tabela thead td { display: none; }
+  .tabela th[scope=row] { grid-column: 1/-1; border: none; padding: 14px 0 6px; text-transform: uppercase; font-size: 12px; letter-spacing: .12em; }
+  .tabela tbody tr:first-child th { position: absolute; clip-path: inset(50%); }
+  .tabela :is(td,th[scope=col]) { padding: 10px; font-size: clamp(14px, 3.8vw, 16px); }
+  .tabela th[scope=col] { font: 700 15px/1.2 "Satoshi",sans-serif; padding-block: 16px 8px; }
+  .tabela tbody tr:not(:first-child) td { padding-block: 0 14px; }
+  .tabela tbody tr:not(:first-child) td:nth-child(2) { padding-left: 0; }
+  .tabela strong { font-size: clamp(16px, 5.3vw, 25px); }
+}

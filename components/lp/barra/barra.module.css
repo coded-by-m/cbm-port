@@ -44,17 +44,7 @@
   }
 }
 
-/* Rótulo + canal por extenso + canto: até 374px de tela o botão aperta o
-   espaçamento. O rótulo em Panchang (2026-12-11) é largo: até 440px o canal
-   por extenso sai para o rótulo caber numa linha — o glifo do WhatsApp
-   continua, e o nome do canal segue no texto para leitor de tela. */
-@media (max-width: 374px) {
-  .botao {
-    gap: 10px;
-    padding: 0 calc(var(--corte) + 8px) 0 16px;
-  }
-}
-
+/* Em telas estreitas, o glifo e o texto acessível identificam o canal. */
 @media (max-width: 440px) {
   .botao > span[data-canal] {
     display: none;

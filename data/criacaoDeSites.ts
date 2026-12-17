@@ -64,6 +64,7 @@ export const HERO = {
      tempo e a partir de quanto. Antes: "Um site à altura do que você
      construiu." / "Desenvolvemos sites personalizados que valorizam…". */
   headline: "Site profissional que coloca sua empresa um nível acima da concorrência.",
+  headlineMobile: ["Seu site,", "um nível acima", "da concorrência."],
   sub: "Sites institucionais sob medida, prontos em cerca de 20 dias úteis, a partir de R$ 1.500. Você fala direto com quem desenvolve.",
   cta: "Solicitar orçamento",
   ctaNote: "Abre o WhatsApp com a mensagem pronta. Valor e prazo fechados antes de começar.",

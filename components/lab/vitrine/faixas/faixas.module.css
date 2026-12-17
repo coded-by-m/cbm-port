@@ -137,6 +137,15 @@
 }
 
 /* ── mídia: a janela do site ──────────────────────────────────────────── */
+.grupo, .grupo ul {
+  display: contents;
+  list-style: none;
+}
+
+.grupo p, .previa {
+  display: none;
+}
+
 .midia {
   position: relative;
   min-height: 0;
@@ -218,6 +227,17 @@
 }
 
 /* ── celular: acordeão em coluna, altura livre ────────────────────────── */
+.numero,
+.seta {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .projetos[data-cm-section="projetos"] {
+    padding-top: 44px;
+  }
+}
+
 @media (max-width: 900px) {
   .faixas {
     height: auto;
@@ -231,9 +251,57 @@
       "nome"
       "midia"
       "detalhe";
-    gap: 14px;
-    padding-block: 20px;
-    cursor: auto;
+    gap: 0;
+    padding-block: 10px 20px;
+  }
+
+  .previa {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: block;
+    padding: 5px 10px;
+    background: #101010;
+    color: rgb(var(--cbm-white));
+    font: 700 12px/1.4 "Satoshi", sans-serif;
+  }
+
+  .tambem {
+    display: none;
+  }
+
+  .projetos .saida {
+    margin-top: 24px;
+    padding-top: 12px;
+  }
+
+  .saida .grupos {
+    display: grid;
+    gap: 8px;
+    flex-basis: 100%;
+  }
+
+  .grupo, .grupo p {
+    display: block;
+  }
+
+  .grupo:has(li:only-child) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .grupo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .grupo a {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .texto {
@@ -244,8 +312,47 @@
     grid-area: nome;
   }
 
+  .gatilho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-block: 10px;
+    margin-bottom: 4px;
+  }
+
+  .gatilho:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .numero {
+    display: block;
+    font: 700 13px/1 "Satoshi", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: rgb(var(--cbm-gray-300));
+  }
+
+  .faixa[data-aberta] .numero {
+    color: rgb(var(--cbm-red));
+  }
+
+  .gatilho[aria-expanded="false"]::after {
+    content: "";
+    flex: none;
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  }
+
+  .gatilho[aria-expanded="true"] {
+    cursor: auto;
+  }
+
   .nome {
-    font-size: clamp(var(--fs-31), 9vw, var(--fs-61));
+    font-size: clamp(22px, 7.6vw, 52px);
+    color: rgb(var(--cbm-gray-200));
   }
 
   /* Só a faixa que ABRE anima; a que fecha encolhe na hora e o componente
@@ -253,19 +360,29 @@
      debaixo do dedo (sem isso ela pulava 317 px para cima). */
   .midia {
     grid-area: midia;
-    height: 76px;
+    height: clamp(96px, 29vw, 240px);
     transition: none;
   }
 
   .faixa[data-aberta] .midia {
-    /* A largura útil × 10/16: o computador inteiro. */
     height: calc((100vw - 2 * var(--recuo)) * 0.625);
     transition: height 0.5s var(--curva);
   }
 
+  .faixa:not([data-aberta]) .computador img {
+    filter: brightness(0.85);
+  }
+
+  /* Preserva os títulos na metade esquerda das duas capturas. */
+  .faixa:is([aria-labelledby="faixa-zion-guinchos"], [aria-labelledby="faixa-machado-plataformas"]):not([data-aberta]) .computador img {
+    object-position: center 34%;
+  }
+
   .celular {
-    width: 25%;
-    right: 3%;
+    width: 22%;
+    right: 4%;
+    bottom: -10px;
+    box-shadow: 0 0 0 3px rgb(var(--cbm-base));
   }
 
   .detalhe {
@@ -290,6 +407,60 @@
 
   .detalheDentro {
     overflow: hidden;
+  }
+
+  .detalheDentro .ficha {
+    margin: 26px 0 8px;
+    color: rgb(var(--cbm-gray-200));
+    letter-spacing: 0.12em;
+  }
+
+  .indice {
+    display: none;
+  }
+
+  .detalheDentro .descricao {
+    font-size: 16px;
+    line-height: 1.45;
+    color: rgb(var(--cbm-white));
+  }
+
+  .detalheDentro .origem {
+    color: rgb(var(--cbm-gray-300));
+    letter-spacing: 0.1em;
+  }
+
+  .detalheDentro .ver {
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 360px);
+    min-height: 48px;
+    margin-top: 16px;
+    padding-inline: 16px;
+    border: 1px solid rgb(var(--cbm-gray-500));
+    color: rgb(var(--cbm-white));
+    font: 700 14px/1.3 "Satoshi", system-ui, sans-serif;
+    letter-spacing: .045em;
+  }
+
+  .ver:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .ver::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px -1px auto;
+    width: 58px;
+    background: rgb(var(--cbm-red));
+    clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .seta {
+    position: relative;
+    display: block;
+    color: rgb(var(--cbm-base));
   }
 }
 

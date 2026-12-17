@@ -15,10 +15,7 @@ import s from "./a2.module.css";
 /**
  * Seção 04, alternativa A2 — "Architectural Contrast".
  *
- * A seção é lida como um corte de projeto: a grade de doze colunas aparece
- * em fios de 1px, e uma lâmina off-white mineral entra pela direita e
- * sangra na borda. A comparação fica a cavaleiro da fronteira entre as duas
- * superfícies — e é a superfície que faz o argumento antes do texto.
+ * A comparação divide o fundo entre grafite e off-white.
  *
  * POR QUE A LÂMINA FICA SOB A TELA 02 E NÃO SOB A 01. A tela convencional é
  * branca: sobre off-white ela sumiria, e a comparação viraria injusta. Sobre
@@ -53,15 +50,6 @@ export function ArchitecturalContrast({
     carregarGsap().then(({ gsap }) => {
       if (!vivo) return;
       ctx = gsap.context(() => {
-        gsap.from(el.querySelectorAll("[data-coluna-fio]"), {
-          scaleY: 0,
-          transformOrigin: "top center",
-          duration: 1.2,
-          ease: "power3.inOut",
-          stagger: 0.035,
-          scrollTrigger: entrada(el, "top 85%"),
-        });
-
         gsap.from(el.querySelectorAll("[data-linha] > span"), {
           yPercent: 110,
           duration: 1.05,
@@ -127,15 +115,7 @@ export function ArchitecturalContrast({
   }, [estatico]);
 
   return (
-    <section className={s.secao} ref={raiz} data-cm-section={secao}>
-      {/* A grade do projeto, à vista. Doze fios, o do meio um pouco mais
-          forte: é nele que a lâmina encosta. */}
-      <div className={s.grade} aria-hidden>
-        {Array.from({ length: 11 }, (_, i) => (
-          <span key={i} className={s.gradeFio} data-coluna-fio data-eixo={i === 5 || undefined} />
-        ))}
-      </div>
-
+    <section id={secao} className={s.secao} ref={raiz} data-cm-section={secao}>
       <div className={s.inner}>
         <header className={s.cabeca}>
           <p className={s.eyebrow} data-sobe>
@@ -188,6 +168,7 @@ export function ArchitecturalContrast({
             inteiras empilhadas, o hero das duas num comparador de arrastar,
             com os dois resumos embaixo. As molduras acima somem por CSS. */}
         <div className={s.celular}>
+          <p className={s.aviso}>Nexa Engenharia · Empresa fictícia</p>
           <NexaComparador
             rotulos={{ convencional: VERSOES[0].rotulo, estrategico: VERSOES[1].rotulo }}
           />

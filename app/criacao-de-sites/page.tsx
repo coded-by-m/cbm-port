@@ -7,7 +7,7 @@ import { ArchitecturalContrast } from "@/components/lab/percepcao/a2/Architectur
 import { EditorialTechnology } from "@/components/lab/anatomia/c2/EditorialTechnology";
 import { EditorialMasonry } from "@/components/lab/processo/EditorialMasonry";
 import { EssentialClarity } from "@/components/lab/perguntas/EssentialClarity";
-import { Investimento } from "@/components/lp/investimento/Investimento";
+import { InvestimentoExemplos } from "@/components/lp/investimento/InvestimentoExemplos";
 import { FaixaProva } from "@/components/lp/prova/FaixaProva";
 import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
@@ -164,7 +164,7 @@ export default function LandingPage() {
         </div>
         <EditorialVoices cena />
         <div id="investimento" className={s.ancora}>
-          <Investimento />
+          <InvestimentoExemplos />
         </div>
         <ArchitecturalContrast secao="percepcao" />
         <EditorialTechnology secao="anatomia" enxuta />

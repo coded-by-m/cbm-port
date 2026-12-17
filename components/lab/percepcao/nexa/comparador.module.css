@@ -8,24 +8,31 @@
 }
 
 .legendas {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-family: "Satoshi", sans-serif;
-  font-weight: 500;
-  font-size: var(--fs-12);
-  line-height: 16px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--pc-soft, #aaa6a0);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  border: 1px solid var(--pc-fio);
+  margin-bottom: 10px;
 }
-
-.legendas b {
-  font-family: "Panchang", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--pc-warm, #ebe6de);
+.legendas button {
+  padding: 0 2px;
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  color: var(--pc-warm);
+  font: 700 clamp(13px, 3.7vw, 16px)/1.25 "Satoshi", sans-serif;
+  cursor: pointer;
+}
+.legendas button + button {
+  border-left: 1px solid var(--pc-fio);
+}
+.legendas button[aria-pressed="true"] {
+  background: var(--papel);
+  color: var(--papel-tinta);
+  box-shadow: inset 0 -3px var(--pc-sinal);
+}
+.legendas button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .janela {
@@ -46,7 +53,7 @@
   overflow: hidden;
 }
 
-/* A convencional fica por cima e aparece à direita do divisor. */
+/* A estratégica fica por cima e aparece à direita do divisor. */
 .direita {
   clip-path: inset(0 0 0 var(--pos, 50%));
 }
@@ -115,7 +122,7 @@
   opacity: 0;
 }
 
-.comparador:has(.controle:focus-visible) .alca {
+.comparador:has(.controle:focus-visible) .janela {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }

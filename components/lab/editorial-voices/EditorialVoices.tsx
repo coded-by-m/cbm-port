@@ -108,18 +108,7 @@ export function EditorialVoices({
             </div>
             <div className={s.standfirst} data-ev-block>
               <p>Avaliações publicadas no Google, reproduzidas como foram escritas.</p>
-              {/* 2026-12-11 (tráfego pago): quem desconfia confere na fonte. O
-                  perfil é o mesmo da faixa de prova e do `sameAs`. */}
-              <a
-                className={s.verTodas}
-                href={GOOGLE_MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cm-cta="lp-depoimentos-google"
-                data-cm-place="depoimentos">
-                Ver todas as avaliações no Google
-                <span className={s.sr}> (abre em outra aba)</span>
-              </a>
+              <GoogleReviews />
             </div>
           </header>
 
@@ -145,9 +134,10 @@ export function EditorialVoices({
           <span className={s.rule} data-ev-rule aria-hidden />
           {SECONDARY.map((v) => (
             <figure key={v.client} className={s.secondary}>
+              {cena && <span className={s.mobileMark} aria-hidden>“</span>}
               <Rating value={v.rating} />
               <blockquote className={s.quote} data-ev-block>
-                <p>“{v.quote}”</p>
+                <p><span className={s.punctuation}>“</span>{v.quote}<span className={s.punctuation}>”</span></p>
               </blockquote>
               <figcaption className={s.creditFoot} data-ev-block>
                 <Credit voice={v} />
@@ -155,8 +145,29 @@ export function EditorialVoices({
             </figure>
           ))}
         </div>
+        {cena && <GoogleReviews mobile />}
       </div>
     </section>
+  );
+}
+
+function GoogleReviews({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <a
+      className={mobile ? s.mobileLink : s.verTodas}
+      href={GOOGLE_MAPS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cm-cta="lp-depoimentos-google"
+      data-cm-place="depoimentos">
+      {mobile ? "Ver avaliações no Google" : "Ver todas as avaliações no Google"}
+      {mobile && (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
+          <path d="M4 16 16 4M4 4h12v12" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      )}
+      <span className={s.sr}> (abre em outra aba)</span>
+    </a>
   );
 }
 
@@ -196,7 +207,7 @@ function Credit({ voice }: { voice: Voice }) {
       <span className={s.who}>
         <span className={s.name}>
           {voice.person ?? voice.client}
-          {voice.person && <span className={s.org}> · {voice.client}</span>}
+          {voice.person && <span className={s.org}><span className={s.separator}> · </span>{voice.client}</span>}
         </span>
         <span className={s.source}>{voice.source}</span>
       </span>

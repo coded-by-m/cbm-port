@@ -24,15 +24,8 @@
      pequenas. É o mesmo token da seção 05. */
   --sinal-papel: #c9242e;
 
-  /*
-   * AS DUAS PROPORÇÕES DO MURO, em altura por largura de coluna:
-   * 1,25 = 4:5 (a alta) e 0,5625 = 16:9 (a larga).
-   *
-   * Elas são números soltos, e não `aspect-ratio` escrito na mão, porque
-   * governam DUAS coisas ao mesmo tempo: a moldura de cada foto e a costura
-   * do masonry lá embaixo. Mudar uma delas aqui reequilibra as duas sozinho.
-   */
-  --alta: 1.25;
+  /* A diferença entre as duas alturas também determina o recuo da etapa 04. */
+  --alta: 0.78;
   --larga: 0.5625;
 
   --pad: clamp(24px, 5vw, 48px);
@@ -46,7 +39,7 @@
   isolation: isolate;
   background: var(--papel);
   color: var(--tinta);
-  padding-block: clamp(72px, 9vw, 148px);
+  padding-block: clamp(56px, 6vw, 96px);
   overflow-x: clip;
 }
 
@@ -105,7 +98,7 @@
      Medido na coluna de 754px: "Do primeiro contato" pede 710px a 50px de
      corpo e 799px a 56px. Daí o teto. */
   font-size: clamp(var(--fs-31), 3.5vw, var(--fs-49));
-  line-height: 0.98;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--sinal);
   text-wrap: balance;
@@ -117,7 +110,7 @@
   text-align: right;
   max-width: 40ch;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-14), 0.95vw, var(--fs-14));
+  font-size: var(--fs-16);
   line-height: 1.6;
   color: var(--tinta-media);
 }
@@ -130,7 +123,7 @@
   column-gap: var(--col-gap);
   row-gap: var(--gap-bloco);
   align-items: start;
-  margin: clamp(52px, 5.6vw, 92px) 0 0;
+  margin: clamp(32px, 3.5vw, 56px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -147,24 +140,7 @@
 .peca:nth-child(3) { grid-area: 2 / 1; }
 .peca:nth-child(4) { grid-area: 2 / 2; }
 
-/*
- * A COSTURA DO MASONRY, e é uma linha só.
- *
- * A primeira fila tem a altura da peça 01, que é a alta. A peça 02 é larga,
- * então sobra, embaixo dela, exatamente a diferença entre as duas alturas:
- * (1,25 − 0,5625) larguras de coluna. Puxar a peça 04 para cima nessa mesma
- * medida fecha o vão e a coluna da direita vira uma pilha contínua — que é
- * o que a referência faz com três colunas e seis peças.
- *
- * Margem em porcentagem resolve contra a LARGURA da área de grade, isto é,
- * contra a largura da coluna: é exatamente a unidade em que as duas
- * proporções estão escritas. Por isso isto vale em qualquer largura de tela
- * e não precisa de medição em tempo de execução.
- *
- * As duas colunas terminam juntas de graça: cada uma tem uma alta e uma
- * larga, então somam a mesma altura de imagem. É por isso que `forma` nunca
- * muda sozinha em `dados.ts`.
- */
+/* A etapa 04 sobe pela diferença entre as alturas das fotos 01 e 02. */
 .peca:nth-child(4) {
   margin-top: calc((var(--larga) - var(--alta)) * 100%);
 }
@@ -221,7 +197,7 @@
   gap: 2px;
   font-family: "Satoshi", sans-serif;
   font-weight: 500;
-  font-size: var(--fs-12);
+  font-size: var(--fs-14);
   letter-spacing: 0.08em;
   color: var(--tinta);
   white-space: nowrap;
@@ -239,7 +215,7 @@
 .desc {
   margin: var(--gap-titulo-desc) 0 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-14), 1.02vw, var(--fs-16));
+  font-size: var(--fs-16);
   line-height: 1.55;
   color: var(--tinta-media);
   max-width: 48ch;
@@ -302,7 +278,7 @@
 .ressalva {
   margin: 0;
   font-family: "Satoshi", sans-serif;
-  font-size: clamp(var(--fs-12), 0.85vw, var(--fs-14));
+  font-size: var(--fs-14);
   line-height: 1.5;
   color: var(--fraco);
   text-align: right;
@@ -325,7 +301,7 @@
  * se reequilibra sozinha, porque sai da mesma variável.
  */
 @media (max-width: 1100px) {
-  .secao { --alta: 1.08; }
+  .secao { --alta: 0.75; }
   .cabeca { grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr); }
   .headline { font-size: clamp(var(--fs-31), 4.6vw, var(--fs-49)); }
 }
@@ -339,7 +315,7 @@
  * iguais empilhados.
  */
 @media (max-width: 760px) {
-  .secao { --alta: 1.25; }
+  .secao { --alta: 0.68; }
 
   .grade {
     grid-template-columns: 1fr;
@@ -375,4 +351,88 @@
     max-width: none;
   }
   .ressalva { text-align: left; }
+}
+
+/* Na landing, as fotos abrem cada etapa com um recorte panorâmico.
+   A numeração segue o alinhamento da seção de serviços. */
+@media (max-width: 760px) {
+  .secao[data-cm-section="processo"] {
+    --pad: clamp(16px, 3.8vw, 30px);
+    --alta: .45;
+    --larga: .365;
+    --gap-foto-titulo: 14px;
+    padding-block: 44px;
+  }
+  .secao[data-cm-section="processo"] .cabeca {
+    gap: 14px;
+  }
+  .secao[data-cm-section="processo"] .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+  .secao[data-cm-section="processo"] .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--sinal-papel);
+    transform: rotate(45deg);
+  }
+  .secao[data-cm-section="processo"] .headline {
+    font-size: clamp(24px, 7vw, 40px);
+  }
+  .secao[data-cm-section="processo"] :is(.intro, .desc) {
+    line-height: 1.44;
+    text-wrap: pretty;
+    color: #383632;
+  }
+  .secao[data-cm-section="processo"] .grade {
+    margin-top: 24px;
+    row-gap: 26px;
+  }
+  .secao[data-cm-section="processo"] .linha {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .secao[data-cm-section="processo"] .marca {
+    order: -1;
+    min-width: 30px;
+    color: var(--sinal-papel);
+    font: 700 14px/1 "Panchang", sans-serif;
+    letter-spacing: -.02em;
+  }
+  .secao[data-cm-section="processo"] :is(.colchete, .ponto) { display: none; }
+  .secao[data-cm-section="processo"] .numero { margin: 0; }
+  .secao[data-cm-section="processo"] .titulo {
+    font-size: clamp(18px, 5.2vw, 25px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .secao[data-cm-section="processo"] .faixa {
+    margin-top: 28px;
+    padding-top: 0;
+    gap: 16px;
+  }
+  .secao[data-cm-section="processo"] .prazos {
+    gap: 0;
+  }
+  .secao[data-cm-section="processo"] .prazo {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--fio);
+    padding-block: 14px;
+    gap: 6px;
+  }
+  .secao[data-cm-section="processo"] .prazoValor {
+    min-width: 0;
+    font-size: clamp(14px, 4.2vw, 19px);
+  }
+  .secao[data-cm-section="processo"] .prazoTipo {
+    font-size: clamp(14px, 3.9vw, 16px);
+    color: var(--tinta-media);
+    font-weight: 500;
+    text-align: right;
+  }
+  .secao[data-cm-section="processo"] .ressalva { text-wrap: pretty; }
+  .secao[data-cm-section="processo"] .notaFoto { margin-top: 16px; }
 }

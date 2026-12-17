@@ -6,6 +6,9 @@ import assert from "node:assert/strict";
 process.env.NEXT_PUBLIC_GOOGLE_ADS_ID = "AW-123";
 process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL = "abc";
 const withAds = await import("../lib/analytics.ts?ads=on");
+process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL = "lead";
+const lpAds = await import("../lib/analytics.ts?ads=lp");
+delete process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL;
 
 delete process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 delete process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL;
@@ -38,10 +41,47 @@ test("com a recusa, nenhuma conversão sai", () => {
   assert.equal(conversions(calls).length, 0);
 });
 
-test("sem decisão sobre cookies, nenhuma conversão sai", () => {
+test("fora da LP, sem decisão sobre cookies, nenhuma conversão sai", () => {
   const calls = stubWindow(null);
   withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
   assert.equal(conversions(calls).length, 0);
+});
+
+test("LP sem escolha inicia só Ads com restrições antes da configuração", () => {
+  const calls = stubWindow(null);
+  window.location = { pathname: "/criacao-de-sites/" };
+  window.fbq = () => assert.fail("Meta sem consentimento");
+  const mode = lpAds.googleMode(window.location.pathname, null);
+  assert.equal(mode, "cookieless");
+  lpAds.configureGoogle(mode, false);
+  assert.deepEqual(calls[0], ["consent", "default", {
+    analytics_storage: "denied", ad_storage: "denied",
+    ad_user_data: "denied", ad_personalization: "denied",
+  }]);
+  assert.deepEqual(calls[1], ["set", "ads_data_redaction", true]);
+  assert.deepEqual(calls.filter(c => c[0] === "config"), [["config", "AW-123"]]);
+  lpAds.trackEvent("form_submit", { form_id: "orcamento" });
+  assert.equal(conversions(calls).length, 0);
+  lpAds.trackEvent("whatsapp_click", { location: "lp-hero" });
+  lpAds.trackEvent("generate_lead", { form_id: "orcamento" });
+  assert.deepEqual(calls.filter(c => c[0] === "event").map(c => c[2].send_to),
+    ["AW-123/abc", "AW-123/lead"]);
+  window.location.pathname = "/privacidade";
+  lpAds.trackEvent("whatsapp_click", {});
+  assert.equal(conversions(calls).length, 2);
+  lpAds.configureGoogle("full", true);
+  assert.equal(calls.at(-2)[1], "update");
+  assert.deepEqual(calls.at(-1), ["config", lpAds.GA_ID]);
+});
+
+test("LP com recusa ou sem ID não inicia Ads", () => {
+  const calls = stubWindow("denied");
+  window.location = { pathname: "/criacao-de-sites" };
+  assert.equal(lpAds.googleMode(window.location.pathname, "denied"), "off");
+  assert.equal(withoutAds.googleMode(window.location.pathname, null), "off");
+  lpAds.trackEvent("whatsapp_click", {});
+  lpAds.trackEvent("generate_lead", { form_id: "orcamento" });
+  assert.deepEqual(calls, []);
 });
 
 test("sem as variáveis, nenhuma conversão sai e o GA4 continua", () => {

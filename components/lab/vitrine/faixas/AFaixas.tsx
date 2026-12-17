@@ -78,8 +78,12 @@ const FAIXAS: PecaFaixa[] = [
   doSite("valdete-costuras"),
 ].filter((p): p is PecaFaixa => Boolean(p));
 
-/** O resto do portfólio, na ordem do site, sem repetir as faixas. */
+/** O resto do portfólio, sem repetir as faixas. */
 const RESTO = PECAS.filter((p) => !FAIXAS.some((f) => f.slug === p.slug));
+const GRUPOS = [
+  { titulo: "Clientes", itens: RESTO.filter((p) => !p.conceito) },
+  { titulo: "Estudos conceituais", itens: RESTO.filter((p) => p.conceito) },
+].filter(({ itens }) => itens.length);
 const pastaDe = (caminho: string) => caminho.split("/").slice(-2, -1)[0];
 
 /* `inert` como atributo vazio: o React 18 só serializa a forma em string. */
@@ -131,9 +135,11 @@ function Faixa({
             type="button"
             className={s.gatilho}
             aria-expanded={aberta}
+            aria-disabled={aberta}
             aria-controls={painel}
             onFocus={() => abrir(i)}
           >
+            <span className={s.numero} aria-hidden>{String(i + 1).padStart(2, "0")}</span>
             <span className={s.nome} aria-hidden>
               {palavraDe(p.nome)}
             </span>
@@ -143,12 +149,12 @@ function Faixa({
 
         <div id={painel} className={s.detalhe} {...(aberta ? {} : INERTE)}>
           <div className={s.detalheDentro}>
-            <p className={m.rotulo}>
-              <span className={m.indice}>{String(i + 1).padStart(2, "0")}</span>
+            <p className={`${m.rotulo} ${s.ficha}`}>
+              <span className={`${m.indice} ${s.indice}`}>{String(i + 1).padStart(2, "0")}</span>
               {p.tipo} · {p.ano}
             </p>
-            {p.linha && <p className={m.linha}>{p.linha}</p>}
-            <p className={m.procedencia}>{procedencia(p)}</p>
+            {p.linha && <p className={`${m.linha} ${s.descricao}`}>{p.linha}</p>}
+            <p className={`${m.procedencia} ${s.origem}`}>{procedencia(p)}</p>
             <a
               className={`${m.ver} ${s.ver}`}
               href={p.href}
@@ -158,6 +164,9 @@ function Faixa({
               onClick={(e) => e.stopPropagation()}
             >
               {p.externo ? "Ver site no ar" : "Ver projeto"}
+              <svg className={s.seta} width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden>
+                <path d={p.externo ? "M4 16 16 4M4 4h12v12" : "M2 10h16M11 3l7 7-7 7"} stroke="currentColor" strokeWidth="2" />
+              </svg>
               <span className={m.leitor}>
                 {" "}
                 {p.nome}
@@ -195,6 +204,7 @@ function Faixa({
             />
           </figure>
         )}
+        {!aberta && <span className={s.previa}>{procedencia(p)}</span>}
       </div>
     </article>
   );
@@ -240,7 +250,7 @@ export function AFaixas({
   }, [ativa]);
 
   const aoEntrar = useCallback((i: number, e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || window.matchMedia("(max-width: 900px)").matches) return;
     sobre.current = i;
     window.clearTimeout(relogio.current);
     relogio.current = window.setTimeout(() => {
@@ -256,7 +266,7 @@ export function AFaixas({
 
   return (
     <section
-      className={m.secao}
+      className={`${m.secao} ${s.projetos}`}
       aria-labelledby="faixas-titulo"
       data-cm-section={secao}
       data-estatico={estatico || undefined}
@@ -283,17 +293,24 @@ export function AFaixas({
         ))}
       </div>
 
-      <footer className={m.saida}>
-        <p className={m.tambem}>Também no portfólio</p>
-        <ul className={m.restantes}>
-          {RESTO.map((p) => (
-            <li key={p.slug}>
-              <a href={p.href} data-cm-portfolio={p.slug}>
-                {p.nome}
-              </a>
-            </li>
+      <footer className={`${m.saida} ${s.saida}`}>
+        <p className={`${m.tambem} ${s.tambem}`}>Também no portfólio</p>
+        <div className={`${m.restantes} ${s.grupos}`}>
+          {GRUPOS.map(({ titulo, itens }) => (
+            <div className={s.grupo} key={titulo}>
+              <p className={m.tambem}>{titulo}</p>
+              <ul aria-label={titulo}>
+                {itens.map((p) => (
+                  <li key={p.slug}>
+                    <a href={p.href} data-cm-portfolio={p.slug}>
+                      {p.nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <AcaoExplorar id="lp-projetos-todos" href="/projetos" className={m.todos}>
           {COPY.todos}
         </AcaoExplorar>

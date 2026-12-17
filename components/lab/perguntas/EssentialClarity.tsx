@@ -47,6 +47,36 @@ export function EssentialClarity({
   /* A 01 abre por padrão, a pedido do briefing: o investimento é a objeção
      que a pessoa veio resolver, e deixá-la fechada é esconder o preço. */
   const [aberta, setAberta] = useState<string | null>(PERGUNTAS[0].id);
+  const acionado = useRef<HTMLButtonElement | null>(null);
+
+  // O fechamento de uma resposta acima pode tirar a pergunta tocada da tela.
+  // Só reposiciona após uma abertura explícita, respeitando a barra fixa.
+  useLayoutEffect(() => {
+    const botao = acionado.current;
+    const painel = botao?.closest("li")?.querySelector<HTMLElement>('[role="region"]');
+    if (!aberta || !botao || !painel || !matchMedia("(max-width: 760px)").matches) return;
+
+    let cancelado = false;
+    const cancelar = () => {
+      cancelado = true;
+      window.removeEventListener("touchstart", cancelar);
+      window.removeEventListener("wheel", cancelar);
+      window.removeEventListener("keydown", cancelar);
+    };
+    window.addEventListener("touchstart", cancelar, { passive: true });
+    window.addEventListener("wheel", cancelar, { passive: true });
+    window.addEventListener("keydown", cancelar);
+    Promise.allSettled(painel.getAnimations().map((a) => a.finished)).then(() => {
+      if (cancelado) return;
+      const topo = botao.getBoundingClientRect().top;
+      const rodape = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0;
+      const limite = window.innerHeight - rodape - 16;
+      const excesso = Math.max(0, painel.getBoundingClientRect().bottom - limite);
+      const ajuste = Math.min(topo - 16, excesso);
+      if (ajuste) window.scrollBy({ top: ajuste, behavior: "instant" });
+    }).finally(cancelar);
+    return cancelar;
+  }, [aberta]);
 
   useLayoutEffect(() => {
     const el = raiz.current;
@@ -141,7 +171,8 @@ export function EssentialClarity({
                       id={`p07-botao-${p.id}`}
                       aria-expanded={abertaAqui}
                       aria-controls={`p07-resposta-${p.id}`}
-                      onClick={() => {
+                      onClick={(e) => {
+                        acionado.current = abertaAqui ? null : e.currentTarget;
                         setAberta(abertaAqui ? null : p.id);
                         // Só a abertura conta; fechar não é interesse novo.
                         if (!abertaAqui) trackEvent("faq_expand", { faq_id: p.index, section: secao });

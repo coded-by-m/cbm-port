@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
-import { AcaoExplorar, AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
+import { AcaoExplorar, AcaoWhatsApp, SetaNavegacao } from "@/components/lp/acoes/Acoes";
 import { HERO } from "@/data/criacaoDeSites";
 import { CURADOS, procedencia, type Peca } from "../vitrine/data";
 import s from "./hero-cena.module.css";
@@ -14,7 +14,7 @@ import s from "./hero-cena.module.css";
  * Grafite, feixes de luz, planos de metal escovado, um bloco vermelho aceso
  * e, na frente dele, um monitor e um celular com o mesmo projeto na tela. À
  * esquerda o título largo em duas linhas e as ações; no alto, o subtítulo;
- * na frente do piso, o nome do projeto; no canto, o contador; à direita, o
+ * na frente do piso, o nome do projeto; à direita, o
  * lugar em pé.
  *
  * A CENA é uma imagem só (`public/lab/hero/cena-*`, ver `CENA` abaixo): a referência dele,
@@ -52,14 +52,12 @@ const TROCA_MS = 5200;
  * mudar, rodar `scripts/hero-cena/telas.py` de novo.
  */
 const NA_TELA = CURADOS;
-const dois = (n: number) => String(n).padStart(2, "0");
-const TOTAL = dois(NA_TELA.length);
 
 /**
  * O título em três partes que não se partem por dentro: "Site profissional
  * que coloca · sua empresa um nível acima · da concorrência." O corpo é
  * calculado no CSS: no computador e no tablet, uma parte por linha (três
- * linhas); no celular as partes se desfazem e o título quebra por palavra.
+ * linhas). No celular, usamos a versão curta de HERO.headlineMobile.
  * Se a frase mudar em `HERO`, vira uma parte só e o título quebra sozinho.
  */
 const PARTES =
@@ -291,6 +289,11 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
         <AcaoWhatsApp id="lp-header" lugar="header" tamanho="sm" className={s.topoAcao}>
           {HERO.cta}
         </AcaoWhatsApp>
+        <a className={`${s.atalho} ${s.projetosMobile}`} href={HERO.terciario.href}
+          data-cm-cta={HERO.terciario.id} aria-label={HERO.terciario.label}>
+          <span>Projetos</span>
+          <SetaNavegacao seta="baixo" />
+        </a>
       </header>
 
       {/* No computador esta caixa some (`display: contents`) e cada peça se
@@ -303,6 +306,12 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
         <div className={s.chamada}>
           <p className={s.rotulo}>{HERO.eyebrow}</p>
           <h1 id="hero-titulo" className={s.titulo}>
+            <span className={s.tituloMobile}>{HERO.headlineMobile.map((linha, i) => (
+              <Fragment key={linha}>
+                {i > 0 && " "}
+                <span>{linha}</span>
+              </Fragment>
+            ))}</span>
             {PARTES.map((parte, i) => (
               <Fragment key={parte}>
                 {i > 0 && " "}
@@ -322,7 +331,8 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
           </AcaoExplorar>
           <p className={s.nota}>{HERO.ctaNote}</p>
           <a className={s.atalho} href={HERO.terciario.href} data-cm-cta={HERO.terciario.id}>
-            {HERO.terciario.label}
+            <span>{HERO.terciario.label}</span>
+            <SetaNavegacao seta="baixo" />
           </a>
         </div>
       </div>
@@ -358,7 +368,7 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
             <p key={p.slug} className={s.troca}>
               <span className={s.etiquetaNome}>{p.nome}</span>
               <span className={s.etiquetaMeta}>
-                {p.tipo} · {procedencia(p)}
+                <span className={s.tipoProjeto}>{p.tipo} · </span>{procedencia(p)}
               </span>
             </p>
           </div>
@@ -378,13 +388,6 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
           )}
         </div>
       </div>
-
-      <p className={s.contador} aria-hidden>
-        <span key={p.slug} className={`${s.contadorVez} ${s.troca}`}>
-          {dois(vez.atual + 1)}
-        </span>
-        <span className={s.contadorTotal}>/ {TOTAL}</span>
-      </p>
 
       <p className={s.vertical}>{HERO.place}</p>
     </section>

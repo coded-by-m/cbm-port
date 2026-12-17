@@ -1,0 +1,457 @@
+@font-face {
+  font-family: "Instrument Serif";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("/lab/hero/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Anton;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/lab/hero/anton-latin-400-normal.woff2") format("woff2");
+}
+
+.hero {
+  --gutter: clamp(24px, 5.2vw, 144px);
+  --branco: rgb(var(--cbm-white));
+  --preto: rgb(var(--cbm-base));
+  --vermelho: rgb(var(--cbm-red));
+  --barra: clamp(82px, 11svh, 140px);
+  --altura: clamp(640px, 100svh, 1600px);
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--barra) 1fr var(--barra);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: var(--altura);
+  padding: 0 var(--gutter);
+  background: black;
+  color: var(--branco);
+  overflow: clip;
+  font: 500 clamp(14px, 1.03vw, 20px)/1.35 Satoshi, sans-serif;
+}
+
+.hero :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.topo, .marca, .topo nav, .topo a, .acoes, .acoes a,
+.rodape, .local, .seletor, .seletor button, .ficha {
+  display: flex;
+  align-items: center;
+}
+
+.topo, .rodape {
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+}
+
+.marca {
+  font: 700 clamp(14px, 1.2vw, 25px)/1 Panchang, sans-serif;
+  letter-spacing: -0.035em;
+  gap: 0.75em;
+}
+
+.topo nav {
+  gap: 2.6vw;
+}
+
+.topo a {
+  min-height: 44px;
+}
+
+.contato, .preco {
+  gap: 0.55em;
+  font-weight: 700;
+}
+
+.diagonal {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.chamada {
+  align-self: center;
+  width: fit-content;
+  padding: 2rem 0;
+}
+
+.chamada h1 {
+  font-size: min(7.25vw, 13svh, 174px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.chamada h1 span {
+  color: var(--vermelho);
+}
+
+.chamada p {
+  font-size: clamp(17px, 1.36vw, 28px);
+  letter-spacing: -0.015em;
+  line-height: 1.48;
+  max-width: min(38vw, 25em);
+  margin: clamp(22px, 3.6svh, 56px) 0;
+  text-wrap: pretty;
+}
+
+.sinal .chamada p, .sinal .local {
+  color: rgb(var(--cbm-gray-200));
+}
+
+.acoes {
+  gap: clamp(20px, 2.15vw, 52px);
+  font-size: clamp(16px, 1.15vw, 24px);
+}
+
+.acoes a {
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.acoes .orcamento {
+  gap: 0.65em;
+  justify-content: center;
+  font-weight: 700;
+  background: #d41f2c;
+  color: white;
+  padding: 1.04em 1.6em;
+}
+
+.rodape {
+  font-size: clamp(14px, 1vw, 20px);
+}
+
+.local { gap: 0.8em; }
+.seletor { gap: 10px; margin-right: max(0px, 76px - var(--gutter)); }
+.projeto { text-align: right; margin-right: 1em; }
+.projeto strong { display: block; font-size: 1.18em; }
+.projeto span { opacity: 0.8; }
+
+.seletor button {
+  width: clamp(46px, 3.6vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  justify-content: center;
+  border: 1px solid rgb(245 242 237 / 0.55);
+}
+
+.seletor button:first-of-type svg { transform: rotate(180deg); }
+
+.palco {
+  position: absolute;
+  z-index: -1;
+  container-type: inline-size;
+}
+
+.foto, .quadro {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tela {
+  display: block;
+  position: absolute;
+  overflow: hidden;
+}
+
+.sinal .palco {
+  width: min(52vw, calc(var(--altura) * 0.91));
+  right: 2.6%;
+  top: 50%;
+  transform: translateY(-50%);
+  aspect-ratio: 1;
+}
+
+.sinal .foto {
+  mask-image: linear-gradient(transparent, black 10% 81%, transparent 99%),
+    linear-gradient(90deg, transparent, black 4% 96%, transparent);
+  mask-composite: intersect;
+}
+
+/* Vidro curvo do tubo. Screen preserva o reflexo do softbox da foto. */
+.sinal .tela {
+  left: 9.6%;
+  top: 24.2%;
+  width: 73%;
+  height: 42.4%;
+  border-radius: 12% 9% 7% 10% / 17% 12% 11% 12%;
+  transform: perspective(110cqw) rotateY(-3deg) rotateZ(-0.5deg);
+  mix-blend-mode: screen;
+}
+
+.sinal .tela::after, .fachada .tela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 4cqw 1cqw rgb(0 0 0 / 0.85);
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px);
+}
+
+/* A galeria apresenta a ficha na borda da própria prova impressa. */
+.editorial {
+  background: var(--branco);
+  color: var(--preto);
+  grid-template-rows: var(--barra) auto 1fr;
+  --altura: clamp(700px, 100svh, 1600px);
+}
+
+.editorial .topo {
+  border-bottom: 1px solid rgb(var(--cbm-base) / 0.18);
+}
+
+.editorial .chamada {
+  margin: auto;
+  text-align: center;
+  padding: clamp(30px, 4.25svh, 80px) 0;
+}
+
+.editorial h1 {
+  font-size: min(6.6vw, 10.8svh, 156px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.editorial em {
+  display: block;
+  font: italic 400 1.18em/0.98 "Instrument Serif", serif;
+  letter-spacing: -0.03em;
+}
+
+.editorial .chamada p {
+  max-width: 35em;
+  margin: clamp(18px, 2.6svh, 44px) auto;
+  font-size: clamp(17px, 1.27vw, 26px);
+  text-wrap: balance;
+}
+
+.editorial .acoes { justify-content: center; }
+.editorial .orcamento { background: var(--preto); }
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: min(92vw, max(860px, 130svh));
+  justify-self: center;
+  margin: auto;
+  padding: 1.75vw 0 3.8vw;
+  gap: 1vw;
+}
+
+.folha {
+  background: #fffefa;
+  box-shadow: 0 16px 36px -12px rgb(55 40 22 / 0.22), 0 2px 4px rgb(55 40 22 / 0.08);
+  padding: 0 0.7vw 0.7vw;
+  transform: rotate(var(--angulo, 0deg)) translateY(var(--dy, -1vw));
+}
+
+.folha:first-child { --angulo: -5deg; --dy: 0.7vw; }
+.folha:last-child { --angulo: 5deg; --dy: 0.7vw; }
+.folha .quadro { height: auto; }
+.ficha { gap: 0.6em; min-height: 3.7em; font-size: clamp(12px, 0.95vw, 20px); padding: 0 0.4em; }
+.ficha span { margin-left: auto; color: rgb(var(--cbm-gray-600)); }
+.ficha svg { color: rgb(var(--cbm-red-dark)); }
+
+/* Fachada. O painel usa as coordenadas da foto, inclusive no recorte móvel. */
+.fachada {
+  --altura: clamp(680px, 100svh, 1600px);
+  background: #9e000c;
+}
+
+.fachada .palco {
+  container-type: size;
+  inset: 0;
+  aspect-ratio: 1672 / 941;
+  width: 100%;
+  height: 100%;
+}
+
+.fachada .foto { object-fit: fill; filter: brightness(0.9); }
+
+/* Projeção dos quatro cantos do print 16:10 em (846,405), (1588,54),
+   (1592,555) e (839,675), na referência de 1672 x 941. */
+.fachada .tela {
+  left: 50.598%;
+  top: 43.04%;
+  width: 100%;
+  height: 62.5cqw;
+  transform-origin: top left;
+  /* Corrige o eixo vertical quando a foto ocupa uma janela fora de 16:9. */
+  --escala-y: tan(atan2(100cqh, 56.28cqw));
+  transform: scaleY(var(--escala-y)) matrix(0.26179,-0.123839,-0.004514,0.254288,0,0)
+    perspective(90cqw) rotateY(-24.6824deg) rotateX(1.10272deg);
+}
+
+.fachada .tela::after {
+  box-shadow: inset 0 0 2cqw rgb(0 0 0 / 0.6);
+  background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 0.25) 3px 5px);
+}
+
+.fachada .chamada h1 {
+  font: 400 min(7.9vw, 12svh, 184px)/1.15 Anton, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.022em;
+}
+
+.fachada .orcamento {
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.fachada .contato { margin-right: 4vw; }
+.fachada .topo { text-shadow: 0 1px 5px rgb(0 0 0 / 0.8); }
+.fachada .rodape { text-shadow: 0 1px 5px black; }
+
+@media (hover: hover) {
+  .topo a:not(.marca):hover, .preco:hover { text-decoration: underline; text-underline-offset: 0.38em; }
+  .seletor button:hover { background: var(--branco); color: var(--preto); }
+  .orcamento:hover { transform: translateY(-2px); }
+  .sinal .orcamento:hover { background: #bc1420; }
+  .folha:hover { --dy: -2vw; }
+  .tela:hover .quadro { transform: scale(1.025); }
+}
+
+.hero :is(button, a):active { opacity: 0.78; }
+.editorial .orcamento:focus-visible { outline-color: var(--preto); }
+.fachada .orcamento:focus-visible { outline-color: var(--branco); }
+.hero .tela:focus-visible { outline: 4px solid var(--vermelho); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-estatico]) :is(.orcamento, .quadro, .folha) {
+    transition: transform 320ms cubic-bezier(.2,.75,.2,1), background-color 180ms ease;
+  }
+  .hero:not([data-estatico]) .tela .quadro { animation: revelar 460ms cubic-bezier(.18,.68,.2,1); }
+  .hero:not([data-estatico]) .chamada { animation: entrar 550ms cubic-bezier(.18,.68,.2,1); }
+}
+
+@keyframes revelar {
+  from { clip-path: inset(49% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes entrar {
+  from { opacity: 0.55; transform: translateY(14px); }
+}
+
+
+@media (min-width: 901px) and (min-aspect-ratio: 5/3) {
+  .editorial .chamada { padding-block: 3.4svh; }
+  .editorial h1 { font-size: min(10svh, 156px); }
+  .editorial .chamada p { margin-block: 2.25svh; }
+  .ficha { min-height: 3.2em; }
+}
+
+@media (max-width: 1050px) {
+  .hero { --gutter: 4vw; }
+  .acoes { font-size: 15px; gap: 18px; }
+  .acoes .orcamento { padding-inline: 1.1em; }
+  .chamada p { max-width: 40vw; }
+  .ficha { gap: 0.4em; }
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .hero {
+    --gutter: clamp(20px, 5.6vw, 60px);
+    --barra: clamp(72px, 10svh, 100px);
+    grid-template-rows: var(--barra) auto 1fr auto;
+    min-height: 100svh;
+  }
+
+  .topo nav a:not(:first-child), .topo .contato { display: none; }
+  .topo nav a { gap: 0.5em; font-weight: 700; }
+  .topo nav a::after {
+    content: "";
+    width: 0.55em;
+    height: 0.55em;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: translateY(-0.12em) rotate(45deg);
+  }
+  .marca { font-size: clamp(12px, 2.9vw, 18px); gap: 0.65em; }
+  .marca svg { width: 1.7em; }
+  .chamada, .editorial .chamada {
+    padding: clamp(24px, 4svh, 50px) 0;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .chamada h1 { font-size: min(14vw, 90px); }
+  .chamada p, .editorial .chamada p {
+    font-size: clamp(16px, 3vw, 20px);
+    margin: 20px auto 24px;
+    max-width: 28em;
+    line-height: 1.42;
+    text-wrap: balance;
+  }
+
+  .acoes { justify-content: center; font-size: clamp(14px, 3vw, 18px); }
+  .preco { gap: 0.3em; }
+  .acoes .orcamento { gap: 0.45em; }
+  .sinal .palco, .fachada .palco {
+    position: relative;
+    inset: auto;
+    transform: none;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .sinal .palco { width: min(97vw, 650px); margin: -12% 0 -13%; }
+  .rodape { padding: 12px 0 28px; justify-content: center; }
+  .local { display: none; }
+  .seletor { width: clamp(240px, 100vw - 146px, 400px); margin: 0; justify-content: space-between; }
+  .projeto { text-align: center; margin: 0; font-size: 13px; }
+  .projeto strong { font-size: 15px; }
+  .seletor button:first-of-type { order: -1; }
+  .editorial { grid-template-rows: var(--barra) auto 1fr; }
+  .editorial h1 { font-size: min(11.9vw, 76px); }
+  .galeria {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    margin: auto 0;
+    padding: 2vw 0 10vw;
+    gap: 0;
+  }
+
+  .folha { width: min(92%, 520px); padding: 0 8px 8px; --dy: 0; }
+  .folha:first-child { --angulo: -4deg; align-self: flex-start; }
+  .folha:last-child { --angulo: 4deg; align-self: flex-end; }
+  .folha + .folha { margin-top: max(-80px, -14vw); }
+  .folha:is(:hover,:focus-visible) { z-index: 1; }
+  .fachada { background: linear-gradient(#69000a, #ad000c 52%, #0a0707 85%); }
+  .fachada .palco {
+    width: min(182vw, 1420px);
+    height: auto;
+    margin: -5vw 0 0;
+    transform: translateX(-22.7%);
+    align-self: end;
+    mask-image: linear-gradient(transparent, black 14% 90%, transparent);
+  }
+  .fachada .chamada { text-align: left; margin: 0; padding: 2svh 0 4vw; }
+  .fachada .chamada h1 { font-size: min(16.4vw, 94px); }
+  .fachada .chamada p { margin-inline: 0; text-wrap: pretty; }
+  .fachada .acoes { justify-content: flex-start; }
+  .fachada .rodape { background: #0a0707; margin: 0 calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+}
+
+@media (max-width: 380px) {
+  .hero { --gutter: 16px; }
+  .hero .rodape { padding-bottom: 68px; }
+  .marca { font-size: 11px; }
+  .acoes { gap: 12px; }
+  .acoes .orcamento { padding-inline: 0.7em; }
+  .acoes svg { width: 16px; }
+}
+
+@media (max-width: 350px) {
+  .acoes { flex-direction: column; gap: 0; }
+  .fachada .acoes { align-items: flex-start; }
+}

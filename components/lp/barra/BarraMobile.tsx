@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
-import { CONSENT_EVENT, getConsent } from "@/lib/analytics";
+import { CONSENT_EVENT, getConsent, showConsentBanner } from "@/lib/analytics";
 import s from "./barra.module.css";
 
 /** O mesmo nome que a seção 08 dispara ao abrir e fechar o formulário. */
@@ -15,17 +16,18 @@ const EVENTO_FORMULARIO = "cbm:formulario";
  * Base grafite, um único CTA vermelho de largura inteira, canto reto — a
  * primária do sistema de ações, não o círculo verde de sempre.
  *
- * QUANDO APARECE. Cinco condições, todas precisam ser verdadeiras:
+ * QUANDO APARECE. Todas as condições precisam ser verdadeiras:
  *   1. o CTA da hero já saiu da tela por cima (enquanto ele está visível, a
  *      barra seria a mesma ação duas vezes);
- *   2. o encerramento (`#orcamento`, que inclui o rodapé) não está na tela —
- *      lá a conversão é o bloco grande, e o rodapé fica livre;
+ *   2. o botão final ainda não chegou até a metade na tela. Depois dele,
+ *      o rodapé fica livre;
  *   3. o formulário secundário está fechado;
  *   4. nenhum campo de texto tem foco (teclado virtual aberto);
- *   5. a decisão de cookies já foi tomada — a faixa de consentimento ocupa o
- *      mesmo canto, e as duas não se empilham.
+ *   5. não há banner de consentimento disputando o mesmo espaço;
+ *   6. nenhum botão de investimento ou redesign está visível.
  *
- * Dois IntersectionObserver e nenhum listener de rolagem. `position: fixed`,
+ * IntersectionObserver limita a leitura da posição do botão ao encerramento.
+ * `position: fixed`,
  * então não empurra nada (CLS zero). Escondida, sai da tabulação e do leitor
  * de tela (`visibility: hidden`). Entra e sai deslizando 280ms; com movimento
  * reduzido, troca sem deslizar. Nada pulsa.
@@ -47,6 +49,7 @@ export function BarraMobile({
 }) {
   const [passouHero, setPassouHero] = useState(false);
   const [fimVisivel, setFimVisivel] = useState(false);
+  const [ofertaVisivel, setOfertaVisivel] = useState(false);
   const [formAberto, setFormAberto] = useState(false);
   const [digitando, setDigitando] = useState(false);
   const [semDecisao, setSemDecisao] = useState(true);
@@ -55,6 +58,16 @@ export function BarraMobile({
     if (!("IntersectionObserver" in window)) return;
     const alvoHero = document.querySelector(heroCta);
     const alvoFim = document.querySelector(fim);
+    const botaoFinal = alvoFim?.querySelector('[data-cm-cta="lp-final"]');
+    const medirFim = () => {
+      if (!botaoFinal) return;
+      const { top, height } = botaoFinal.getBoundingClientRect();
+      setFimVisivel(top + height / 2 <= window.innerHeight);
+    };
+    const pararMedicao = () => {
+      window.removeEventListener("scroll", medirFim);
+      window.removeEventListener("resize", medirFim);
+    };
     const observadores: IntersectionObserver[] = [];
 
     if (alvoHero) {
@@ -69,11 +82,37 @@ export function BarraMobile({
       observadores.push(io);
     }
     if (alvoFim) {
-      const io = new IntersectionObserver((lote) => setFimVisivel(lote[lote.length - 1].isIntersecting));
+      const io = new IntersectionObserver((lote) => {
+        const entrou = lote[lote.length - 1].isIntersecting;
+        if (!entrou || !botaoFinal) {
+          pararMedicao();
+          setFimVisivel(entrou);
+          return;
+        }
+        medirFim();
+        window.addEventListener("scroll", medirFim, { passive: true });
+        window.addEventListener("resize", medirFim);
+      });
       io.observe(alvoFim);
       observadores.push(io);
     }
-    return () => observadores.forEach((io) => io.disconnect());
+    const ofertas = document.querySelectorAll('#investimento [data-cm-role="whatsapp"], [data-cm-cta="lp-percepcao"]');
+    if (ofertas.length) {
+      const visiveis = new Set<Element>();
+      const io = new IntersectionObserver((lote) => {
+        for (const entry of lote) {
+          if (entry.isIntersecting) visiveis.add(entry.target);
+          else visiveis.delete(entry.target);
+        }
+        setOfertaVisivel(visiveis.size > 0);
+      });
+      ofertas.forEach((oferta) => io.observe(oferta));
+      observadores.push(io);
+    }
+    return () => {
+      pararMedicao();
+      observadores.forEach((io) => io.disconnect());
+    };
   }, [heroCta, fim]);
 
   useEffect(() => {
@@ -100,7 +139,8 @@ export function BarraMobile({
     };
   }, []);
 
-  const visivel = passouHero && !fimVisivel && !formAberto && !digitando && !semDecisao;
+  const bannerVisivel = showConsentBanner(usePathname(), semDecisao);
+  const visivel = passouHero && !fimVisivel && !ofertaVisivel && !formAberto && !digitando && !bannerVisivel;
   const barra = useRef<HTMLDivElement>(null);
 
   /* Enquanto a barra está na tela, a rolagem reserva a altura dela: um
