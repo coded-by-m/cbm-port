@@ -46,8 +46,8 @@ endereço).
 
 ## 3. O que precisa ser configurado (dependências externas)
 
-**O banco existe desde 2026-12-17; falta o aviso, que depende da conta do responsável no Resend.** Enquanto faltar, o
-formulário **não aparece** na página (sobra o WhatsApp) e `/api/lead` responde `503
+**Tudo configurado e no ar desde 2026-12-26** (banco, Resend e `CRON_SECRET`, só em produção). Se o banco ou o
+aviso faltar, o formulário **não aparece** na página (sobra o WhatsApp) e `/api/lead` responde `503
 not_configured`. Um formulário que guarda e não avisa — ou avisa e não guarda — seria um retorno
 falso.
 
@@ -67,12 +67,12 @@ Passo a passo sugerido:
    integração criou `DATABASE_URL`, já com pooler. As tabelas estão criadas. Para operar pelo
    terminal sem gravar a credencial em arquivo, numa pasta ligada ao projeto (`vercel link`):
    `vercel env run -e production -- npm run leads -- listar`.
-2. **Aviso por e-mail.** Criar uma conta no Resend, gerar uma chave de API e definir
+2. **Aviso por e-mail. Feito em 2026-12-26**, para `contato.codedbym@gmail.com`. Criar uma conta no Resend, gerar uma chave de API e definir
    `RESEND_API_KEY` e `LEAD_NOTIFY_TO` (o e-mail que deve receber os avisos). Com o remetente padrão
    `onboarding@resend.dev`, o Resend só entrega **para o e-mail da própria conta** — o que é
    exatamente este caso. Para usar um remetente `@codedbym.com`, verificar o domínio no Resend e
    definir `LEAD_NOTIFY_FROM`.
-3. **`CRON_SECRET`.** Qualquer valor longo e aleatório. A Vercel o envia sozinha no cron.
+3. **`CRON_SECRET`. Feito em 2026-12-26.** Qualquer valor longo e aleatório. A Vercel o envia sozinha no cron.
 4. **Publicar de novo.** A página decide no build se mostra o formulário.
 5. **Conferir de ponta a ponta** com um envio de teste (seção 6).
 
@@ -185,8 +185,11 @@ foi testada**, porque não existe conta):
 **Neon real (2026-12-17)**, pelo pooler, com o site rodando localmente: tabelas criadas, um envio
 `[TESTE]` gravado, o mesmo envio repetido reconhecido como duplicado, e o teste apagado depois.
 
-Não testado: o cron da Vercel disparando de fato e o Resend real. Devem ser conferidos em produção
-com um envio `[TESTE]` depois de configurar o aviso.
+**Produção (2026-12-26)**, chamando a rota direto: envio `[TESTE]` gravado, e-mail entregue pelo Resend real,
+repetição reconhecida como duplicada, origem estranha recusada (403), cron sem credencial recusado (401) e o
+teste apagado depois.
+
+Não testado: o cron da Vercel disparando de fato.
 
 ## 8. Privacidade
 
