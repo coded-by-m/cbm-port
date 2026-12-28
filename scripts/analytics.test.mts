@@ -84,9 +84,10 @@ test("LP com recusa ou sem ID não inicia Ads", () => {
   assert.deepEqual(calls, []);
 });
 
-test("o aviso de cookies aparece na LP enquanto o Ads não está configurado", () => {
-  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", true), true);
-  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", false), false);
+test("o aviso de cookies não aparece na LP, só nas outras páginas", () => {
+  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", true), false);
+  assert.equal(withoutAds.showConsentBanner("/", true), true);
+  assert.equal(withoutAds.showConsentBanner("/", false), false);
   assert.equal(lpAds.showConsentBanner("/criacao-de-sites", true), false);
   assert.equal(lpAds.showConsentBanner("/", true), true);
 });

@@ -47,12 +47,13 @@ function isLanding(pathname: string | null) {
 }
 
 /**
- * O aviso aparece em toda página enquanto não há escolha. Na landing ele só dá
- * lugar ao modo sem cookies quando o Google Ads estiver configurado: sem o Ads,
- * tirar o aviso deixaria o GA4 e a Meta sem dados (Matheus, 2026-12-17).
+ * O aviso aparece em toda página enquanto não há escolha, MENOS na landing
+ * (Matheus, 2026-12-28). Nela, sem escolha, o GA4 e a Meta não carregam e só o
+ * Ads mede, em modo sem cookies. A escolha continua em /privacidade#cookies,
+ * pelo link do rodapé.
  */
 export function showConsentBanner(pathname: string | null, undecided: boolean) {
-  return undecided && !(GOOGLE_ADS_ID && isLanding(pathname));
+  return undecided && !isLanding(pathname);
 }
 
 /** Lê o consentimento salvo (só no client). */
