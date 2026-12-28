@@ -17,7 +17,7 @@ import {
   PUBLIC_PRICE,
   type FaqItem,
 } from "@/data/servicePages";
-import { SITE_URL } from "@/lib/site";
+import { LANDING_PATH, SITE_URL } from "@/lib/site";
 
 /** Slug do projeto em destaque no hero. Trocar aqui troca a vitrine inteira. */
 export const FEATURED_SLUG = "estudio-lentz";
@@ -105,7 +105,8 @@ export const SECTIONS = {
 export const HOME_FAQ: FaqItem[] = [
   {
     q: "Quanto custa um site ou uma landing page?",
-    a: `Landing page a partir de ${PUBLIC_PRICE.landing.display}. Site institucional a partir de ${PUBLIC_PRICE.institucional.display}. Em ambos o valor final depende do projeto; no WhatsApp eu fecho valor e prazo antes de qualquer compromisso. Dá para parcelar.`,
+    a: `Landing page a partir de ${PUBLIC_PRICE.landing.display}. Site institucional a partir de ${PUBLIC_PRICE.institucional.display}. Em ambos o valor final depende do projeto; no WhatsApp eu fecho valor e prazo antes de qualquer compromisso. Dá para parcelar. Veja {0}.`,
+    links: [{ href: LANDING_PATH, label: "o que entra em cada projeto" }],
   },
   {
     q: "Em quanto tempo fica pronto?",

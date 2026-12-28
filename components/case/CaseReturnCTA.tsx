@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { CaseLiveButton } from "@/components/case/CaseLiveButton";
+import { LANDING_PATH } from "@/lib/site";
 import { cbm } from "@/lib/palette";
 import { TriArrow } from "@/components/ui/TriArrow";
 
@@ -67,6 +68,15 @@ export function CaseReturnCTA({
           className="mt-2 font-display text-[11px] font-semibold uppercase tracking-[0.15em] text-cbm-gray-400 transition-colors duration-200 hover:text-cbm-white focus-visible:outline focus-visible:outline-[1.5px] focus-visible:outline-white/20 focus-visible:outline-offset-[5px]"
         >
           <TriArrow dir="left" /> Todos os projetos
+        </Link>
+
+        <Link
+          href={LANDING_PATH}
+          data-cm-role="secondary-cta"
+          data-cm-id="case-criacao-de-sites"
+          className="font-display text-[11px] font-semibold uppercase tracking-[0.15em] text-cbm-gray-400 transition-colors duration-200 hover:text-cbm-white focus-visible:outline focus-visible:outline-[1.5px] focus-visible:outline-white/20 focus-visible:outline-offset-[5px]"
+        >
+          Preço e prazo de um site
         </Link>
 
         {next && (

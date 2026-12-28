@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { waLink } from "@/lib/contact";
 import { publishedPosts } from "@/data/blog";
+import { LANDING_PATH } from "@/lib/site";
 import { PRIVACY_PATH } from "@/data/privacidade";
 import { TriArrow } from "@/components/ui/TriArrow";
 import { PORTFOLIO_WA_MESSAGE } from "@/data/projetos";
@@ -12,6 +13,7 @@ export { PORTFOLIO_WA_MESSAGE };
  * Exportado porque o fecho da `/projetos` mostra a mesma navegação.
  */
 export const FOOTER_LINKS = [
+  { href: LANDING_PATH, label: "Criação de sites" },
   { href: "/projetos", label: "Projetos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },

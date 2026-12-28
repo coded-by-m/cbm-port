@@ -7,6 +7,7 @@ import { ProseShell, PROSE_H1, PROSE_H2, PROSE_H3, PROSE_LINK, PROSE_P } from "@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GOOGLE_MAPS_URL, WHATSAPP_DISPLAY } from "@/lib/contact";
 import { FOUNDER_ID, ORG_ID, breadcrumbSchema, faqPageSchema, graph, webPageSchema } from "@/lib/seo";
+import { LANDING_PATH } from "@/lib/site";
 import { cbm } from "@/lib/palette";
 
 const TITLE = "Sobre o estúdio: web design em Florianópolis";
@@ -80,7 +81,11 @@ export default function SobrePage() {
         <Link href="/projetos" style={PROSE_LINK}>
           projetos
         </Link>
-        {" e a "}
+        {", a página de "}
+        <Link href={LANDING_PATH} style={PROSE_LINK}>
+          criação de sites
+        </Link>
+        {", com preço e prazo, e a "}
         <Link href="/contato" style={PROSE_LINK}>
           página de contato
         </Link>

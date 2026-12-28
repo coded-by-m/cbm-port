@@ -34,3 +34,6 @@ export const LEGAL: { owner: string; city: string; razaoSocial?: string; cnpj?: 
   razaoSocial: undefined,
   cnpj: undefined,
 };
+
+/** A landing comercial. Mora aqui para o rodapé (client) não puxar a copy dela. */
+export const LANDING_PATH = "/criacao-de-sites";

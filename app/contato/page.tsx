@@ -23,6 +23,7 @@ import {
 } from "@/lib/contact";
 import { OG, OG_SIZE, ORG_ID, breadcrumbSchema, faqPageSchema, graph, webPageSchema } from "@/lib/seo";
 import { FillButton } from "@/components/ui/FillButton";
+import { LANDING_PATH } from "@/lib/site";
 import { cbm } from "@/lib/palette";
 
 /** wa.me sem texto pré-preenchido: é o href publicado no copy. */
@@ -129,7 +130,12 @@ export default function ContatoPage() {
 
         <h2 style={PROSE_H2}>Investimento</h2>
         <p style={PROSE_P}>
-          {CONTATO_INVESTIMENTO}
+          {CONTATO_INVESTIMENTO}{" "}
+          Veja{" "}
+          <Link href={LANDING_PATH} style={PROSE_LINK}>
+            o que entra em cada projeto
+          </Link>
+          .
         </p>
 
         <p style={{ ...PROSE_P, marginTop: 48 }}>

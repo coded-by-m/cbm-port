@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { waLink, INSTAGRAM_URL, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY } from "@/lib/contact";
 import { PRIVACY_PATH } from "@/data/privacidade";
+import { LANDING_PATH } from "@/lib/site";
 import { cbm } from "@/lib/palette";
 import { TriArrow } from "@/components/ui/TriArrow";
 
@@ -21,6 +22,7 @@ const PAN = '"Panchang", sans-serif';
 const ACCENT = "#FB3640";
 
 const NAV_BASE = [
+  { label: "Criação de sites", href: LANDING_PATH, external: false },
   { label: "Projetos", href: "/projetos", external: false },
   { label: "Sobre", href: "/sobre", external: false },
   { label: "Laboratório", href: "/lab", external: false },

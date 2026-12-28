@@ -11,7 +11,7 @@ import { ESCOLHER_PATH } from "@/data/comoEscolherEmpresa";
 import { LP_OU_PATH } from "@/data/landingOuInstitucional";
 import { QUANTO_CUSTA_PATH } from "@/data/quantoCusta";
 import type { FaqItem } from "@/data/servicePages";
-import { SITE_URL } from "@/lib/site";
+import { LANDING_PATH, SITE_URL } from "@/lib/site";
 
 export const SITE_PROPRIO_PATH = "/site-proprio-wix-ou-wordpress";
 
@@ -277,6 +277,8 @@ export const SITE_PROPRIO_DECIDIR_LABELS = [
   "O site precisa gerar contato ou venda e você quer controle total e um site que não dependa de uma plataforma específica?",
 ] as const;
 
+const LANDING_URL = `${SITE_URL}${LANDING_PATH}`;
+
 export const SITE_PROPRIO_CONTRATAR: readonly CopyPart[] = [
   { type: "text", text: "Se for contratar alguém, veja " },
   {
@@ -284,6 +286,11 @@ export const SITE_PROPRIO_CONTRATAR: readonly CopyPart[] = [
     href: ESCOLHER_URL,
     label: "como escolher uma empresa de criação de sites em Florianópolis",
   },
+  {
+    type: "text",
+    text: ". Preço, prazo e projetos estão na página de ",
+  },
+  { type: "internal", href: LANDING_URL, label: "criação de sites da Coded by M" },
   { type: "text", text: "." },
 ];
 

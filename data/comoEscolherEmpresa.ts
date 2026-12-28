@@ -7,6 +7,7 @@
  * em texto puro.
  */
 
+import { LANDING_PATH } from "@/lib/site";
 import { CALC_PATH } from "@/data/calculadoraPreco";
 import { QUANTO_CUSTA_PATH } from "@/data/quantoCusta";
 import type { FaqItem } from "@/data/servicePages";
@@ -145,8 +146,10 @@ export const ESCOLHER_ROWS: { criterio: string; parts: readonly CopyPart[] }[] =
     parts: [
       {
         type: "text",
-        text: "Todos os projetos são feitos do zero, com código próprio e a identidade de cada cliente.",
+        text: "Todos os projetos são feitos do zero, com código próprio e a identidade de cada cliente. Veja como funciona a ",
       },
+      { type: "internal", href: LANDING_PATH, label: "criação de sites da Coded by M" },
+      { type: "text", text: "." },
     ],
   },
   {

@@ -19,7 +19,7 @@ import { WA_LANDING } from "@/lib/contact";
 import { PUBLIC_SCOPE } from "@/data/servicePages";
 
 /** Endereço da landing. Os antigos `/lp/*` redirecionam para cá (next.config.js). */
-export const LANDING_PATH = "/criacao-de-sites";
+export { LANDING_PATH } from "@/lib/site";
 
 /**
  * Mensagem dos CTAs de orçamento. A fonte é `WA_LANDING` (lib/contact.ts):

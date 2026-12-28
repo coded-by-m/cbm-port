@@ -13,7 +13,7 @@
 import type { FaqItem } from "@/data/servicePages";
 import { QUANTO_CUSTA_PATH } from "@/data/quantoCusta";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
-import { SITE_URL } from "@/lib/site";
+import { LANDING_PATH, SITE_URL } from "@/lib/site";
 
 export const LP_OU_PATH = "/landing-page-ou-site-institucional";
 
@@ -48,6 +48,7 @@ export type CopyPart =
   | { type: "internal"; href: string; label: string }
   | { type: "external"; href: string; label: string };
 
+const LANDING_URL = `${SITE_URL}${LANDING_PATH}`;
 const PRECO_URL = `${SITE_URL}${QUANTO_CUSTA_PATH}`;
 const CALC_URL = `${SITE_URL}/calculadora-preco-site`;
 
@@ -122,6 +123,11 @@ export const LP_OU_TABLE_NOTE: readonly CopyPart[] = [
   },
   { type: "text", text: " ou simule na " },
   { type: "internal", href: CALC_URL, label: "calculadora de preço de site" },
+  {
+    type: "text",
+    text: ". O que entra em cada formato está na página de ",
+  },
+  { type: "internal", href: LANDING_URL, label: "criação de sites da Coded by M" },
   { type: "text", text: "." },
 ];
 
