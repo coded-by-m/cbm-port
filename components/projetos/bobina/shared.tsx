@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { waLink } from "@/lib/contact";
+import { LANDING_PATH } from "@/lib/site";
 import { TriArrow } from "@/components/ui/TriArrow";
 import { useFromCard } from "@/components/projetos/FromCard";
 import { CARD_WA_MESSAGE, PORTFOLIO_WA_MESSAGE } from "@/data/projetos";
@@ -138,9 +139,14 @@ export function BbClosing() {
         fiscal e dá pra parcelar.
       </p>
       <BbContact />
-      <Link href="/" className="bb-more">
-        Conhecer o estúdio <TriArrow />
-      </Link>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0 32px", marginTop: 40 }}>
+        <Link href={LANDING_PATH} className="bb-more" style={{ marginTop: 0 }}>
+          Preço e prazo de um site <TriArrow />
+        </Link>
+        <Link href="/" className="bb-more" style={{ marginTop: 0 }}>
+          Conhecer o estúdio <TriArrow />
+        </Link>
+      </div>
     </section>
   );
 }
