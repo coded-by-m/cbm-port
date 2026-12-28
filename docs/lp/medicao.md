@@ -64,7 +64,7 @@ A diferença entre as quatro coisas que costumam ser confundidas:
 |---|---|---|
 | `cta_id` | `data-cm-cta` / `data-cm-id` | `lp-hero` |
 | `cta_text` | `data-cm-label` ou o texto do botão, limpo | `Solicitar orçamento` |
-| `cta_location` | `data-cm-place` | `header`, `hero`, `sticky_mobile`, `investimento_institucional`, `investimento_lp`, `antes_depois`, `cta_final`, `form`, `footer`, `section` (2026-12-11: `sticky-bar` virou `sticky_mobile` e `closing` virou `cta_final`) |
+| `cta_location` | `data-cm-place` | `header`, `hero`, `sticky_mobile`, `investimento_institucional`, `investimento_lp`, `antes_depois`, `projetos`, `processo`, `perguntas` (2026-12-28), `cta_final`, `form`, `footer`, `section` (2026-12-11: `sticky-bar` virou `sticky_mobile` e `closing` virou `cta_final`) |
 | `section_id` | `data-cm-section` mais próximo | `hero`, `testimonials`, `projetos`, `percepcao`, `anatomia`, `processo`, `perguntas`, `contato` |
 | `contact_channel` | destino | `whatsapp`, `form` |
 | `service_type` | `data-cm-service` (o formulário não pergunta o tipo desde 2026-12-17) | `redesign`, `institucional`, `landing`, `nao-sei` |
@@ -90,6 +90,9 @@ mensagem de erro do formulário leva só a mensagem padrão.
 | Hero, terciária | `lp-hero-investimento` | âncora `#investimento` |
 | Projetos, "Ver projeto" e lista complementar | — (`portfolio_click`, `project_id` = slug) | página do case |
 | Projetos, portfólio completo | `lp-projetos-todos` | `/projetos` |
+| Projetos, orçamento (acima de 760px) | `lp-projetos` | WhatsApp |
+| Processo (acima de 760px) | `lp-processo` | WhatsApp |
+| Perguntas (acima de 760px) | `lp-perguntas` | WhatsApp, mensagem de dúvida |
 | Percepção | `lp-percepcao` | WhatsApp, mensagem de redesign |
 | Encerramento | `lp-final` | WhatsApp |
 | Barra do celular | `lp-barra-mobile` | WhatsApp |

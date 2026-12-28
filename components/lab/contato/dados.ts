@@ -55,7 +55,8 @@ export const CONVERSA = {
   complementar: "Conte um pouco sobre sua empresa. Vamos entender o que podemos construir juntos.",
   cta: "Vamos conversar.",
   canal: "Pelo WhatsApp",
-  microcopy: BLOCO.microcopy,
+  /* Quem atende tem nome (2026-12-28). */
+  microcopy: "Sem compromisso. Quem responde é Matheus Mendes, que desenvolve o seu projeto.",
 } as const;
 
 /**

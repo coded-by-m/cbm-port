@@ -41,6 +41,10 @@ export function FaixaProva() {
           <span className={s.ponto} aria-hidden />
           {PROVA.presenca}
         </li>
+        <li className={s.item}>
+          <span className={s.ponto} aria-hidden />
+          {PROVA.autor}
+        </li>
       </ul>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { BLOCO, ETAPAS, NOTA_FOTOGRAFIA, PRAZOS } from "./dados";
@@ -221,6 +222,9 @@ export function EditorialMasonry({
               </p>
             ))}
           </div>
+          <AcaoWhatsApp id="lp-processo" lugar="processo" sobre="claro" className={s.comecar}>
+            Começar meu projeto
+          </AcaoWhatsApp>
         </aside>
 
         <p className={s.notaFoto}>{NOTA_FOTOGRAFIA}</p>

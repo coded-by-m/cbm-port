@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { AcaoExplorar, SetaNavegacao } from "@/components/lp/acoes/Acoes";
+import { AcaoExplorar, AcaoWhatsApp, SetaNavegacao } from "@/components/lp/acoes/Acoes";
 import { COPY, PECAS, procedencia, type Peca } from "../data";
 import { palavraDe } from "../monumental/muro";
 import m from "../monumental/monumental.module.css";
@@ -292,7 +292,6 @@ export function AFaixas({
       </div>
 
       <footer className={`${m.saida} ${s.saida}`}>
-        <p className={`${m.tambem} ${s.tambem}`}>Também no portfólio</p>
         <div className={`${m.restantes} ${s.grupos}`}>
           {GRUPOS.map(({ titulo, itens }) => (
             <div className={s.grupo} key={titulo}>
@@ -309,9 +308,15 @@ export function AFaixas({
             </div>
           ))}
         </div>
-        <AcaoExplorar id="lp-projetos-todos" href="/projetos" className={m.todos}>
-          {COPY.todos}
-        </AcaoExplorar>
+        <div className={s.acoes}>
+          {/* No celular a barra fixa já oferece o WhatsApp: aqui só acima dela. */}
+          <AcaoWhatsApp id="lp-projetos" lugar="projetos" className={s.orcar}>
+            Solicitar orçamento
+          </AcaoWhatsApp>
+          <AcaoExplorar id="lp-projetos-todos" href="/projetos" className={m.todos}>
+            {COPY.todos}
+          </AcaoExplorar>
+        </div>
       </footer>
     </section>
   );

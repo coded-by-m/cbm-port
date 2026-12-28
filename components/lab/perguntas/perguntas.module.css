@@ -142,6 +142,15 @@
   display: inline-block;
 }
 
+.falar {
+  margin-top: clamp(24px, 2.4vw, 36px);
+}
+@media (max-width: 760px) {
+  .cabecaInterna .falar {
+    display: none;
+  }
+}
+
 /* ---------------- O acordeão ---------------- */
 
 .lista {

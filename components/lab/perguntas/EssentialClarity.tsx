@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { carregarGsap } from "@/lib/gsap-tardio";
 import { entrada } from "@/lib/entrada";
 import { trackEvent } from "@/lib/analytics";
@@ -155,6 +156,11 @@ export function EssentialClarity({
                   </Fragment>
                 ))}
               </h2>
+              {/* Acompanha a leitura das onze respostas. No celular, a barra
+                  fixa já faz esse papel. */}
+              <AcaoWhatsApp id="lp-perguntas" lugar="perguntas" mensagem="duvida" className={s.falar}>
+                Tirar uma dúvida
+              </AcaoWhatsApp>
             </div>
           </header>
 

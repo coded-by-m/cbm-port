@@ -27,7 +27,7 @@
   width: min(100% - 2 * var(--recuo), 1240px);
   height: clamp(660px, 92vh, 940px);
   margin-inline: auto;
-  /* Só a linha de cima: a de baixo é a da saída ("Também no portfólio"). */
+  /* Só a linha de cima: a de baixo é a da saída (o resto do portfólio). */
   border-top: 1px solid var(--borda);
 }
 
@@ -149,12 +149,41 @@
 }
 
 /* ── mídia: a janela do site ──────────────────────────────────────────── */
-.grupo, .grupo ul {
-  display: contents;
+/* Clientes e estudos conceituais separados em toda largura: a página nunca
+   apresenta conceito como entrega. */
+.saida .grupos {
+  display: grid;
+  gap: 4px;
+}
+
+.grupo {
+  display: grid;
+  grid-template-columns: 13.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 20px;
+}
+
+.grupo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.grupo p, .previa {
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.saida .acoes > a {
+  align-self: stretch;
+}
+
+.previa {
   display: none;
 }
 
@@ -278,17 +307,16 @@
     font: 700 12px/1.4 "Satoshi", sans-serif;
   }
 
-  .tambem {
-    display: none;
-  }
-
   .projetos .saida {
     margin-top: 24px;
     padding-top: 12px;
   }
 
+  .acoes {
+    flex-flow: row wrap;
+  }
+
   .saida .grupos {
-    display: grid;
     gap: 8px;
     flex-basis: 100%;
   }
@@ -301,14 +329,6 @@
     display: flex;
     align-items: center;
     gap: 20px;
-  }
-
-  .grupo ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
-    padding: 0;
-    margin: 0;
   }
 
   .grupo a {
@@ -473,6 +493,12 @@
     position: relative;
     display: block;
     color: rgb(var(--cbm-base));
+  }
+}
+
+@media (max-width: 760px) {
+  .saida .orcar {
+    display: none;
   }
 }
 

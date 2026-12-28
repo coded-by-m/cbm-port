@@ -53,6 +53,9 @@ export const WA_LANDING = {
   /** Seção 04 (percepção de valor): quem já tem site e quer melhorar. */
   redesign:
     "Olá! Conheci a Coded by M pelo site e quero a avaliação gratuita do site da minha empresa.",
+  /** Seção Perguntas: quem ainda tem uma dúvida antes de pedir orçamento. */
+  duvida:
+    "Olá! Conheci a Coded by M pelo site e tenho uma dúvida antes de pedir um orçamento.",
   /** Seção Investimento, card do site institucional. */
   institucional:
     "Olá! Conheci a Coded by M pelo site e quero um orçamento de site institucional para minha empresa.",

@@ -284,6 +284,17 @@
   text-align: right;
 }
 
+/* No celular a barra fixa já oferece o WhatsApp. */
+.comecar {
+  justify-self: start;
+  margin-top: clamp(24px, 2.4vw, 36px);
+}
+@media (max-width: 760px) {
+  .faixa .comecar {
+    display: none;
+  }
+}
+
 .notaFoto {
   margin: clamp(26px, 2.8vw, 40px) 0 0;
   font-family: "Satoshi", sans-serif;

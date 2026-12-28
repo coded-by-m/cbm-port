@@ -92,6 +92,8 @@ export const PROVA = {
   nota: "5,0",
   google: "5,0 no Google",
   presenca: "Sites no ar em SC e no Brasil",
+  /** Quem faz, dito logo abaixo da hero (2026-12-28). Fonte: ABOUT.founder. */
+  autor: "Design e código por Matheus Mendes",
 } as const;
 
 /**
@@ -134,6 +136,8 @@ export const INVESTIMENTO = {
    * perguntas inteiras.
    */
   condicoes: [
+    /* CONTRATO_NF (data/servicePages.ts), confirmado em 2026-11-16. */
+    { nome: "Contrato", texto: "Em todo projeto, com nota fiscal." },
     { nome: "Pagamento", texto: "Pix, débito ou cartão em até 6 vezes sem juros." },
     { nome: "Mensalidade", texto: "Nenhuma obrigatória. Suporte e atualizações são opcionais." },
     { nome: "Coded Insights", texto: "Conforme o plano contratado, confirmado na proposta." },
