@@ -481,16 +481,14 @@
   border-top: 1px solid var(--c-fio);
 }
 
-.secao[data-enxuta] :is(.h2, .h2Grande, .insightsTitulo) {
+.secao[data-enxuta] :is(.h2Grande, .insightsTitulo) {
   max-width: 19em;
   font-size: clamp(23px, 2.7vw, 41px);
   line-height: 1.12;
   text-wrap: balance;
 }
 
-.secao[data-enxuta] .h2 { max-width: 24em; }
-
-.secao[data-enxuta] :is(.servicoTexto, .subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto, .capacidadesFaixa li) {
+.secao[data-enxuta] :is(.subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto, .capacidadesFaixa li) {
   font-size: clamp(16px, 1.15vw, 18px);
   line-height: 1.55;
 }
@@ -499,32 +497,6 @@
   font-size: 14px;
   max-width: 80ch;
 }
-
-/* Uma faixa contínua para comparar os três serviços no mesmo nível. */
-.secao[data-enxuta] .servicos {
-  align-items: stretch;
-  color: var(--papel-tinta);
-  background: var(--papel);
-  gap: 0;
-}
-
-.secao[data-enxuta] .servico {
-  padding: clamp(22px, 2vw, 32px);
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-}
-
-.secao[data-enxuta] .servico + .servico { border-left: 1px solid #ccc9c2; }
-.secao[data-enxuta] .servicoIndex { color: var(--c-sinal-papel); }
-.secao[data-enxuta] .servicoFio { background: #ccc9c2; }
-.secao[data-enxuta] .servicoNome {
-  font-size: clamp(19px, 1.6vw, 24px);
-  line-height: 1.15;
-  text-wrap: balance;
-  margin-bottom: 12px;
-}
-.secao[data-enxuta] .servicoTexto { color: #45423e; max-width: 44ch; }
 
 .secao[data-enxuta] .cabeca2 {
   padding: clamp(56px, 5.5vw, 92px) 0 clamp(28px, 3vw, 44px);
@@ -664,17 +636,6 @@
 }
 
 @media (max-width: 900px) {
-  .secao[data-enxuta] .servico {
-    display: block;
-    padding: 20px;
-  }
-  .secao[data-enxuta] .servico + .servico {
-    border-left: 0;
-    border-top: 1px solid #ccc9c2;
-  }
-  .secao[data-enxuta] .servicoTopo { margin-bottom: 10px; }
-  .secao[data-enxuta] .servicoNome { margin-bottom: 6px; }
-  .secao[data-enxuta] .servicoTexto { max-width: none; }
   .secao[data-enxuta] .competencia {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -685,55 +646,22 @@
   }
 }
 
-/* Landing mobile: os serviços formam uma lista e a abordagem continua
-   numerada até o atendimento, inclusive no cabeçalho do painel. */
+/* Landing mobile: a abordagem continua numerada até o atendimento, inclusive no cabeçalho do painel. */
 @media (max-width: 767px) {
   .secao[data-enxuta] {
     --c-fio: rgb(245 242 237 / 0.17);
     --c-soft: #d0cdc7;
   }
-  .secao[data-enxuta] .cabeca {
-    padding: 44px 0 22px;
-  }
   .secao[data-enxuta] .eyebrow {
     letter-spacing: .18em;
   }
-  .secao[data-enxuta] .cabeca .eyebrow {
-    margin-bottom: 14px;
-  }
-  .secao[data-enxuta] :is(.h2, .h2Grande, .insightsTitulo) {
+  .secao[data-enxuta] :is(.h2Grande, .insightsTitulo) {
     font-size: clamp(20px, 6.1vw, 34px);
     line-height: 1.1;
   }
-  .secao[data-enxuta] :is(.servicoTexto, .subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto) {
+  .secao[data-enxuta] :is(.subheadline, .compTexto, .insightsDesc, .atendimentoLinhaTexto) {
     line-height: 1.44;
     text-wrap: pretty;
-  }
-  .secao[data-enxuta] .servico {
-    display: grid;
-    grid-row: auto;
-    grid-template-columns: 28px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    align-items: baseline;
-    gap: 8px 10px;
-    padding: 18px clamp(14px, 4vw, 24px);
-  }
-  .secao[data-enxuta] .servicoTopo {
-    margin: 0;
-  }
-  .secao[data-enxuta] .servicoIndex {
-    font: 700 13px/1 "Panchang", sans-serif;
-    letter-spacing: -.02em;
-  }
-  .secao[data-enxuta] .servicoFio {
-    display: none;
-  }
-  .secao[data-enxuta] .servicoNome {
-    margin: 0;
-    font-size: clamp(16px, 5vw, 23px);
-  }
-  .secao[data-enxuta] .servicoTexto {
-    grid-column: 1 / -1;
   }
   .secao[data-enxuta] .cabeca2 {
     padding: 42px 0 22px;

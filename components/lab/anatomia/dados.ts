@@ -68,6 +68,8 @@ if (HEADLINE_2_LINHAS.join(" ") !== BLOCO_2.headline) {
   throw new Error("HEADLINE_2_LINHAS divergiu de BLOCO_2.headline");
 }
 
+/** Textos factuais desde 2026-12-28. O que se diz do código-fonte segue a
+ *  resposta do FAQ da landing (`perguntas/dados.ts`): mudar um pede mudar o outro. */
 export const COMPETENCIAS = [
   {
     id: "estrategia",
@@ -75,7 +77,7 @@ export const COMPETENCIAS = [
     rotulo: "ESTRATÉGIA",
     titulo: "Antes do design, vem o entendimento.",
     texto:
-      "Estudamos seu mercado, seus concorrentes e seu público para construir uma presença digital alinhada aos objetivos da sua empresa.",
+      "Você conta o objetivo no WhatsApp. Escopo, valor e prazo ficam fechados na proposta, antes de começar.",
   },
   {
     id: "design",
@@ -83,7 +85,7 @@ export const COMPETENCIAS = [
     rotulo: "DESIGN",
     titulo: "Criado do zero. Para você.",
     texto:
-      "Sem modelos prontos. Design, animações e interações desenvolvidos para a identidade da sua empresa.",
+      "Desenhado do zero, sem modelo pronto, com 2 rodadas de ajustes no design.",
   },
   {
     id: "tecnologia",
@@ -91,7 +93,7 @@ export const COMPETENCIAS = [
     rotulo: "TECNOLOGIA",
     titulo: "Bonito por fora. Preciso por dentro.",
     texto:
-      "Desenvolvimento personalizado, com atenção à velocidade, acessibilidade e visibilidade nas buscas.",
+      "Código próprio e domínio no seu nome. Depois da quitação, você pode pedir o código-fonte.",
   },
 ] as const;
 

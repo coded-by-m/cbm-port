@@ -64,7 +64,7 @@ A diferença entre as quatro coisas que costumam ser confundidas:
 |---|---|---|
 | `cta_id` | `data-cm-cta` / `data-cm-id` | `lp-hero` |
 | `cta_text` | `data-cm-label` ou o texto do botão, limpo | `Solicitar orçamento` |
-| `cta_location` | `data-cm-place` | `header`, `hero`, `sticky_mobile`, `investimento_institucional`, `investimento_lp`, `antes_depois`, `projetos`, `processo`, `perguntas` (2026-12-28), `cta_final`, `form`, `footer`, `section` (2026-12-11: `sticky-bar` virou `sticky_mobile` e `closing` virou `cta_final`) |
+| `cta_location` | `data-cm-place` | `header`, `hero`, `sticky_mobile`, `investimento_institucional`, `investimento_lp`, `investimento_redesign` (2026-12-28), `antes_depois`, `projetos`, `processo`, `perguntas` (2026-12-28), `cta_final`, `form`, `footer`, `section` (2026-12-11: `sticky-bar` virou `sticky_mobile` e `closing` virou `cta_final`) |
 | `section_id` | `data-cm-section` mais próximo | `hero`, `testimonials`, `projetos`, `percepcao`, `anatomia`, `processo`, `perguntas`, `contato` |
 | `contact_channel` | destino | `whatsapp`, `form` |
 | `service_type` | `data-cm-service` (o formulário não pergunta o tipo desde 2026-12-17) | `redesign`, `institucional`, `landing`, `nao-sei` |

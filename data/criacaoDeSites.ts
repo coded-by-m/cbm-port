@@ -122,6 +122,12 @@ export const INVESTIMENTO = {
       { nome: "Indústria", linha: "Para apresentar a fábrica, os produtos e a capacidade técnica." },
     ],
   },
+  /** Quem já tem site (faixa sempre visível, opção B do wireframe, 2026-12-28). */
+  redesign: {
+    titulo: "Já tem um site?",
+    texto: "Avaliamos o atual de graça e mostramos o que pode melhorar.",
+    cta: "Avaliar meu site",
+  },
   inclusoRotulo: "Incluso nos dois",
   inclusos: [
     "Design criado do zero, sem modelo pronto",

@@ -13,9 +13,9 @@ import { FinalStatementV3 } from "@/components/lab/contato/v3/FinalStatementV3";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
 import { JsonLd } from "@/components/seo/JsonLd";
 import s from "./page.module.css";
-import { LANDING_PATH, META } from "@/data/criacaoDeSites";
+import { INVESTIMENTO, LANDING_PATH, META } from "@/data/criacaoDeSites";
 import { PUBLIC_PRICE } from "@/data/servicePages";
-import { SERVICOS } from "@/components/lab/anatomia/dados";
+import { ofertas } from "@/components/lp/investimento/ofertas";
 import { PERGUNTAS, respostaTexto } from "@/components/lab/perguntas/dados";
 import { leadsProntos } from "@/lib/leads/config";
 import { OG, OG_SIZE, graph, serviceSchema, webPageSchema } from "@/lib/seo";
@@ -70,6 +70,12 @@ const PISOS: Record<string, string | undefined> = {
   landing: PUBLIC_PRICE.landing.amount,
   institucional: PUBLIC_PRICE.institucional.amount,
 };
+
+/** Os três, com as palavras da seção Investimento. */
+const SERVICOS = [
+  ...ofertas.map((o) => ({ id: o.id as string, nome: o.nome as string, texto: o.escolha as string })),
+  { id: "redesign", nome: "Redesign", texto: INVESTIMENTO.redesign.texto },
+];
 
 const DADOS_ESTRUTURADOS = graph(
   webPageSchema({ path: LANDING_PATH, name: META.title, description: META.description, image: OG.landing }),

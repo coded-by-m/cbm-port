@@ -52,7 +52,9 @@ import s from "./c2.module.css";
  *    efeito sem nenhum dos três.
  *
  * `enxuta` (2026-12-10, opção A do wireframe): a seção tinha 3,4 telas no
- * desktop e 4,5 no celular. Mesma copy, mesmas peças, um só plano grande:
+ * desktop e 4,5 no celular. Um só plano grande:
+ *   - "O que construímos" sai (2026-12-28): a seção Investimento já apresenta
+ *     os dois formatos e o redesign, com preço e prazo;
  *   - a abordagem perde as peças (documentos, estrutura da Nord, prova
  *     técnica) e vira texto em três colunas, na mesma linha de base;
  *   - o Coded Insights apresenta os dados e dá acesso às capturas originais;
@@ -208,7 +210,6 @@ export function EditorialTechnology({
   return (
     <section
       className={s.secao}
-      id={enxuta ? "servicos" : undefined}
       ref={raiz}
       data-cm-section={secao}
       data-enxuta={enxuta || undefined}
@@ -221,39 +222,41 @@ export function EditorialTechnology({
         </div>
       )}
 
-      {/* ---------------- Bloco 1 — O que construímos ---------------- */}
-      <div className={s.inner}>
-        <header className={s.cabeca}>
-          <p className={s.eyebrow} data-sobe>
-            <span className={s.losango} aria-hidden />
-            {BLOCO_1.eyebrow}
-          </p>
-          <h2 className={s.h2}>
-            <span className={s.linha} data-linha>
-              <span>{BLOCO_1.headline.replace("A solução", "A solução")}</span>
-            </span>
-          </h2>
-        </header>
+      {/* ---------------- Bloco 1 — O que construímos (fora da enxuta) ---------------- */}
+      {!enxuta && (
+        <div className={s.inner}>
+          <header className={s.cabeca}>
+            <p className={s.eyebrow} data-sobe>
+              <span className={s.losango} aria-hidden />
+              {BLOCO_1.eyebrow}
+            </p>
+            <h2 className={s.h2}>
+              <span className={s.linha} data-linha>
+                <span>{BLOCO_1.headline.replace("A solução", "A solução")}</span>
+              </span>
+            </h2>
+          </header>
 
-        <div className={s.servicos} data-servicos>
-          {SERVICOS.map((v, i) => (
-            <article
-              className={s.servico}
-              key={v.id}
-              data-servico
-              data-destaque={(!enxuta && v.destaque) || undefined}
-              data-recuo={enxuta ? undefined : i}
-            >
-              <header className={s.servicoTopo}>
-                <span className={s.servicoIndex}>{v.index}</span>
-                <span className={s.servicoFio} aria-hidden />
-              </header>
-              <h3 className={s.servicoNome}>{v.nome}</h3>
-              <p className={s.servicoTexto}>{v.texto}</p>
-            </article>
-          ))}
+          <div className={s.servicos} data-servicos>
+            {SERVICOS.map((v, i) => (
+              <article
+                className={s.servico}
+                key={v.id}
+                data-servico
+                data-destaque={v.destaque || undefined}
+                data-recuo={i}
+              >
+                <header className={s.servicoTopo}>
+                  <span className={s.servicoIndex}>{v.index}</span>
+                  <span className={s.servicoFio} aria-hidden />
+                </header>
+                <h3 className={s.servicoNome}>{v.nome}</h3>
+                <p className={s.servicoTexto}>{v.texto}</p>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ---------------- Bloco 2 — Nossa abordagem ---------------- */}
       <div className={s.inner}>

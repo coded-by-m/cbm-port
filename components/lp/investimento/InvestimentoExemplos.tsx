@@ -1,3 +1,4 @@
+import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { INVESTIMENTO } from "@/data/criacaoDeSites";
 import { SeletorProjeto } from "./SeletorProjeto";
 import s from "./exemplos.module.css";
@@ -9,10 +10,24 @@ export function InvestimentoExemplos() {
         <p className={s.rotulo}>{INVESTIMENTO.eyebrow}</p>
         <h2 id="investimento-titulo">Site ou landing page?</h2>
         <SeletorProjeto />
+        <JaTemSite />
         <Condicoes />
       </div>
     </section>
   );
+}
+
+/** A terceira entrada da seção: quem já tem site não precisa escolher formato. */
+function JaTemSite() {
+  const { titulo, texto, cta } = INVESTIMENTO.redesign;
+  return <div className={s.redesign}>
+    <div>
+      <h3>{titulo}</h3>
+      <p>{texto}</p>
+    </div>
+    <AcaoWhatsApp className={s.acao} id="lp-investimento-redesign" lugar="investimento_redesign"
+      mensagem="redesign" servico="redesign">{cta}</AcaoWhatsApp>
+  </div>;
 }
 
 export function Condicoes() {
