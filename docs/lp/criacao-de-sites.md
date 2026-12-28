@@ -241,7 +241,7 @@ cookie.
 
 ### Depende de integração
 
-- **Google Ads:** definir `NEXT_PUBLIC_GOOGLE_ADS_ID` e `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` em produção
+- **Google Ads:** (superado em 2026-12-28: os códigos estão em `lib/analytics.ts`, ver `medicao.md`) definir as variáveis em produção
   e validar com o Tag Assistant. Sem elas, nenhuma conversão é enviada.
 - **Conversão offline no Google Ads** (contrato atribuído ao clique no anúncio): exige guardar o
   `gclid` de cada lead. Hoje o `gclid` não entra na mensagem, por decisão anterior. Sem isso, o Ads

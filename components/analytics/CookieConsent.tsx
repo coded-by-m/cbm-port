@@ -2,16 +2,36 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { CONSENT_EVENT, getConsent, setConsent, showConsentBanner } from "@/lib/analytics";
+import { CONSENT_EVENT, getConsent, setConsent } from "@/lib/analytics";
 import { PRIVACY_PATH } from "@/data/privacidade";
 import { cbm } from "@/lib/palette";
+
+const BOTAO: React.CSSProperties = {
+  flex: "1 1 auto",
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: 44,
+  background: "transparent",
+  color: "#F5F2ED",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: "rgba(245,242,237,0.38)",
+  borderRadius: 0,
+  padding: "0 8px",
+  fontFamily: "Satoshi, sans-serif",
+  fontWeight: 700,
+  fontSize: 14,
+  textDecoration: "none",
+  cursor: "pointer",
+};
 
 /**
  * Banner de consentimento de cookies (LGPD) — no design system da marca.
  *
- * Aparece só quando não há decisão salva. "Aceitar" libera GA4 + Meta Pixel
- * (via setConsent → Analytics reage e carrega os scripts); "Recusar" bloqueia.
+ * Aparece em todas as páginas enquanto não há decisão salva. "Aceitar" libera os
+ * cookies do Google (Consent Mode) e carrega o Meta Pixel; "Recusar" mantém tudo
+ * negado; "Preferências" leva à escolha explicada em /privacidade#cookies.
  * Linguagem angular (border-radius 0), fundo escuro da paleta ativa (token `base`), acento vermelho raro.
  *
  * Faixa baixa, e não um cartão: o cartão de antes cobria um quinto da tela no
@@ -19,12 +39,11 @@ import { cbm } from "@/lib/palette";
  * na mesma linha quando cabem (cerca de 64px de altura) e quebram em duas no
  * celular (cerca de 90px).
  *
- * Na landing ele NÃO aparece (2026-12-28): as preferências ficam no rodapé e,
- * sem escolha, só o Ads pode iniciar, em modo sem cookies (ver showConsentBanner, lib/analytics.ts).
+ * A posição fica em `.aviso-cookies` (globals.css): no celular a faixa sobe para
+ * ficar acima do que estiver fixo na base (a barra ou o botão do WhatsApp).
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     if (getConsent() === null) setVisible(true);
@@ -34,7 +53,7 @@ export function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, hide);
   }, []);
 
-  if (!showConsentBanner(pathname, visible)) return null;
+  if (!visible) return null;
 
   const decide = (value: "granted" | "denied") => {
     setConsent(value);
@@ -45,11 +64,11 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-label="Consentimento de cookies"
+      className="aviso-cookies"
       style={{
         position: "fixed",
         left: "clamp(12px,3vw,20px)",
         right: "auto",
-        bottom: "clamp(12px,3vw,20px)",
         zIndex: 200,
         width: "min(calc(100vw - 24px), 580px)",
         boxSizing: "border-box",
@@ -76,68 +95,37 @@ export function CookieConsent() {
           color: cbm("gray-200"),
         }}
       >
-        Usamos cookies para medir o uso do site.{" "}
-        {/* Sem prefetch: a faixa aparece na primeira tela de toda página, e o
-            Next baixaria a /privacidade junto com a primeira dobra. */}
-        <Link
-          href={PRIVACY_PATH}
-          prefetch={false}
-          aria-label="Política de privacidade"
-          className="focus-signal"
-          style={{
-            color: "#F5F2ED",
-            textDecoration: "underline",
-            textDecorationColor: "#FB3640",
-            textUnderlineOffset: 3,
-          }}
-        >
-          Privacidade
-        </Link>
+        Usamos cookies para medir as visitas e o resultado dos anúncios.
       </p>
 
-      <div style={{ flex: "1 1 200px", display: "flex", gap: 8 }}>
+      <div style={{ flex: "1 1 290px", display: "flex", gap: 8 }}>
         <button
           type="button"
+          className="focus-signal"
           onClick={() => decide("granted")}
           style={{
-            flex: 1,
-            minHeight: 44,
+            ...BOTAO,
             background: "rgba(245,242,237,0.94)",
             color: cbm("base"),
-            border: "1px solid rgba(245,242,237,0.94)",
-            borderRadius: 0,
-            padding: "0 14px",
-            fontFamily: "Panchang, sans-serif",
-            fontWeight: 700,
-            fontSize: 11,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            cursor: "pointer",
+            borderColor: "rgba(245,242,237,0.94)",
           }}
         >
           Aceitar
         </button>
-        <button
-          type="button"
-          onClick={() => decide("denied")}
-          style={{
-            flex: 1,
-            minHeight: 44,
-            background: "transparent",
-            color: "#F5F2ED",
-            border: "1px solid rgba(245,242,237,0.38)",
-            borderRadius: 0,
-            padding: "0 14px",
-            fontFamily: "Panchang, sans-serif",
-            fontWeight: 700,
-            fontSize: 11,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            cursor: "pointer",
-          }}
-        >
+        <button type="button" className="focus-signal" onClick={() => decide("denied")} style={BOTAO}>
           Recusar
         </button>
+        {/* Sem prefetch: a faixa aparece na primeira tela de toda página, e o
+            Next baixaria a /privacidade junto com a primeira dobra. */}
+        <Link
+          href={`${PRIVACY_PATH}#cookies`}
+          prefetch={false}
+          aria-label="Preferências de cookies e política de privacidade"
+          className="focus-signal"
+          style={{ ...BOTAO, borderColor: "transparent" }}
+        >
+          Preferências
+        </Link>
       </div>
     </div>
   );

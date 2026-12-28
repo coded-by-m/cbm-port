@@ -1,18 +1,10 @@
 // Testes da conversão do Google Ads. Roda com: node --test scripts/analytics.test.mts
-// A query no import cria uma instância do módulo para cada estado do ambiente.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import * as withAds from "../lib/analytics.ts";
 
-process.env.NEXT_PUBLIC_GOOGLE_ADS_ID = "AW-123";
-process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL = "abc";
-const withAds = await import("../lib/analytics.ts?ads=on");
-process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL = "lead";
-const lpAds = await import("../lib/analytics.ts?ads=lp");
-delete process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL;
-
-delete process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-delete process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL;
-const withoutAds = await import("../lib/analytics.ts?ads=off");
+const WA = "AW-18566337719/4o_ICPGUhNcdELepj5VF";
+const FORM = "AW-18566337719/uQjmCO6UhNcdELepj5VF";
 
 function stubWindow(consent) {
   const calls = [];
@@ -27,76 +19,72 @@ function stubWindow(consent) {
 
 const conversions = (calls) => calls.filter((c) => c[0] === "event" && c[1] === "conversion");
 
-test("com consentimento e IDs, o clique no WhatsApp envia uma conversão", () => {
-  const calls = stubWindow("granted");
-  withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
-  assert.deepEqual(conversions(calls), [
-    ["event", "conversion", { send_to: "AW-123/abc", transport_type: "beacon" }],
+const todos = (v) => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+
+/** Janela sem gtag, como numa carga nova. Devolve a fila que o gtag.js leria. */
+function janelaNova(consent, search = "") {
+  globalThis.window = {
+    localStorage: { getItem: () => consent },
+    location: { pathname: "/criacao-de-sites", search },
+  };
+  withAds.iniciarGoogle();
+  return () => window.dataLayer.map((a) => Array.from(a));
+}
+
+test("sem escolha: padrão negado antes dos dois config, GA4 e depois Ads", () => {
+  const fila = janelaNova(null)();
+  assert.deepEqual(fila[0], ["consent", "default", { ...todos("denied"), wait_for_update: 500 }]);
+  assert.equal(fila[1][0], "js");
+  assert.deepEqual(fila.slice(2), [["config", "G-Q83X8CQL3X"], ["config", "AW-18566337719"]]);
+});
+
+test("escolha salva entra como update logo depois do padrão", () => {
+  for (const escolha of ["granted", "denied"]) {
+    const fila = janelaNova(escolha)();
+    assert.equal(fila[0][1], "default");
+    assert.deepEqual(fila[1], ["consent", "update", todos(escolha)]);
+    assert.deepEqual(fila.slice(2).map((c) => c[0]), ["js", "config", "config"]);
+  }
+});
+
+test("iniciar de novo não repete a configuração", () => {
+  const ler = janelaNova(null);
+  withAds.iniciarGoogle();
+  assert.equal(ler().filter((c) => c[0] === "config").length, 2);
+});
+
+test("debug_mode entra só no config do GA4", () => {
+  const fila = janelaNova(null, "?debug_mode=true")();
+  assert.deepEqual(fila.filter((c) => c[0] === "config"), [
+    ["config", "G-Q83X8CQL3X", { debug_mode: true }],
+    ["config", "AW-18566337719"],
   ]);
 });
 
-test("com a recusa, nenhuma conversão sai", () => {
-  const calls = stubWindow("denied");
-  withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
-  assert.equal(conversions(calls).length, 0);
+test("cada ação envia uma conversão, em qualquer estado de consentimento", () => {
+  for (const consent of [null, "denied", "granted"]) {
+    const calls = stubWindow(consent);
+    withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
+    assert.deepEqual(conversions(calls), [["event", "conversion", { send_to: WA }]]);
+    withAds.trackEvent("generate_lead", { form_id: "orcamento", section: "contato" });
+    assert.deepEqual(conversions(calls).slice(1), [["event", "conversion", { send_to: FORM }]]);
+  }
 });
 
-test("fora da LP, sem decisão sobre cookies, nenhuma conversão sai", () => {
-  const calls = stubWindow(null);
-  withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
-  assert.equal(conversions(calls).length, 0);
+test("sem aceite, a Meta não recebe nada", () => {
+  for (const consent of [null, "denied"]) {
+    stubWindow(consent);
+    window.fbq = () => assert.fail("Meta sem consentimento");
+    withAds.trackEvent("whatsapp_click", { location: "lp-hero" });
+    withAds.trackEvent("generate_lead", { form_id: "orcamento" });
+  }
 });
 
-test("LP sem escolha inicia só Ads com restrições antes da configuração", () => {
-  const calls = stubWindow(null);
-  window.location = { pathname: "/criacao-de-sites/" };
-  window.fbq = () => assert.fail("Meta sem consentimento");
-  const mode = lpAds.googleMode(window.location.pathname, null);
-  assert.equal(mode, "cookieless");
-  lpAds.configureGoogle(mode, false);
-  assert.deepEqual(calls[0], ["consent", "default", {
-    analytics_storage: "denied", ad_storage: "denied",
-    ad_user_data: "denied", ad_personalization: "denied",
-  }]);
-  assert.deepEqual(calls[1], ["set", "ads_data_redaction", true]);
-  assert.deepEqual(calls.filter(c => c[0] === "config"), [["config", "AW-123"]]);
-  lpAds.trackEvent("form_submit", { form_id: "orcamento" });
-  assert.equal(conversions(calls).length, 0);
-  lpAds.trackEvent("whatsapp_click", { location: "lp-hero" });
-  lpAds.trackEvent("generate_lead", { form_id: "orcamento" });
-  assert.deepEqual(calls.filter(c => c[0] === "event").map(c => c[2].send_to),
-    ["AW-123/abc", "AW-123/lead"]);
-  window.location.pathname = "/privacidade";
-  lpAds.trackEvent("whatsapp_click", {});
-  assert.equal(conversions(calls).length, 2);
-  lpAds.configureGoogle("full", true);
-  assert.equal(calls.at(-2)[1], "update");
-  assert.deepEqual(calls.at(-1), ["config", lpAds.GA_ID]);
-});
-
-test("LP com recusa ou sem ID não inicia Ads", () => {
-  const calls = stubWindow("denied");
-  window.location = { pathname: "/criacao-de-sites" };
-  assert.equal(lpAds.googleMode(window.location.pathname, "denied"), "off");
-  assert.equal(withoutAds.googleMode(window.location.pathname, null), "off");
-  lpAds.trackEvent("whatsapp_click", {});
-  lpAds.trackEvent("generate_lead", { form_id: "orcamento" });
-  assert.deepEqual(calls, []);
-});
-
-test("o aviso de cookies não aparece na LP, só nas outras páginas", () => {
-  assert.equal(withoutAds.showConsentBanner("/criacao-de-sites", true), false);
-  assert.equal(withoutAds.showConsentBanner("/", true), true);
-  assert.equal(withoutAds.showConsentBanner("/", false), false);
-  assert.equal(lpAds.showConsentBanner("/criacao-de-sites", true), false);
-  assert.equal(lpAds.showConsentBanner("/", true), true);
-});
-
-test("sem as variáveis, nenhuma conversão sai e o GA4 continua", () => {
+test("começar, errar ou tentar enviar o formulário não é conversão", () => {
   const calls = stubWindow("granted");
-  withoutAds.trackEvent("whatsapp_click", { location: "lp-hero" });
+  for (const nome of ["form_start", "form_error", "form_submit"]) withAds.trackEvent(nome, { form_id: "orcamento" });
+  withAds.trackCta("lp-hero", "whatsapp");
   assert.equal(conversions(calls).length, 0);
-  assert.ok(calls.some((c) => c[1] === "whatsapp_click"));
 });
 
 test("o clique no WhatsApp não é enviado como lead", () => {
@@ -227,7 +215,7 @@ test("sem consentimento, formulário e FAQ não chegam ao GA4", () => {
   withAds.trackEvent("faq_expand", { faq_id: "03", section: "perguntas" });
   withAds.trackEvent("generate_lead", { form_id: "orcamento" });
   withAds.trackEvent("section_view", { section: "hero" });
-  assert.equal(calls.length, 0);
+  assert.deepEqual(calls, [["event", "conversion", { send_to: FORM }]]);
 });
 
 test("o Insights recebe FAQ e formulário como eventos nomeados, e o lead como form_submit", () => {
@@ -323,7 +311,7 @@ test("sem consentimento o GA4 não recebe nada; o Insights recebe sem dado pesso
   withAds.trackPortfolio("nord-arch", "projetos");
   withAds.trackEvent("generate_lead", { form_id: "orcamento", section: "contato", service_type: "landing" });
   withAds.trackEvent("faq_expand", { faq_id: "03", section: "perguntas" });
-  assert.equal(calls.length, 0);
+  assert.deepEqual(calls, [["event", "conversion", { send_to: FORM }]]);
   assert.equal(insights.length, 3);
 });
 
@@ -386,4 +374,28 @@ test("aceitar não apaga cookie nenhum", () => {
   const pote = stubCookies("www.codedbym.com", [["_ga", ".codedbym.com"], ["_fbp", ".codedbym.com"]]);
   withAds.setConsent("granted");
   assert.equal(pote.size, 2);
+});
+
+test("a escolha chega ao Google na hora, com os quatro sinais", () => {
+  stubCookies("www.codedbym.com", []);
+  const calls = [];
+  window.gtag = (...a) => calls.push(a);
+  withAds.setConsent("granted");
+  assert.equal(window["ga-disable-G-Q83X8CQL3X"], false);
+  withAds.setConsent("denied");
+  assert.deepEqual(calls, [
+    ["consent", "update", todos("granted")],
+    ["consent", "update", todos("denied")],
+  ]);
+});
+
+test("só quem revoga um aceite desliga o GA4 até recarregar", () => {
+  stubCookies("www.codedbym.com", []);
+  withAds.setConsent("denied");
+  assert.equal(window["ga-disable-G-Q83X8CQL3X"], false);
+  window.localStorage.getItem = () => "granted";
+  withAds.setConsent("denied");
+  assert.equal(window["ga-disable-G-Q83X8CQL3X"], true);
+  withAds.setConsent("granted");
+  assert.equal(window["ga-disable-G-Q83X8CQL3X"], false);
 });

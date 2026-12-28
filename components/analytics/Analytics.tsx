@@ -5,12 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   GA_ID,
-  GOOGLE_ADS_ID,
   META_PIXEL_ID,
   CONSENT_EVENT,
   getConsent,
-  configureGoogle,
-  googleMode,
+  iniciarGoogle,
   contactKind,
   safeLabel,
   trackContact,
@@ -25,13 +23,14 @@ import { currentAttribution } from "@/lib/attribution";
 export function Analytics() {
   // undefined enquanto a escolha salva ainda não foi lida, null se não há escolha.
   const [consent, setConsentState] = useState<ConsentValue | null>();
-  const [googleSource, setGoogleSource] = useState<string>();
-  const configured = useRef<"full" | "cookieless" | null>(null);
   const pathname = usePathname();
   const firstRun = useRef(true);
 
-  // Estado inicial + escuta mudanças de consentimento.
+  // O Google inicia em toda visita, com tudo negado até o aceite. Ler o
+  // consentimento em seguida é o que libera o <Script> do gtag.js: quando ele
+  // carrega, a fila já tem o padrão, a escolha salva e os dois `config`.
   useEffect(() => {
+    iniciarGoogle();
     setConsentState(getConsent());
     const onChange = (e: Event) =>
       setConsentState((e as CustomEvent<ConsentValue>).detail);
@@ -39,25 +38,17 @@ export function Analytics() {
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
   }, []);
 
+  // page_view em troca de rota. O primeiro sai do próprio `config` (Google) e
+  // do init do pixel (Meta). O do Google segue o Consent Mode; o da Meta só
+  // existe depois do aceite, porque antes dele não há `fbq`.
   useEffect(() => {
-    if (consent === undefined) return;
-    const mode = googleMode(pathname, consent);
-    if (mode === "off" || configured.current === mode) return;
-    configureGoogle(mode, configured.current !== null);
-    configured.current = mode;
-    setGoogleSource((src) => src ?? (mode === "full" ? GA_ID : GOOGLE_ADS_ID));
-  }, [pathname, consent]);
-
-  // page_view em troca de rota (o primeiro é enviado pelo próprio init).
-  useEffect(() => {
-    if (consent !== "granted") return;
     if (firstRun.current) {
       firstRun.current = false;
       return;
     }
     window.gtag?.("event", "page_view", { page_path: pathname });
-    window.fbq?.("track", "PageView");
-  }, [pathname, consent]);
+    if (getConsent() === "granted") window.fbq?.("track", "PageView");
+  }, [pathname]);
 
   // Atribuição do lead: guarda as UTMs da chegada (só nesta aba) para o
   // formulário não perdê-las se a pessoa navegar antes de enviar. O
@@ -192,33 +183,16 @@ export function Analytics() {
     return () => io.disconnect();
   }, [consent, pathname]);
 
-  // `?debug_mode=true` liga o DebugView do GA4 depois do consentimento,
-  // sem mudar o HTML do servidor. O gtag chega depois do script, então
-  // espera ele aparecer.
-  useEffect(() => {
-    if (consent !== "granted") return;
-    if (new URLSearchParams(window.location.search).get("debug_mode") !== "true") return;
-    let tries = 0;
-    const id = window.setInterval(() => {
-      tries += 1;
-      if (window.gtag) {
-        window.gtag("config", GA_ID, { debug_mode: true });
-        window.clearInterval(id);
-      } else if (tries > 20) {
-        window.clearInterval(id);
-      }
-    }, 250);
-    return () => window.clearInterval(id);
-  }, [consent]);
-
-  const googleScript = googleSource && (
+  if (consent === undefined) return null;
+  // Um gtag.js só: o do GA4 atende também o Google Ads (`config` em iniciarGoogle).
+  const googleScript = (
     <Script
       id="ga-src"
-      src={`https://www.googletagmanager.com/gtag/js?id=${googleSource}`}
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
       strategy="afterInteractive"
     />
   );
-  if (consent !== "granted") return googleScript ?? null;
+  if (consent !== "granted") return googleScript;
 
   return (
     <>

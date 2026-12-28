@@ -5,56 +5,26 @@
  * viver no código. Env vars (NEXT_PUBLIC_*) permitem sobrescrever por ambiente
  * sem editar o código.
  *
- * Na LP, só o Ads pode iniciar sem decisão, em modo sem cookies.
+ * Google: um único gtag.js, em todas as visitas, com Consent Mode v2 (tudo
+ * negado até o aceite). Meta: só depois do aceite.
  */
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Q83X8CQL3X";
 export const META_PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1776271733361459";
 
-/**
- * Google Ads. Sem valor padrão: enquanto a conta não fornecer o ID e o rótulo
- * da conversão, nada é enviado e o site funciona igual.
- *
- * `GOOGLE_ADS_CONVERSION` é o `send_to` inteiro da conversão do clique no
- * WhatsApp, "AW-XXXXXXXXX/ROTULO". Dá para colar aqui ou definir
- * `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION` na Vercel; o par antigo
- * (`NEXT_PUBLIC_GOOGLE_ADS_ID` + `_WA_LABEL`) continua valendo.
- *
- * TODO(Matheus): preencher com o "AW-XXXXXXXXX/ROTULO" da conversão
- * "Clique no WhatsApp" quando a conta do Google Ads criar a ação.
- */
-const ADS_CONVERSION_FIXA = "";
-const ADS_ID_ENV = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined;
-const ADS_WA_LABEL_ENV = process.env.NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL || undefined;
-export const GOOGLE_ADS_CONVERSION: string | undefined =
-  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION ||
-  ADS_CONVERSION_FIXA ||
-  (ADS_ID_ENV && ADS_WA_LABEL_ENV ? `${ADS_ID_ENV}/${ADS_WA_LABEL_ENV}` : undefined);
-/** O ID da conta ("AW-…"), para carregar a tag junto com o GA4. */
-export const GOOGLE_ADS_ID = GOOGLE_ADS_CONVERSION?.split("/")[0] || ADS_ID_ENV;
-/** Rótulo da conversão "formulário recebido" (lead confirmado pelo servidor). */
-export const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || undefined;
+/** Conta do Google Ads e o `send_to` das duas ações de conversão. São públicos. */
+export const GOOGLE_ADS_ID = "AW-18566337719";
+/** "Clique no WhatsApp": todo clique em link do WhatsApp. */
+export const ADS_CONVERSAO_WHATSAPP = `${GOOGLE_ADS_ID}/4o_ICPGUhNcdELepj5VF`;
+/** "Formulário recebido": só depois que o servidor confirma o pedido. */
+export const ADS_CONVERSAO_FORMULARIO = `${GOOGLE_ADS_ID}/uQjmCO6UhNcdELepj5VF`;
 
 /** Chave do consentimento no localStorage e evento de mudança. */
 export const CONSENT_KEY = "cbm-cookie-consent";
 export const CONSENT_EVENT = "cbm-consent-change";
 
 export type ConsentValue = "granted" | "denied";
-
-function isLanding(pathname: string | null) {
-  return pathname === "/criacao-de-sites" || pathname === "/criacao-de-sites/";
-}
-
-/**
- * O aviso aparece em toda página enquanto não há escolha, MENOS na landing
- * (Matheus, 2026-12-28). Nela, sem escolha, o GA4 e a Meta não carregam e só o
- * Ads mede, em modo sem cookies. A escolha continua em /privacidade#cookies,
- * pelo link do rodapé.
- */
-export function showConsentBanner(pathname: string | null, undecided: boolean) {
-  return undecided && !isLanding(pathname);
-}
 
 /** Lê o consentimento salvo (só no client). */
 export function getConsent(): ConsentValue | null {
@@ -68,38 +38,46 @@ export function getConsent(): ConsentValue | null {
   }
 }
 
-export function googleMode(pathname: string | null, consent: ConsentValue | null) {
-  if (consent === "granted") return "full";
-  if (consent === null && GOOGLE_ADS_ID && isLanding(pathname)) return "cookieless";
-  return "off";
-}
-
-// Enfileira os padrões antes de carregar gtag.js. O mesmo script atende Ads e GA4.
-export function configureGoogle(mode: "full" | "cookieless", initialized: boolean) {
-  window.dataLayer ??= [];
-  window.gtag ??= function () {
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer!.push(arguments);
+function sinais(valor: ConsentValue) {
+  return {
+    ad_storage: valor,
+    ad_user_data: valor,
+    ad_personalization: valor,
+    analytics_storage: valor,
   };
-  const gtag = window.gtag;
-  const storage = mode === "full" ? "granted" : "denied";
-  gtag("consent", initialized ? "update" : "default", {
-    ad_storage: storage,
-    analytics_storage: storage,
-    ad_user_data: storage,
-    ad_personalization: "denied",
-  });
-  if (!initialized) {
-    gtag("set", "ads_data_redaction", true);
-    gtag("js", new Date());
-    if (GOOGLE_ADS_ID) gtag("config", GOOGLE_ADS_ID);
-  }
-  if (mode === "full") gtag("config", GA_ID);
 }
 
-function adsConversion(destination: string | undefined) {
-  if (!destination || googleMode(window.location?.pathname, getConsent()) === "off") return;
-  window.gtag?.("event", "conversion", { send_to: destination, transport_type: "beacon" });
+/**
+ * Prepara a fila do Google, uma vez por carga de página, na ordem que o
+ * Consent Mode v2 exige: padrão negado → escolha salva → GA4 → Ads. O script
+ * (gtag.js) é carregado depois disso, por Analytics.tsx, e lê a fila.
+ */
+export function iniciarGoogle() {
+  if (window.gtag) return;
+  const fila = (window.dataLayer ??= []);
+  const gtag = (window.gtag = function () {
+    // O gtag.js só entende o objeto `arguments`, não um array.
+    // eslint-disable-next-line prefer-rest-params
+    fila.push(arguments);
+  } as (...args: unknown[]) => void);
+  gtag("consent", "default", { ...sinais("denied"), wait_for_update: 500 });
+  const escolha = getConsent();
+  if (escolha) gtag("consent", "update", sinais(escolha));
+  gtag("js", new Date());
+  // `?debug_mode=true` liga o DebugView do GA4.
+  const debug = new URLSearchParams(window.location.search).get("debug_mode") === "true";
+  if (debug) gtag("config", GA_ID, { debug_mode: true });
+  else gtag("config", GA_ID);
+  gtag("config", GOOGLE_ADS_ID);
+}
+
+/**
+ * Conversão do Google Ads. Sai em qualquer estado de consentimento: sem o
+ * aceite, o Consent Mode faz o próprio gtag enviar o sinal sem cookies.
+ * Só o destino vai junto, nunca um dado da pessoa.
+ */
+function adsConversion(destino: string) {
+  window.gtag?.("event", "conversion", { send_to: destino });
 }
 
 /**
@@ -116,16 +94,6 @@ const COOKIE_DE_TERCEIRO = /^(_ga|_gid|_gat|_gcl_|_fbp$|_fbc$)/;
  * expiração vai para o host e para cada domínio-pai.
  */
 function apagarCookiesDeTerceiros() {
-  // O gtag já carregado regravava `_ga_<ID>` no descarregamento do reload
-  // (medido em 2026-12-10). A flag oficial de opt-out corta envio e escrita
-  // de cookie nesta página; o `consent update` cobre o armazenamento do Ads.
-  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
-  window.gtag?.("consent", "update", {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
   const nomes = document.cookie
     .split(";")
     .map((par) => par.split("=")[0]?.trim())
@@ -141,14 +109,21 @@ function apagarCookiesDeTerceiros() {
   }
 }
 
-/** Salva o consentimento e notifica os listeners (Analytics reage sem reload). */
+/** Salva a escolha, avisa o Google e notifica os listeners (sem reload). */
 export function setConsent(value: ConsentValue) {
   if (typeof window === "undefined") return;
+  const antes = getConsent();
   try {
     window.localStorage.setItem(CONSENT_KEY, value);
   } catch {
     /* sem armazenamento a decisão vale só para esta visita */
   }
+  // Quem revoga um aceite já tem cookie do GA4, e o gtag carregado regravava
+  // `_ga_<ID>` no descarregamento do reload (medido em 2026-12-10). A flag
+  // oficial de opt-out corta isso até a página recarregar. Aceitar a desfaz.
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] =
+    value === "denied" && antes === "granted";
+  window.gtag?.("consent", "update", sinais(value));
   if (value === "denied") apagarCookiesDeTerceiros();
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 }
@@ -420,7 +395,7 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
       // recebe `Contact`, não `Lead`. Lead, proposta e contrato são
       // registrados fora do site (docs/lp/criacao-de-sites.md, "Medição").
       if (getConsent() === "granted") window.fbq?.("track", "Contact", { content_name: location });
-      adsConversion(GOOGLE_ADS_CONVERSION);
+      adsConversion(ADS_CONVERSAO_WHATSAPP);
     }
     return;
   }
@@ -480,9 +455,7 @@ export function trackEvent(name: TrackName, params: TrackParams = {}) {
       // Aqui sim é `Lead`: o servidor confirmou o recebimento.
       window.fbq?.("track", "Lead", { content_name: "form" });
     }
-    if (GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
-      adsConversion(`${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`);
-    }
+    adsConversion(ADS_CONVERSAO_FORMULARIO);
     return;
   }
   const project = event?.properties.element_id;

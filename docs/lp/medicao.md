@@ -25,10 +25,10 @@ Regra que organiza tudo: **clique é intenção; lead é confirmação; contrato
 | `cta_click` | Clique em ação marcada com `data-cm-cta` | Interação | GA4 · Insights (`custom_event` `cta.click`) |
 | `portfolio_click` | Clique no link de um case (`data-cm-portfolio`) | Interesse em um projeto | GA4 · Insights (`custom_event` `portfolio.click`) |
 | `faq_expand` | Abrir uma pergunta | Dúvida | GA4 · Insights (`custom_event` `faq.expand`) |
-| `whatsapp_click` | Clique em link que abre o WhatsApp | **Intenção de contato — não é lead** | GA4 · Insights · Meta `Contact` · Google Ads (conversão de clique, se o rótulo existir) |
+| `whatsapp_click` | Clique em link que abre o WhatsApp | **Intenção de contato — não é lead** | GA4 · Insights · Meta `Contact` · Google Ads (conversão de clique, em qualquer consentimento) |
 | `form_start` | Primeiro foco em um campo, uma vez por página | Começou a preencher | GA4 · Insights (`form_start` canônico) |
 | `form_error` | Envio com campo inválido, ou falha do servidor | Atrito | GA4 · Insights (`custom_event` `form.error`) |
-| `generate_lead` | **Só depois de o servidor confirmar que GRAVOU o pedido** | **Lead recebido** | GA4 · Insights (`form_submit`, `form_role=lead`) · Meta `Lead` · Google Ads (conversão de lead, se o rótulo existir) |
+| `generate_lead` | **Só depois de o servidor confirmar que GRAVOU o pedido** | **Lead recebido** | GA4 · Insights (`form_submit`, `form_role=lead`) · Meta `Lead` · Google Ads (conversão de lead, em qualquer consentimento) |
 | `project_view` / `project_open` | Projeto visto / site do cliente aberto | Prova conferida | GA4 · Insights |
 
 `generate_lead` **não** sai em três casos: o servidor não confirmou; o pedido é idêntico a um já
@@ -112,7 +112,7 @@ mensagem de erro do formulário leva só a mensagem padrão.
   contato fictício nem evento de conversão vindo dela.
 - `section_view` sai uma vez por seção por visita (as oito, conferidas com rolagem contínua em 1440
   e 390 px).
-- Verificado em Chromium automatizado, com os rastreadores bloqueados: **91 verificações**
+- Verificado em 2026-12-09, em Chromium automatizado, com os rastreadores bloqueados: **91 verificações**
   (`qa3.py`), incluindo "nenhum dado do formulário em GA4/Insights", "clique no WhatsApp não vira
   lead" e "duplicado e teste não disparam `generate_lead`". Mais 22 testes unitários em
   `scripts/analytics.test.mts` e 35 verificações complementares (`qa4.py`: links, teclado,
@@ -124,14 +124,23 @@ dados. A conferência nas contas é o passo 8 da seção 7.
 
 ## 2. Consentimento
 
-| Situação | GA4 / Google Ads / Meta | Coded Insights | Contato comercial |
-|---|---|---|---|
-| Sem decisão na LP (sem aviso desde 2026-12-28; as preferências ficam no rodapé) | Apenas Ads, se configurado, com os quatro sinais de consentimento negados e `ads_data_redaction` ativo | Mede sem cookie | Funciona |
-| Sem decisão nas demais páginas | Nenhuma tag é iniciada e o site não dispara conversões | Mede sem cookie | Funciona |
-| Recusou | Nada carrega | Mede | Funciona |
-| Aceitou | Scripts carregam; eventos saem | Mede | Funciona |
-| Revogou depois de aceitar | Eventos param na hora; os scripts já carregados só somem na próxima carga | Mede | Funciona |
+Desde 2026-12-28 o site usa o **Consent Mode v2 avançado**: um único `gtag.js`
+(`?id=G-Q83X8CQL3X`), carregado em todas as visitas, com `config` do GA4 e do Google Ads
+(`AW-18566337719`). O banner aparece em todas as páginas até haver escolha.
 
+Ordem da fila (`iniciarGoogle`, `lib/analytics.ts`): `consent default` (quatro sinais negados,
+`wait_for_update: 500`) → `consent update` com a escolha salva, se houver → `js` →
+`config G-Q83X8CQL3X` → `config AW-18566337719`.
+
+| Situação | Google (GA4 e Ads) | Eventos próprios no GA4 (`cta_click`, `whatsapp_click`…) | Meta | Coded Insights |
+|---|---|---|---|---|
+| Sem decisão | Carrega; `page_view` e conversões saem sem cookies | Não saem | Não carrega | Mede sem cookie |
+| Recusou | Igual a "sem decisão" | Não saem | Não carrega | Mede |
+| Aceitou | `consent update` com os quatro sinais liberados; cookies gravados | Saem | Carrega | Mede |
+| Revogou depois de aceitar | Sinais negados, cookies apagados e GA4 desligado até a página recarregar | Param na hora | Some na recarga | Mede |
+
+- `ads_data_redaction` **não** está ligado: sem aceite, o Google recebe o identificador de clique que
+  estiver na URL, sem cookies. A política de privacidade diz isso.
 - O contato **não depende** de cookie: WhatsApp e formulário funcionam em qualquer estado.
 - "Preferências de cookies" no rodapé leva a `/privacidade#cookies`.
 - O identificador de clique (`gclid`, `gbraid`, `wbraid`) só é guardado e enviado com o aceite. O
@@ -215,19 +224,17 @@ de terceiros: a API oficial do WhatsApp Business (conta, número dedicado e cust
 
 ## 7. Pendências no Google Ads, GA4 e Vercel
 
-**Estado conferido em 2026-12-09:** o projeto `codedbym-site` na Vercel **não tem nenhuma variável
-de ambiente**. Hoje, em produção:
+**Estado em 2026-12-28:**
 
-- **Nenhuma conversão é enviada ao Google Ads** (faltam `NEXT_PUBLIC_GOOGLE_ADS_ID` e os rótulos).
-  Uma campanha ligada agora mediria cliques no anúncio e nada depois deles.
-- O GA4 e o Meta Pixel funcionam (os ids têm valor padrão no código), só depois do aceite.
+- As duas conversões do Google Ads estão no código (`lib/analytics.ts`), sem variável de ambiente:
+  clique no WhatsApp `AW-18566337719/4o_ICPGUhNcdELepj5VF` e formulário
+  `AW-18566337719/uQjmCO6UhNcdELepj5VF`.
+- O GA4 carrega sempre (Consent Mode); o Meta Pixel, só depois do aceite.
 - O formulário está no ar desde 2026-12-26 (`docs/lp/leads.md`).
 
 O que fazer, na ordem:
 
-1. **Vercel › Environment Variables:** `NEXT_PUBLIC_GOOGLE_ADS_ID`,
-   `NEXT_PUBLIC_GOOGLE_ADS_WA_LABEL` e, com o formulário ligado, `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`.
-   Variável `NEXT_PUBLIC_` só entra no site no build seguinte.
+1. ~~Variáveis do Google Ads na Vercel~~: não são mais usadas.
 2. **GA4 › Eventos-chave:** marcar `generate_lead` (lead do formulário) e, separado,
    `whatsapp_click` (intenção). Não marcar `cta_click`, `form_start` nem
    `portfolio_click`.
@@ -247,7 +254,7 @@ O que fazer, na ordem:
 6. **Google Ads › URL final:** `utm_source=google&utm_medium=cpc&utm_campaign=<nome>` (e
    `utm_content` por anúncio). Manter a marcação automática (`gclid`) ligada.
 7. **Meta:** o clique no WhatsApp manda `Contact`; o lead confirmado manda `Lead`.
-8. **Validar** com o Tag Assistant e o DebugView (`?debug_mode=true`, depois do aceite) antes de
+8. **Validar** com o Tag Assistant e o DebugView (`?debug_mode=true`) antes de
    ligar campanha, e conferir no painel do Insights.
 
 Até existir registro das conversas, a campanha só consegue otimizar para clique: **custo por clique

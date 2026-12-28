@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
-import { CONSENT_EVENT, getConsent, showConsentBanner } from "@/lib/analytics";
 import s from "./barra.module.css";
 
 /**
@@ -19,8 +17,10 @@ import s from "./barra.module.css";
  *   2. o botão final ainda não chegou até a metade na tela. Depois dele,
  *      o rodapé fica livre;
  *   3. nenhum campo de texto tem foco (teclado virtual aberto);
- *   4. não há banner de consentimento disputando o mesmo espaço;
- *   5. nenhum botão de investimento ou redesign está visível.
+ *   4. nenhum botão de investimento ou redesign está visível.
+ *
+ * O banner de cookies não a esconde: ele sobe e fica acima dela
+ * (`.aviso-cookies`, globals.css).
  *
  * IntersectionObserver limita a leitura da posição do botão ao encerramento.
  * `position: fixed`,
@@ -47,7 +47,6 @@ export function BarraMobile({
   const [fimVisivel, setFimVisivel] = useState(false);
   const [ofertaVisivel, setOfertaVisivel] = useState(false);
   const [digitando, setDigitando] = useState(false);
-  const [semDecisao, setSemDecisao] = useState(true);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -117,21 +116,16 @@ export function BarraMobile({
         (el instanceof HTMLInputElement && !["radio", "checkbox", "button", "submit"].includes(el.type)));
     const aoFocar = (e: FocusEvent) => ehCampo(e.target) && setDigitando(true);
     const aoSair = () => setDigitando(false);
-    const aoConsentir = () => setSemDecisao(false);
 
-    setSemDecisao(getConsent() === null);
-    window.addEventListener(CONSENT_EVENT, aoConsentir);
     document.addEventListener("focusin", aoFocar);
     document.addEventListener("focusout", aoSair);
     return () => {
-      window.removeEventListener(CONSENT_EVENT, aoConsentir);
       document.removeEventListener("focusin", aoFocar);
       document.removeEventListener("focusout", aoSair);
     };
   }, []);
 
-  const bannerVisivel = showConsentBanner(usePathname(), semDecisao);
-  const visivel = passouHero && !fimVisivel && !ofertaVisivel && !digitando && !bannerVisivel;
+  const visivel = passouHero && !fimVisivel && !ofertaVisivel && !digitando;
   const barra = useRef<HTMLDivElement>(null);
 
   /* Enquanto a barra está na tela, a rolagem reserva a altura dela: um

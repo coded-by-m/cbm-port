@@ -29,14 +29,15 @@ export const PRIVACY_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "O que é coletado com o seu consentimento",
     paragraphs: [
-      "Se você aceitar os cookies, o site carrega o Google Analytics, o Google Ads e o Meta Pixel. Essas ferramentas registram as páginas visitadas, de qual anúncio você veio e os cliques nos botões, no WhatsApp e nos links de projetos. Com isso, meço quais páginas e anúncios funcionam e ajusto as campanhas.",
-      "Se você recusar, o site bloqueia a medição pelo Google Ads, pelo Google Analytics e pelo Meta Pixel. Enquanto você não decidir, o Google Analytics e o Meta Pixel ficam desativados.",
+      "Se você aceitar os cookies, o Google Analytics, o Google Ads e o Meta Pixel passam a gravar cookies no seu navegador. Essas ferramentas registram as páginas visitadas, de qual anúncio você veio, os cliques nos botões, no WhatsApp e nos links de projetos e se o formulário foi enviado. Com isso, meço quais páginas e anúncios funcionam e ajusto as campanhas. O aceite também permite que Google e Meta usem esses dados para personalizar anúncios.",
+      "Se você recusar, ou enquanto não decidir, esses cookies não são gravados e o Meta Pixel não é carregado.",
     ],
   },
   {
     heading: "O que é coletado sem cookies",
     paragraphs: [
-      "Na página de criação de sites, enquanto você não escolher suas preferências, o Google Ads pode receber sinais de visita, clique no WhatsApp e pedido de orçamento confirmado. Esses sinais ajudam a estimar resultados de anúncios sem ler ou gravar cookies de publicidade. A tag é configurada para remover identificadores de clique em anúncios. Você pode recusar essa medição nas preferências de cookies.",
+      "A tag do Google, usada pelo Google Analytics e pelo Google Ads, carrega em todas as visitas. Sem o seu aceite, ela não lê nem grava cookies de medição ou de publicidade, mas envia ao Google sinais sem cookies: a visita à página, o clique no WhatsApp e o pedido de orçamento confirmado. Esses sinais incluem dados técnicos que o navegador já envia, como o endereço da página, que pode trazer o identificador do anúncio clicado, e o endereço de internet (IP). Eles servem para estimar o resultado dos anúncios.",
+      "Os eventos enviados ao Google e à Meta não levam seu nome, telefone ou e-mail.",
       "O site usa o Coded Insights, uma ferramenta própria de métricas, para contar visitas e cliques com base no legítimo interesse de entender como o site é usado. Ela não usa cookies e não recebe seu telefone ou e-mail.",
     ],
   },
