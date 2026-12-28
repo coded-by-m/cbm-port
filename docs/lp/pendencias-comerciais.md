@@ -151,7 +151,8 @@ está fora do escopo da seção 08 e merece uma decisão sua.
 Fonte única: `PUBLIC_PRICE`, em `data/servicePages.ts`. A seção 07 **importa** esses valores, não
 os copia.
 
-- Landing pages — a partir de **R$ 800** (era R$ 600 até 2026-11-16).
+- Landing pages — a partir de **R$ 1.000** (desde 2026-12-28; era R$ 800, e R$ 600 até 2026-11-16).
+- Escopo do preço de partida (`PUBLIC_SCOPE`, 2026-12-28): institucional até 5 páginas, landing até 6 seções, 2 rodadas de ajustes no design, Coded Insights em todo projeto. Redesign sob avaliação. Valor da renovação: não publicar, depende do caso.
 - Sites institucionais — a partir de **R$ 1.500**.
 
 A microcopy aprovada acompanha os dois, obrigatoriamente: *"Esses valores correspondem a projetos

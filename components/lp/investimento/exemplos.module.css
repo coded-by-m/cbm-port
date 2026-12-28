@@ -32,7 +32,7 @@
   border: 0;
   font: inherit;
   text-decoration: none;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -42,6 +42,7 @@
   padding: clamp(14px, 2.4vw, 28px);
   gap: 8px;
 }
+.escolha .escopo { font-weight: 700; }
 .escolha b { font-size: clamp(16px, 2vw, 22px); line-height: 1.2; }
 .escolha span { text-wrap: pretty; }
 .escolha .custo { border-top: 1px solid #8887; padding-top: 12px; margin-top: 6px; font-size: 14px; }

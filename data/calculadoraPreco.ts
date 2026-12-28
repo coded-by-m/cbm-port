@@ -1,7 +1,7 @@
 /**
  * Página /calculadora-preco-site.
  *
- * Os pisos saem de PUBLIC_PRICE (landing R$ 800, institucional R$ 1.500).
+ * Os pisos saem de PUBLIC_PRICE (landing R$ 1.000, institucional R$ 1.500).
  * Os prazos saem de PUBLIC_DEADLINE (10 e 20 dias úteis, em média).
  * Não há outro valor. O FAQ visível e o FAQPage saem do mesmo array.
  */

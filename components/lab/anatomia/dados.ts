@@ -101,8 +101,8 @@ export const INSIGHTS = {
   titulo: "Seu site no ar. Seus resultados à vista.",
   texto:
     "Com nossa plataforma de acompanhamento, você pode entender como os visitantes chegam, navegam e entram em contato com sua empresa.",
-  /** Obrigatória pelo briefing. Não remover. */
-  microcopy: "Disponibilidade conforme o plano contratado.",
+  /** Matheus, 2026-12-28: entra em todo projeto. */
+  microcopy: "Incluso em todo projeto.",
   nome: "Coded Insights",
 } as const;
 

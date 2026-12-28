@@ -33,7 +33,7 @@ Metadados da landing (`data/criacaoDeSites.ts`, `app/criacao-de-sites/page.tsx`)
 - **Open Graph / Twitter Card:** imagem exclusiva de 1200×630 (`public/og/criacao-de-sites.jpg`,
   gerada por `scripts/build-og-landing.py`), `summary_large_image`.
 - **Dados estruturados (JSON-LD):** `WebPage`, três `Service` (site institucional a partir de
-  R$ 1.500, landing page a partir de R$ 800, redesign sem preço) e `FAQPage` com as onze perguntas
+  R$ 1.500, landing page a partir de R$ 1.000, redesign sem preço) e `FAQPage` com as onze perguntas
   — o texto é o mesmo que está visível na página. Nenhuma avaliação ou nota foi marcada.
 
 ## 2. O que foi conferido (build local com `VERCEL_ENV=production`)

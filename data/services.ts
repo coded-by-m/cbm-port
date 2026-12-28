@@ -71,7 +71,7 @@ export const SERVICES: ServiceConfig[] = [
       "Presença completa. Estrutura, autoridade, profundidade.",
     includes: [
       "Arquitetura de informação",
-      "5–12 páginas estruturadas",
+      "Até 5 páginas no valor inicial",
       "SEO técnico e performance",
       "Painel de visitas próprio",
       "CMS leve e handover",

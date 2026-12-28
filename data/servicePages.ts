@@ -14,7 +14,7 @@ import { QUANTO_CUSTA_CRUMB, QUANTO_CUSTA_PATH } from "@/data/quantoCusta";
  * enquanto tiverem o marcador (ver `isFilled`): melhor uma pergunta a menos
  * que uma resposta inventada.
  *
- * Preço público (Matheus, 2026-11-16): landing a partir de R$ 800 e site
+ * Preço público (Matheus, 2026-12-28; era R$ 800): landing a partir de R$ 1.000 e site
  * institucional a partir de R$ 1.500. O valor final depende do projeto.
  * Arquitetura não tem número publicado — a resposta segue sem faixa.
  */
@@ -82,8 +82,19 @@ export function faqAnswerText(f: FaqItem) {
  * `display` é o que a pessoa lê. Sem aggregateRating.
  */
 export const PUBLIC_PRICE = {
-  landing: { amount: "800", display: "R$ 800" },
+  landing: { amount: "1000", display: "R$ 1.000" },
   institucional: { amount: "1500", display: "R$ 1.500" },
+} as const;
+
+/**
+ * O que o preço de partida cobre (2026-12-28). O Matheus delegou os números,
+ * com base no que o mercado publica nesta faixa: cerca de 5 páginas no
+ * institucional, 3 a 7 seções na landing e 1 a 2 rodadas de ajustes.
+ */
+export const PUBLIC_SCOPE = {
+  landing: "1 página, até 6 seções",
+  institucional: "Até 5 páginas",
+  rodadas: "2 rodadas de ajustes no design",
 } as const;
 
 /**
@@ -113,10 +124,10 @@ export const CONTRATO_NF: FaqItem = {
   a: "Sim. Emito contrato e nota fiscal em todo projeto. Valor e prazo são fechados antes de começar.",
 };
 
-/** Matheus, 2026-11-16: o layout muda até o cliente aprovar. */
+/** 2026-12-28: 2 rodadas (PUBLIC_SCOPE); antes dizia "até ficar do seu agrado". */
 export const LAYOUT_AJUSTES: FaqItem = {
   q: "E se eu não gostar do layout?",
-  a: "O layout é ajustado até ficar do seu agrado. Você acompanha o desenho na etapa de design, antes de o código começar.",
+  a: "Você vê o desenho na etapa de design, antes de o código começar, e tem 2 rodadas de ajustes inclusas para chegar ao layout aprovado.",
 };
 
 export const GARANTIA_GOOGLE: FaqItem = {

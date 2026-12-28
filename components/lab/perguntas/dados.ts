@@ -61,7 +61,7 @@ export type Pergunta = {
   /** De onde veio o texto (aparece só no dossiê do /lab). */
   origem: string;
   /**
-   * Só a 01. A primeira frase aprovada ("Landing pages a partir de R$ 800 e
+   * Só a 01. A primeira frase aprovada ("Landing pages a partir de R$ 1.000 e
    * sites institucionais a partir de R$ 1.500.") é dita na página pelos dois
    * blocos de investimento, que o briefing manda preservar; escrevê-la de
    * novo logo acima deles repetiria a mesma informação duas vezes. Ela fica
@@ -85,7 +85,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     valores: true,
     resumo: `Landing pages a partir de ${PUBLIC_PRICE.landing.display} e sites institucionais a partir de ${PUBLIC_PRICE.institucional.display}.`,
     a: [
-      "Esses valores correspondem a projetos de escopo essencial. Cada proposta é personalizada de acordo com a complexidade, os objetivos e os recursos necessários para sua empresa.",
+      "Esses valores cobrem uma landing page de até 6 seções ou um site institucional de até 5 páginas, com 2 rodadas de ajustes no design. Mais páginas, integrações ou produção de conteúdo mudam o valor, que é fechado na proposta antes de começar.",
     ],
     fonte: "aprovada",
     origem: APROVADA,
@@ -143,7 +143,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     assunto: "Participação do cliente",
     q: "Posso participar da criação do site?",
     a: [
-      "Sim. Você acompanha a evolução do projeto, participa das decisões e aprova a direção visual. Os ajustes são realizados conforme o escopo contratado.",
+      "Sim. Você acompanha a evolução do projeto, participa das decisões e aprova a direção visual. Estão inclusas 2 rodadas de ajustes no design.",
     ],
     fonte: "aprovada",
     origem: APROVADA,
@@ -154,7 +154,7 @@ export const PERGUNTAS: readonly Pergunta[] = [
     assunto: "Redesign de websites existentes",
     q: "Já tenho um site. Vocês podem modernizá-lo?",
     a: [
-      "Sim. Podemos realizar uma avaliação gratuita do seu website atual, identificar oportunidades de melhoria e apresentar uma proposta de redesign.",
+      "Sim. Podemos realizar uma avaliação gratuita do seu website atual, identificar oportunidades de melhoria e apresentar uma proposta de redesign. O valor é definido nessa avaliação.",
     ],
     fonte: "aprovada",
     origem: APROVADA,

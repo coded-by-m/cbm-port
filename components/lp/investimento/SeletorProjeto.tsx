@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
 import { PRAZO } from "@/components/lab/perguntas/dados";
-import { PUBLIC_PRICE } from "@/data/servicePages";
+import { PUBLIC_PRICE, PUBLIC_SCOPE } from "@/data/servicePages";
 import { ofertas, type Oferta } from "./ofertas";
 import s from "./exemplos.module.css";
 
@@ -18,6 +18,7 @@ export function SeletorProjeto({ lab, limpo }: { lab?: Oferta["id"]; limpo?: boo
         const rotulo = <>
           <b>{o.nome}</b>
           <span>{o.escolha}</span>
+          <span className={s.escopo}>{PUBLIC_SCOPE[o.id]}</span>
           <span className={s.custo}>a partir de <strong>{PUBLIC_PRICE[o.id].display}</strong></span>
           <span>Cerca de {PRAZO[o.id]}</span>
         </>;

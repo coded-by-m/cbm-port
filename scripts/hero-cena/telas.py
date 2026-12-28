@@ -25,9 +25,9 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(AQUI, '..', '..', 'public')
-# Os três projetos principais, na ordem de BOBINA (data/projetos.ts), que é a
-# de CURADOS em components/lab/vitrine/data.ts. O primeiro vai pintado na cena.
-PASTAS = ['nord-arch', 'machado', 'stige']
+# Os três projetos principais, na ordem de NA_TELA (HeroCena.tsx): o cliente
+# real primeiro, depois os estudos. O primeiro vai pintado na cena.
+PASTAS = ['machado', 'nord-arch', 'stige']
 if len(sys.argv) > 1: PASTAS = sys.argv[1].split(',')
 # Quadros que terminam com o começo da seção seguinte: corta a sobra (linhas de 1800).
 CORTE = {'mj-engenharia': 1770}

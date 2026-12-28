@@ -16,6 +16,7 @@
  */
 
 import { WA_LANDING } from "@/lib/contact";
+import { PUBLIC_SCOPE } from "@/data/servicePages";
 
 /** Endereço da landing. Os antigos `/lp/*` redirecionam para cá (next.config.js). */
 export const LANDING_PATH = "/criacao-de-sites";
@@ -105,8 +106,7 @@ export const PROVA = {
  * `PRAZO` das perguntas. Pagamento: a resposta 02 do FAQ, literal. Os
  * inclusos são o que o FAQ já afirma para todo projeto (respostas 09 e 10)
  * e a seção 05 ("Sem modelos prontos"; velocidade, acessibilidade, buscas).
- * O painel de resultados NÃO entra na lista: a própria página diz
- * "Disponibilidade conforme o plano contratado".
+ * O painel de resultados entra em todo projeto (Matheus, 2026-12-28).
  *
  * "Para quem é" mora aqui, numa linha por segmento, em vez de ser uma seção
  * à parte: qualifica quem está prestes a ver o preço sem somar outra tela.
@@ -128,7 +128,9 @@ export const INVESTIMENTO = {
     "Velocidade, acessibilidade e SEO técnico",
     "Domínio e hospedagem no primeiro ano",
     "Configuração e publicação do site",
-    "60 dias para ajustes pontuais",
+    PUBLIC_SCOPE.rodadas,
+    "60 dias para ajustes pontuais depois da entrega",
+    "Coded Insights, o painel de resultados do seu site",
   ],
   /**
    * O que pesa na hora de ver o preço, em uma linha cada (2026-12-17). As
@@ -140,9 +142,9 @@ export const INVESTIMENTO = {
     { nome: "Contrato", texto: "Em todo projeto, com nota fiscal." },
     { nome: "Pagamento", texto: "Pix, débito ou cartão em até 6 vezes sem juros." },
     { nome: "Mensalidade", texto: "Nenhuma obrigatória. Suporte e atualizações são opcionais." },
-    { nome: "Coded Insights", texto: "Conforme o plano contratado, confirmado na proposta." },
+    { nome: "Redesign", texto: "Sob avaliação. A análise do site atual é gratuita." },
   ],
   /** O texto vem da resposta 02 do FAQ (`PERGUNTAS`), lido pelo componente. */
   pagamentoRotulo: "Formas de pagamento",
-  nota: "Valores de escopo essencial. Valor e prazo fechados na proposta, antes de começar.",
+  nota: "Mais páginas, integrações ou produção de conteúdo mudam o valor. Tudo é fechado na proposta, antes de começar.",
 } as const;

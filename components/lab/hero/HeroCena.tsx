@@ -47,11 +47,12 @@ import s from "./hero-cena.module.css";
 const TROCA_MS = 5200;
 /**
  * Só os três projetos principais passam na tela (pedido do Matheus,
- * 2026-12-10): os curados de `data/projetos.ts` (BOBINA), na ordem de lá. O
- * primeiro é o que já vem pintado na imagem da cena — se a lista ou a ordem
- * mudar, rodar `scripts/hero-cena/telas.py` de novo.
+ * 2026-12-10): os curados de `data/projetos.ts` (BOBINA), com o cliente real
+ * na frente dos estudos conceituais (2026-12-28). O primeiro é o que já vem
+ * pintado na imagem da cena — se a lista ou a ordem mudar, rodar
+ * `scripts/hero-cena/telas.py` de novo.
  */
-const NA_TELA = CURADOS;
+const NA_TELA = [...CURADOS].sort((a, b) => Number(a.conceito) - Number(b.conceito));
 
 /**
  * O título em três partes que não se partem por dentro: "Site profissional

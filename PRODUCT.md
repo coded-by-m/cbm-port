@@ -31,8 +31,8 @@ Estúdio de web design premium para PME: execução acima do padrão do mercado,
 ## Capabilities and Constraints
 
 - Next.js 14 (App Router), React 18, three.js disponível; páginas comerciais renderizadas no servidor (SEO). Metadata e JSON-LD da `/projetos` são preservados.
-- Serviços: landing page (a partir de R$ 800), site institucional (a partir de R$ 1.500), aplicações web. Não faz loja virtual, logotipo nem gestão de anúncios.
-- Todo projeto tem contrato e nota fiscal; layout ajustado até aprovação; todo cliente recebe o Coded Insights (painel de visitas); dá para parcelar.
+- Serviços: landing page (a partir de R$ 1.000), site institucional (a partir de R$ 1.500), aplicações web. Não faz loja virtual, logotipo nem gestão de anúncios.
+- Todo projeto tem contrato e nota fiscal; até 5 páginas (institucional) ou 6 seções (landing) e 2 rodadas de ajustes no preço de partida; todo cliente recebe o Coded Insights (painel de visitas); dá para parcelar.
 
 ## Brand Commitments
 
