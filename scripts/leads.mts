@@ -103,7 +103,7 @@ try {
           l.canal.padEnd(10),
           l.estagio.padEnd(11),
           (l.servico || "-").padEnd(13),
-          [l.nome, l.empresa].filter(Boolean).join(" · "),
+          [l.nome, l.empresa, l.email].filter(Boolean).join(" · "),
           `[${campanha}]`,
           l.teste ? "(teste)" : "",
           l.notificado_em ? "" : `(aviso pendente: ${l.notificacao_erro ?? "não enviado"})`,

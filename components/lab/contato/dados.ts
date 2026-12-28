@@ -59,12 +59,13 @@ export const CONVERSA = {
 } as const;
 
 /**
- * O formulário curto (2026-12-17): só nome e WhatsApp, numa linha, sempre à
- * vista abaixo do bloco da conversa. O resto se pergunta na própria conversa.
+ * O formulário curto: só nome e e-mail, numa linha, sempre à vista abaixo do
+ * bloco da conversa. Era nome e WhatsApp até 2026-12-28: o WhatsApp já é o
+ * botão grande, então o formulário é a alternativa para quem prefere e-mail.
  */
 export const PEDIDO = {
-  pergunta: "Prefere que eu chame você?",
-  apoio: "Deixe seu número.",
+  pergunta: "Prefere por e-mail?",
+  apoio: "Deixe o seu e eu escrevo para você.",
   enviar: "Enviar",
   enviando: "Enviando…",
   nome: {
@@ -72,16 +73,16 @@ export const PEDIDO = {
     placeholder: "Seu nome",
     vazio: "Escreva seu nome.",
   },
-  whatsapp: {
-    rotulo: "WhatsApp",
-    placeholder: "(48) 99999-9999",
-    vazio: "Escreva seu número com DDD.",
-    invalido: "Confira o número: faltam dígitos.",
+  email: {
+    rotulo: "E-mail",
+    placeholder: "voce@empresa.com.br",
+    vazio: "Escreva seu e-mail.",
+    invalido: "Confira o e-mail: parece incompleto.",
   },
   sucesso: {
     titulo: "Recebi seu contato.",
-    /** O número volta na tela: é a chance de perceber um dígito trocado. */
-    antes: "Vou chamar você pelo WhatsApp, no número",
+    /** O e-mail volta na tela: é a chance de perceber uma letra trocada. */
+    antes: "Vou escrever para você em",
   },
 } as const;
 

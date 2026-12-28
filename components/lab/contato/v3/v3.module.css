@@ -550,7 +550,7 @@
 .numero {
   font-weight: 700;
   color: var(--tinta);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* ──────────────────────── Rodapé ──────────────────────── */
@@ -787,6 +787,8 @@
     clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%);
   }
   .micro { line-height: 1.45; text-wrap: pretty; }
+  /* Sozinha (com o formulário de e-mail abaixo), ela precisa do respiro até o fio. */
+  .micro:only-of-type { padding-bottom: 20px; }
   .micro + .micro {
     display: flex;
     align-items: center;

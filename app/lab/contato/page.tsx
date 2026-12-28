@@ -24,7 +24,7 @@ const VERSOES = [
   {
     id: "v3",
     rotulo: "V3 · Conversational Edition",
-    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário de uma linha com nome e WhatsApp (?form=0 mostra a página sem o recebimento configurado)",
+    nota: "WhatsApp primeiro: bloco grafite sobre off-white, formulário de uma linha com nome e e-mail (?form=0 mostra a página sem o recebimento configurado)",
   },
   {
     id: "v2",

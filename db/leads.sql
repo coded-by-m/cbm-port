@@ -40,6 +40,8 @@ create table if not exists leads (
   notificacao_erro text
 );
 
+alter table leads add column if not exists email text not null default '';
+
 create index if not exists leads_impressao_idx on leads (impressao, criado_em desc);
 
 create index if not exists leads_pendentes_idx on leads (criado_em) where notificado_em is null;

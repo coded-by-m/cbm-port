@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { digitos, validarContato, type Contato } from "@/components/lab/contato/logica";
+import { validarContato, type Contato } from "@/components/lab/contato/logica";
 import { avisar } from "@/lib/leads/avisar";
 import { registrarAviso, registrarLead, tentativaPermitida } from "@/lib/leads/banco";
 import { leadsProntos, salDoIp } from "@/lib/leads/config";
@@ -79,14 +79,13 @@ export async function POST(req: Request) {
 
   const dados: Contato = {
     nome: umaLinha(corpo.nome, 120),
-    whatsapp: umaLinha(corpo.whatsapp, 24),
+    email: umaLinha(corpo.email, 255),
   };
   const erros = validarContato(dados);
   if (Object.keys(erros).length > 0) {
     return resposta(422, { ok: false, error: "validation", fields: Object.keys(erros) });
   }
 
-  const whatsapp = digitos(dados.whatsapp);
   const teste = ehTeste(dados.nome, "");
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "desconhecido";
 
@@ -99,11 +98,13 @@ export async function POST(req: Request) {
       canal: "formulario",
       // Sem chave válida do navegador, a duplicidade fica só por conta do conteúdo.
       chave: chaveValida(corpo.chave) ? corpo.chave : randomUUID(),
-      impressao: impressaoDe({ nome: dados.nome, whatsapp, empresa: "", servico: "", site: "", descricao: "" }),
+      impressao: impressaoDe({ nome: dados.nome, email: dados.email, whatsapp: "", empresa: "", servico: "", site: "", descricao: "" }),
       nome: dados.nome,
-      whatsapp,
-      // O formulário não pergunta (2026-12-17). As colunas continuam para as
+      email: dados.email,
+      // O formulário não pergunta (WhatsApp desde 2026-12-28; o resto desde
+      // 2026-12-17). As colunas continuam para as
       // conversas registradas pelo terminal (scripts/leads.mts).
+      whatsapp: "",
       empresa: "",
       servico: "",
       descricao: "",

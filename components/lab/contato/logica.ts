@@ -65,17 +65,24 @@ export function validar(d: Dados): Partial<Record<CampoId, string>> {
 }
 
 /** O formulário curto da landing: o que a página envia e o servidor grava. */
-export type Contato = { nome: string; whatsapp: string };
+export type Contato = { nome: string; email: string };
 
 export type ErrosContato = Partial<Record<keyof Contato, string>>;
+
+/** Um endereço só, sem espaço, vírgula nem sinais que quebrem o cabeçalho do aviso. */
+const EMAIL_OK = /^[^\s@,;:<>()"\\[\]]+@[^\s@,;:<>()"\\[\]]+\.[A-Za-z]{2,}$/;
+
+export function emailValido(v: string) {
+  return v.length <= 254 && !v.includes("..") && EMAIL_OK.test(v);
+}
 
 /** A MESMA regra na página e em `app/api/lead/route.ts`. */
 export function validarContato(d: Contato): ErrosContato {
   const erros: ErrosContato = {};
   if (d.nome.trim().length < 2) erros.nome = PEDIDO.nome.vazio;
-  const tel = digitos(d.whatsapp);
-  if (!tel) erros.whatsapp = PEDIDO.whatsapp.vazio;
-  else if (tel.length < 10 || tel.length > 11) erros.whatsapp = PEDIDO.whatsapp.invalido;
+  const email = d.email.trim();
+  if (!email) erros.email = PEDIDO.email.vazio;
+  else if (!emailValido(email)) erros.email = PEDIDO.email.invalido;
   return erros;
 }
 

@@ -33,7 +33,7 @@ export function seguroParaPlanilha(v: string): string {
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
 /**
- * Impressão do CONTEÚDO do pedido. Dois envios com o mesmo telefone, serviço,
+ * Impressão do CONTEÚDO do pedido. Dois envios com o mesmo e-mail, telefone, serviço,
  * nome, empresa, site e descrição são o mesmo pedido, não dois leads. Caixa e
  * espaços repetidos não contam como diferença.
  */
@@ -44,13 +44,12 @@ export function impressaoDe(d: {
   servico: string;
   site: string;
   descricao: string;
+  email?: string;
 }): string {
   const norma = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
-  return sha(
-    [d.whatsapp.replace(/\D/g, ""), d.servico, norma(d.nome), norma(d.empresa), norma(d.site), norma(d.descricao)].join(
-      "\u0001",
-    ),
-  ).slice(0, 40);
+  const partes = [d.whatsapp.replace(/\D/g, ""), d.servico, norma(d.nome), norma(d.empresa), norma(d.site), norma(d.descricao)];
+  if (d.email) partes.push(norma(d.email));
+  return sha(partes.join("\u0001")).slice(0, 40);
 }
 
 /** O IP nunca é guardado: só este resumo, e por um dia, para o limite de envios. */

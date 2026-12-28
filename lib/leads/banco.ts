@@ -96,6 +96,7 @@ export type NovoLead = {
   impressao: string;
   nome: string;
   empresa: string;
+  email: string;
   whatsapp: string;
   servico: string;
   descricao: string;

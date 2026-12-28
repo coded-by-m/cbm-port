@@ -28,11 +28,12 @@ function texto(l: LeadGravado): string {
     l.teste ? "ENVIO DE TESTE: não é um contato real.\n" : null,
     l.canal === "whatsapp"
       ? "Conversa de WhatsApp registrada como lead."
-      : "Pedido de retorno pelo formulário de /criacao-de-sites.",
+      : "Pedido de retorno por e-mail, pelo formulário de /criacao-de-sites. Responda a este aviso para escrever direto à pessoa.",
     "",
     `Nome: ${l.nome}`,
     l.empresa ? `Empresa: ${l.empresa}` : null,
-    `WhatsApp: ${l.whatsapp}  ·  https://wa.me/55${l.whatsapp}`,
+    l.email ? `E-mail: ${l.email}` : null,
+    l.whatsapp ? `WhatsApp: ${l.whatsapp}  ·  https://wa.me/55${l.whatsapp}` : null,
     l.servico ? `Tipo de projeto: ${rotuloServico(l.servico)}` : null,
     l.site ? `Site atual: ${l.site}` : null,
     l.descricao ? `Sobre o projeto: ${l.descricao}` : null,
@@ -64,7 +65,9 @@ async function porEmail(l: LeadGravado): Promise<string | null> {
       body: JSON.stringify({
         from: process.env.LEAD_NOTIFY_FROM || "Coded by M <onboarding@resend.dev>",
         to: para,
-        subject: `${l.teste ? "[TESTE] " : ""}Chamar no WhatsApp: ${l.nome}`.slice(0, 180),
+        subject: `${l.teste ? "[TESTE] " : ""}${l.email ? "Responder por e-mail" : "Chamar no WhatsApp"}: ${l.nome}`.slice(0, 180),
+        // "Responder" no aviso já escreve para a pessoa.
+        ...(l.email ? { reply_to: l.email } : {}),
         text: texto(l),
       }),
       signal: AbortSignal.timeout(PRAZO_MS),
@@ -96,6 +99,7 @@ async function porWebhook(l: LeadGravado): Promise<string | null> {
         pagina: l.pagina,
         nome: p(l.nome),
         empresa: p(l.empresa),
+        email: p(l.email),
         whatsapp: l.whatsapp,
         servico: l.servico,
         servicoRotulo: rotuloServico(l.servico),

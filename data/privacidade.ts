@@ -13,7 +13,7 @@ export const PRIVACY_TITLE = "Política de privacidade";
 export const PRIVACY_DESCRIPTION =
   "Quais dados o site da Coded by M coleta, para quê, com quem são compartilhados e como exercer seus direitos pela LGPD.";
 
-export const PRIVACY_UPDATED = "17 de dezembro de 2026";
+export const PRIVACY_UPDATED = "28 de dezembro de 2026";
 
 export const PRIVACY_LEAD =
   "Esta página explica quais dados o site da Coded by M coleta, para quê, e o que você pode decidir sobre eles.";
@@ -49,7 +49,7 @@ export const PRIVACY_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "Quando você deixa seu contato no formulário",
     paragraphs: [
-      "O formulário da página de criação de sites pede seu nome e seu WhatsApp. Guardo os dois para chamar você e preparar o orçamento. Junto ficam registrados a campanha de onde você veio e, só se você aceitou os cookies, o identificador do clique no anúncio.",
+      "O formulário da página de criação de sites pede seu nome e seu e-mail. Guardo os dois para responder a você e preparar o orçamento. Junto ficam registrados a campanha de onde você veio e, só se você aceitou os cookies, o identificador do clique no anúncio.",
       "Para evitar envios em massa, o site também guarda por pouco tempo um código gerado a partir do seu endereço de internet (IP). O endereço em si não é guardado.",
     ],
   },

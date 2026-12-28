@@ -12,13 +12,13 @@ import { LEGAL, SITE_NAME } from "@/lib/site";
 import { EMAIL, EMAIL_HREF } from "@/lib/contact";
 import { BLOCO, CONVERSA, FALHA, MANIFESTO, PEDIDO, PRIVACIDADE, REDES } from "../dados";
 import { LeadError, enviarLead, novaChave } from "../lead";
-import { mascaraWhatsapp, validarContato, type Contato, type ErrosContato } from "../logica";
+import { validarContato, type Contato, type ErrosContato } from "../logica";
 import s from "./v3.module.css";
 
 /** Mesmo limite de `app/api/lead/route.ts`. */
 const TEMPO_MINIMO = 2500;
 
-const VAZIO: Contato = { nome: "", whatsapp: "" };
+const VAZIO: Contato = { nome: "", email: "" };
 
 type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "sucesso";
 
@@ -36,10 +36,10 @@ type Estado = "inicial" | "enviando" | "erro" | "limite" | "indisponivel" | "suc
  *    numa célula vermelha. Um clique abre o WhatsApp. Sem campo, sem escolha
  *    de serviço, sem etapa.
  *
- * 2. O FORMULÁRIO É UMA LINHA (2026-12-17). Para quem prefere ser chamado:
- *    nome, WhatsApp e Enviar, sempre à vista logo abaixo da conversa. Os
+ * 2. O FORMULÁRIO É UMA LINHA (2026-12-17). Para quem prefere e-mail:
+ *    nome, e-mail e Enviar, sempre à vista logo abaixo da conversa. Os
  *    campos de empresa, tipo de projeto, site e descrição saíram — nada
- *    deles é necessário para chamar a pessoa. Antes ele ficava recolhido e
+ *    deles é necessário para responder à pessoa. Antes ele ficava recolhido e
  *    pedia um briefing.
  *
  * 3. O FORMULÁRIO É UM CANAL PRÓPRIO (2026-12-09, decisão 08). Ele envia para
@@ -288,12 +288,15 @@ export function FinalStatementV3({
               {/* 2026-12-11 (tráfego pago): o e-mail como segundo canal, para
                   quem não usa WhatsApp no trabalho. `mailto:` é medido sozinho
                   como `email_click` (lib/analytics.ts). */}
-              <p className={s.micro}>
-                Prefere e-mail?{" "}
-                <a className={s.email} href={EMAIL_HREF} data-cm-cta="lp-final-email" data-cm-place="cta_final">
-                  {EMAIL}
-                </a>
-              </p>
+              {/* Com o formulário de e-mail logo abaixo, a linha seria repetida. */}
+              {!formulario && (
+                <p className={s.micro}>
+                  Prefere e-mail?{" "}
+                  <a className={s.email} href={EMAIL_HREF} data-cm-cta="lp-final-email" data-cm-place="cta_final">
+                    {EMAIL}
+                  </a>
+                </p>
+              )}
             </div>
           </div>
 
@@ -307,7 +310,7 @@ export function FinalStatementV3({
                   <p className={s.pedidoPergunta}>{PEDIDO.sucesso.titulo}</p>
                   <p className={s.pedidoApoio}>
                     {PEDIDO.sucesso.antes}
-                    {dados.whatsapp && <strong className={s.numero}> {dados.whatsapp}</strong>}.
+                    {dados.email && <strong className={s.numero}> {dados.email.trim()}</strong>}.
                   </p>
                 </div>
               ) : (
@@ -364,26 +367,29 @@ export function FinalStatementV3({
                       </Celula>
 
                       <Celula
-                        rotulo={PEDIDO.whatsapp.rotulo}
-                        id={campoId("whatsapp")}
-                        erroId={erroId("whatsapp")}
-                        erro={erros.whatsapp}
+                        rotulo={PEDIDO.email.rotulo}
+                        id={campoId("email")}
+                        erroId={erroId("email")}
+                        erro={erros.email}
                       >
                         <input
-                          id={campoId("whatsapp")}
+                          id={campoId("email")}
                           className={s.input}
-                          type="tel"
-                          inputMode="tel"
-                          name="whatsapp"
-                          autoComplete="tel-national"
+                          type="email"
+                          inputMode="email"
+                          name="email"
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          maxLength={254}
                           enterKeyHint="send"
-                          placeholder={PEDIDO.whatsapp.placeholder}
-                          value={dados.whatsapp}
+                          placeholder={PEDIDO.email.placeholder}
+                          value={dados.email}
                           disabled={enviando}
                           aria-required
-                          aria-invalid={!!erros.whatsapp}
-                          aria-describedby={erros.whatsapp ? erroId("whatsapp") : undefined}
-                          onChange={(e) => atualiza({ whatsapp: mascaraWhatsapp(e.target.value) })}
+                          aria-invalid={!!erros.email}
+                          aria-describedby={erros.email ? erroId("email") : undefined}
+                          onChange={(e) => atualiza({ email: e.target.value })}
                           onBlur={() => jaTentou && setErros(validarContato(dados))}
                         />
                       </Celula>

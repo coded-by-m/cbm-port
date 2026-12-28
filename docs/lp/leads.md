@@ -7,7 +7,10 @@ O formulário do encerramento deixou de ser um gerador de mensagem para o WhatsA
 próprio: o pedido é **gravado num Postgres** e o responsável é **avisado**. O WhatsApp continua
 sendo o canal principal da página; o formulário é a alternativa.
 
-**Desde 2026-12-17 ele é uma linha**: nome, WhatsApp e Enviar, sempre à vista abaixo do bloco da
+**Desde 2026-12-28 ele pede nome e e-mail** (era nome e WhatsApp): o WhatsApp já é o botão grande, e o
+formulário é a alternativa para quem prefere e-mail. O aviso sai com `reply_to`: responder a ele escreve direto à pessoa.
+
+**Desde 2026-12-17 ele é uma linha**: nome, contato e Enviar, sempre à vista abaixo do bloco da
 conversa. Empresa, tipo de projeto, site e descrição saíram da página; as colunas continuam no banco
 para as conversas registradas pelo terminal (seção 5).
 
@@ -15,11 +18,11 @@ Não é um CRM. É uma tabela, uma rota e um comando de terminal.
 
 ## 1. O que acontece em um envio
 
-1. A pessoa escreve nome e WhatsApp e clica em **Enviar**.
+1. A pessoa escreve nome e e-mail e clica em **Enviar**.
 2. O navegador valida (mesma regra do servidor) e envia para `POST /api/lead`.
 3. O servidor confere origem, tamanho, campo-armadilha e tempo mínimo; valida de novo; aplica o
    limite por IP; e grava o lead.
-4. **Só depois de gravado** ele responde `ok`. A página mostra "Recebi seu contato.", repete o número e
+4. **Só depois de gravado** ele responde `ok`. A página mostra "Recebi seu contato.", repete o e-mail e
    dispara `generate_lead`.
 5. O servidor avisa o responsável por e-mail e/ou webhook. Se o aviso falhar, o lead **continua
    gravado**, a falha fica registrada nele, e um cron diário tenta de novo.

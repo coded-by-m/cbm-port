@@ -52,6 +52,9 @@ test("a impressão ignora caixa, espaços e a máscara do telefone", () => {
   assert.notEqual(impressaoDe({ ...base, empresa: "Outra" }), a);
   assert.notEqual(impressaoDe({ ...base, servico: "redesign" }), a);
   assert.match(a, /^[0-9a-f]{40}$/);
+  const e = impressaoDe({ ...base, whatsapp: "", email: "ana@empresa.com" });
+  assert.equal(impressaoDe({ ...base, whatsapp: "", email: " ANA@empresa.com" }), e);
+  assert.notEqual(impressaoDe({ ...base, whatsapp: "", email: "bia@empresa.com" }), e);
 });
 
 test("o IP vira um resumo que depende do sal", () => {
