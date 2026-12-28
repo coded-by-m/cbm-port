@@ -170,6 +170,9 @@ export const cases: CaseProject[] = [
       ],
       challenge:
         "Dar a um ateliê de bairro, com ofício real e atendimento pessoal, uma presença que explique o serviço, passe confiança e leve ao WhatsApp com a mesma proximidade do balcão.",
+      // Relato do Matheus (2026-12-28), com autorização dela; a citação é a avaliação no Google, literal.
+      result:
+        "Antes do site, os clientes encontravam o ateliê na rua. Com a página no ar, e sem anúncio no Google, a busca passou a trazer visitas e vieram muitos clientes novos. Na avaliação que deixou no Google, ela conta: “Antes de criar o site quase não tinha trabalho, depois de ter criado. não consegui para um minuto sequer.”",
     },
     gallery: [],
     mockups: {
