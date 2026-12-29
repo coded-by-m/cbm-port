@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { AcaoExplorar, AcaoWhatsApp, SetaNavegacao } from "@/components/lp/acoes/Acoes";
-import { HERO } from "@/data/criacaoDeSites";
+import { HERO, HERO_LANDING } from "@/data/criacaoDeSites";
 import { CURADOS, procedencia, type Peca } from "../vitrine/data";
 import s from "./hero-cena.module.css";
 
@@ -61,7 +61,7 @@ const NA_TELA = [...CURADOS].sort((a, b) => Number(a.conceito) - Number(b.concei
  * linhas). No celular, usamos a versão curta de HERO.headlineMobile.
  * Se a frase mudar em `HERO`, vira uma parte só e o título quebra sozinho.
  */
-const PARTES =
+const PARTES: readonly string[] =
   HERO.headline.match(/^(Site profissional que coloca) (sua empresa um nível acima) (da concorrência\.)$/)?.slice(1) ?? [
     HERO.headline,
   ];
@@ -200,7 +200,8 @@ function Tela({
   );
 }
 
-export function HeroCena({ estatico = false }: { estatico?: boolean }) {
+export function HeroCena({ estatico = false, abertura = "site" }: { estatico?: boolean; abertura?: "site" | "landing" }) {
+  const texto = abertura === "landing" ? HERO_LANDING : { ...HERO, partes: PARTES };
   const raiz = useRef<HTMLElement>(null);
   const [vez, setVez] = useState<{ atual: number; anterior: number | null }>({ atual: 0, anterior: null });
   /* O ponteiro em cima de um dos aparelhos: segura a troca e pede a cor. */
@@ -305,15 +306,15 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
             posicionada pela cena, e o eyebrow pousa sempre logo acima do
             título, qualquer que seja o corpo dele. */}
         <div className={s.chamada}>
-          <p className={s.rotulo}>{HERO.eyebrow}</p>
-          <h1 id="hero-titulo" className={s.titulo}>
-            <span className={s.tituloMobile}>{HERO.headlineMobile.map((linha, i) => (
+          <p className={s.rotulo}>{texto.eyebrow}</p>
+          <h1 id="hero-titulo" className={s.titulo} data-abertura={abertura}>
+            <span className={s.tituloMobile}>{texto.headlineMobile.map((linha, i) => (
               <Fragment key={linha}>
                 {i > 0 && " "}
                 <span>{linha}</span>
               </Fragment>
             ))}</span>
-            {PARTES.map((parte, i) => (
+            {texto.partes.map((parte, i) => (
               <Fragment key={parte}>
                 {i > 0 && " "}
                 <span className={s.parte}>{parte}</span>
@@ -321,7 +322,7 @@ export function HeroCena({ estatico = false }: { estatico?: boolean }) {
             ))}
           </h1>
         </div>
-        <p className={s.sub}>{HERO.sub}</p>
+        <p className={s.sub}>{texto.sub}</p>
 
         <div className={s.acoes}>
           <AcaoWhatsApp id="lp-hero" lugar="hero" className={s.primario}>

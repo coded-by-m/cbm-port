@@ -3,8 +3,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { MeshButton } from "@/components/ui/MeshButton";
 import { TriArrow } from "@/components/ui/TriArrow";
-import { AcaoWhatsApp } from "@/components/lp/acoes/Acoes";
+import { AcaoWhatsApp, PedidoPadrao } from "@/components/lp/acoes/Acoes";
 import { BarraMobile } from "@/components/lp/barra/BarraMobile";
+import { LANDING_PAGE_PATH, LANDING_PATH } from "@/lib/site";
 import s from "./case-da-landing.module.css";
 
 /**
@@ -14,7 +15,8 @@ import s from "./case-da-landing.module.css";
  * vazamento, quem chega de lá encontra o caminho de volta e o orçamento:
  *
  *   - o botão do canto vira "Voltar" e leva a `/criacao-de-sites#projetos`,
- *     com a mesma query (os UTM do anúncio voltam junto);
+ *     com a mesma query (os UTM do anúncio voltam junto), ou à abertura de
+ *     landing page, se foi essa que a pessoa viu;
  *   - o WhatsApp da landing: no topo, no desktop; a barra do celular, no
  *     celular (as mesmas regras de quando aparece);
  *   - a campanha segue na mensagem do WhatsApp, lida da query da landing;
@@ -31,18 +33,29 @@ import s from "./case-da-landing.module.css";
  */
 
 const CHAVE = "cbm:origem-lp";
-const LANDING = "/criacao-de-sites";
+const CHAVE_PAGINA = "cbm:origem-lp-pagina";
 
 function origemDaLanding(): string | null {
   try {
     const ref = document.referrer ? new URL(document.referrer) : null;
     if (ref && ref.origin === window.location.origin) {
-      if (ref.pathname.startsWith(LANDING)) sessionStorage.setItem(CHAVE, ref.search);
+      if (ref.pathname.startsWith(LANDING_PATH)) {
+        sessionStorage.setItem(CHAVE, ref.search);
+        sessionStorage.setItem(CHAVE_PAGINA, ref.pathname === LANDING_PAGE_PATH ? LANDING_PAGE_PATH : LANDING_PATH);
+      }
       else if (!ref.pathname.startsWith("/cases/")) sessionStorage.removeItem(CHAVE);
     }
     return sessionStorage.getItem(CHAVE);
   } catch {
     return null;
+  }
+}
+
+function paginaDeOrigem(): string {
+  try {
+    return sessionStorage.getItem(CHAVE_PAGINA) === LANDING_PAGE_PATH ? LANDING_PAGE_PATH : LANDING_PATH;
+  } catch {
+    return LANDING_PATH;
   }
 }
 
@@ -53,8 +66,11 @@ export function CaseDaLanding({ padrao }: { padrao: ReactNode }) {
 
   if (busca === null) return <>{padrao}</>;
 
+  /* Só depois de montar: aqui a sessão já existe. */
+  const pagina = paginaDeOrigem();
+
   return (
-    <>
+    <PedidoPadrao value={pagina === LANDING_PAGE_PATH ? "landing" : "orcamento"}>
       <style>{"[data-whatsapp-fab]{display:none}"}</style>
 
       <div className="fixed left-5 top-5 z-50">
@@ -63,7 +79,7 @@ export function CaseDaLanding({ padrao }: { padrao: ReactNode }) {
           size="sm"
           showArrow={false}
           lead={<TriArrow dir="left" />}
-          href={`${LANDING}${busca}#projetos`}
+          href={`${pagina}${busca}#projetos`}
           aria-label="Voltar para a página de criação de sites"
         />
       </div>
@@ -80,6 +96,6 @@ export function CaseDaLanding({ padrao }: { padrao: ReactNode }) {
         fim='[data-cm-id="case-more-projects"]'
         busca={busca}
       />
-    </>
+    </PedidoPadrao>
   );
 }

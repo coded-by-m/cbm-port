@@ -16,10 +16,10 @@
  */
 
 import { WA_LANDING } from "@/lib/contact";
-import { PUBLIC_SCOPE } from "@/data/servicePages";
+import { PUBLIC_DEADLINE, PUBLIC_PRICE, PUBLIC_SCOPE } from "@/data/servicePages";
 
 /** Endereço da landing. Os antigos `/lp/*` redirecionam para cá (next.config.js). */
-export { LANDING_PATH } from "@/lib/site";
+export { LANDING_PAGE_PATH, LANDING_PATH } from "@/lib/site";
 
 /**
  * Mensagem dos CTAs de orçamento. A fonte é `WA_LANDING` (lib/contact.ts):
@@ -81,6 +81,24 @@ export const HERO = {
   terciario: { href: "#projetos", label: "Conhecer projetos", id: "lp-hero-projetos" },
   /** Cliente do palco: o único com resultado medido. */
   figureSlug: "machado-plataformas",
+} as const;
+
+/**
+ * Abertura para quem pesquisa "landing page" (opção A do wireframe,
+ * 2026-12-29), em `/criacao-de-sites/landing-page`. Só o texto muda; as ações,
+ * a cena e o resto da página são os mesmos. Preço e prazo vêm das constantes.
+ */
+export const HERO_LANDING = {
+  eyebrow: "Criação de landing pages",
+  /** Uma linha por parte no computador; a mais larga cabe em 19,04 corpos. */
+  partes: ["Landing page feita para", "transformar visita", "em contato."],
+  headlineMobile: ["Landing page", "para transformar", "visita em contato."],
+  sub: `Uma página sob medida, pronta em cerca de ${PUBLIC_DEADLINE.landing}, a partir de ${PUBLIC_PRICE.landing.display.replace(" ", "\u00a0")}. Você fala direto com quem desenvolve.`,
+} as const;
+
+export const META_LANDING = {
+  title: "Criação de Landing Pages | Coded by M",
+  description: `Landing page sob medida a partir de ${PUBLIC_PRICE.landing.display}, pronta em cerca de ${PUBLIC_DEADLINE.landing}. Design exclusivo e atendimento direto em todo o Brasil. Solicite seu orçamento.`,
 } as const;
 
 /**

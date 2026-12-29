@@ -37,3 +37,5 @@ export const LEGAL: { owner: string; city: string; razaoSocial?: string; cnpj?: 
 
 /** A landing comercial. Mora aqui para o rodapé (client) não puxar a copy dela. */
 export const LANDING_PATH = "/criacao-de-sites";
+/** A mesma landing com a abertura de landing page: URL final dos anúncios desse grupo. */
+export const LANDING_PAGE_PATH = `${LANDING_PATH}/landing-page`;

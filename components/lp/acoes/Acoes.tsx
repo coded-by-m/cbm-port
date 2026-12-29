@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useCampaignHref } from "@/components/lp/LpCta";
 import { WA_LANDING, type WaLandingKey } from "@/lib/contact";
@@ -24,9 +24,19 @@ import s from "./acoes.module.css";
 
 type Sobre = "escuro" | "claro";
 
+/**
+ * O pedido que os botões sem mensagem própria fazem. Na abertura de landing
+ * page (`/criacao-de-sites/landing-page`) a conversa já chega dizendo isso.
+ */
+const Pedido = createContext<"orcamento" | "landing">("orcamento");
+export function PedidoPadrao({ value, children }: { value: "orcamento" | "landing"; children: ReactNode }) {
+  return <Pedido.Provider value={value}>{children}</Pedido.Provider>;
+}
+
 /** O link do WhatsApp de uma das mensagens da landing, com a origem da campanha. */
-export function useWhatsAppHref(mensagem: WaLandingKey = "orcamento", busca?: string | null) {
-  return useCampaignHref(WA_LANDING[mensagem], busca);
+export function useWhatsAppHref(mensagem?: WaLandingKey, busca?: string | null) {
+  const padrao = useContext(Pedido);
+  return useCampaignHref(WA_LANDING[mensagem ?? padrao], busca);
 }
 
 /** A seta diagonal antiga. Só a HeroEstudio (laboratório) ainda a usa. */
@@ -63,7 +73,7 @@ export function SetaNavegacao({ seta, className }: { seta: "baixo" | "cima" | "d
 
 export function AcaoWhatsApp({
   id,
-  mensagem = "orcamento",
+  mensagem,
   tamanho = "md",
   sobre = "escuro",
   servico,
@@ -90,6 +100,8 @@ export function AcaoWhatsApp({
   children: ReactNode;
 }) {
   const href = useWhatsAppHref(mensagem, busca);
+  const padrao = useContext(Pedido);
+  const pedido = servico ?? (!mensagem && padrao === "landing" ? "landing" : undefined);
   return (
     <a
       className={`${s.acao} ${s.bicolor}${className ? ` ${className}` : ""}`}
@@ -101,7 +113,7 @@ export function AcaoWhatsApp({
       data-cm-role="whatsapp"
       data-cm-id={id}
       data-cm-cta={id}
-      data-cm-service={servico}
+      data-cm-service={pedido}
       data-cm-place={lugar}
       data-cm-label={typeof children === "string" ? children : undefined}
     >

@@ -8,8 +8,8 @@ import { PUBLIC_PRICE, PUBLIC_SCOPE } from "@/data/servicePages";
 import { ofertas, type Oferta } from "./ofertas";
 import s from "./exemplos.module.css";
 
-export function SeletorProjeto({ lab, limpo }: { lab?: Oferta["id"]; limpo?: boolean }) {
-  const [tipo, selecionar] = useState<Oferta["id"]>("institucional");
+export function SeletorProjeto({ lab, limpo, inicial = "institucional" }: { lab?: Oferta["id"]; limpo?: boolean; inicial?: Oferta["id"] }) {
+  const [tipo, selecionar] = useState<Oferta["id"]>(inicial);
   const item = ofertas.find(o => o.id === (lab ?? tipo)) ?? ofertas[0];
   return <>
     <p className={s.instrucao}>Selecione um formato e veja um exemplo.</p>

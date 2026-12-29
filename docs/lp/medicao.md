@@ -252,7 +252,10 @@ O que fazer, na ordem:
    - Decidir se a conta passa a usar **conversões otimizadas para leads** (aceite dos termos de
      dados do cliente).
 6. **Google Ads › URL final:** `utm_source=google&utm_medium=cpc&utm_campaign=<nome>` (e
-   `utm_content` por anúncio). Manter a marcação automática (`gclid`) ligada.
+   `utm_content` por anúncio). Manter a marcação automática (`gclid`) ligada. O grupo de
+   anúncios de "landing page" usa `/criacao-de-sites/landing-page` (mesma página, com a
+   abertura, o formato marcado e a mensagem do WhatsApp de landing page); os demais,
+   `/criacao-de-sites`.
 7. **Meta:** o clique no WhatsApp manda `Contact`; o lead confirmado manda `Lead`.
 8. **Validar** com o Tag Assistant e o DebugView (`?debug_mode=true`) antes de
    ligar campanha, e conferir no painel do Insights.

@@ -697,6 +697,11 @@
     line-height: 1.06;
   }
 
+  /* "visita em contato." ocupa 12,5 em. */
+  .titulo[data-abertura="landing"] {
+    font-size: clamp(20px, calc((100vw - var(--recuo) * 2) / 12.75), 40px);
+  }
+
   .tituloMobile, .tituloMobile span {
     display: block;
     overflow-wrap: anywhere;
