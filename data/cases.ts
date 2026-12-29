@@ -134,8 +134,7 @@ export const cases: CaseProject[] = [
     eyebrow: "Landing Page / Case Study",
     title: "Valdete Costuras",
     niche: "ateliê de costura",
-    description:
-      "Landing page para um ateliê de costura em Palhoça: ajustes, consertos e uniformes com a voz de quem atende pessoalmente, do recado no WhatsApp à peça pronta.",
+    description: "Landing page para um ateliê de costura em Palhoça: ajustes, consertos e uniformes, do recado no WhatsApp à peça pronta.",
     meta: {
       cliente: "Valdete Costuras",
       setor: "Costura / Ateliê",
@@ -147,7 +146,7 @@ export const cases: CaseProject[] = [
       "Next.js (App Router)",
       "React",
       "Tailwind CSS",
-      "Cormorant Garamond + Jost + Alex Brush",
+      "Bricolage Grotesque + Nunito Sans",
       "Vercel",
     ],
     heroImages: [
@@ -160,16 +159,16 @@ export const cases: CaseProject[] = [
       "/cases/valdete-costuras/section-02.webp",
       "/cases/valdete-costuras/section-03.webp",
       "/cases/valdete-costuras/section-04.webp",
+      "/cases/valdete-costuras/section-05.webp",
     ],
     overview: {
       heading: "A peça no ponto certo",
       body: [
-        "A Valdete costura há mais de trinta anos em Palhoça: bainha, zíper, ajuste, conserto e uniforme para empresa. O ofício já tinha reputação de quem indica pra quem precisa. A landing dá a esse atendimento um endereço: direto, próximo, com a cara de quem faz a peça.",
-        "A página organiza o pedido antes de a cliente sair de casa. O hero diz o ofício e a cidade; a grade (bainha, ajuste, zíper, conserto, botão, reforma) deixa o serviço óbvio; diferenciais, o caminho em três tempos e o bloco de uniformes separam a pessoa da empresa. Depoimentos, endereço na Reinoldo Alves e o horário fecham a confiança. O WhatsApp acompanha cada decisão.",
-        "Cormorant Garamond carrega o nome com a calma de um ateliê; Jost sustenta a leitura; Alex Brush assina a marca. O fundo quente mantém o tom de quem faz à mão, e o caminho até a mensagem continua curto.",
+        "A Valdete costura há mais de trinta anos em Palhoça: bainha, zíper, ajuste, conserto e uniforme para empresa. A landing dá a esse atendimento um endereço direto e próximo, com a cara de quem faz a peça.",
+        "O hero diz o ofício e a cidade. A grade de seis serviços leva cada pedido ao WhatsApp, e o caminho em três passos mostra como funciona. A foto da fachada, os depoimentos, o mapa e o horário fecham a confiança antes da visita. Empresas têm um bloco próprio para uniformes.",
+        "Uma linha de costura dourada atravessa a página e liga as seções. Bricolage Grotesque dá firmeza aos títulos, Nunito Sans sustenta a leitura, e a letra cursiva fica só na marca. O bordô sobre creme aparece onde há algo para fazer.",
       ],
-      challenge:
-        "Dar a um ateliê de bairro, com ofício real e atendimento pessoal, uma presença que explique o serviço, passe confiança e leve ao WhatsApp com a mesma proximidade do balcão.",
+      challenge: "Dar a um ateliê de bairro uma presença que explique o serviço, passe confiança e leve ao WhatsApp com a proximidade do balcão.",
       // Relato do Matheus (2026-12-28), com autorização dela; a citação é a avaliação no Google, literal.
       result:
         "Antes do site, os clientes encontravam o ateliê na rua. Com a página no ar, e sem anúncio no Google, a busca passou a trazer visitas e vieram muitos clientes novos. Na avaliação que deixou no Google, ela conta: “Antes de criar o site quase não tinha trabalho, depois de ter criado. não consegui para um minuto sequer.”",
@@ -181,9 +180,11 @@ export const cases: CaseProject[] = [
       browser: "/cases/valdete-costuras/mockup-browser.webp",
       phone: "/cases/valdete-costuras/mockup-phone.webp",
     },
-    palette: ["#fbf6f2", "#2a2422", "#6a4038", "#3a2a28"],
+    palette: ["#FAF6F2", "#2C2523", "#782428", "#B4935A"],
     status: "published",
     siteUrl: "www.valdetecosturas.com.br",
+    video: "/cases/valdete-costuras/vitrine.mp4",
+    reel: "/cases/valdete-costuras/reel.mp4",
     preview: {
       desktop: "/cases/valdete-costuras/desktop-tall.webp",
       top: "/cases/valdete-costuras/desktop-top.webp",
@@ -191,6 +192,74 @@ export const cases: CaseProject[] = [
       mobile: "/cases/valdete-costuras/mobile-tall.webp",
       mobileTop2x: "/cases/valdete-costuras/mobile-top@2x.webp",
       card: "/cases/valdete-costuras/card.webp",
+    },
+  },
+  {
+    slug: "forgescan",
+    eyebrow: "Site Institucional / Case Study",
+    title: "ForgeScan",
+    niche: "engenharia 3D para a indústria",
+    description: "Site institucional para uma empresa de escaneamento 3D, engenharia reversa, inspeção dimensional e manufatura aditiva em Palhoça.",
+    meta: {
+      cliente: "ForgeScan",
+      setor: "Engenharia 3D / Indústria",
+      tipo: "Site Institucional",
+      ano: "2026",
+    },
+    type: "institucional",
+    stack: [
+      "Next.js (App Router)",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP",
+    ],
+    heroImages: [
+      "/cases/forgescan/hero-1.webp",
+      "/cases/forgescan/hero-2.webp",
+      "/cases/forgescan/hero-3.webp",
+    ],
+    sections: [
+      "/cases/forgescan/section-01.webp",
+      "/cases/forgescan/section-02.webp",
+      "/cases/forgescan/section-03.webp",
+      "/cases/forgescan/section-04.webp",
+      "/cases/forgescan/section-05.webp",
+      "/cases/forgescan/section-06.webp",
+    ],
+    overview: {
+      heading: "Toda peça guarda um projeto",
+      body: [
+        "A ForgeScan registra a geometria de peças industriais, reconstrói modelos CAD, confere dimensões e fabrica protótipos. O site precisava mostrar esse trabalho a quem tem uma peça na mão e ainda não sabe o nome do serviço.",
+        "O hero percorre os quatro serviços em quatro cenas: a peça escaneada, o modelo reconstruído, o mapa de desvios e a peça impressa. Abaixo, um seletor parte da aplicação do visitante, com modelos 3D que giram, e um comparador alterna entre a malha e o sólido.",
+        "O estudo da voluta de bomba acompanha uma peça real da foto à malha, ao CAD e à inspeção. Preto e laranja dão o tom de oficina, e as seções claras abrem espaço para explicar o processo e pedir o orçamento.",
+      ],
+      challenge: "Explicar quatro serviços técnicos de engenharia 3D sem exigir que o visitante conheça o vocabulário, e levar ao pedido de orçamento.",
+    },
+    gallery: [
+      "/cases/forgescan/gallery-1.webp",
+      "/cases/forgescan/gallery-2.webp",
+      "/cases/forgescan/gallery-3.webp",
+    ],
+    mockups: {
+      desktop3d: "/cases/forgescan/mockup-desktop-3d.webp",
+      mobile3d: "/cases/forgescan/mockup-mobile-3d.webp",
+      browser: "/cases/forgescan/mockup-browser.webp",
+      phone: "/cases/forgescan/mockup-phone.webp",
+    },
+    palette: ["#000000", "#D7400E", "#EDE6DD", "#2A2A2A"],
+    status: "published",
+    // siteUrl: "forgescan.com.br" — ligar quando o domínio sair do "em construção" (gera os botões "Veja ao vivo").
+    video: "/cases/forgescan/vitrine.mp4",
+    reel: "/cases/forgescan/reel.mp4",
+    preview: {
+      desktop: "/cases/forgescan/desktop-tall.webp",
+      top: "/cases/forgescan/desktop-top.webp",
+      top2x: "/cases/forgescan/desktop-top@2x.webp",
+      mobile: "/cases/forgescan/mobile-tall.webp",
+      mobileTop2x: "/cases/forgescan/mobile-top@2x.webp",
+      card: "/cases/forgescan/card.webp",
     },
   },
   {

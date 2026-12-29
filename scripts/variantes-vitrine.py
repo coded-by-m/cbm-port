@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent / "public" / "cases"
-PASTAS = ["nord-arch", "machado", "stige"]
+PASTAS = ["nord-arch", "machado", "stige", "valdete-costuras", "forgescan"]
 VARIANTES = [("desktop-top.webp", "desktop-top-720.webp", 720), ("mobile-top@2x.webp", "mobile-top.webp", 390)]
 
 for pasta in PASTAS:

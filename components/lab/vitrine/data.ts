@@ -97,4 +97,4 @@ export const COPY = {
 
 /** Rótulo de procedência — o site nunca apresenta conceito como entrega. */
 export const procedencia = (p: Peca) =>
-  p.conceito ? "Estudo conceitual" : "Cliente · no ar";
+  p.conceito ? "Estudo conceitual" : p.site ? "Cliente · no ar" : "Cliente";

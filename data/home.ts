@@ -51,7 +51,7 @@ export const SECTIONS = {
   projetos: {
     label: "Projetos",
     heading: "Projetos no ar, abertos pra conferir.",
-    sub: "Dez projetos entre 2025 e 2026: três para clientes e sete conceituais, entre landing pages e sites institucionais para arquitetura, engenharia, interiores, costura, café e indústria. Cada um com o endereço no ar.",
+    sub: "Onze projetos entre 2025 e 2026: quatro para clientes e sete conceituais, entre landing pages e sites institucionais para arquitetura, engenharia, interiores, costura, café e indústria. Os que estão no ar vêm com o endereço.",
   },
   clientes: {
     label: "Clientes",

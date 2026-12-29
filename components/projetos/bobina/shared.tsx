@@ -34,9 +34,10 @@ export interface BbProject {
   top: BbShot;
 }
 
-/** "Conceitual" vem sempre escrito; cliente real diz que está no ar. */
-export function status(p: { concept: boolean }) {
-  return p.concept ? "Estudo conceitual" : "Cliente · no ar";
+/** "Conceitual" vem sempre escrito; "no ar" só com endereço (`siteUrl`). */
+export function status(p: { concept: boolean; siteUrl?: string }) {
+  if (p.concept) return "Estudo conceitual";
+  return p.siteUrl ? "Cliente · no ar" : "Cliente";
 }
 
 export function siteHref(p: BbProject) {

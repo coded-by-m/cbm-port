@@ -34,7 +34,7 @@ import s from "./monumental.module.css";
  * 1440px para mostrar em ~330px. Projeto novo na vitrine: rodar o script e
  * acrescentar a pasta aqui — fora da lista ele só usa as capturas inteiras.
  */
-const COM_LEVES = new Set(["nord-arch", "machado", "stige"]);
+const COM_LEVES = new Set(["nord-arch", "machado", "stige", "valdete-costuras", "forgescan"]);
 const pastaDe = (caminho: string) => caminho.split("/").slice(-2, -1)[0];
 
 function Palco({ p, i }: { p: Peca; i: number }) {
