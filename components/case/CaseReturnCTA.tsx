@@ -52,7 +52,7 @@ export function CaseReturnCTA({
         <p className="max-w-[340px] font-body text-[14px] font-light leading-[1.75] text-cbm-gray-400">
           {siteUrl
             ? "Abra o projeto no ar e navegue pelo resultado final."
-            : "Cada projeto tem o case por dentro e o endereço no ar."}
+            : "Veja os outros projetos por dentro, tela por tela."}
         </p>
 
         {siteUrl && (
