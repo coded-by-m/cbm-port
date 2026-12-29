@@ -69,6 +69,8 @@
 .base button:hover, .dialogo button:hover { text-decoration: underline; text-underline-offset: 5px; }
 .nota { max-width: 94ch; margin-top: 18px; line-height: 1.6; }
 .dialogo {
+  /* Mede pela janela: desconta a ampliação da landing em tela grande. */
+  zoom: calc(1 / var(--lp-zoom, 1));
   width: min(96vw, 1800px);
   margin: auto;
   padding: 0;

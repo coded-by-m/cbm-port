@@ -121,7 +121,8 @@
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
-  font-size: clamp(var(--fs-31), 6.2vw, var(--fs-95));
+  /* Teto de 90px: a 95 "construiu merece" passa da coluna e o título ia a quatro linhas. */
+  font-size: clamp(var(--fs-31), 6.2vw, 90px);
   line-height: 0.98;
   letter-spacing: -0.03em;
   color: var(--tinta);
@@ -561,42 +562,90 @@
   color: var(--claro);
 }
 
-.manifesto {
+.rodapeGrade {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 2.5fr) minmax(0, 2.5fr);
   gap: clamp(28px, 4vw, 64px);
-  padding: clamp(48px, 5.4vw, 84px) 0 clamp(36px, 4.2vw, 62px);
+  padding: clamp(48px, 5vw, 76px) 0 clamp(40px, 4.2vw, 62px);
 }
 
-.manifestoTexto p {
-  margin: 0;
-  font-family: "Panchang", sans-serif;
-  font-weight: 700;
-  font-size: clamp(var(--fs-25), 4.4vw, var(--fs-61));
-  line-height: 1.02;
-  letter-spacing: -0.028em;
-  color: rgb(var(--cbm-white));
+.contato {
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 2vw, 30px);
 }
 
-.manifestoTexto p + p {
+.rodapeTitulo {
+  margin: 0 0 6px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: var(--fs-14);
+  line-height: 20px;
   color: var(--claro-manifesto);
 }
 
-.assinatura {
-  flex: none;
-  opacity: 0.92;
+.telefone,
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgb(var(--cbm-white));
+  text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.rodapeGrade {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+.telefone {
+  font-family: "Panchang", sans-serif;
+  font-weight: 700;
+  font-size: clamp(var(--fs-25), 2.9vw, var(--fs-39));
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+}
+
+.email {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: clamp(var(--fs-16), 1.6vw, var(--fs-20));
+  overflow-wrap: anywhere;
+}
+
+.telefone:hover,
+.email:hover {
+  color: var(--claro-2);
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.assina {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(20px, 3vw, 48px);
-  padding: clamp(18px, 2vw, 28px) 0;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: clamp(22px, 2.2vw, 32px) 0 clamp(6px, 0.8vw, 12px);
+}
+
+.manifesto {
+  margin: 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: var(--fs-16);
+  color: rgb(var(--cbm-white));
+}
+
+.manifesto span {
+  color: var(--claro-manifesto);
 }
 
 .marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
   font-family: "Panchang", sans-serif;
   font-weight: 700;
@@ -610,38 +659,45 @@
   color: var(--sinal);
 }
 
-.redes,
 .legais {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 clamp(14px, 1.8vw, 26px);
-}
-
-.redes {
-  justify-content: center;
+  gap: 0 clamp(16px, 1.8vw, 26px);
 }
 
 /* 44px de alvo: a linha do link tem 16px, o resto é área de toque. */
-.rodapeLink {
+.rodapeLink,
+.legal {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
-  font-weight: 400;
-  font-size: var(--fs-14);
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-  color: var(--claro-3);
+  font-weight: 500;
+  font-size: var(--fs-16);
+  color: var(--claro);
   text-decoration: none;
   transition: color 160ms ease;
 }
 
+.legal {
+  font-weight: 400;
+  font-size: var(--fs-14);
+  color: var(--claro-3);
+}
+
 .rodapeLink:hover {
+  color: var(--claro-manifesto);
+}
+
+.legal:hover {
   color: rgb(var(--cbm-white));
 }
 
 .rodapeLink:focus-visible,
+.legal:focus-visible,
+.telefone:focus-visible,
+.email:focus-visible,
 .topo:focus-visible {
   outline: 2px solid var(--sinal);
   outline-offset: 4px;
@@ -653,14 +709,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding: clamp(14px, 1.6vw, 22px) 0 clamp(30px, 3vw, 44px);
+  padding: 0 0 clamp(26px, 2.6vw, 38px);
 }
 
 .copyright {
   margin: 0;
   font-family: "Satoshi", sans-serif;
   font-size: var(--fs-14);
-  letter-spacing: 0.1em;
   color: var(--claro-3);
 }
 
@@ -671,8 +726,6 @@
   min-height: 44px;
   font-family: "Satoshi", sans-serif;
   font-size: var(--fs-14);
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
   color: var(--claro-3);
   text-decoration: none;
   transition: color 160ms ease;
@@ -725,12 +778,12 @@
   }
 
   .rodapeGrade {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 10px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
   }
-  .redes {
-    justify-content: flex-start;
+  /* O número tem 15x o corpo de largura e não quebra: o corpo segue a coluna. */
+  .telefone {
+    font-size: 2.6vw;
   }
 }
 
@@ -822,44 +875,25 @@
   }
   .enviar { min-height: 60px; }
 
-  .manifesto {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px;
-    padding-block: 32px;
-  }
-  .manifestoTexto p {
-    font-size: clamp(16px, 5vw, 32px);
-    line-height: 1.13;
-  }
-  .assinatura svg {
-    display: block;
-    width: clamp(52px, 16vw, 94px);
-    height: auto;
-  }
+  /* O contato ocupa a linha inteira; as duas listas dividem a de baixo. */
   .rodapeGrade {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 20px 10px;
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-block: 36px 28px;
   }
-  .redes, .legais {
-    column-gap: 18px;
+  .contato {
+    grid-column: 1 / -1;
+    gap: 14px;
   }
-  .legais {
-    border-top: 1px solid var(--fio-escuro);
-    padding-top: 8px;
+  .rodapeTitulo { margin-bottom: 2px; }
+  .telefone { font-size: clamp(17px, 5.8vw, 34px); }
+  .assina {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 22px;
   }
-  .rodapeLink {
-    font-size: 15px;
-    text-transform: none;
-    letter-spacing: 0;
-    overflow-wrap: anywhere;
-  }
-  .legais .rodapeLink {
-    font-size: 14px;
-    color: var(--claro-3);
-  }
-  .copyright { letter-spacing: .015em; font-size: 13px; }
+  .legais { order: -1; }
   .rodapeFim {
     flex-direction: column;
     align-items: flex-start;

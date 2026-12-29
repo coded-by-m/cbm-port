@@ -33,8 +33,12 @@ export function SeletorProjeto({ lab, limpo, inicial = "institucional" }: { lab?
     </div>
     <article className={s.exemplo} id="investimento-exemplo">
       <figure>
+        {/* A de 1440px só em tela grande, onde a moldura passa de 720px. */}
+        <picture>
+        <source media="(min-width: 2000px)" srcSet={`/cases/${item.pasta}/desktop-top.webp`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img loading="lazy" decoding="async" width="720" height="450" src={`/cases/${item.pasta}/desktop-top-720.webp`} alt={`Página inicial de ${item.cliente}`} />
+        </picture>
         <figcaption>{item.cliente} · {item.nome}</figcaption>
       </figure>
       <div aria-live="polite">

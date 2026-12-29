@@ -10,7 +10,7 @@ import { SetaNavegacao, useWhatsAppHref } from "@/components/lp/acoes/Acoes";
 import { trackEvent } from "@/lib/analytics";
 import { LEGAL, SITE_NAME } from "@/lib/site";
 import { EMAIL, EMAIL_HREF } from "@/lib/contact";
-import { BLOCO, CONVERSA, FALHA, MANIFESTO, PEDIDO, PRIVACIDADE, REDES } from "../dados";
+import { BLOCO, CONVERSA, FALHA, MANIFESTO, PEDIDO, PRIVACIDADE, REDES, WHATSAPP } from "../dados";
 import { LeadError, enviarLead, novaChave } from "../lead";
 import { validarContato, type Contato, type ErrosContato } from "../logica";
 import s from "./v3.module.css";
@@ -487,11 +487,17 @@ function Celula({
 
 /* ──────────────────────────── Rodapé ──────────────────────────── */
 
+/** As três seções que quem chega ao fim costuma querer rever. */
+const NESTA_PAGINA = [
+  { rotulo: "Projetos", href: "#projetos" },
+  { rotulo: "Investimento", href: "#investimento" },
+  { rotulo: "Perguntas", href: "#perguntas" },
+] as const;
+
 /**
- * O rodapé da V2, igual em conteúdo: manifesto, assinatura, redes reais,
- * privacidade, cookies, copyright e volta ao topo. O que muda é a entrada —
- * antes um fio na mesma superfície, agora a virada do off-white para o
- * grafite, que dispensa o primeiro fio.
+ * O rodapé (2026-12-29, opção B dele): o contato é o assunto principal, com
+ * telefone e e-mail grandes à esquerda; à direita, as seções da página e as
+ * redes. A marca e o manifesto assinam embaixo, em corpo pequeno.
  */
 function Rodape({ waHref }: { waHref: string }) {
   const linhaLegal = [LEGAL.razaoSocial, LEGAL.cnpj ? `CNPJ ${LEGAL.cnpj}` : null].filter(Boolean).join(" · ");
@@ -501,30 +507,46 @@ function Rodape({ waHref }: { waHref: string }) {
        como rodapé da página para leitor de tela. */
     <footer className={s.rodape} data-rodape role="contentinfo">
       <div className={s.wrap}>
-        <div className={s.manifesto} data-assina>
-          <div className={s.manifestoTexto}>
-            {MANIFESTO.map((linha) => (
-              <p key={linha}>{linha}</p>
+        <div className={s.rodapeGrade} data-assina>
+          <div className={s.contato}>
+            <div>
+              <p className={s.rodapeTitulo}>WhatsApp</p>
+              <a
+                className={s.telefone}
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cm-id="lp-rodape-whatsapp"
+                data-cm-place="footer"
+              >
+                {WHATSAPP.display}
+                <span className={s.sr}> (abre em nova aba)</span>
+              </a>
+            </div>
+            <div>
+              <p className={s.rodapeTitulo}>E-mail</p>
+              <a className={s.email} href={EMAIL_HREF} data-cm-id="lp-rodape-email" data-cm-place="footer">
+                {EMAIL}
+              </a>
+            </div>
+          </div>
+
+          <nav className={s.coluna} aria-label="Nesta página">
+            <p className={s.rodapeTitulo}>Nesta página</p>
+            {NESTA_PAGINA.map((l) => (
+              <a key={l.href} className={s.rodapeLink} href={l.href}>
+                {l.rotulo}
+              </a>
             ))}
-          </div>
-          <div className={s.assinatura} aria-hidden>
-            <LogoMark size={132} />
-          </div>
-        </div>
+          </nav>
 
-        <span className={`${s.fio} ${s.fioEscuro}`} data-fio aria-hidden />
-
-        <div className={s.rodapeGrade}>
-          <p className={s.marca}>
-            Coded <span className={s.marcaBy}>by</span> M
-          </p>
-
-          <nav className={s.redes} aria-label="Redes e contato">
-            {REDES.map((r) => (
+          <nav className={s.coluna} aria-label="Redes">
+            <p className={s.rodapeTitulo}>Redes</p>
+            {REDES.filter((r) => r.id !== "whatsapp").map((r) => (
               <a
                 key={r.id}
                 className={s.rodapeLink}
-                href={r.id === "whatsapp" ? waHref : r.href}
+                href={r.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cm-id={`lp-rodape-${r.id}`}
@@ -534,34 +556,42 @@ function Rodape({ waHref }: { waHref: string }) {
                 <span className={s.sr}> (abre em nova aba)</span>
               </a>
             ))}
-            <a className={s.rodapeLink} href={EMAIL_HREF} data-cm-id="lp-rodape-email" data-cm-place="footer">
-              {EMAIL}
-            </a>
-          </nav>
-
-          <nav className={s.legais} aria-label="Informações legais">
-            <Link className={s.rodapeLink} href={PRIVACIDADE.href}>
-              Política de Privacidade
-            </Link>
-            <Link className={s.rodapeLink} href={`${PRIVACIDADE.href}#cookies`}>
-              Preferências de cookies
-            </Link>
           </nav>
         </div>
 
         <span className={`${s.fio} ${s.fioEscuro}`} data-fio aria-hidden />
+
+        <div className={s.assina}>
+          <p className={s.marca}>
+            <LogoMark size={30} />
+            <span>
+              Coded <span className={s.marcaBy}>by</span> M
+            </span>
+          </p>
+          <p className={s.manifesto}>
+            {MANIFESTO[0]} <span>{MANIFESTO[1]}</span>
+          </p>
+        </div>
 
         <div className={s.rodapeFim}>
           <p className={s.copyright}>
             © {new Date().getFullYear()} {SITE_NAME}
             {linhaLegal ? ` · ${linhaLegal}` : ""} · {LEGAL.city}
           </p>
-          <a className={s.topo} href="#top">
-            <span className={s.topoSeta} aria-hidden>
-              <SetaNavegacao seta="cima" />
-            </span>
-            Voltar ao topo
-          </a>
+          <nav className={s.legais} aria-label="Informações legais">
+            <Link className={s.legal} href={PRIVACIDADE.href}>
+              Política de Privacidade
+            </Link>
+            <Link className={s.legal} href={`${PRIVACIDADE.href}#cookies`}>
+              Preferências de cookies
+            </Link>
+            <a className={s.topo} href="#top">
+              <span className={s.topoSeta} aria-hidden>
+                <SetaNavegacao seta="cima" />
+              </span>
+              Voltar ao topo
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

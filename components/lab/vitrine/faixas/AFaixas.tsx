@@ -180,7 +180,7 @@ function Faixa({
           <img
             src={p.quadro}
             srcSet={quadros.length ? quadros.join(", ") : undefined}
-            sizes="(max-width: 900px) 92vw, min(54vw, 700px)"
+            sizes="(max-width: 900px) 92vw, (min-width: 2000px) 920px, min(54vw, 700px)"
             width={1440}
             height={900}
             alt={`Primeira tela do site ${p.nome} no computador`}

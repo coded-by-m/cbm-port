@@ -97,7 +97,7 @@ mensagem de erro do formulário leva só a mensagem padrão.
 | Encerramento | `lp-final` | WhatsApp |
 | Barra do celular | `lp-barra-mobile` | WhatsApp |
 | Formulário, link da mensagem de erro | `lp-contato-form-falha` | WhatsApp, mensagem padrão |
-| Rodapé | `lp-rodape-instagram`, `lp-rodape-github`, `lp-rodape-whatsapp` | externo |
+| Rodapé | `lp-rodape-instagram`, `lp-rodape-github`, `lp-rodape-whatsapp`, `lp-rodape-email` | externo |
 
 ### Contagem dupla: o que foi conferido
 

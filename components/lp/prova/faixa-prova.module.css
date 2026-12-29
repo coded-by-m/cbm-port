@@ -83,6 +83,13 @@
   white-space: nowrap;
 }
 
+/* Tela grande: acompanha a ampliação do resto da landing. */
+@media (min-width: 2000px) {
+  .item {
+    font-size: var(--fs-16);
+  }
+}
+
 /* No celular, uma afirmação por linha. */
 @media (max-width: 599px) {
   .lista {

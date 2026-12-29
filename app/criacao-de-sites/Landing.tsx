@@ -92,6 +92,7 @@ export function Landing({ abertura = "site" }: { abertura?: "site" | "landing" }
           <HeroCena abertura={abertura} />
         </div>
         <FaixaProva />
+        <div className={s.ampla}>
         <div id="projetos" className={s.ancora}>
           <AFaixas secao="projetos" />
         </div>
@@ -109,6 +110,7 @@ export function Landing({ abertura = "site" }: { abertura?: "site" | "landing" }
         </div>
         <div id="orcamento" className={s.ancora}>
           <FinalStatementV3 secao="contato" formulario={FORMULARIO} />
+        </div>
         </div>
       </main>
       <BarraMobile />

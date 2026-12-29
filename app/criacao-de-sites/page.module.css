@@ -31,3 +31,18 @@
 .ancora {
   scroll-margin-top: 0;
 }
+
+/* TELA GRANDE (2026-12-29). Depois da hero a coluna para em 1144px: a 2560px
+   isso era 45% da janela, com letra de notebook, e a página parecia achatada.
+   Aqui tudo cresce junto (texto, mídia, botão e respiro) e a coluna volta a
+   perto de 60%, a proporção de 1920px. `--lp-zoom` existe para quem mede pela
+   janela (vh, <dialog>) poder descontar a ampliação. */
+.ampla {
+  --lp-zoom: 1;
+  zoom: var(--lp-zoom);
+}
+@media (min-width: 2000px) { .ampla { --lp-zoom: 1.15; } }
+@media (min-width: 2240px) { .ampla { --lp-zoom: 1.22; } }
+@media (min-width: 2400px) { .ampla { --lp-zoom: 1.3; } }
+@media (min-width: 3000px) { .ampla { --lp-zoom: 1.55; } }
+@media (min-width: 3400px) { .ampla { --lp-zoom: 1.85; } }
