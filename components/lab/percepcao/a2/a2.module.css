@@ -1,7 +1,7 @@
 /*
  * Seção 04 — A2, "Architectural Contrast".
  *
- * O painel off-white se estende do centro da comparação até a borda direita.
+ * O painel off-white fecha na borda direita da coluna, como o resto da página.
  */
 
 .secao {
@@ -13,6 +13,7 @@
   --pc-gutter: clamp(16px, 2.2vw, 32px);
   --pc-pad: var(--lp-pad);
   --pc-medida: var(--lp-medida);
+  --pc-respiro: clamp(18px, 2vw, 36px);
   --papel: #efede8;
   --papel-tinta: #141414;
   /* O secundário da lâmina tem de pesar o MESMO que o secundário do lado
@@ -105,11 +106,13 @@
   position: relative;
   z-index: 1;
 }
-/* Metade direita da comparação. */
+/* Metade direita da comparação. Termina na coluna do conteúdo, no mesmo eixo
+   do título e do carimbo: sangrando até a borda da janela, em tela larga
+   sobrava um retângulo vazio maior que a própria tela 02. */
 .lamina {
   position: absolute;
-  left: 50%;
-  right: 0;
+  left: calc(50% - var(--pc-respiro) / 2);
+  right: var(--pc-pad);
   top: 0;
   bottom: 0;
   background: var(--papel);
@@ -118,11 +121,14 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 72px);
+  /* O respiro é o mesmo dos dois lados da tela 02, e as duas telas seguem
+     com a mesma largura. */
+  gap: calc(var(--pc-respiro) * 2);
   align-items: start;
   max-width: var(--pc-medida);
   margin: 0 auto;
-  padding: clamp(36px, 4vw, 64px) var(--pc-pad) clamp(40px, 4.5vw, 72px);
+  padding: clamp(36px, 4vw, 64px) calc(var(--pc-pad) + var(--pc-respiro)) clamp(40px, 4.5vw, 72px)
+    var(--pc-pad);
 }
 
 .painel {
@@ -305,11 +311,13 @@
   .comparacaoInner {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+    padding-right: var(--pc-pad);
   }
   /* Em coluna única a lâmina deixa de ser metade vertical e passa a ser a
      metade de baixo: a fronteira continua existindo, virada 90°. */
   .lamina {
     left: 0;
+    right: 0;
     top: 50%;
   }
   .painel[data-versao="convencional"] {

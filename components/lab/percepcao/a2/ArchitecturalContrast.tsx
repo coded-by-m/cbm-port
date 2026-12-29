@@ -142,10 +142,9 @@ export function ArchitecturalContrast({
       </div>
 
       <div className={s.comparacao} data-comparacao>
-        {/* Sangra na borda direita: é intervenção na página, não um cartão. */}
-        <div className={s.lamina} data-lamina aria-hidden />
-
         <div className={s.comparacaoInner}>
+          {/* Fecha na coluna do conteúdo; só no tablet, empilhada, vai de borda a borda. */}
+          <div className={s.lamina} data-lamina aria-hidden />
           {VERSOES.map((v) => (
             <article className={s.painel} key={v.id} data-versao={v.id} data-painel>
               <header className={s.painelCabeca}>
