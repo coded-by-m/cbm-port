@@ -26,7 +26,7 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(AQUI, '..', '..', 'public')
 # Os três projetos principais, na ordem de NA_TELA (HeroCena.tsx). O primeiro vai pintado na cena.
-PASTAS = ['machado', 'forgescan', 'valdete-costuras']
+PASTAS = ['machado', 'forgescan', 'nord-arch']
 if len(sys.argv) > 1: PASTAS = sys.argv[1].split(',')
 # Quadros que terminam com o começo da seção seguinte: corta a sobra (linhas de 1800).
 CORTE = {'mj-engenharia': 1770}

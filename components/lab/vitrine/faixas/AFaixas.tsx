@@ -36,8 +36,8 @@ const COM_LEVES = new Set(["nord-arch", "machado", "stige", "zion-guinchos", "va
 type PecaFaixa = Peca & { externo?: boolean };
 
 /**
- * A curadoria das faixas: quatro clientes reais (2026-12-29; a ForgeScan entrou
- * no lugar da Nord Arch, que era estudo). A Machado abre aberta
+ * A curadoria das faixas (decisão dele, 2026-12-10): cliente real primeiro,
+ * quatro faixas, três clientes no ar e um estudo. A Machado abre aberta
  * porque muita gente só vê a faixa que já vem aberta.
  *
  * A Zion não está em `data/cases.ts` (não tem case): entra aqui, com as duas
@@ -61,13 +61,19 @@ const ZION: PecaFaixa = {
   externo: true,
 };
 
+const LINHAS: Record<string, string> = {
+  "valdete-costuras":
+    "Ateliê de costura em Palhoça: ajustes, consertos e uniformes, com a voz de quem atende pessoalmente, do recado no WhatsApp à peça pronta.",
+};
+
 const doSite = (slug: string): PecaFaixa | undefined => {
-  return PECAS.find((x) => x.slug === slug);
+  const p = PECAS.find((x) => x.slug === slug);
+  return p && { ...p, linha: p.linha ?? LINHAS[slug] };
 };
 
 const FAIXAS: PecaFaixa[] = [
   doSite("machado-plataformas"),
-  doSite("forgescan"),
+  doSite("nord-arch"),
   ZION,
   doSite("valdete-costuras"),
 ].filter((p): p is PecaFaixa => Boolean(p));

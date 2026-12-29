@@ -27,12 +27,17 @@ export const CARD_WA_MESSAGE =
 
 /**
  * A bobina: os três sites que aparecem inteiros na `/projetos`, na ordem de
- * leitura. Só clientes reais desde 2026-12-29 (antes: Nord Arch,
- * Machado e Stige); a hero da landing passa os mesmos três. `tallH`
+ * leitura. Curadoria por qualidade de design (2026-11-24); a ForgeScan
+ * entrou no lugar da Stige em 2026-12-29. A hero da landing passa os mesmos três. `tallH`
  * é a altura do print inteiro (`preview.desktop`, sempre 1440 de largura).
  * Os demais publicados entram na lista "Ver mais sites".
  */
 export const BOBINA: { slug: string; tallH: number; line: string }[] = [
+  {
+    slug: "nord-arch",
+    tallH: 6572,
+    line: "Estudo para um escritório de arquitetura de Santa Catarina: as obras em tela cheia e um arquivo de projetos, do litoral à serra.",
+  },
   {
     slug: "machado-plataformas",
     tallH: 6260,
@@ -42,10 +47,5 @@ export const BOBINA: { slug: string; tallH: number; line: string }[] = [
     slug: "forgescan",
     tallH: 8803,
     line: "Escaneamento 3D e engenharia reversa em Palhoça. Quatro serviços técnicos explicados a partir da peça que o cliente tem na mão.",
-  },
-  {
-    slug: "valdete-costuras",
-    tallH: 7116,
-    line: "Ateliê de costura em Palhoça: ajustes, consertos e uniformes, com a voz de quem atende pessoalmente, do recado no WhatsApp à peça pronta.",
   },
 ];
