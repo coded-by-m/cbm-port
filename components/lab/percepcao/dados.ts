@@ -119,7 +119,7 @@ export const NEXA = {
   heroBotao: "Solicitar orçamento",
   heroBotaoSecundario: "Ver obras entregues",
 
-  sobreTitulo: "Vinte e dois anos levantando estrutura em Santa Catarina.",
+  sobreTitulo: "Mais de vinte anos levantando estrutura em Santa Catarina.",
   sobreTexto:
     "A Nexa nasceu como uma serralheria em Palhoça e hoje ocupa 3.000 m² de fábrica própria. Do cálculo estrutural à montagem em obra, tudo passa pela mesma equipe — e é a mesma equipe que atende o cliente depois da entrega.",
 

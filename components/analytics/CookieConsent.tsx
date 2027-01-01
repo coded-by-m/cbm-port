@@ -6,38 +6,30 @@ import { CONSENT_EVENT, getConsent, setConsent } from "@/lib/analytics";
 import { PRIVACY_PATH } from "@/data/privacidade";
 import { cbm } from "@/lib/palette";
 
+/** Aceitar e Recusar com o mesmo peso: nenhuma das duas é a escolha "certa". */
 const BOTAO: React.CSSProperties = {
-  flex: "1 1 auto",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
+  flex: "none",
   minHeight: 44,
   background: "transparent",
   color: "#F5F2ED",
-  borderWidth: 1,
-  borderStyle: "solid",
-  borderColor: "rgba(245,242,237,0.38)",
+  border: "1px solid rgba(245,242,237,0.38)",
   borderRadius: 0,
-  padding: "0 8px",
+  padding: "0 12px",
   fontFamily: "Satoshi, sans-serif",
   fontWeight: 700,
-  fontSize: 14,
-  textDecoration: "none",
+  fontSize: 13,
   cursor: "pointer",
 };
 
 /**
- * Banner de consentimento de cookies (LGPD) — no design system da marca.
+ * Faixa de consentimento de cookies (LGPD), no design system da marca.
  *
  * Aparece em todas as páginas enquanto não há decisão salva. "Aceitar" libera os
  * cookies do Google (Consent Mode) e carrega o Meta Pixel; "Recusar" mantém tudo
  * negado; "Preferências" leva à escolha explicada em /privacidade#cookies.
- * Linguagem angular (border-radius 0), fundo escuro da paleta ativa (token `base`), acento vermelho raro.
  *
- * Faixa baixa, e não um cartão: o cartão de antes cobria um quinto da tela no
- * celular e disputava a dobra com o botão de orçamento. Texto e botões ficam
- * na mesma linha quando cabem (cerca de 64px de altura) e quebram em duas no
- * celular (cerca de 90px).
+ * Discreta de propósito (2027-01-01): uma linha só, também no celular. Não
+ * escurece a tela, não bloqueia nada e quem ignora navega normalmente.
  *
  * A posição fica em `.aviso-cookies` (globals.css): no celular a faixa sobe para
  * ficar acima do que estiver fixo na base (a barra ou o botão do WhatsApp).
@@ -70,51 +62,31 @@ export function CookieConsent() {
         left: "clamp(12px,3vw,20px)",
         right: "auto",
         zIndex: 200,
-        width: "min(calc(100vw - 24px), 580px)",
+        maxWidth: "calc(100vw - 24px)",
         boxSizing: "border-box",
         background: cbm("base", 0.94),
         backdropFilter: "blur(10px)",
         WebkitBackdropFilter: "blur(10px)",
         border: "1px solid rgba(245,242,237,0.14)",
-        padding: "10px 12px 10px 14px",
+        padding: "6px 6px 6px 12px",
         display: "flex",
-        flexWrap: "wrap",
         alignItems: "center",
-        gap: "8px 16px",
-        boxShadow: "0 18px 44px -12px rgba(0,0,0,0.8)",
+        gap: 12,
       }}
     >
       <p
         style={{
-          flex: "1 1 230px",
+          flex: "0 1 auto",
+          minWidth: 0,
           margin: 0,
           fontFamily: "Satoshi, sans-serif",
           fontWeight: 400,
           fontSize: 13,
-          lineHeight: 1.45,
+          lineHeight: 1.35,
           color: cbm("gray-200"),
         }}
       >
-        Usamos cookies para medir as visitas e o resultado dos anúncios.
-      </p>
-
-      <div style={{ flex: "1 1 290px", display: "flex", gap: 8 }}>
-        <button
-          type="button"
-          className="focus-signal"
-          onClick={() => decide("granted")}
-          style={{
-            ...BOTAO,
-            background: "rgba(245,242,237,0.94)",
-            color: cbm("base"),
-            borderColor: "rgba(245,242,237,0.94)",
-          }}
-        >
-          Aceitar
-        </button>
-        <button type="button" className="focus-signal" onClick={() => decide("denied")} style={BOTAO}>
-          Recusar
-        </button>
+        Usamos cookies para medir visitas e anúncios.{" "}
         {/* Sem prefetch: a faixa aparece na primeira tela de toda página, e o
             Next baixaria a /privacidade junto com a primeira dobra. */}
         <Link
@@ -122,10 +94,26 @@ export function CookieConsent() {
           prefetch={false}
           aria-label="Preferências de cookies e política de privacidade"
           className="focus-signal"
-          style={{ ...BOTAO, borderColor: "transparent" }}
+          style={{
+            display: "inline-block",
+            padding: "4px 0",
+            margin: "-4px 0",
+            fontWeight: 700,
+            color: "#F5F2ED",
+            textDecoration: "none",
+          }}
         >
           Preferências
         </Link>
+      </p>
+
+      <div style={{ flex: "none", display: "flex", gap: 6 }}>
+        <button type="button" className="focus-signal" onClick={() => decide("granted")} style={BOTAO}>
+          Aceitar
+        </button>
+        <button type="button" className="focus-signal" onClick={() => decide("denied")} style={BOTAO}>
+          Recusar
+        </button>
       </div>
     </div>
   );

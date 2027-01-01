@@ -272,7 +272,7 @@
 
 /* O e-mail: na tinta cheia e em 700, sem sublinhado; o endereço já diz o
    que é. Sublinha só no hover e no foco. */
-.email {
+.emailConversa {
   display: inline-block;
   padding-block: 12px;
   margin-block: -12px;
@@ -281,12 +281,12 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.email:hover,
-.email:focus-visible {
+.emailConversa:hover,
+.emailConversa:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.email:focus-visible {
+.emailConversa:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }

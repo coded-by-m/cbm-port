@@ -31,8 +31,10 @@ test("com campanha, a origem entra no fim da mensagem", () => {
   assert.equal(messageWithCampaign("Olá", "site-empresa"), "Olá (origem: site-empresa)");
 });
 
-test("gclid ou utm_source=google: veio do Google", () => {
+test("clique pago ou utm_source=google: veio do Google", () => {
   assert.equal(cameFromGoogle("?gclid=abc123"), true);
+  assert.equal(cameFromGoogle("?gbraid=abc123"), true);
+  assert.equal(cameFromGoogle("?wbraid=abc123"), true);
   assert.equal(cameFromGoogle("?utm_source=google&utm_campaign=x"), true);
   assert.equal(cameFromGoogle("?utm_source=Google"), true);
   assert.equal(cameFromGoogle("?utm_source=meta"), false);

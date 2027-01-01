@@ -292,7 +292,7 @@ export function FinalStatementV3({
               {!formulario && (
                 <p className={s.micro}>
                   Prefere e-mail?{" "}
-                  <a className={s.email} href={EMAIL_HREF} data-cm-cta="lp-final-email" data-cm-place="cta_final">
+                  <a className={s.emailConversa} href={EMAIL_HREF} data-cm-cta="lp-final-email" data-cm-place="cta_final">
                     {EMAIL}
                   </a>
                 </p>
@@ -574,7 +574,10 @@ function Rodape({ waHref }: { waHref: string }) {
         </div>
 
         <div className={s.rodapeFim}>
-          <p className={s.copyright}>
+          {/* O ano sai do build e o navegador pode já estar no ano seguinte. Sem
+              isto, na virada, o React descartava o HTML e refazia a página
+              inteira (erros 418 e 423 em produção em 2027-01-01). */}
+          <p className={s.copyright} suppressHydrationWarning>
             © {new Date().getFullYear()} {SITE_NAME}
             {linhaLegal ? ` · ${linhaLegal}` : ""} · {LEGAL.city}
           </p>

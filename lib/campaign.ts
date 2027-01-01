@@ -30,13 +30,13 @@ export function readCampaign(search: string): string | null {
 }
 
 /**
- * A pessoa veio do Google Ads: tem `gclid` (o clique pago) ou
- * `utm_source=google` na URL.
+ * A pessoa veio do Google Ads: tem o clique pago (`gclid`, ou `gbraid`/`wbraid`,
+ * que o Google usa em parte dos cliques de iPhone) ou `utm_source=google` na URL.
  */
 export function cameFromGoogle(search: string): boolean {
   if (!search) return false;
   const p = new URLSearchParams(search);
-  return p.has("gclid") || p.get("utm_source")?.toLowerCase() === "google";
+  return ["gclid", "gbraid", "wbraid"].some((k) => p.has(k)) || p.get("utm_source")?.toLowerCase() === "google";
 }
 
 /**
