@@ -69,6 +69,8 @@ export const HERO = {
   sub: "Sites institucionais sob medida, prontos em cerca de 20 dias úteis, a partir de R$ 1.500. Você fala direto com quem desenvolve.",
   cta: "Solicitar orçamento",
   ctaNote: "Abre o WhatsApp com a mensagem pronta. Valor e prazo fechados antes de começar.",
+  /** Quem já tem site (2027-01-01): o anúncio promete a avaliação gratuita. */
+  avaliacao: "Já tem site? Avaliamos de graça.",
   /**
    * Hierarquia de ações (2026-12-09): o secundário explora o portfólio; o
    * terciário é o atalho para o investimento. `id` = `data-cm-cta` (medição;

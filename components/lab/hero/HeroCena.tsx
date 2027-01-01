@@ -331,7 +331,9 @@ export function HeroCena({ estatico = false, abertura = "site" }: { estatico?: b
           <AcaoExplorar id={HERO.secundario.id} href={HERO.secundario.href} seta="baixo" className={s.secundario}>
             {HERO.secundario.label}
           </AcaoExplorar>
-          <p className={s.nota}>{HERO.ctaNote}</p>
+          <p className={s.nota}>
+            {HERO.ctaNote} <span className={s.avaliacao}>{HERO.avaliacao}</span>
+          </p>
           <a className={s.atalho} href={HERO.terciario.href} data-cm-cta={HERO.terciario.id}>
             <span>{HERO.terciario.label}</span>
             <SetaNavegacao seta="baixo" />

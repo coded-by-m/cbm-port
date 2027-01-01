@@ -220,6 +220,13 @@
   color: var(--texto-3);
 }
 
+/* A promessa do anúncio para quem já tem site: linha própria, mais clara. */
+.avaliacao {
+  display: block;
+  margin-top: 4px;
+  color: #f5f2ed;
+}
+
 /* A diagonal e o triângulo continuam o eixo do botão secundário. */
 .atalho {
   --a-curva: cubic-bezier(.22, .72, .2, 1);
